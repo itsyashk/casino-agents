@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Secrets / API keys
+.env
+.env.*
+
+# Raw data (download it, never commit it; it may contain participant IDs)
+data/
+*.csv
+*.parquet
+*.phh
+*.zip
+ProlificID_*
+
+# Experiment outputs
+outputs/
+runs/
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/settings.local.json
