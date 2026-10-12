@@ -17,6 +17,11 @@ Read those before making design decisions.
 - **Cross-game differences are population-level only.** Anonymous IDs can't be linked across datasets.
 - **Don't commit raw data or anything with participant identifiers** (e.g. `ProlificID_*.csv`).
 
+### Git rules
+- **Never add Claude as an author.** No `Co-Authored-By: Claude` trailers, no "Generated with Claude Code" lines in commits or PRs.
+- **Write commit messages with the `caveman-commit` skill**: Conventional Commits (`feat:`, `fix:`, `docs:`…), subject ≤50 chars, body only when the *why* isn't obvious.
+  - Skill: https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit
+
 ---
 
 ## Skills: use these ALWAYS

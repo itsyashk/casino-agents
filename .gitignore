@@ -10,8 +10,12 @@ venv/
 .env
 .env.*
 
-# Raw data (download it, never commit it; it may contain participant IDs)
-data/
+# Raw data (download it with ./download_data.sh, never commit it; it may contain participant IDs)
+# Only the SOURCE.md docs under data/ are committed.
+data/**
+!data/**/
+!data/**/SOURCE.md
+data/poker/phh-dataset/repo/
 *.csv
 *.parquet
 *.phh

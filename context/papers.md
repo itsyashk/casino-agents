@@ -18,7 +18,7 @@
    - Banerjee is at **ULB (Brussels)**, not UBC. Co-authors: Noël, Zhu, Chen.
    - Zhang et al. 2024 used a *different* dataset (BCLC PlayNow, 2014–15) that is under an NDA, so only its analysis code is public.
 2. **PHH dataset:** cite the **Zenodo record**, not the PHH format paper (Kim 2024). The format paper never mentions the HandHQ hands.
-3. **Palmer near-miss:** 13,140 trials / 219 participants is the **raw** Study 3 file. The paper reports **n = 172 after exclusions**. Say so in the proposal, or apply the exclusions from the OSF readme.
+3. **Palmer near-miss:** 13,140 trials / 219 participants is the **raw** Study 3 file. The paper reports **n = 172 after exclusions** that we can't reproduce. Say so in the proposal.
 4. **Newall speed-of-play (2022):** the data **is public**, which gives us the matched intervention pair (one that works, one that doesn't). Cite by DOI, not the Kingston eprints link.
 5. **Newall "take time to think":** online 2023, but the formal issue is BPP 9(4), **2025**. Pick one year and use it consistently.
 6. **Henning et al.:** the full title has a subtitle: *"…: Evidence From Experimental Finance"*.
@@ -68,10 +68,12 @@
 - **Who:** Juho Kim / UofT Computer Poker Research Group, 2024 (Zenodo v3, 2025)
 - **Link:** https://doi.org/10.5281/zenodo.10796885 · **GitHub:** https://github.com/uoftcprg/phh-dataset
 - **What:** **21,605,687 NLHE hands**, HandHQ, July 1–23 2009, 25NL–1000NL.
-  - By site: PartyPoker 8.3M · iPoker 6.0M · PokerStars 3.1M · Ongame 1.6M · Full Tilt 1.3M · Absolute 1.3M
+  - By site: PokerStars 8.3M · iPoker 6.0M · PartyPoker 3.1M · Ongame 1.6M · Full Tilt 1.3M · Absolute 1.3M. *(The upstream README swaps PokerStars and PartyPoker; these numbers follow the `venue` field in the files.)*
   - The Zenodo version also has 10k Pluribus hands and ~620M ACPC bot hands.
 - **Why we care:** Ground truth for poker: ordered actions, stacks, timestamps, anonymized player IDs, and all-in showdowns for the tilt tests.
-- ⚠️ License: GitHub says MIT, Zenodo says CC BY 4.0. Hole cards are only known at showdown.
+- ⚠️ License: GitHub says MIT, Zenodo says CC BY 4.0. Hole cards are only known at showdown (~15–20% of hands).
+- ⚠️ **iPoker (6M hands, 28%) is unusable for money analyses**: its stacks are `inf`, winnings are 0 and no cards are shown. Use the other 5 sites for P&L and tilt.
+- ⚠️ There are 400 duplicate iPoker hand IDs (raw count 21,606,087). Timestamps are per hand, with no per-action timing. **~18 GB on disk.**
 
 ### [5] Between-session chasing via time of return in online eCasino gambling ← **source of our session CSVs**
 - **Who:** Nilosmita Banerjee, Xavier Noël, Jiahao Zhu, Zhang Chen, 2026 (preprint 2025)
@@ -81,7 +83,8 @@
 - **What:** Preregistered study. 11,156 gamblers, ~170M bets, 2020–2022, across dice, blackjack, roulette and slots. People **return sooner after wins** than after losses, and sooner as the outcome gets bigger in *either* direction.
 - **Files:** `data/blackjack/blackjack_session_df.csv` (37,784 sessions / 1,567 players), `data/roulette/roulette_session_df.csv` (60,455 / 1,900), plus slots, dice and combined files (~230 MB).
 - **Columns:** player_id, session_order, group_levels, addiction_score, age, gender, game_type, session_gap_hr, session_stake, session_win, net_outcome, prev_net_outcome, session_duration_min, start/end timestamps.
-- ⚠️ The OSF project is **private, behind a view-only link**, and that link may break, so ask the authors for a stable one. No explicit data license, so check reuse terms.
+- ⚠️ The OSF project is **private, behind a view-only link**, and that link may break, so ask the authors for a stable one. License: **CC BY 4.0** (per the OSF API).
+- ⚠️ `player_id` restarts per game, so key on `(game_type, player_id)`. The "11,156 gamblers" figure doesn't match the files (10,585 players in the analysis files). Times are UTC, but the `*_date`/`*_time` columns are Belgian local time.
 
 ### [6] Between-session Chasing via Session Wager and Duration in Online eCasino Gambling
 - **Who:** Nilosmita Banerjee, Xavier Noël, Zhang Chen, 2026
@@ -97,14 +100,16 @@
 - **What:** Incentivised online roulette with UK gamblers on Prolific. 2,305 randomised, **2,278 analysed** (755 control / 796 banner / 727 banner + pop-up). **No credible effect** on proportion bet, speed, spins or help clicks.
 - **File:** `data/roulette_2022-04-08.csv`, round-level: ppt_id, bet_no, play_duration (ms), stake, winnings, numbers bet, per-number payoffs.
 - **Why we care:** Our **held-out intervention test**. Fit on the control arm and predict about **zero** effect in the message arms.
-- ⚠️ Cleaning: drop ppt_id 1–3 (researcher tests). ids 2287 and 2309 are the same person. expt_cond: 0 = control, 1 = banner, 2 = pop-up. **Don't redistribute** `ProlificID_*.csv`.
+- ⚠️ Cleaning: drop ppt_id 1–3 (researcher tests). ids 2287 and 2309 are the same person. expt_cond: 0 = control, 1 = banner, 2 = pop-up. 579 analysed people never spun, so count them as 0 bets.
+- ⚠️ `download_data.sh` deletes `ProlificID_*.csv` and keeps only the non-identifying columns (including the condition) in `participants_conditions.csv`. No license is stated, so cite it and don't republish.
 
 ### [8] A speed-of-play limit reduces gambling expenditure in an online roulette game
 - **Who:** Philip W. S. Newall, Leonardo Weiss-Cohen, Henrik Singmann, W. Paul Boyce, Lukasz Walasek, Matthew J. Rockloff, 2022
 - **Where:** *Addictive Behaviors* 127, 107229
 - **Link:** https://doi.org/10.1016/j.addbeh.2021.107229 · **Data + code:** https://github.com/singmann/roulette_timing
 - **What:** 1,002 UK roulette players, £4 endowment. The slowed game allowed max 1 spin per 60 s. It **credibly reduced** proportion bet (~−4%) and spins (~−1.6). Bet size barely changed.
-- **Files:** `data/bets_anon.csv`, `participants_anon.csv` (includes PGSI), `questions_anon.csv`
+- **Files:** `data/bets_anon.csv`, `participants_anon.csv`, `questions_anon.csv` (PGSI is here)
+- ⚠️ "Proportion bet" upstream = sum(|bet|) / (3 + winnings), even though the start balance is £4. 192 analysed people never bet. `participants_anon.csv` has quasi-identifiers (user agent, screen size), so keep them out of outputs.
 - **Why we care:** The **"intervention that works"** half of our matched pair. Together with [7], a good simulator should get **both** right.
 
 ### [9] The near-miss effect in online slot machine gambling: A series of conceptual replications
@@ -116,7 +121,8 @@
   - Study 2 (n=170): **faster** spin after near-misses.
   - Study 3 (n=172): **bigger bets** after near-misses.
 - **File:** `Study 3 Data.csv` (PID, trial, outcome, bet, age, PGSI_Total)
-- ⚠️ The raw file has 13,140 rows / 219 PIDs, and the paper's n=172 is after exclusions. The exclusion rules are in the OSF readme (osf.io/download/hm29t/).
+- ⚠️ The raw file has 13,140 rows / 219 PIDs, and the paper's n=172 is after exclusions. The rule comes from the preprint, not the readme: drop people with "no variability in wagering". That **can't be reproduced** from the posted file (only 11 people bet a constant amount, which leaves 208), so **use 219 or 208 and say which**.
+- ⚠️ License: CC BY-NC 4.0.
 
 ---
 
