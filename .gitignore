@@ -22,6 +22,9 @@ data/poker/phh-dataset/repo/
 *.zip
 ProlificID_*
 
+# Paper PDFs (copyright). Only research/README.md is committed.
+research/**/*.pdf
+
 # Experiment outputs
 outputs/
 runs/
