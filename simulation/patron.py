@@ -15,7 +15,7 @@ class Patron:
         self.stub = StubBrain(key, name)          # used if the real brain throws
         self.bankroll = float(START_BANKROLL)
         self.game, self.seat = None, None
-        self.session = []                         # this session's rounds: {"bet", "outcome", "net"}
+        self.session = []                         # this session's rounds: {"bet", "outcome", "net"} (+ poker "vpip")
         self.decisions = deque(maxlen=10)         # for the inspect panel
         self.away = 0                             # steps until the next visit
         self.errors = 0
@@ -34,8 +34,8 @@ class Patron:
                 log.warning("%s brain.act failed on %s (%s): stub action used", self.key, obs.game, e)
             return self.stub.act(obs)
 
-    def record(self, game, bet, outcome, net, kind, thought):
-        self.session.append({"bet": bet, "outcome": outcome, "net": net})
+    def record(self, game, bet, outcome, net, kind, thought, **extra):
+        self.session.append({"bet": bet, "outcome": outcome, "net": net, **extra})   # poker adds "vpip"
         self.bankroll += net
         s = self.stats
         g = s["by_game"].setdefault(game, {"rounds": 0, "wagered": 0.0, "net": 0.0})

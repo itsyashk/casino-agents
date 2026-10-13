@@ -45,7 +45,7 @@ def play_hand(players, decide):
     start = [int(min(p.bankroll, BUY_IN_CAP)) for p in players]
     s = NoLimitTexasHoldem.create_state(AUTO, True, 0, BLINDS, BLINDS[1], start, n, mode=Mode.CASH_GAME)
     low = list(s.stacks)                       # lowest stack seen = how much each player committed
-    actions, quitters = [], set()
+    actions, quitters, vpip = [], set(), set()
     while s.status and s.actor_index is not None and len(actions) < 200:
         i = s.actor_index
         board = cards(c[0] for c in s.board_cards)
@@ -77,6 +77,8 @@ def play_hand(players, decide):
         else:
             kind, amount = ("call" if lg["to_call"] else "check"), lg["to_call"]
             s.check_or_call()
+        if street == "preflop" and kind in ("call", "raise") and amount:
+            vpip.add(i)                        # voluntarily put chips in preflop (blinds don't count)
         low = [min(a, b) for a, b in zip(low, s.stacks)]
         actions.append({"seat": i, "agent": players[i].key, "kind": kind, "amount": amount,
                         "thought": act.thought, "street": street,
@@ -86,5 +88,5 @@ def play_hand(players, decide):
         net = s.payoffs[i] if not s.status else 0
         outcome = "win" if net > 0 else "loss" if net < 0 else "push"
         results.append({"agent": p.key, "bet": start[i] - low[i], "net": net, "outcome": outcome,
-                        "quit": i in quitters, "hole": cards(s.hole_cards[i])})
+                        "quit": i in quitters, "vpip": i in vpip, "hole": cards(s.hole_cards[i])})
     return actions, results

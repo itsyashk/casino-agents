@@ -1,7 +1,7 @@
 """Window mode: opens the casino, handles input and runs the frame loop.
 
-Controls: WASD move the Pit Boss, E inspect the nearest agent, Tab cycle follow-cam, Space pause,
-+/- sim speed, Esc quit.
+Controls: WASD move the Pit Boss, E inspect the nearest agent, C cycle the scorecard overlay
+(slots -> roulette -> blackjack -> poker -> off), Tab cycle follow-cam, Space pause, +/- sim speed, Esc quit.
 """
 from collections import deque
 from pathlib import Path
@@ -14,6 +14,7 @@ from .casino import Casino
 from .director import Director
 from .entities import Agent, Player
 from .render import Renderer
+from .scorecard import GAMES, Scorecard
 from .ui import UI
 
 SCALE = 3
@@ -44,7 +45,8 @@ def nearest(agents, player):
     return None
 
 
-def run(seed=0, frames=0, speed=1.0):
+def run(seed=0, frames=0, speed=1.0, scorecard=None):
+    """scorecard: game name to start with the scorecard overlay open on that page (None = closed)."""
     pygame.init()
     screen = pygame.display.set_mode(SCREEN)
     pygame.display.set_caption("CasinoAgents")
@@ -54,9 +56,12 @@ def run(seed=0, frames=0, speed=1.0):
         line = describe(e, names)
         if line:
             ticker.append(line)
+        card.add(e)                 # bound below; Casino() emits nothing while it is constructed
 
     casino = Casino(seed, on_event)
     names.update({p.key: p.name for p in casino.patrons})
+    card = Scorecard(names, casino.return_time)
+    page = GAMES.index(scorecard) if scorecard else None
     art = Art()
     agents = [Agent(p, art.char(p.sprite)) for p in casino.patrons]
     player = Player(art.char("char_player.png"), world.PLAYER_START)
@@ -86,6 +91,8 @@ def run(seed=0, frames=0, speed=1.0):
                     follow = shown[i] if i < len(shown) else None
                 elif e.key == pygame.K_e:
                     inspect = None if inspect else near
+                elif e.key == pygame.K_c:
+                    page = 0 if page is None else page + 1 if page + 1 < len(GAMES) else None
 
         keys = pygame.key.get_pressed()
         dx, dy = keys[pygame.K_d] - keys[pygame.K_a], keys[pygame.K_s] - keys[pygame.K_w]
@@ -103,6 +110,8 @@ def run(seed=0, frames=0, speed=1.0):
         to_screen = lambda x, y: ((x - cam_x) * SCALE, (y - cam_y) * SCALE)
         ui.world_overlay(screen, to_screen, agents, director, near)
         ui.hud(screen, paused, speed, follow.p.name if follow else "Pit Boss", ticker, casino.registry_ok)
+        if page is not None:
+            ui.scorecard(screen, GAMES[page], page + 1, card.page(GAMES[page]))
         if inspect:
             ui.inspect(screen, inspect)
         pygame.display.flip()
@@ -111,7 +120,7 @@ def run(seed=0, frames=0, speed=1.0):
         if frames and n >= frames:
             out = Path("outputs/sim")
             out.mkdir(parents=True, exist_ok=True)
-            pygame.image.save(screen, str(out / "last_frame.png"))
+            pygame.image.save(screen, str(out / ("overlay.png" if page is not None else "last_frame.png")))
             running = False
 
     director.pool.shutdown(wait=False, cancel_futures=True)
