@@ -5,7 +5,7 @@
 #   ./download_data.sh slots roulette     # only what you name
 #   ./download_data.sh small              # everything except poker (~1.1 GB)
 #
-# Datasets: poker | sessions | roulette | slots | small | all
+# Datasets: poker | sessions | roulette | slots | dice | small | all
 # Needs: git, curl, python 3. On Windows run it from Git Bash.
 # Details and caveats for each dataset: data/<game>/**/SOURCE.md and context/papers.md
 set -euo pipefail
@@ -100,6 +100,33 @@ PY
   for f in data/bets_anon.csv data/participants_anon.csv data/questions_anon.csv README.md; do
     out="$D/$f"; [ "$f" = README.md ] && out="$D/README_upstream.md"
     [ -s "$out" ] || curl -sfL -o "$out" "$B/$f"
+  done
+
+  echo "== roulette: Newall 2022 'when the fun stops, stop' (Exp 2)"
+  D=data/roulette/newall-2022-fun-stops
+  B=https://raw.githubusercontent.com/singmann/gambling_messages_fun_stops/master/e2_roulette_study/data
+  mkdir -p "$D/data"
+  for f in bets_anon.csv questions_anon.csv "Data Fields.txt" "Data Comments.txt"; do
+    [ -s "$D/data/$f" ] || curl -sfL -o "$D/data/$f" "$B/${f// /%20}"
+  done
+  # drop browser / window / screen size (quasi-identifiers) from the participant file
+  if [ ! -s "$D/data/participants_anon.csv" ]; then
+    curl -sfL "$B/participants_anon.csv" | "$PY" -I -c '
+import csv, sys
+r = csv.DictReader(sys.stdin); drop = {"browser", "window_size", "screen_size"}
+keep = [c for c in r.fieldnames if c not in drop]
+w = csv.DictWriter(open(sys.argv[1], "w", newline="", encoding="utf-8"), keep, extrasaction="ignore")
+w.writeheader(); w.writerows(r)' "$D/data/participants_anon.csv"
+  fi
+fi
+
+# --- Dice: Etheroll real-money bets, Apr-Dec 2017 (Meng & Fu 2020). ~14 MB ---
+if has dice; then
+  echo "== dice: Etheroll"
+  D=data/dice/etheroll; mkdir -p "$D/data"
+  B=https://raw.githubusercontent.com/Orangead/Understanding-Risk-Attitudes/master/data
+  for f in c1.csv c2.csv c3.csv c4.csv; do
+    [ -s "$D/data/$f" ] || curl -sfL -o "$D/data/$f" "$B/$f"
   done
 fi
 
