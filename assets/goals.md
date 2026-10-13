@@ -15,6 +15,8 @@ What viewers should see at a glance:
 
 ## Style rules (apply to every asset)
 
+> **Superseded by `art-feedback.md` (art pass 2, Stardew-style).** Its style rules and pipeline win where they differ; the file contract below still holds.
+
 - **Pixel art, top-down 3/4 view** (front-facing characters, tables seen from slightly above), same as Pixel Agents.
 - **Tile = 16×16 px.** Every sprite is a multiple of 16 in width. Characters are 16×32.
 - **Limited palette**: use **ENDESGA 32** (https://lospec.com/palette-list/endesga-32) for everything. Casino accents: felt green, deep red, gold, cream, and neon pink/cyan for signs.
