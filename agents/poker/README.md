@@ -32,6 +32,7 @@ Everything can be resumed. Preprocessing skips shards that already exist. Traini
 | `train.py` | Imitation training (AMP, resumable), player/date splits, val early-selection, `--eval-test` report |
 | `overnight.py` | Runs preprocess, then train, then test, logging to `outputs/poker/overnight.log` |
 | `brain.py` | `PokerPolicy.act(obs) -> Action`: model probabilities, plus own-hand strength, then a sampled action |
+| `fit_strength.py` | Fits `brain.STRENGTH_BETA` on Pluribus human decisions (CPU, ~30 s) -> `outputs/poker/strength_fit.json` |
 
 Outputs: `checkpoints/poker/{best,last}.pt` and `outputs/poker/{train_log.jsonl,test_report.json,preprocess_stats.json}`.
 
@@ -62,8 +63,8 @@ Fusion360, so treat the numbers as a floor.
 - Cloud or a 24 GB+ GPU becomes necessary only for much bigger models, for example a ~5M-param transformer (~1 epoch per night) or LoRA on a 7B LLM.
 
 ## Known issues
-1. **Showdown cards leak the future.** Hole cards appear only for hands that reached showdown, so "cards visible" means "did not fold". To avoid that, the model is trained card-blind (`--use-cards` turns them on, at your own risk). `brain.py` then shifts fold toward raise using own-hand strength with `STRENGTH_BETA = 3.0`. That value is hand-set and not yet fit to data. Fitting it, for example on Pluribus hands where every hole card is visible, is a ticket.
+1. **Showdown cards leak the future.** Hole cards appear only for hands that reached showdown, so "cards visible" means "did not fold". To avoid that, the model is trained card-blind (`--use-cards` turns them on, at your own risk). `brain.py` then shifts fold toward raise using own-hand strength with `STRENGTH_BETA = 2.5`. That value is fit by `python -m agents.poker.fit_strength` on the 76k human decisions in the PHH Pluribus hands, where every hole card is logged (held-out NLL 1.079 at beta 0, 0.976 at 2.5; see `outputs/poker/strength_fit.json`). Caveat: those humans are 2019 elite pros facing a bot, not the 2009 HandHQ population, and the fit is tied to the checkpoint it ran on; re-run it after retraining.
 2. **Player history spans one shard only.** A shard is 16 consecutive files of one site and stake (about 6-8 hours of play). History does not carry across stakes or shards, and a session resets after a 60-min gap.
 3. **Some results are unknown.** A multiway showdown with missing or zero `winnings` gets no net result, because there is no hand evaluator. Those hands are left out of the tilt sums. Rake is ignored on uncontested pots.
-4. **IPN is excluded** because its stacks are inf. Pluribus and WSOP are not used either (AI and pro play).
+4. **IPN is excluded** because its stacks are inf. Pluribus and WSOP are not used for training (AI and pro play); Pluribus is used only to fit `STRENGTH_BETA`.
 5. **The `obs.state` poker keys are not fixed by the shared contract yet.** `brain.py` documents the keys it reads and defaults any that are missing. The simulation should provide `actions` (earlier actions this hand), `my_bet`, `bb` and `position`.

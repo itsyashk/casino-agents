@@ -5,11 +5,12 @@ it falls back to a simple data-free rule policy (self.trained = False).
 
 The model is card-blind (the data only shows hole cards for hands that reached showdown, which
 leaks the future), so own-hand strength is added afterwards by one re-weighting step (STRENGTH_BETA).
-That parameter is a hand-set stopgap, not fit to data yet: see README "Known issues".
+STRENGTH_BETA is fit on Pluribus human decisions (all hole cards known): agents/poker/fit_strength.py.
 
 obs.state keys read (all optional):
   hole_cards ["Ah","Kd"], board [...], pot, to_call, my_bet (already in this street), stack,
-  stacks (other active players' stacks), bb (big blind in chips), position (0 SB, 1 BB, 2 BTN, 3 CO, ...
+  stacks (other active players' stacks), bb (big blind in chips), bb_usd (big blind in $; default 1.0 =
+  a $1 BB, mid of the 25NL-1000NL training range), position (0 SB, 1 BB, 2 BTN, 3 CO, ...
   or "SB"/"BB"/"BTN"/"CO"/"HJ"/"LJ"/"UTG"), n_players, n_active, street (0-3; default from board),
   actions: earlier actions this hand [{"position", "action" (fold/check/call/raise/allin or a
   preprocess.ACTIONS name), "street", "is_self"}]
@@ -24,7 +25,7 @@ from agents.brain import Action
 from agents.poker.preprocess import ACTIONS, HIST_LEN, NO_CARD, RAISE_FRACS, BIG_LOSS_BB, card, slog
 
 CKPT = os.path.join(os.path.dirname(__file__), "..", "..", "checkpoints", "poker", "best.pt")
-STRENGTH_BETA = 3.0  # how strongly own-hand strength shifts fold <-> raise (uncalibrated)
+STRENGTH_BETA = 2.5  # fold <-> raise shift by own-hand strength; fit in outputs/poker/strength_fit.json
 POS_NAMES = {"SB": 0, "BB": 1, "BTN": 2, "CO": 3, "HJ": 4, "LJ": 5, "UTG": 6}
 RAISES = range(3, 10)
 
@@ -100,7 +101,8 @@ class PokerPolicy:
                                                       and self._cls(a) in RAISES)))
         floats = [math.log1p(stack / bb) / 5, math.log1p(min(stack, max(others)) / bb) / 5, math.log1p(pot / bb) / 5,
                   math.log1p(to_call / bb) / 5, to_call / max(pot + to_call, 1e-9), raises / 4,
-                  int(st.get("n_active", n)) / n, n / 10, 0.0] + self._tilt(obs.history, bb)
+                  int(st.get("n_active", n)) / n, n / 10, math.log10(float(st.get("bb_usd", 1.0)))] \
+            + self._tilt(obs.history, bb)
         board_ids = [card(c) for c in board[:5]] + [NO_CARD] * (5 - len(board[:5]))
         ints = [self._pos(st.get("position", 2), n), n, street, NO_CARD, NO_CARD, 0] + board_ids
         hist = [[0, 0, 0, 0]] * HIST_LEN
