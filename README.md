@@ -54,19 +54,34 @@ data/
 └── slots/palmer-2024-near-miss/          # near-miss experiments
 ```
 
-## Repo layout
+## Repo map
 
+| Folder | What's in it |
+|---|---|
+| `agents/` | The brains: house-game imitation models, registry of the 6 agents, training + scorecard |
+| `agents/poker/` | Poker transformer trained on PHH hands (preprocess, train, overnight run) |
+| `agents/llm/` | LLM brains: Lou (single call) and Delia (TradingAgents-style deliberation) |
+| `simulation/` | The pixel-art casino town: window and headless runs |
+| `context/` | Project overview, papers, framework comparison (`agent-frameworks.md`) |
+| `data/` | Datasets (gitignored except each `SOURCE.md`); `data/processed/` for preprocessed files |
+| `assets/` | Pixel art for the sim |
+| `checkpoints/`, `outputs/` | Trained models and logs/reports (gitignored) |
+
+## Quickstart
+
+```bash
+python -m pip install -r requirements.txt        # for CUDA torch see the note in requirements.txt
+./download_data.sh small                          # house-game data (~1.1 GB); add `poker` for the poker brain
+
+python -m agents.train --all                      # house-game brains, ~6 min on an RTX 3050 Ti
+python -m agents.evaluate                         # ~30 s -> outputs/scorecard.md
+python -m simulation                              # open the casino (WASD, E inspect, Tab follow, Space pause)
+python -m simulation --headless --rounds 500      # no window -> outputs/sim/
+
+python -m agents.poker.overnight --hours 6        # overnight poker run: preprocess + train + test report
 ```
-casino-agents/
-├── CLAUDE.md               # instructions for Claude Code
-├── README.md
-├── download_data.sh        # fetches all datasets into data/
-├── data/                   # gitignored, except each SOURCE.md
-└── context/
-    ├── project-overview.md # research questions, design, plan
-    ├── papers.md           # verified references + datasets
-    └── new-sources.md      # extra datasets, papers and tools we found
-```
+
+LLM brains (Lou, Delia) need `ANTHROPIC_API_KEY` in a root `.env`; without it they play a simple offline default. Each folder has its own README with details.
 
 ## Team
 

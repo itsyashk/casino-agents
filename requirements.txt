@@ -1,0 +1,8 @@
+# Python 3.12. Install: python -m pip install -r requirements.txt
+# For CUDA torch on Windows: python -m pip install torch --index-url https://download.pytorch.org/whl/cu121
+numpy>=2,<3
+pandas>=2,<4
+torch>=2.5,<3
+pygame-ce>=2.5,<3
+pokerkit>=0.7,<0.8
+anthropic>=0.86,<1

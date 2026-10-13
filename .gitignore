@@ -25,10 +25,13 @@ ProlificID_*
 # Paper PDFs (copyright). Only research/README.md is committed.
 research/**/*.pdf
 
-# Experiment outputs
+# Experiment outputs, model checkpoints, preprocessed data
 outputs/
 runs/
 logs/
+checkpoints/
+*.pt
+data/processed/
 
 # OS / editor
 .DS_Store
