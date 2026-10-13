@@ -24,6 +24,11 @@ ROULETTE_F, ROULETTE_STATES = 10, 9
 SESSION_F, SESSION_STATES = 9, 4
 
 
+def recent(history, memory=None):
+    """The last `memory` rounds (all when None): what a memory-limited player still remembers (ablation)."""
+    return history[-memory:] if memory else history
+
+
 def _clip(v, lim=3.0):
     return max(-lim, min(lim, v))
 

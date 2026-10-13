@@ -3,7 +3,8 @@
 Per game it loads checkpoints/<game>/<model>.pt and samples the next action from the model's
 predicted distribution over what a human would do, given only the visible history:
   slots     - bet 1-5 credits from the Palmer model; stops after 60 spins (Palmer sessions are fixed length)
-  roulette  - stake (1-20 chips, 1 chip = starting bankroll / 50) or quit, from the Newall model
+  roulette  - stake (1-20 chips, 1 chip = starting bankroll / 50, capped so 20 chips fit the table max) or quit,
+              from the Newall model
   blackjack - at session start the Banerjee session model picks a per-hand stake and a session
               length from the brain's own previous sessions; it bets that stake until it stops
   poker     - delegated to agents.poker.brain.PokerPolicy
@@ -37,24 +38,40 @@ class ModelBrain:
         self.sessions = []        # this brain's own past blackjack sessions (its memory across visits)
         self._poker = None
         self.game, self.start, self.last_history, self.plan, self.cache = None, 0.0, [], {}, ([], [])
+        self.last_bank, self.pending, self.chip = 0.0, 0.0, None
 
     # --- Brain protocol
     def reset(self, game: str, bankroll: float) -> None:
-        if self.game == "blackjack" and self.last_history:
-            h = self.last_history
-            self.sessions.append({"stake": sum(r["bet"] for r in h), "rounds": len(h),
-                                  "net": sum(r["net"] for r in h), "gap_hr": self.plan.get("gap_hr")})
+        if self.game == "blackjack":
+            self._remember_session(bankroll)
         self.game, self.start, self.last_history, self.plan, self.cache = game, bankroll, [], {}, ([], [])
+        self.last_bank, self.pending, self.chip = bankroll, 0.0, None
         if game == "poker" and self._poker_policy() and hasattr(self._poker, "reset"):
             self._poker.reset(game, bankroll)
 
     def act(self, obs: Observation) -> Action:
-        self.last_history = obs.history
+        self.last_history, self.last_bank = obs.history, obs.bankroll
         if obs.game == "poker":
             return self._poker_act(obs)
         if obs.game not in self.models:
-            return default_action(obs)
-        return getattr(self, "_" + obs.game)(obs)
+            a = default_action(obs)
+        else:
+            a = getattr(self, "_" + obs.game)(obs)
+        self.pending = a.amount if a.kind == "bet" else 0.0
+        return a
+
+    def _remember_session(self, bankroll):
+        """Store the blackjack visit that just ended. The last hand is never shown back in an Observation
+        when the table ends the session (bust, cap), so it is rebuilt from the bankroll change."""
+        h = list(self.last_history)
+        if self.pending:
+            net = bankroll - self.last_bank
+            if min(abs(net - k * self.pending) for k in (-1, 0, 1, 1.5)) > 1e-6:   # rebuy in between: it was a loss
+                net = -self.pending
+            h.append({"bet": self.pending, "net": net})
+        if h:
+            self.sessions.append({"stake": sum(r["bet"] for r in h), "rounds": len(h), "net": sum(r["net"] for r in h),
+                                  "gap_hr": self.plan.get("gap_hr") if self.sessions else None})   # data: no gap before visit 1
 
     # --- helpers
     @torch.no_grad()
@@ -84,7 +101,9 @@ class ModelBrain:
         return Action("bet", bet, f"{ctx}: bet {bet:g} (p={p[c]:.2f})")
 
     def _roulette(self, obs):
-        h, chip = obs.history, self.start / ROULETTE_START_CHIPS
+        if self.chip is None:   # fixed per session; 20 chips must fit under the table max
+            self.chip = min(self.start / ROULETTE_START_CHIPS, obs.legal.get("max_bet", np.inf) / F.ROULETTE_CHIPS)
+        h, chip = obs.history, self.chip
 
         def encode(t):
             bank = obs.bankroll if t == len(h) else self.start + sum(r["net"] for r in h[:t])
