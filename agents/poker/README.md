@@ -62,6 +62,18 @@ Fusion360, so treat the numbers as a floor.
 - So one night on this machine covers the whole dataset several times, and no bigger GPU is needed for this model.
 - Cloud or a 24 GB+ GPU becomes necessary only for much bigger models, for example a ~5M-param transformer (~1 epoch per night) or LoRA on a 7B LLM.
 
+## Overnight result (2026-10-13)
+`python -m agents.poker.overnight --hours 6`. Logs and the full report are in `outputs/poker/` (gitignored).
+
+| | Value |
+|---|---|
+| Preprocess | 15.6M hands -> 130.7M examples, 988 shards, 16.8 min |
+| Train | 342k steps x 1024 (~350M examples, ~4.4 epochs), 6.0 h, ~26-32 steps/s |
+| Val NLL | best **0.8554** at step 178k (4.3 h); flat after that, so more hours on this model won't help |
+| Test NLL (unseen players + later days, 2M examples) | **0.8625** vs 1.1485 baseline, accuracy **70.6%** |
+| Action mix, human vs model | fold 51.8 / 50.8%, check 15.5 / 15.3%, call 13.6 / 13.4%, raises 21.2 / 22.5%, all-in 0.9 / 1.0% |
+| Signature 6, preflop fold rate | after a big loss: human **61.0%** vs model 59.1% (n=16.4k); otherwise human **67.9%** vs model 66.8%. Right sign, similar size (6.9 vs 7.7 pts looser) |
+
 ## Known issues
 1. **Showdown cards leak the future.** Hole cards appear only for hands that reached showdown, so "cards visible" means "did not fold". To avoid that, the model is trained card-blind (`--use-cards` turns them on, at your own risk). `brain.py` then shifts fold toward raise using own-hand strength with `STRENGTH_BETA = 2.5`. That value is fit by `python -m agents.poker.fit_strength` on the 76k human decisions in the PHH Pluribus hands, where every hole card is logged (held-out NLL 1.079 at beta 0, 0.976 at 2.5; see `outputs/poker/strength_fit.json`). Caveat: those humans are 2019 elite pros facing a bot, not the 2009 HandHQ population, and the fit is tied to the checkpoint it ran on; re-run it after retraining.
 2. **Player history spans one shard only.** A shard is 16 consecutive files of one site and stake (about 6-8 hours of play). History does not carry across stakes or shards, and a session resets after a 60-min gap.
