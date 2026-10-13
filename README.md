@@ -24,7 +24,8 @@ Inspired by [TradingAgents](https://arxiv.org/abs/2412.20138). Motivated by evid
 |------|---------|
 | Poker | [PHH dataset](https://github.com/uoftcprg/phh-dataset): 21.6M human NLHE hands (2009) |
 | Blackjack, roulette, slots, dice | Banerjee et al. eCasino session data (98k blackjack + roulette sessions) |
-| Roulette | Newall et al. randomized experiments ([take time to think](https://github.com/singmann/take_time_to_think_test), [speed-of-play limit](https://github.com/singmann/roulette_timing)) |
+| Roulette | Newall et al. randomized experiments ([take time to think](https://github.com/singmann/take_time_to_think_test), [speed-of-play limit](https://github.com/singmann/roulette_timing), [when the fun stops, stop](https://github.com/singmann/gambling_messages_fun_stops)) |
+| Dice | [Etheroll](https://github.com/Orangead/Understanding-Risk-Attitudes) real-money crypto dice bets (Meng & Fu 2020) |
 | Slots | [Palmer et al. near-miss experiments](https://osf.io/phqrk/) |
 
 Full details, links and caveats are in [`context/papers.md`](context/papers.md). Extra sources we found later are in [`context/new-sources.md`](context/new-sources.md).
@@ -36,7 +37,7 @@ The data isn't committed. One script fetches all of it into `data/`, organized b
 ```bash
 ./download_data.sh            # everything: ~19 GB on disk (poker alone is ~18 GB)
 ./download_data.sh small      # everything except poker: ~1.1 GB, ~20 min
-./download_data.sh slots      # or pick: poker | sessions | roulette | slots
+./download_data.sh slots      # or pick: poker | sessions | roulette | slots | dice
 ```
 
 It's safe to re-run, because it skips anything already downloaded. Each dataset folder has a `SOURCE.md` with its citation, license, columns and cleaning caveats.
@@ -50,7 +51,9 @@ data/
 │   └── banerjee-2025-streaks/
 ├── roulette/
 │   ├── newall-2023-take-time-to-think/   # safer-gambling message RCT
-│   └── newall-2022-speed-of-play/        # speed-limit RCT
+│   ├── newall-2022-speed-of-play/        # speed-limit RCT
+│   └── newall-2022-fun-stops/            # 'when the fun stops, stop' message RCT
+├── dice/etheroll/                        # Etheroll crypto dice bets
 └── slots/palmer-2024-near-miss/          # near-miss experiments
 ```
 
@@ -61,6 +64,7 @@ data/
 | `agents/` | The brains: house-game imitation models, registry of the 6 agents, training + scorecard |
 | `agents/poker/` | Poker transformer trained on PHH hands (preprocess, train, overnight run) |
 | `agents/llm/` | LLM brains: Lou (single call) and Delia (TradingAgents-style deliberation) |
+| `analysis/` | Human-data analyses that produce brain targets (poker tilt natural experiment) |
 | `simulation/` | The pixel-art casino town: window and headless runs |
 | `context/` | Project overview, papers, framework comparison (`agent-frameworks.md`) |
 | `data/` | Datasets (gitignored except each `SOURCE.md`); `data/processed/` for preprocessed files |
@@ -75,10 +79,14 @@ python -m pip install -r requirements.txt        # for CUDA torch see the note i
 
 python -m agents.train --all                      # house-game brains, ~6 min on an RTX 3050 Ti
 python -m agents.evaluate                         # ~30 s -> outputs/scorecard.md
-python -m simulation                              # open the casino (WASD, E inspect, Tab follow, Space pause)
+python -m agents.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ (full --cv: hours)
+python -m agents.interventions                    # ~5 min: control-only models vs held-out Newall arms -> outputs/interventions.md
+python -m simulation                              # open the casino (WASD, E inspect, C scorecard overlay, Tab follow, Space pause)
 python -m simulation --headless --rounds 500      # no window -> outputs/sim/
 
 python -m agents.poker.overnight --hours 6        # overnight poker run: preprocess + train + test report
+python -m analysis.poker_tilt && python -m analysis.tilt_report   # poker tilt targets (~45 min) -> outputs/analysis/
+python -m agents.llm.estimate_cost                # offline LLM budget estimate (context/llm-budget.md)
 ```
 
 LLM brains (Lou, Delia) need `ANTHROPIC_API_KEY` in a root `.env`; without it they play a simple offline default. Each folder has its own README with details.
