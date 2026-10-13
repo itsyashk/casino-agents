@@ -3,6 +3,45 @@
 > Brainstorm for what happens **after** the data pipeline lands. Not decided yet.
 > Read with `project-overview.md` (scorecard, rules) and `papers.md` (dataset caveats).
 
+## 0. What TradingAgents actually did (and what we take from it)
+
+Source: arXiv 2412.20138 (v7) + the `TauricResearch/TradingAgents` repo, read 2026-10-12.
+
+**No ML training at all.** It is pure prompting: LLMs in fixed roles, wired together with LangGraph. The authors note it needs only API credits, no GPU.
+
+Pipeline for one decision (one ticker, one day):
+1. **Analyst team** (4 LLM agents in parallel): fundamentals, sentiment, news and technical. Each uses tools (price APIs, news feeds, indicator code) via ReAct and writes a **structured report**.
+2. **Researcher debate**: a bull agent and a bear agent argue for *n* rounds, and a facilitator records the winning view.
+3. **Trader**: reads the reports and the debate, then outputs buy/sell/hold plus a rationale.
+4. **Risk team debate**: risk-seeking, neutral and conservative agents argue for *n* rounds.
+5. **Fund/portfolio manager**: approves or edits the trade.
+
+Design details worth copying:
+- **Shared state of structured reports**, not one long chat. This avoids the "telephone effect".
+- **Two model tiers**: a cheap "quick-think" model for retrieval and summaries, an expensive "deep-think" model for decisions.
+- **Memory (repo, not paper)**: a decision log. Once a trade's holding period ends, it computes the realized return and writes a one-paragraph reflection, which the manager reads next time.
+- Cost: ~11 LLM calls + 20+ tool calls per decision.
+
+Caveats: a 3-month backtest on 3 tickers against rule-based baselines, and Sharpe ratios of 5–8 that the authors themselves doubt. It was built to **maximize returns**. Henning/Camerer [2] shows that this kind of setup acts *more* rational than humans, which is the opposite of what we want.
+
+**What this means for us:** TradingAgents is a template for the *structured-deliberation* arm (design #4). Its debate and risk layers are exactly what we expect to pull agents toward expected-value play (secondary RQ1). We keep the shape and change the inputs. Our version still has to be calibrated from data.
+
+## 0b. Proposals: using our data to train
+
+Ranked cheapest first. All of them follow the project rules: inputs are only what was visible at the decision, and the split is by unseen player and later time.
+
+1. **Imitation backbone per game** (see §1 below). Logistic → mixed-effects → GRU, with a transformer for poker only. This is the non-LLM bar every LLM design has to beat.
+2. **TradingAgents-style casino agent with a data-fit "gut" analyst.** We swap the analysts:
+   - *Game analyst*: odds and EV of each action
+   - *Gut analyst*: the trained model from #1, reporting "humans in this state usually do X (p=0.6)"
+   - *Memory analyst*: session summary (last outcome, streak, cumulative P/L)
+   - *Risk analyst*: bankroll check
+
+   Then measure how often deliberation **overrides the gut** and whether that moves it away from humans. This answers secondary RQ1 directly. It is calibration, not "chase losses" prompting.
+3. **Retrieval of real human trajectories (few-shot).** Pull the k most similar *training-player* states and what those people did, and put them in the prompt. No training is needed, and it tests whether in-context data beats the LLM's textbook priors.
+4. **Fine-tune a small open LLM on human decisions (Centaur-style).** Turn each decision state into text, use the human's choice as the target, and train with LoRA on a 7–8B model. This is the strongest "LLM that behaves like humans" option, but it needs a GPU and careful player-level splits.
+5. **Parameters as persona.** Cluster training players by fitted parameters (chasing slope, quit hazard), then give the LLM the *numbers* instead of words like "gambler". This is the persona-vs-calibration ablation.
+
 ## 1. Train decision-strategy agents on the human data
 
 Goal: learn each game's *human* policy (what people bet / do next given their history), then score it on the signature scorecard against held-out players.
