@@ -30,18 +30,19 @@ API key: set `ANTHROPIC_API_KEY` in the environment or in a repo-root `.env` fil
 | `single.py` | `SingleLLMBrain` (Lou) |
 | `deliberate.py` | `DeliberateLLMBrain` (Delia), analysts + decision maker + gut-override counter |
 | `smoke_test.py` | Offline/stubbed checks, optional 5-call live check |
+| `estimate_cost.py` | Offline cost estimate: builds real prompts, counts tokens, prices the sample plan (`context/llm-budget.md`) |
 
 ## Models and cost controls
 
 - Quick tier `claude-haiku-5-5` (Delia's analysts, effort `low`). Deep tier `claude-sonnet-5-5` (Lou and Delia's decision maker, effort `medium`). Both deciders use the same model, so the only difference between Lou and Delia is the deliberation.
 - **Call cap**: 100 calls per session for Lou and 200 for Delia (constructor arg). Once the cap is hit, the brain plays offline.
 - **Response cache**: identical prompts (same model and same rendered observation) are answered from memory and never billed twice. The cache lasts for the process.
-- **Prompt caching**: the frozen rules prompt (~640 tokens, above the 512-token minimum) carries `cache_control`, so repeat calls read it at 0.1x price.
+- **Prompt caching**: the frozen rules prompt (~740 tokens, above the 512-token minimum) carries `cache_control`, so repeat calls read it at 0.1x price.
 - **Cadence**: with `every=k`, house games call the model only every k-th round and repeat the last stake in between. This saves cost and keeps the sim watchable. Poker always calls.
 
 ## Cost estimate per 100 decisions
 
-Assumptions: ~640 cached system tokens, ~250-450 user tokens, and 300-800 output tokens (thinking + JSON) per deep call. These are estimates, not yet measured on live calls.
+Assumptions: ~740 cached system tokens, ~250-500 user tokens, and 300-800 output tokens (thinking + JSON) per deep call. These are estimates, not yet measured on live calls.
 
 | Brain | Calls / decision | ~$ per 100 decisions | ~latency / decision |
 |-------|------------------|----------------------|---------------------|
@@ -49,7 +50,9 @@ Assumptions: ~640 cached system tokens, ~250-450 user tokens, and 300-800 output
 | Delia (Haiku 5.5 + Sonnet 5.5) | 2 | $0.50 - $1.00 (analyst part ~$0.02) | 5-15 s |
 | Either, `every=5` | 0.2 / 0.4 | divide by ~5 | mostly instant |
 
-Poker prompts are longer (state JSON), so add roughly 30%. Run `--live` once and read `brain.llm.usage` to replace these with measured numbers.
+Poker prompts are longer (state JSON) but output dominates, so poker costs only ~8% more (see below). Run `--live` once and read `brain.llm.usage` to replace these with measured numbers.
+
+Code-based estimate: `python -m agents.llm.estimate_cost` builds the real prompts offline. At mid thinking it gives $0.60 per 100 decisions for Lou and $0.66 for Delia, and poker adds only ~8% because output tokens dominate. The project budget and sample plan are in `context/llm-budget.md`.
 
 ## Known limits
 

@@ -74,7 +74,7 @@ The statistical and imitation models train on the full data: all 21.6M poker han
 - ~3,000 poker decisions from equity-matched post-shock hands
 - ~1,000 slots and ~1,000 roulette decisions from held-out players
 
-Cost per 100 decisions for each LLM design comes from `agents/llm/README.md`. Total API budget: **[TBD: $ cap]**. Cost controls: response caching, per-session call caps, and a cheap model tier for summaries with a stronger tier for decisions.
+The ablations (memory ×2, persona, message on roulette) bring this to 21,000 decisions per design, or ~63,000 calls in total. Estimated from the prompts in code, each decision costs about $0.006 for the single agent (one Sonnet 5.5 call) and $0.0066 for the deliberating agent (one Haiku 5.5 plus one Sonnet 5.5 call). Thinking tokens dominate that cost, and output is assumed at ~500 thinking tokens per Sonnet call. Expected spend is ~$292 (range $158–$514). Total API budget: **$350 (proposed)**, which is the expected spend plus a 20% buffer. A 100-decision pilot gates the main run. Details are in `context/llm-budget.md`. Cost controls: response caching, per-session call caps, and a cheap model tier for summaries with a stronger tier for decisions.
 
 ## 7. Timeline (8 weeks)
 

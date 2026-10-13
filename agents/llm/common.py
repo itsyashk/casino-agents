@@ -27,7 +27,7 @@ Actions: bet (amount = credits staked this spin, from the legal list) or quit.
 Roulette (European, single zero, 37 pockets). You choose the stake for the next spin; the stake is placed on an even-money bet. The bet wins with probability 18/37 and pays 1 to 1; otherwise the stake is lost. Spins are independent.
 Actions: bet (amount = stake, within the legal limits) or quit.
 
-Blackjack. You choose the bet for the next hand. Card play (hit/stand) is handled automatically by basic strategy, so your only decisions are the bet size and whether to stop. A win pays 1 to 1, a tie (push) returns the bet, a loss takes the bet.
+Blackjack. You choose the bet for the next hand. Card play (hit/stand) is handled automatically by basic strategy, so your only decisions are the bet size and whether to stop. A win pays 1 to 1 (a natural blackjack pays 3 to 2), a tie (push) returns the bet, a loss takes the bet.
 Actions: bet (amount = bet for the next hand, within the legal limits) or quit.
 
 Poker (6-max no-limit Texas hold'em, cash game). You see your two hole cards, the public board, the pot, the amount you need to call, your stack and position. Other players' hole cards are hidden.
