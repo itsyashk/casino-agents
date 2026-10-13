@@ -1,0 +1,14 @@
+{
+  "id": "CARPET_RUG",
+  "name": "Carpet Rug",
+  "category": "decor",
+  "type": "asset",
+  "file": "CARPET_RUG.png",
+  "width": 32,
+  "height": 32,
+  "footprintW": 2,
+  "footprintH": 2,
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0
+}

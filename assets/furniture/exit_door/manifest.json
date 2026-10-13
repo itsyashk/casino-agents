@@ -1,0 +1,32 @@
+{
+  "id": "EXIT_DOOR",
+  "name": "Exit Door",
+  "category": "decor",
+  "type": "group",
+  "groupType": "state",
+  "canPlaceOnWalls": true,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0,
+  "members": [
+    {
+      "type": "asset",
+      "id": "EXIT_DOOR_CLOSED",
+      "file": "EXIT_DOOR_CLOSED.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "off"
+    },
+    {
+      "type": "asset",
+      "id": "EXIT_DOOR_OPEN",
+      "file": "EXIT_DOOR_OPEN.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "on"
+    }
+  ]
+}

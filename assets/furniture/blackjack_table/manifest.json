@@ -1,0 +1,14 @@
+{
+  "id": "BLACKJACK_TABLE",
+  "name": "Blackjack Table",
+  "category": "tables",
+  "type": "asset",
+  "file": "BLACKJACK_TABLE.png",
+  "width": 80,
+  "height": 48,
+  "footprintW": 5,
+  "footprintH": 3,
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0
+}

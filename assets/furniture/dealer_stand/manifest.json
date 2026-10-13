@@ -1,0 +1,32 @@
+{
+  "id": "DEALER_STAND",
+  "name": "Dealer / Croupier",
+  "category": "npcs",
+  "type": "group",
+  "groupType": "animation",
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0,
+  "members": [
+    {
+      "type": "asset",
+      "id": "DEALER_IDLE_0",
+      "file": "DEALER_IDLE_0.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "frame": 0
+    },
+    {
+      "type": "asset",
+      "id": "DEALER_IDLE_1",
+      "file": "DEALER_IDLE_1.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "frame": 1
+    }
+  ]
+}

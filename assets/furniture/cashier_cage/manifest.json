@@ -1,0 +1,14 @@
+{
+  "id": "CASHIER_CAGE",
+  "name": "Cashier Cage",
+  "category": "decor",
+  "type": "asset",
+  "file": "CASHIER_CAGE.png",
+  "width": 48,
+  "height": 32,
+  "footprintW": 3,
+  "footprintH": 2,
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0
+}

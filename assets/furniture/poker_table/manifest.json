@@ -1,0 +1,14 @@
+{
+  "id": "POKER_TABLE",
+  "name": "Poker Table",
+  "category": "tables",
+  "type": "asset",
+  "file": "POKER_TABLE.png",
+  "width": 96,
+  "height": 64,
+  "footprintW": 6,
+  "footprintH": 4,
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0
+}

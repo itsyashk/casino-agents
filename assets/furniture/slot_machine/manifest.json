@@ -1,0 +1,82 @@
+{
+  "id": "SLOT_MACHINE",
+  "name": "Slot Machine",
+  "category": "machines",
+  "type": "group",
+  "groupType": "animation",
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 1,
+  "members": [
+    {
+      "type": "asset",
+      "id": "SLOT_IDLE",
+      "file": "SLOT_IDLE.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "off"
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_SPIN_0",
+      "file": "SLOT_SPIN_0.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "frame": 0
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_SPIN_1",
+      "file": "SLOT_SPIN_1.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "frame": 1
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_SPIN_2",
+      "file": "SLOT_SPIN_2.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "frame": 2
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_WIN",
+      "file": "SLOT_WIN.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "win"
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_NEAR_MISS",
+      "file": "SLOT_NEAR_MISS.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "near_miss"
+    },
+    {
+      "type": "asset",
+      "id": "SLOT_LOSS",
+      "file": "SLOT_LOSS.png",
+      "width": 16,
+      "height": 32,
+      "footprintW": 1,
+      "footprintH": 1,
+      "state": "loss"
+    }
+  ]
+}

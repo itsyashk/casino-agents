@@ -1,0 +1,32 @@
+{
+  "id": "NEON_CASINO",
+  "name": "Neon CASINO Sign",
+  "category": "decor",
+  "type": "group",
+  "groupType": "animation",
+  "canPlaceOnWalls": true,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0,
+  "members": [
+    {
+      "type": "asset",
+      "id": "NEON_CASINO_ON",
+      "file": "NEON_CASINO_ON.png",
+      "width": 48,
+      "height": 16,
+      "footprintW": 3,
+      "footprintH": 1,
+      "frame": 0
+    },
+    {
+      "type": "asset",
+      "id": "NEON_CASINO_OFF",
+      "file": "NEON_CASINO_OFF.png",
+      "width": 48,
+      "height": 16,
+      "footprintW": 3,
+      "footprintH": 1,
+      "frame": 1
+    }
+  ]
+}

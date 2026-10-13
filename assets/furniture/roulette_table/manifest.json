@@ -1,0 +1,62 @@
+{
+  "id": "ROULETTE_TABLE",
+  "name": "Roulette Table",
+  "category": "tables",
+  "type": "group",
+  "groupType": "animation",
+  "canPlaceOnWalls": false,
+  "canPlaceOnSurfaces": false,
+  "backgroundTiles": 0,
+  "members": [
+    {
+      "type": "asset",
+      "id": "ROULETTE_SPIN_0",
+      "file": "ROULETTE_SPIN_0.png",
+      "width": 96,
+      "height": 48,
+      "footprintW": 6,
+      "footprintH": 3,
+      "frame": 0
+    },
+    {
+      "type": "asset",
+      "id": "ROULETTE_SPIN_1",
+      "file": "ROULETTE_SPIN_1.png",
+      "width": 96,
+      "height": 48,
+      "footprintW": 6,
+      "footprintH": 3,
+      "frame": 1
+    },
+    {
+      "type": "asset",
+      "id": "ROULETTE_SPIN_2",
+      "file": "ROULETTE_SPIN_2.png",
+      "width": 96,
+      "height": 48,
+      "footprintW": 6,
+      "footprintH": 3,
+      "frame": 2
+    },
+    {
+      "type": "asset",
+      "id": "ROULETTE_SPIN_3",
+      "file": "ROULETTE_SPIN_3.png",
+      "width": 96,
+      "height": 48,
+      "footprintW": 6,
+      "footprintH": 3,
+      "frame": 3
+    },
+    {
+      "type": "asset",
+      "id": "ROULETTE_STOPPED",
+      "file": "ROULETTE_STOPPED.png",
+      "width": 96,
+      "height": 48,
+      "footprintW": 6,
+      "footprintH": 3,
+      "state": "off"
+    }
+  ]
+}
