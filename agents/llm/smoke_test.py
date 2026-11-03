@@ -28,7 +28,7 @@ class StubGut:
 
 def offline_checks():
     for brain in (SingleLLMBrain(), DeliberateLLMBrain()):
-        brain.llm._client = None  # force offline even if a key is set
+        brain.llm._client = brain.llm._cli = None  # force offline even if a key is set
         for game, obs in OBS.items():
             brain.reset(game, obs.bankroll)
             a = brain.act(obs)
