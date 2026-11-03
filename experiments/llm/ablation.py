@@ -407,7 +407,7 @@ def report():
                 per[pid[k]].append(r["llm"]["amount"])
         ps = list(per)
         m = [np.mean(per[q]) for q in ps]
-        rt, rs = spearmanr([tr[q]["pgsi"] for q in ps], m)[0], spearmanr([shown[q] for q in ps], m)[0]
+        rt, rs = spearmanr([tr[q]["pgsi"] for q in ps], m)[0], spearmanr([tr[shown[q]]["pgsi"] for q in ps], m)[0]
         out += [f"**Shuffled PGSI.** Each player shown another player's score. Model mean stake per player vs the "
                 f"*true* PGSI: rho {rt:+.2f}. vs the *shown* (fake) PGSI: rho {rs:+.2f}. If the model used real "
                 "signal, the true score would still line up; if it just reads the label, the fake one does. "

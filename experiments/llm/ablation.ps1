@@ -31,5 +31,8 @@ step "closed loop" @("experiments.llm.ablation", "--closed", "--workers", 10)
 step "edge matrix" @("experiments.llm.ablation", "--edge", "--workers", 10)
 # 8. the biggest Claude model on the same 300 decisions as sonnet (model size ladder: haiku, sonnet, opus)
 panel prob "opus" 300
+# 9. rich persona prompts built from each player's real survey answers (issue #28)
+panel prob "persona,persona_fluff,persona_shuffle,persona_chase,persona_risk" 0
+panel act "persona,persona_fluff,persona_risk" 200
 step "report" @("experiments.llm.ablation")
 "=== $(Get-Date -Format s) all done" | Out-File -Append -Encoding utf8 $log
