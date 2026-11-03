@@ -66,3 +66,24 @@ About 25,000 Haiku calls on the subscription. Full tables are in `outputs/llm/ab
    There is no human data for this test, so it shows only what the models react to.
 
 **Bottom line:** the paper's novel part, giving each agent a persona (traits), adds no accuracy here. What works is the lagged crowd statistic, which the model passes through almost unchanged. On top of that, the LLM adds a small amount of real signal that a data-fit model can use (point 7). It never reacts to single spins or to interventions. To make it more human-like, fix those two gaps: past behavior (not traits) is the input that carries information.
+
+## Persona study: does a full character help? (issue #28, 2026-11-03)
+
+Each prompt adds a character paragraph to the full prompt: a name, the player's real survey answers in plain words ("sometimes bet more than they could really afford to lose"), their PGSI category and their roulette experience. It is compared with `full` on the same test decisions (Haiku, about 6,600 calls). Tables are in `outputs/llm/ablation.md`, sections 2 and 7.
+
+| prompt | Δ Brier vs full (prob, ~1,210 decisions) | AUC | stopped % when playing the person (act, 200) |
+|---|---|---|---|
+| full (PGSI score only) | – | 0.707 | 100.0 |
+| + real character | +0.0003 [−0.0004, +0.0010] | 0.695 | 99.5 |
+| + made-up job, hobby and fear | +0.0009 [+0.0001, +0.0018] | 0.684 | 99.5 |
+| another player's character | +0.0009 [+0.0001, +0.0018] | 0.683 | – |
+| + the "win back losses" answer (probe) | +0.0003 [−0.0005, +0.0011] | 0.708 | – |
+| + random "loves / avoids risks" line (probe) | +0.0007 [−0.0007, +0.0021] | 0.676 | 93.5 (loves risks: 84.5, avoids: 100.0) |
+| real players | | | about 10 |
+
+1. **A full character adds nothing.** The real character ties the PGSI score alone.
+2. **Made-up detail makes it slightly worse.** Vivid, invented detail hurts as much as showing the wrong player's character.
+3. **Playing the person, it still stops on almost every decision.** A character doesn't change that.
+4. **The risk line moves it only a little.** Even told "you love taking risks", it stops 84.5% of the time. Its reasons stay "roulette has a negative expected value".
+
+So persona richness is not the missing piece. The model knows how a gambler is *described*, but it doesn't *act* on that.

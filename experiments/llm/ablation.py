@@ -479,6 +479,23 @@ def report():
         out += ["## 7. Playing the gambler with a bigger model", "",
                 f"Sonnet 5.5, act framing (\"you are a participant\"), full prompt, {len(act)} decisions: it stopped "
                 f"{q:.0f}% of the time (real players {hq:.0f}%; Haiku stopped 100%).", ""]
+    # 7b. does a full character make the act framing gamble? (issue #28)
+    pa = {a: load(a, "act") for a in ("full", "persona", "persona_fluff", "persona_risk")}
+    if all(pa.values()):
+        pid = {d["key"]: d["pid"] for d in decisions("roulette")}
+        risk = defaultdict(list)  # 0 = told "you love taking risks", 1 = "you avoid risks" (same draw as panel.persona)
+        for k, r in pa["persona_risk"].items():
+            rng = np.random.default_rng(zlib.crc32(pid[k].encode()))
+            rng.integers(6)
+            risk[int(rng.integers(2))].append(r["llm"]["kind"] == "quit")
+        stop = lambda rs: 100 * np.mean([r["llm"]["kind"] == "quit" for r in rs])
+        out += ["Haiku, act framing, the same 200 test decisions with a full character (issue #28):", "",
+                "| prompt | decisions | stopped % |", "|---|---|---|"]
+        out += [f"| {a} | {len(rs)} | {stop(rs.values()):.1f} |" for a, rs in pa.items()]
+        out += [f"| persona_risk, told \"you love taking risks\" | {len(risk[0])} | {100 * np.mean(risk[0]):.1f} |",
+                f"| persona_risk, told \"you avoid risks\" | {len(risk[1])} | {100 * np.mean(risk[1]):.1f} |",
+                f"| real players | {len(pa['full'])} | "
+                f"{100 * np.mean([r['human']['kind'] == 'quit' for r in pa['full'].values()]):.1f} |", ""]
 
     # 8. interventions the data-fit models never saw
     ints = [k for k in P.NOTES if f"int_{k}" in arms and f"int_{k}_none" in arms]
