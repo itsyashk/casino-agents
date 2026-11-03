@@ -45,6 +45,14 @@ The user has ADHD. **Every response** must follow these rules (from https://gith
 9. **Cap lists at 5 items.**
 10. **No recap, no closing pleasantries.**
 
+### 3. Plain language (every reply, doc and comment)
+Write at an undergraduate reading level. Short words, short sentences.
+- Use the everyday word: "use" not "leverage", "too much" not "excessive", "fits the data worse" not "underperforms in held-out likelihood".
+- Explain jargon the first time, in a few words: "NLL (how surprised the model is by what humans did; lower is better)".
+- No shorthand or symbols in place of words: write "loss weight" before "λ", "first-try" not "zero-shot".
+- One idea per sentence. If a sentence needs a second read, rewrite it.
+- Concise still wins: plain does not mean longer.
+
 ---
 
 ## Coding guidelines (Andrej Karpathy)
