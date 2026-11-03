@@ -1,10 +1,10 @@
 """Live scorecard: human vs agent behavior, computed from the running sim's events (no pygame here).
 
 Feed every casino event to `Scorecard.add`; `page(game)` returns the rows ui.py draws (C key). Effects use the
-same functions as the offline scorecard (agents/signatures.py). Human reference values, each at the resolution
+same functions as the offline scorecard (experiments/signatures.py). Human reference values, each at the resolution
 its data supports:
   slots, roulette  outputs/scorecard.json ("human" entry per game) or else the human column of
-                   outputs/scorecard.md (held-out test players, `python -m agents.evaluate`)
+                   outputs/scorecard.md (held-out test players, `python -m experiments.evaluate`)
   poker            outputs/poker/test_report.json (preflop fold rate after a big loss vs otherwise)
   return gaps,     agents/return_time.py fit (Banerjee training players)
   blackjack length
@@ -16,7 +16,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from agents import signatures as sig
+from experiments import signatures as sig
 from agents.paths import OUTPUTS
 from agents.poker.preprocess import BIG_LOSS_BB      # same "big loss" as the poker brain's tilt feature
 

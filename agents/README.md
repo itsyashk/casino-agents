@@ -7,14 +7,13 @@ The brains of the casino. Every agent in the simulation is a `Brain` (see `brain
 ```bash
 python -m agents.train --all                        # train every game x model (~7 min on the RTX 3050 Ti, GPU if available)
 python -m agents.train --game slots --model gru     # one model
-python -m agents.evaluate                           # ~30 s, writes outputs/scorecard.md
-python -m agents.evaluate --cv                      # 5-fold x 3 seeds CV + memory ablation, CIs (hours; cached in outputs/cv/)
-python -m agents.evaluate --cv --cached             # ~10 s: re-render outputs/scorecard.md from outputs/cv/ only
 python -m agents.train --game slots --memory 1      # memory ablation: model sees only the last round (1 | 3 | full)
+python -m agents.train --game roulette --model prospect   # roulette-only: prospect-theory model, gail: GAIL fine-tune
 python -m agents.train --game dice                  # Etheroll dice (not in --all: no brain or scorecard yet)
-python -m agents.interventions                      # ~5 min: control-only fit vs held-out Newall arms -> outputs/interventions.md
 python -c "from agents.registry import load_brain; b = load_brain('gru'); print(b.name, b.trained)"
 ```
+
+Scoring the trained brains against real players (scorecard, interventions, LLM panel) lives in [`../experiments/`](../experiments/README.md).
 
 Needs the data from `./download_data.sh small` (no poker needed here) and `torch`, `numpy`, `pandas`.
 
@@ -47,7 +46,7 @@ Blackjack has no public hand-level data, so the brain picks a per-hand stake and
 - **No leakage.** Features come only from past rounds and the current bankroll (`features.py`), and the same functions run in training and in the simulation. All models are causal.
 - **Calibrated, not prompted.** Behavior comes from fitting human choices (NLL). No "chase losses" anywhere.
 - **Held-out players and later observations.** 70/15/15 player split with seed 0; early stopping on validation players only. `--cv` refits everything per player-level fold (20% test, 15% validation), including Banerjee decile bins (non-late training sessions only) and roulette returns. The last 20% of each training player's spins or sessions is held out too (not for Newall, where the last step is always the stop decision).
-- **Interventions are held out.** Newall message arms (banner, popup) and the speed-limit arm (delay) are never trained on; the scorecard tests whether control-only models fit them, and `interventions.py` (which adds the fun-stops yellow / white arms) compares predicted vs observed arm effects.
+- **Interventions are held out.** Newall message arms (banner, popup) and the speed-limit arm (delay) are never trained on; the scorecard tests whether control-only models fit them, and `experiments/interventions.py` (which adds the fun-stops yellow / white arms) compares predicted vs observed arm effects.
 
 ## Files
 
@@ -59,14 +58,12 @@ Blackjack has no public hand-level data, so the brain picks a per-hand stake and
 | `replay_brain.py` | `ReplayBrain`: Echo |
 | `fallback.py` | default policy, legal-bet snapping |
 | `features.py` | what a player sees -> model inputs (used by loaders and brains) |
-| `signatures.py` | behavioral effects (near-miss, chasing, quitting) as per-session parts, on human and simulated sessions |
 | `train.py` | CLI: fit models, save `checkpoints/<game>/<model>.pt` + `outputs/train/<game>_<model>.json`; `--memory` ablation |
-| `evaluate.py` | CLI: test NLL, free-generation signatures, interventions -> `outputs/scorecard.md`; `--cv` for cross-validated CIs + memory ablation |
-| `interventions.py` | CLI (ticket #19): fit on the control arms of three Newall RCTs, predict the never-seen message / speed-limit arms -> `outputs/interventions.md` |
+| `gail.py` | GAIL fine-tune for roulette (`--model gail`): imitation MLP, then trained on its own rollouts against a human-vs-model discriminator |
 | `paths.py` | repo-relative paths |
 | `return_time.py` | return-time model for the sim (simulation team): Banerjee gap quantiles by previous session result, train players only -> `checkpoints/return_time.json` |
 | `data/` | one loader per dataset ([README](data/README.md)) |
-| `models/` | markov, logistic, gru, transformer ([README](models/README.md)) |
+| `models/` | markov, logistic, mlp, gru, transformer, prospect ([README](models/README.md)) |
 | `poker/` | poker policy, owned by the poker team: `agents/poker/brain.py` -> `PokerPolicy` (see its README) |
 | `llm/` | LLM brains Lou and Delia, owned by the LLM team (see [llm/README.md](llm/README.md)) |
 

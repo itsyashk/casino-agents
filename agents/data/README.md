@@ -26,7 +26,7 @@ Cleaning rules from each `SOURCE.md` are listed in the docstring at the top of e
 
 ## New data (ticket #20): fun-stops roulette and Etheroll dice
 
-Etheroll is `load_task('dice')`. Fun stops has no task of its own (same roulette format; `agents/interventions.py` pools it with the other Newall studies). Or call the modules directly:
+Etheroll is `load_task('dice')`. Fun stops has no task of its own (same roulette format; `experiments/interventions.py` pools it with the other Newall studies). Or call the modules directly:
 
 ```bash
 python -c "from agents.data import newall_funstops as m; t = m.load(); print(len(t['players']))"   # ~1 s
@@ -38,6 +38,6 @@ python -c "from agents.data import etheroll as m; t = m.load(); print(len(t['pla
 | `newall_funstops.py` | Newall 2022 "when the fun stops, stop" RCT (1,500 players; arms control = none / yellow / white) | one spin | quit, or stake 1-10 chips (same format as `newall_roulette.py`) |
 | `etheroll.py` | Etheroll crypto dice, Apr-Dec 2017 (2,646 players, 183,980 resolved bets, 21,149 sessions) | one bet, plus one quit step per session | act (quit / bet), stake (10 ETH bins), chance (10 bins of 10 %) |
 
-- **Fun-stops:** follows the authors' Rmd: drops P0181 (one bet missing) and P1476; 207 players who reached the game but never spun count as 0 spins. `newall_roulette.load(raw)` builds a roulette task from any mix of Newall raw lists (used by `agents/interventions.py`).
+- **Fun-stops:** follows the authors' Rmd: drops P0181 (one bet missing) and P1476; 207 players who reached the game but never spun count as 0 spins. `newall_roulette.load(raw)` builds a roulette task from any mix of Newall raw lists (used by `experiments/interventions.py`).
 - **Etheroll:** a new session starts after a 30 min gap. Results of bets placed in the same second (one Ethereum block) are not visible to each other. No bankroll feature (wallet balances are not in the data). Features live in `etheroll.features()` because there is no dice brain yet.
 - **Etheroll duplicates:** the 7,155 exact duplicate rows are kept as real repeat bets. They never span two files, and same-second identical bets have mixed results 27% of the time (37% expected if all were independent bets), so most are distinct bets; at most ~28% of those groups could be duplicated rows. The docstring has the one-line drop if you want the conservative version.

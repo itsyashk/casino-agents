@@ -61,9 +61,11 @@ data/
 
 | Folder | What's in it |
 |---|---|
-| `agents/` | The brains: house-game imitation models, registry of the 6 agents, training + scorecard |
+| `agents/` | The brains and how they are trained: house-game imitation models, registry of the 6 agents |
 | `agents/poker/` | Poker transformer trained on PHH hands (preprocess, train, overnight run) |
 | `agents/llm/` | LLM brains: Lou (single call) and Delia (TradingAgents-style deliberation) |
+| `experiments/` | Every test against real players, with an index of studies, commands and results ([README](experiments/README.md)) |
+| `experiments/llm/` | LLM replay, the SPF-style panel and its ablation study |
 | `analysis/` | Human-data analyses that produce brain targets (poker tilt natural experiment) |
 | `simulation/` | The pixel-art casino town: window and headless runs |
 | `context/` | Project overview, papers, framework comparison (`agent-frameworks.md`) |
@@ -78,16 +80,28 @@ python -m pip install -r requirements.txt        # for CUDA torch see the note i
 ./download_data.sh small                          # house-game data (~1.1 GB); add `poker` for the poker brain
 
 python -m agents.train --all                      # house-game brains, ~6 min on an RTX 3050 Ti
-python -m agents.evaluate                         # ~30 s -> outputs/scorecard.md
-python -m agents.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ (full --cv: hours)
-python -m agents.interventions                    # ~5 min: control-only models vs held-out Newall arms -> outputs/interventions.md
+python -m experiments.evaluate                         # ~30 s -> outputs/scorecard.md
+python -m experiments.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ (full --cv: hours)
+python -m experiments.interventions                    # ~5 min: control-only models vs held-out Newall arms -> outputs/interventions.md
 python -m simulation                              # open the casino (WASD, E inspect, C scorecard overlay, Tab follow, Space pause)
 python -m simulation --headless --rounds 500      # no window -> outputs/sim/
 
 python -m agents.poker.overnight --hours 6        # overnight poker run: preprocess + train + test report
 python -m analysis.poker_tilt && python -m analysis.tilt_report   # poker tilt targets (~45 min) -> outputs/analysis/
 python -m agents.llm.estimate_cost                # offline LLM budget estimate (context/llm-budget.md)
+powershell -File experiments/llm/ablation.ps1     # LLM panel ablation study (hours, resumable) -> outputs/llm/ablation.md
 ```
+
+### Where do I find...
+
+| I want to... | Go to |
+|---|---|
+| change how a brain decides | `agents/` (house games), `agents/poker/`, `agents/llm/` |
+| train a brain | `python -m agents.train` ([agents/README.md](agents/README.md)) |
+| see how well the brains match real players | [experiments/README.md](experiments/README.md) (index of every study and its report) |
+| add a dataset | `download_data.sh`, then a loader in `agents/data/` |
+| change the casino town | `simulation/` |
+| read the papers behind a choice | `context/papers.md` |
 
 LLM brains (Lou, Delia) need `ANTHROPIC_API_KEY` in a root `.env`; without it they play a simple offline default. Each folder has its own README with details.
 
