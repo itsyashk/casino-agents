@@ -333,8 +333,10 @@ def main():
           "often than its equity says. That is selection on the outcome, which equity matching cannot fix, so the site is dropped.\n",
           "Effects are loser minus winner at matched equity (20 bins), next hands of the same player at the same table. "
           "Units: pp for rates, % pot for raise size, hands for hands_played. 95% CI = player-clustered bootstrap.",
-          "**Headline = covered players** (they had the opponent covered, so a loss never busted them): "
-          "no differential leaving, so the behavior windows compare like with like. All breakdowns below use them.",
+          "**Headline = covered players** (they had the opponent covered, so a loss never busted them). "
+          "Leaving still differs a little (gone_20 below), so the behavior rows are mildly survivor-selected. "
+          "All breakdowns below use them. The confound checks after the headline ask whether the gap is mechanical "
+          "(table size, stack, an earlier loose spell) or a change in the player.",
           md_table(f"Balance check: previous <= 20 hands before the all-in (should be ~0), covered, S >= {BIG} BB",
                    a["placebo_prev20_covered"]),
           md_table(f"Balance check, all players, S >= {BIG} BB", a["placebo_prev20"]),
