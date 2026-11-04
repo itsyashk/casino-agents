@@ -1,6 +1,6 @@
 """Poker tilt natural experiment, step 2 of 2 (ticket #16): equity-matched effects -> report + targets.
 
-Reads outputs/analysis/poker_tilt_rows/*.npz (from analysis.poker_tilt) and writes
+Reads outputs/analysis/poker_tilt_rows_v2/*.npz (from analysis.poker_tilt) and writes
 outputs/analysis/poker_tilt.md (tables) and outputs/analysis/poker_tilt.json (targets for the poker brain).
 
 Estimator: rows are bucketed into 20 equity bins of width 0.05. Within each bin, losers and winners differ
@@ -38,13 +38,16 @@ METRICS = {  # name: (unit multiplier, unit label, description)
 
 
 def load():
-    files = [f for f in sorted(glob.glob(os.path.join(OUT, "poker_tilt_rows", "*.npz"))) if not f.endswith(".tmp.npz")]
+    files = [f for f in sorted(glob.glob(os.path.join(OUT, "poker_tilt_rows_v2", "*.npz"))) if not f.endswith(".tmp.npz")]
     parts = [np.load(f) for f in files]
     cols = list(parts[0]["cols"])
     rows = np.concatenate([p["rows"] for p in parts])
     d = {c: rows[:, i] for i, c in enumerate(cols)}
-    d["post"] = np.concatenate([p["post"] for p in parts])
-    d["pre"] = np.concatenate([p["pre"] for p in parts])
+    for k in ("post", "pre", "prearr"):
+        d[k] = np.concatenate([p[k] for p in parts])
+    by = np.concatenate([p["by_rows"] for p in parts])
+    d["by"] = {c: by[:, i] for i, c in enumerate(parts[0]["by_cols"])}
+    d["by"]["post"] = np.concatenate([p["by_post"] for p in parts])
     site_of = [os.path.basename(f).split("_")[0] for f in files]
     d["hands_by_site"] = {s: sum(int(p["hands"]) for x, p in zip(site_of, parts) if x == s) for s in SITES}
     d["files_by_site"] = {s: site_of.count(s) for s in SITES}
@@ -102,15 +105,18 @@ def window(post, lo, hi, norms):
     return out
 
 
-def estimate(y, d, sel, reps=REPS):
+def estimate(y, d, sel, reps=REPS, strata=None):
+    """strata: extra integer cells to match on inside each equity bin (e.g. stack after the shock)."""
     m = sel & np.isfinite(y)
     y, lost = y[m], d["lost"][m].astype(int)
-    b = np.minimum((d["equity"][m] * NB).astype(int), NB - 1) * 2 + lost
+    st = np.zeros(len(y), int) if strata is None else strata[m].astype(int)
+    K = int(st.max()) + 1 if len(st) else 1
+    b = (np.minimum((d["equity"][m] * NB).astype(int), NB - 1) * K + st) * 2 + lost
     codes = np.unique(d["pid"][m], return_inverse=True)[1]
 
     def one(w):
-        s = np.bincount(b, w * y, 2 * NB).reshape(NB, 2)
-        c = np.bincount(b, w, 2 * NB).reshape(NB, 2)
+        s = np.bincount(b, w * y, 2 * NB * K).reshape(NB * K, 2)
+        c = np.bincount(b, w, 2 * NB * K).reshape(NB * K, 2)
         ok = (c > 0).all(1)
         if not ok.any():
             return np.nan, np.nan
@@ -121,9 +127,11 @@ def estimate(y, d, sel, reps=REPS):
         return None
     eff, base = one(np.ones(len(y)))
     rng = np.random.default_rng(0)
-    boots = [one(rng.poisson(1, codes.max() + 1)[codes].astype(float))[0] for _ in range(reps)]
-    lo, hi = np.nanpercentile(boots, [2.5, 97.5])
+    boots = np.array([one(rng.poisson(1, codes.max() + 1)[codes].astype(float)) for _ in range(reps)])
+    lo, hi = np.nanpercentile(boots[:, 0], [2.5, 97.5])
+    lost_b = boots[:, 0] + boots[:, 1]
     return dict(effect=eff, ci=[lo, hi], won_mean=base, lost_mean=base + eff,
+                won_ci=list(np.nanpercentile(boots[:, 1], [2.5, 97.5])), lost_ci=list(np.nanpercentile(lost_b, [2.5, 97.5])),
                 n_lost=int(lost.sum()), n_won=int(len(lost) - lost.sum()))
 
 
@@ -161,6 +169,83 @@ def analyze(d, split, norms):
     res["size"] = {g: {k: estimate(w20[k], d, split & (d["covers"] == 1) & (d["s_bb"] >= a) & (d["s_bb"] < b))
                        for k in three} for g, (a, b) in sizes.items()}
     return res
+
+
+def confounds(d, split, norms):
+    """Is the covered-player effect psychological, or mechanical (table size, stack, a loose phase before)?"""
+    three = ("vpip_adj", "pfr_adj", "raise_freq_adj")
+    covered = split & (d["s_bb"] >= BIG) & (d["covers"] == 1)
+    post = d["post"]
+    seats = lambda p: ratio(np.nansum(np.where(p[:, :, 0] == 1, p[:, :, 9], np.nan), 1),
+                            (p[:, :, 0] == 1).sum(1).astype(float))
+    pick = lambda w: {k: w[k] for k in three}
+    out = {"headline": {**pick(window(post, 1, 20, norms)), "players_dealt_in": seats(post)}}
+    # 1. table size: drop later hands with fewer players dealt in than the shock hand
+    full = post.copy()
+    full[post[:, :, 9] < d["n_shock"][:, None]] = np.nan
+    out["full_table_hands_only"] = {**pick(window(full, 1, 20, norms)), "players_dealt_in": seats(full)}
+    # 2. who moved: change from the previous 20 hands to the next 20 (both position-adjusted)
+    w_pre = window(d["prearr"], 1, 20, norms)
+    w_post = window(post, 1, 20, norms)
+    out["change_next20_minus_prev20"] = {k: w_post[k] - w_pre[k] for k in three}
+    res = {g: {k: estimate(v, d, covered) for k, v in ys.items()} for g, ys in out.items()}
+    # 3. stack match: 10 bins of log stack on the next hand, inside each equity bin
+    ls = np.log(np.clip(post[:, 0, 7], 1, None))
+    edges = np.nanpercentile(ls[covered], np.linspace(0, 100, 11)[1:-1])
+    strata = np.where(np.isfinite(ls), np.digitize(ls, edges), 0)
+    res["stack_matched"] = {k: estimate(v, d, covered, strata=strata) for k, v in pick(w_post).items()}
+    # 4. pre-trend by window (hands before the shock; should all be ~0)
+    for a, b in ((16, 20), (11, 15), (6, 10), (1, 5)):
+        res[f"pre_hands_-{b}_to_-{a}"] = {k: estimate(v, d, covered) for k, v in pick(window(d["prearr"], a, b, norms)).items()}
+    # 5. within player: only players with both a lost and a won covered all-in; y demeaned by player
+    pid, lost = d["pid"], d["lost"]
+    has = np.zeros(len(pid), bool)
+    both = np.intersect1d(np.unique(pid[covered & (lost == 1)]), np.unique(pid[covered & (lost == 0)]))
+    has[np.isin(pid, both)] = True
+    wp = covered & has
+    codes = np.unique(pid, return_inverse=True)[1]
+    dm = {}
+    for k in three:
+        y = np.where(wp & np.isfinite(w_post[k]), w_post[k], np.nan)
+        ok = np.isfinite(y)
+        mu = np.bincount(codes[ok], y[ok], codes.max() + 1) / np.maximum(np.bincount(codes[ok], minlength=codes.max() + 1), 1)
+        dm[k] = y - mu[codes]
+    res["within_player_demeaned"] = {k: estimate(v, d, wp) for k, v in dm.items()}
+    # 6. bystander placebo: other players at the table, labeled by the covering player's outcome
+    by = d["by"]
+    by_sel = np.ones(len(by["lost"]), bool)                # confounds run on all players only
+    wb = window(by["post"], 1, 20, norms)
+    res["bystanders"] = {**{k: estimate(wb[k], by, by_sel) for k in three},
+                         "players_dealt_in": estimate(seats(by["post"]), by, by_sel)}
+    res["n_players_within"] = int(len(both))
+    return res
+
+
+def confound_md(c):
+    names = {"headline": "headline (same as above)",
+             "full_table_hands_only": "1. only later hands with >= as many players as the shock hand",
+             "stack_matched": "2. matched on stack size in the next hand (10 bins)",
+             "within_player_demeaned": f"3. within player ({c['n_players_within']:,} players with both outcomes, player mean removed)",
+             "bystanders": "4. placebo: bystanders at the same table, by the covering player's outcome (should be ~0)",
+             "pre_hands_-20_to_-16": "5. pre-trend, hands -20 to -16 (should be ~0)",
+             "pre_hands_-15_to_-11": "5. pre-trend, hands -15 to -11", "pre_hands_-10_to_-6": "5. pre-trend, hands -10 to -6",
+             "pre_hands_-5_to_-1": "5. pre-trend, hands -5 to -1"}
+    lines = ["\n### Confound checks (ticket #37): covered players, next 20 hands, S >= 50 BB\n",
+             "| check | vpip_adj (pp) | pfr_adj (pp) | raise_freq_adj (pp) | players dealt in | n lost / won |", "|---|---|---|---|---|---|"]
+    for k, label in names.items():
+        rs = c[k]
+        n = next((f"{r['n_lost']} / {r['n_won']}" for r in rs.values() if r), "0")
+        seats = fmt(rs["players_dealt_in"], 1) if "players_dealt_in" in rs else ""
+        lines.append(f"| {label} | {fmt(rs['vpip_adj'])} | {fmt(rs['pfr_adj'])} | {fmt(rs['raise_freq_adj'])} | {seats} | {n} |")
+    lines += ["\n**Who moved?** Change from the 20 hands before to the 20 hands after (position-adjusted, pp):\n",
+              "| metric | winners | losers | losers - winners |", "|---|---|---|---|"]
+    for k, r in c["change_next20_minus_prev20"].items():
+        if r:
+            lines.append(f"| {k} | {r['won_mean'] * 100:+.1f} [{r['won_ci'][0] * 100:+.1f}, {r['won_ci'][1] * 100:+.1f}] | "
+                         f"{r['lost_mean'] * 100:+.1f} [{r['lost_ci'][0] * 100:+.1f}, {r['lost_ci'][1] * 100:+.1f}] | {fmt(r)} |")
+    lines.append("\nBoth groups were picked for getting all-in, which may follow a loose spell, so both may drift back after; "
+                 "the bystander row shows how much the table itself drifts.")
+    return "\n".join(lines)
 
 
 def fmt(r, mult=100):
@@ -206,6 +291,8 @@ def main():
     keep = np.isin(d["site"], [SITES.index(s) for s in ok_sites])
     n_all = len(keep)
     d.update({k: v[keep] for k, v in d.items() if isinstance(v, np.ndarray) and len(v) == n_all})
+    by_keep = np.isin(d["by"]["site"], [SITES.index(s) for s in ok_sites])
+    d["by"] = {k: v[by_keep] for k, v in d["by"].items()}
     test = (d["bucket"] >= 90) | (d["day"] >= 20)
     everyone = np.ones(len(d["lost"]), bool)
     events = len(d["lost"]) // 2
@@ -224,6 +311,7 @@ def main():
     print(json.dumps(meta, indent=1), flush=True)
     norms = position_norms(d["post"][~test])
     res = {"all": analyze(d, everyone, norms), "train_split": analyze(d, ~test, norms), "test_split": analyze(d, test, norms)}
+    res["all"]["confounds"] = confounds(d, everyone, norms)
     with open(os.path.join(OUT, "poker_tilt.json"), "w") as f:
         json.dump(clean(dict(meta=meta, effects_are="mean(lost) - mean(won), equity-matched; proportions unless unit says otherwise",
                              use="calibrate brains on train_split only; test_split is for scoring; all is descriptive",
@@ -245,12 +333,15 @@ def main():
           "often than its equity says. That is selection on the outcome, which equity matching cannot fix, so the site is dropped.\n",
           "Effects are loser minus winner at matched equity (20 bins), next hands of the same player at the same table. "
           "Units: pp for rates, % pot for raise size, hands for hands_played. 95% CI = player-clustered bootstrap.",
-          "**Headline = covered players** (they had the opponent covered, so a loss never busted them): "
-          "no differential leaving, so the behavior windows compare like with like. All breakdowns below use them.",
+          "**Headline = covered players** (they had the opponent covered, so a loss never busted them). "
+          "Leaving still differs a little (gone_20 below), so the behavior rows are mildly survivor-selected. "
+          "All breakdowns below use them. The confound checks after the headline ask whether the gap is mechanical "
+          "(table size, stack, an earlier loose spell) or a change in the player.",
           md_table(f"Balance check: previous <= 20 hands before the all-in (should be ~0), covered, S >= {BIG} BB",
                    a["placebo_prev20_covered"]),
           md_table(f"Balance check, all players, S >= {BIG} BB", a["placebo_prev20"]),
           md_table(f"Headline: covered players, next 20 hands, S >= {BIG} BB", a["covered_only_next20"]),
+          confound_md(a["confounds"]),
           md_table(f"Covered players, next 10 hands, S >= {BIG} BB", a["covered_only_next10"]),
           md_table("Covered and deep (>= 100 BB left even after losing), next 20 hands", a["covered_deep_next20"]),
           md_table(f"All players, next 20 hands, S >= {BIG} BB (busted losers leave or rebuy: behavior rows are survivor-selected)",
