@@ -7,7 +7,9 @@ For each such hand (both players, loser and winner) we record:
   - pot at stake S = matched chips in BB (what the loser loses), street, whether the player covered,
   - the player's previous <= 20 hands at that table (placebo baseline) and next <= 20 hands there
     (VPIP, PFR, raises / decisions, raise size as a fraction of the pot, stack), cut at a 30-min gap,
-  - leaving: not dealt into any of the table's next 3 hands; gone from table hands +16..+20.
+  - leaving: not dealt into any of the table's next 3 hands; gone from table hands +16..+20,
+  - per-hand previous 20 hands (pre-trend), players dealt in on the shock hand (table size),
+  - bystanders (S >= 50 BB): every other player dealt in, labeled by the covering player's outcome.
 Only hands from the 5 money sites (IPN has no stacks or opponents' cards). Hand IDs are deduped.
 Player IDs are never written: only crc32 hashes (for clustering, and the poker brain's 100 buckets).
 
@@ -15,7 +17,7 @@ Run (repo root, <= 4 workers):
     python -m analysis.poker_tilt --files-per-folder 16      # sample: ~16 files from every site x stake
     python -m analysis.poker_tilt                             # all files (resumable: skips finished blocks)
     python -m analysis.tilt_report                            # step 2 -> outputs/analysis/poker_tilt.{md,json}
-Writes one outputs/analysis/poker_tilt_rows/<SITE>_<STAKE>_<first>.npz per block of files.
+Writes one outputs/analysis/poker_tilt_rows_v2/<SITE>_<STAKE>_<first>.npz per block of files.
 """
 import argparse
 import glob
@@ -32,7 +34,7 @@ from analysis.handeval import equity, score7
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 RAW = os.path.join(ROOT, "data", "poker", "phh-dataset", "repo", "data", "handhq")
-OUT = os.path.join(ROOT, "outputs", "analysis", "poker_tilt_rows")
+OUT = os.path.join(ROOT, "outputs", "analysis", "poker_tilt_rows_v2")
 SITES = ["ABS", "FTP", "ONG", "PS", "PTY"]          # IPN excluded: no stacks, no opponents' cards
 RANKS, SUITS = "23456789TJQKA", "cdhs"
 WINDOW, GAP, MIN_S_BB = 20, 1800, 20                # hands followed; session gap (s); smallest pot kept
@@ -172,29 +174,54 @@ def process(task):
     for hs in tables.values():
         hs.sort(key=lambda s: (s["t"], s["hid"]))
     pos = {id(s): i for hs in tables.values() for i, s in enumerate(hs)}
-    rows, post, pre = [], [], []
+    rows, post, pre, prearr, by_rows, by_post, by_pre = [], [], [], [], [], [], []
+
+    def windows(hs, i, name):
+        nxt, prv = follow(hs, i, name, +1), follow(hs, i, name, -1)
+        a, b = (np.full((WINDOW, len(POST)), np.nan, np.float32) for _ in range(2))
+        if nxt:
+            a[:len(nxt)] = nxt
+        if prv:
+            b[:len(prv)] = prv                              # b[0] = the hand just before the shock
+        return a, b, prv
+
     for table, summ, ev in events:
         hs, i = tables[table], pos[id(summ)]
         for side in (0, 1):
             k = ev["seats"][side]
             name = summ["names"][k]
-            nxt, prv = follow(hs, i, name, +1), follow(hs, i, name, -1)
-            arr = np.full((WINDOW, len(POST)), np.nan, np.float32)
-            if nxt:
-                arr[:len(nxt)] = nxt
-            post.append(arr)
+            arr, parr, prv = windows(hs, i, name)
+            post.append(arr); prearr.append(parr)
             p = np.array(prv, np.float32).reshape(-1, len(POST))
             pre.append([len(p), *(p[:, 1:7].sum(0) if len(p) else [0.0] * 6)])
             rows.append([stake, summ["day"], zlib.crc32(f"{site}:{name}".encode()) % 100,
                          zlib.crc32(f"{site}:{name}".encode()), ev["eq"][side], ev["lost"][side], ev["s_bb"],
                          ev["street"], ev["covers"][side], summ["stack_bb"][k], *leave_flags(hs, i, name),
-                         SITES.index(site), zlib.crc32(summ["id"].encode())])
+                         SITES.index(site), zlib.crc32(summ["id"].encode()), summ["n"][0]])
+        # bystander placebo: everyone else dealt in, labeled by the covering player's outcome
+        cov = [s for s in (0, 1) if ev["covers"][s]]
+        if not cov or ev["s_bb"] < 50:
+            continue
+        c = cov[0]
+        for k, name in enumerate(summ["names"]):
+            if k in ev["seats"]:
+                continue
+            arr, parr, _ = windows(hs, i, name)
+            by_post.append(arr); by_pre.append(parr)
+            by_rows.append([stake, summ["day"], zlib.crc32(f"{site}:{name}".encode()) % 100,
+                            zlib.crc32(f"{site}:{name}".encode()), ev["eq"][c], ev["lost"][c], ev["s_bb"],
+                            SITES.index(site), zlib.crc32(summ["id"].encode()), summ["n"][0]])
     cols = ["stake", "day", "bucket", "pid", "equity", "lost", "s_bb", "street", "covers", "stack_bb",
-            "left_now", "gone_20", "site", "hand"]
+            "left_now", "gone_20", "site", "hand", "n_shock"]
+    by_cols = ["stake", "day", "bucket", "pid", "equity", "lost", "s_bb", "site", "hand", "n_shock"]
     tmp = out_path + ".tmp.npz"
     np.savez(tmp, cols=np.array(cols), rows=np.array(rows, np.float64).reshape(-1, len(cols)),
              post=np.array(post, np.float32).reshape(-1, WINDOW, len(POST)),
-             pre=np.array(pre, np.float32).reshape(-1, 7), hands=n_core)
+             pre=np.array(pre, np.float32).reshape(-1, 7), hands=n_core,
+             prearr=np.array(prearr, np.float32).reshape(-1, WINDOW, len(POST)),
+             by_cols=np.array(by_cols), by_rows=np.array(by_rows, np.float64).reshape(-1, len(by_cols)),
+             by_post=np.array(by_post, np.float32).reshape(-1, WINDOW, len(POST)),
+             by_pre=np.array(by_pre, np.float32).reshape(-1, WINDOW, len(POST)))
     os.replace(tmp, out_path)
     return out_path, n_core, len(rows), time.time() - t0
 
