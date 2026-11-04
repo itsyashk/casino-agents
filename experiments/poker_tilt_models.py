@@ -99,7 +99,7 @@ def process(task):
 def predict(d, ckpt, notilt=False, batch=8192):
     import torch
     from agents.poker.model import PokerNet, legal_mask
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    dev = "cpu"                     # never the laptop GPU; heavy GPU work goes to the lab Jetson
     ck = torch.load(ckpt, map_location=dev, weights_only=True)
     model = PokerNet(**ck["config"]).to(dev).eval()
     model.load_state_dict(ck["model"])
