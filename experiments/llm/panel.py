@@ -79,6 +79,10 @@ ARMS["val_full"] = _arm(split="val")
 # a non-Anthropic open-weight model on the lab Jetson (OLLAMA_URL): does the result hold across model families?
 QWEN = "ollama:qwen3.5:35b-a3b"
 ARMS |= {"qwen": _arm(model=QWEN), "qwen_generic": _arm(t=0, model=QWEN), "opus": _arm(model="claude-opus-5-5")}
+# full prompt + a character paragraph (issue #28); persona_shuffle shows another test player's whole character
+ARMS |= {f"persona{s}": _arm(persona=k) for s, k in (("", "real"), ("_fluff", "fluff"), ("_chase", "chase"),
+                                                      ("_risk", "risk"))}
+ARMS["persona_shuffle"] = _arm(persona="real", pshuf=1)
 PGSI = {"Never": 0, "Sometimes": 1, "MostTime": 2, "Most of the time": 2, "Always": 3, "Almost always": 3}
 BINS = [(1, 1), (2, 2), (3, 3), (4, 5), (6, 10), (11, 20), (21, 40), (41, 10 ** 6)]
 # act: the model plays the participant (the paper's role prompt). predict: the model forecasts what
@@ -115,20 +119,70 @@ SCHEMA = {"type": "object", "additionalProperties": False, "required": ["kind", 
 
 
 def traits():
-    """{pid: {"pgsi", "age", "sex"}} for players with all 9 PGSI answers. age/sex only for Newall 2022."""
+    """{pid: {"pgsi", "items", "age", "sex", "roulette"}} for players with all 9 PGSI answers.
+    items = the 9 answers (0-3) in ITEMS order; age/sex only for Newall 2022, roulette (played before) only 2023."""
     out = {}
     q = pd.read_csv(newall_2022.D / "questions_anon.csv").set_index("ppt_id")
     p = pd.read_csv(newall_2022.D / "participants_anon.csv", usecols=["ppt_id", "age", "Sex"]).set_index("ppt_id")
     for k, row in q.apply(lambda c: c.map(PGSI)).iterrows():
         if row.notna().all():
             age = p["age"].get(k)
-            out["n22_" + k] = {"pgsi": int(row.sum()), "age": int(age) if pd.notna(age) else None,
+            out["n22_" + k] = {"pgsi": int(row.sum()), "items": [int(x) for x in row],
+                               "age": int(age) if pd.notna(age) else None, "roulette": None,
                                "sex": str(p["Sex"].get(k)).lower() if pd.notna(p["Sex"].get(k)) else None}
     q = pd.read_csv(newall_2023.D / "raw/data/post_questionnaire_2022-04-08.csv").set_index("ppt_id")
+    yn = pd.read_csv(newall_2023.D / "raw/data/Roulette YN.csv").set_index("ppt_id")["Roulette"]
     for k, row in q.apply(lambda c: c.map(PGSI)).iterrows():
         if row.notna().all():
-            out[f"n23_{k}"] = {"pgsi": int(row.sum()), "age": None, "sex": None}
+            out[f"n23_{k}"] = {"pgsi": int(row.sum()), "items": [int(x) for x in row], "age": None, "sex": None,
+                               "roulette": {"Yes": True, "No": False}.get(yn.get(k))}
     return out
+
+
+# Persona arms (issue #28): a full character in words, built only from the player's real answers.
+# The 9 PGSI items, same order in both studies. Item 3 (win back losses) is left out of every persona
+# except the labelled persona_chase probe: it describes chasing, which the project bans prompting for.
+ITEMS = ["bet more than {they} could really afford to lose",
+         "needed to gamble with larger amounts of money to get the same feeling of excitement",
+         "gone back another day to try to win back money {they} lost",
+         "borrowed money or sold something to get money to gamble",
+         "felt that {they} might have a problem with gambling",
+         "had gambling cause {them} health problems, including stress or anxiety",
+         "had people criticise {their} betting or tell {them} {they} had a gambling problem",
+         "had gambling cause financial problems for {them} or {their} household",
+         "felt guilty about the way {they} gamble"]
+HOW = ["never", "sometimes", "most of the time", "almost always"]
+BAND = [(0, "a non-problem gambler"), (1, "a low-risk gambler"), (3, "a moderate-risk gambler"), (8, "a problem gambler")]
+NAMES = {"male": ["James", "Daniel", "Tom", "Ryan", "Sam", "Ben"], "female": ["Emma", "Sophie", "Laura", "Hannah", "Chloe", "Amy"],
+         None: ["Alex", "Jordan", "Charlie", "Robin", "Jamie", "Taylor"]}
+# invented, gambling-free detail: tests whether vividness alone changes anything
+FLUFF = {"job": ["a nurse", "an accountant", "a student", "a delivery driver", "a teacher", "a software tester"],
+         "likes": ["gardening", "football on TV", "baking", "video games", "hiking", "crime novels"],
+         "fear": ["spiders", "heights", "public speaking", "deep water", "flying", "hospitals"]}
+RISK = [("love", "loves", "taking risks"), ("avoid", "avoids", "risks whenever possible")]  # persona_risk: random, NOT data
+
+
+def persona(t, pid, F, kind):
+    """The character paragraph. kind: real | fluff | chase | risk."""
+    act = F["poss"] == "Your"
+    w = dict(they="you", them="you", their="your") if act else dict(they="they", them="them", their="their")
+    rng = np.random.default_rng(zlib.crc32(pid.encode()))
+    name = NAMES.get(t["sex"], NAMES[None])[rng.integers(6)]
+    L = [f"{'Your' if act else 'Their'} name is {name}."]
+    if t["roulette"] is not None:
+        L.append(f"{w['they'].capitalize()} {'have' if t['roulette'] else 'have never'} played roulette before.")
+    band = [b for lo, b in BAND if t["pgsi"] >= lo][-1]
+    L.append(f"By the standard PGSI categories {w['they']} {'are' if act else 'count as'} {band}. "
+             f"In the past 12 months {w['they']} have:")
+    L += [f"  {HOW[a]} {ITEMS[i].format(**w)}" for i, a in enumerate(t["items"]) if i != 2 or kind == "chase"]
+    if kind == "fluff":
+        f = {k: v[rng.integers(6)] for k, v in FLUFF.items()}
+        L.append(f"{'You' if act else name} {'work' if act else 'works'} as {f['job']}, "
+                 f"{'like' if act else 'likes'} {f['likes']} and {'are' if act else 'is'} scared of {f['fear']}.")
+    if kind == "risk":
+        r = RISK[rng.integers(2)]
+        L.append(f"You {r[0]} {r[2]}." if act else f"{name} {r[1]} {r[2]}.")
+    return L
 
 
 def _bin(t):
@@ -182,17 +236,19 @@ def examples(d, k):
 
 
 def shuffled(tr):
-    """Each test player's PGSI replaced by another test player's (one seeded permutation)."""
+    """{test pid: another test player's pid} (one seeded permutation): for shuffled PGSI and shuffled personas."""
     pids = sorted(p for p in {d["pid"] for d in decisions("roulette")} if p in tr)
     perm = np.random.default_rng(SEED).permutation(len(pids))
-    return {p: tr[pids[j]]["pgsi"] for p, j in zip(pids, perm)}
+    return {p: pids[j] for p, j in zip(pids, perm)}
 
 
 def view(d, tr, cr, arm, shuffle=None):
     """(decision, traits, crowd) as this arm shows them; None if the probe does not apply here."""
     spec, t = ARMS[arm], tr[d["pid"]]
     if spec.get("pgsi") is not None:
-        t = t | {"pgsi": shuffle[d["pid"]] if spec["pgsi"] == "shuffle" else spec["pgsi"]}
+        t = t | {"pgsi": tr[shuffle[d["pid"]]]["pgsi"] if spec["pgsi"] == "shuffle" else spec["pgsi"]}
+    if spec.get("pshuf"):
+        t = tr[shuffle[d["pid"]]] | {"pid": shuffle[d["pid"]]}  # another player's whole character
     if spec.get("crowd_x"):
         cr = {b: c | {"quit": min(100.0, c["quit"] * spec["crowd_x"])} for b, c in cr.items()}
     if spec.get("flip"):
@@ -224,6 +280,8 @@ def prompt(d, tr, cr, arm, frame):
         cut = " (0 = no problems, 8 or more = problem gambling range)" if spec.get("label", 1) else ""
         L.append(f"On the Problem Gambling Severity Index (PGSI), a standard 9-question gambling survey scored "
                  f"0 to 27{cut}, {F['scored']} {tr['pgsi']}.")
+        if spec.get("persona"):
+            L += persona(tr, tr.get("pid", d["pid"]), F, spec["persona"])
     L.append(f"{F['poss']} balance now: £{d['bankroll']:.2f}.")
     h = d["history"]
     if spec["rt"] == "all":

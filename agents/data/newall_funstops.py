@@ -15,7 +15,7 @@ to pool studies (experiments/interventions.py).
 """
 import pandas as pd
 
-from agents.data import newall_roulette
+from agents.data import newall_2022, newall_roulette
 from agents.paths import DATA
 
 D = DATA / "roulette/newall-2022-fun-stops/data"
@@ -29,7 +29,8 @@ def load_raw():
     p = p[p["exp_cond"].isin(list(ARMS)) & ~p["ppt_id"].isin(EXCLUDE)]
     b = pd.read_csv(D / "bets_anon.csv").sort_values(["ppt_id", "bet_no"])
     spins = {k: list(zip(-g["total_amt_bet"], g["win"])) for k, g in b.groupby("ppt_id")}
-    return [dict(pid="fs_" + k, arm=ARMS[c], start=START, spins=spins.get(k, []))
+    times = {k: newall_2022.clock(g["bet_time"]) for k, g in b.groupby("ppt_id")}
+    return [dict(pid="fs_" + k, arm=ARMS[c], start=START, spins=spins.get(k, []), times=times.get(k, []))
             for k, c in zip(p["ppt_id"], p["exp_cond"])]
 
 
