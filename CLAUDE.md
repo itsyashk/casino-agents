@@ -22,6 +22,37 @@ Read those before making design decisions.
 - **Write commit messages with the `caveman-commit` skill**: Conventional Commits (`feat:`, `fix:`, `docs:`…), subject ≤50 chars, body only when the *why* isn't obvious.
   - Skill: https://github.com/JuliusBrussee/caveman/tree/main/skills/caveman-commit
 
+### Remote compute (lab Jetsons over Tailscale)
+The laptop is for editing, reviewing and monitoring. **Send sustained CPU- or GPU-heavy work to a Jetson by default. Never use the laptop GPU.**
+
+| Host | Machine | Role |
+|---|---|---|
+| `babak-jetson` | Jetson AGX Orin 64 GB, 12 cores, JetPack R36.4, CUDA | Primary: heaviest jobs, GPU work, RL training, big simulations, memory-heavy processing |
+| `anima-jetson` | Orin Nano 8 GB, 6 cores, JetPack R35 | Worker: lighter or independent jobs |
+| `dabiri-jetson` | Orin Nano 8 GB, 6 cores, JetPack R35 | Worker: lighter or independent jobs |
+| `gunter-jetson` | Orin Nano 8 GB, 6 cores, JetPack R36.4 | Worker: lighter or independent jobs |
+
+Tailscale IPs and SSH users live in each person's local `~/.ssh/config` (Host = the names above), not in this repo.
+
+- **Before dispatching**, check that:
+  - the host is reachable and has enough free RAM and disk;
+  - it is not already busy (`tmux ls`, `uptime`);
+  - the job's dependencies run there: ARM64, and the CUDA / JetPack version.
+- **Workers** suit builds, tests, batch processing, evaluation shards and independent seeds. Split independent tasks across hosts.
+- **Run jobs with `tools/remote_run.sh HOST JOB 'command'`.** It:
+  - syncs the working tree, including uncommitted changes, into its own folder `~/casino-agents-run/jobs/JOB`;
+  - starts the job in `tmux`, so it survives SSH drops and laptop sleep;
+  - logs to `job.log` there.
+
+  Check a job with `--status`. Pull results with `--fetch PATH` (into `outputs/remote/JOB/`). Keep checkpoints on the remote host.
+- **Report** the host, the tmux session and the commands for status and recovery whenever you start a job.
+- **Babak is shared with the drone project:**
+  - Don't start heavy work while `~/drone_rl/BUSY` exists, or while drone training, export or benchmark processes run.
+  - Don't touch the drone files or Babak's other virtual environments.
+  - Never use the Claude account logged in there. LLM calls run on the laptop through `claude -p` only.
+- **Large inputs:** the raw poker data (18 GB) exists only on the laptop. Tailscale may route through a relay, so check `tailscale status` and estimate copy time before shipping big inputs.
+- **If no suitable Jetson is free or compatible,** report the blocker before starting a heavy run on the laptop.
+
 ---
 
 ## Skills: use these ALWAYS
