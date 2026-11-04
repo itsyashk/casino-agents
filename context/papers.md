@@ -5,7 +5,7 @@
 
 ## TL;DR
 
-- **15 sources** in 4 groups: agent design, datasets, human targets and background.
+- **16 sources** in 4 groups: agent design, datasets, human targets and background.
 - **Public data we can actually download:** PHH poker, Banerjee session CSVs, Newall "take time to think", Newall speed-of-play, Palmer near-miss.
 - **Code only, no data (NDA):** Zhang et al. 2024 (both papers).
 
@@ -51,6 +51,14 @@
 - **What:** A standard text format for poker hand histories, parsed by **PokerKit**.
 - **Why we care:** Log our agents' poker play in PHH so simulated and real hands use the **same tooling**.
 - ⚠️ This paper does **not** describe the 21.6M HandHQ hands. Use [4] for those.
+
+### [16] Simulating the Survey of Professional Forecasters
+- **Who:** Anne Lundgaard Hansen, John J. Horton, Sophia Kazinnik, Daniela Puzzello, Ali Zarifhonarvar. Draft June 2026 (first draft April 2024)
+- **Where:** SSRN 5066286 (working paper)
+- **Link:** https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5066286
+- **What:** GPT-4o mini plays each real SPF panelist. The prompt has 3 inputs: the forecaster's real traits (education, job, employer), real-time macro data, and last quarter's median SPF forecast. The synthetic panel matches human median forecasts and accuracy fairly well. But it shows **less disagreement** and **moves more toward the consensus** than humans do. Ablations: dropping the traits barely hurts. Dropping the real-time data hurts more, and dropping the lagged median hurts most (errors up >70%).
+- **Why we care:** It gives a tested prompt recipe (traits + real-time data + crowd signal) and an ablation design. We copy it on Newall roulette in `experiments/llm/panel.py`. Traits = PGSI. Crowd = how training players behaved at the same spin.
+- ⚠️ The task differs: SPF forecasters *predict* a number, but our agents *are* the gambler. See `experiments/llm/panel.py` for the "act" vs "predict" framing.
 
 ---
 

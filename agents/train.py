@@ -25,10 +25,10 @@ from torch import nn
 from agents import features as F
 from agents.data import EXTRA, TASKS, load_task
 from agents.data.common import SEED, by_split, pack
-from agents.models import MODELS, build, head_losses, save, split_heads
+from agents.models import MODELS, build, fits, head_losses, save, split_heads
 from agents.paths import OUTPUTS
 
-LR = {"markov": 1e-2, "logistic": 1e-2, "gru": 3e-3, "transformer": 1e-3}
+LR = {"markov": 1e-2, "logistic": 1e-2, "mlp": 3e-3, "gru": 3e-3, "transformer": 1e-3, "prospect": 1e-2, "gail": 3e-3, "prospect_gail": 1e-2}
 BATCH, MAX_EPOCHS, PATIENCE = 128, 2000, 50
 
 
@@ -112,6 +112,8 @@ def fit(name, task, device, seed=SEED):
     X, S, Y = pack(by_split(task, "train"), drop_late=True, device=device)
     val = pack(by_split(task, "val"), device=device)
     model = build(name, task)
+    if hasattr(model, "set_returns"):
+        model.set_returns(task["meta"]["returns"])   # training players' spin returns only
     model = (Window1(model) if task.get("memory") else model).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=LR[name], weight_decay=1e-4)
     n_targets = (Y >= 0).sum((0, 1))     # per head
@@ -133,12 +135,15 @@ def fit(name, task, device, seed=SEED):
         elif (wait := wait + 1) >= PATIENCE:
             break
     model.load_state_dict(state)
+    if name.endswith("gail"):
+        from agents.gail import finetune
+        finetune(model, task, device, seed, name)
     return model.eval(), epoch + 1
 
 
 def run(game, names, device, memory=None):
     task = with_memory(load_task(game), memory)
-    for name in names:
+    for name in [n for n in names if fits(n, game)]:
         t0 = time.time()
         model, epochs = fit(name, task, device)
         m = {"game": game, "model": name, "memory": memory or "full", "device": device, "epochs": epochs,

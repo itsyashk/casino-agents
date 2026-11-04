@@ -43,7 +43,7 @@ Brains come from `agents.registry` (`load_brain`, `BRAINS`). If that import fail
 
 ## Scorecard overlay (C)
 
-One page per game, updated live from this run's events (`scorecard.py`). Gold = human reference, colors = agents; `n` = how many rounds (or departures, or post-big-loss preflop decisions) the agent value rests on, so small `n` means noise. Effects use `agents/signatures.py`.
+One page per game, updated live from this run's events (`scorecard.py`). Gold = human reference, colors = agents; `n` = how many rounds (or departures, or post-big-loss preflop decisions) the agent value rests on, so small `n` means noise. Effects use `experiments/signatures.py`.
 
 | Page | Bars (effect, human source) | Survival curve (share of sessions still playing at round k) |
 |------|------|------|
@@ -52,7 +52,7 @@ One page per game, updated live from this run's events (`scorecard.py`). Gold = 
 | blackjack | bet change after win - after loss (no human hand data); hours away (Banerjee) | human dot at the Banerjee median hands per session |
 | poker | preflop fold rate after a big loss (>= 20 BB in the last 1-2 hands) - otherwise (PHH test hands, `outputs/poker/test_report.json`) | no human ref |
 
-Bet changes are divided by the mean bet, so sim chips and GBP compare. Slots/roulette human values come from the `"human"` entry per game in `outputs/scorecard.json` (written by the quick `python -m agents.evaluate`), else from the human column of `outputs/scorecard.md` (`python -m agents.evaluate`). Missing files show `n/a`.
+Bet changes are divided by the mean bet, so sim chips and GBP compare. Slots/roulette human values come from the `"human"` entry per game in `outputs/scorecard.json` (written by the quick `python -m experiments.evaluate`), else from the human column of `outputs/scorecard.md` (`python -m experiments.evaluate`). Missing files show `n/a`.
 
 ## Rules (summary)
 

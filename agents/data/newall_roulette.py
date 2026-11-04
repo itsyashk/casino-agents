@@ -11,7 +11,7 @@ Sessions are single visits, so there is no "later observation" hold-out here: th
 decision is always the last step, and holding out late steps would hide every quit.
 
 load(raw) builds the same task from any list of Newall raw participants (fun stops,
-agents/interventions.py); meta "start" is then the given reference balance.
+experiments/interventions.py); meta "start" is then the given reference balance.
 """
 from agents import features as F
 from agents.data import newall_2022, newall_2023

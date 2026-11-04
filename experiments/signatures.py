@@ -5,7 +5,7 @@ Effects are differences of means (credits/GBP for bets, probability for quits).
 
 Each signature returns per-session parts (n_sessions, 4) = [sum_a, n_a, sum_b, n_b] and its value is
 sum_a/n_a - sum_b/n_b over the pooled parts (plain means use sum_b = 0, n_b = 1). Pooled parts make
-bootstrapping over players cheap (agents/evaluate.py --cv).
+bootstrapping over players cheap (experiments/evaluate.py --cv).
 """
 import numpy as np
 

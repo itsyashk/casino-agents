@@ -21,6 +21,10 @@ brain.llm.usage       # tokens and $ for this brain; agents.llm.client.SPEND is 
 
 API key: set `ANTHROPIC_API_KEY` in the environment or in a repo-root `.env` file (`ANTHROPIC_API_KEY=...`, gitignored). With no key, both brains run **offline**: they repeat the last stake (house games) or check/call (poker), quit when the bankroll can't cover the minimum bet, and use the thought `offline (...)`. A failed call, a refusal or the per-session call cap also falls back offline, so the simulation never crashes. `brain.trained` is `False` while offline.
 
+No API key? Set `LLM_BACKEND=claude-cli` (environment or `.env`) to call `claude -p` on your logged-in Claude subscription instead. It strips any API key so it never bills one, runs from an empty temp folder with tools off, and is about 1 s per call. The `usd` counter then shows the API-equivalent cost, not a charge.
+
+Open-weight models: a model name starting `ollama:` (e.g. `ollama:qwen3.5:35b-a3b`) goes to an Ollama server at `OLLAMA_URL` (default `http://localhost:11434`). It is free and uses no subscription.
+
 ## Files
 
 | File | What it is |
@@ -31,6 +35,8 @@ API key: set `ANTHROPIC_API_KEY` in the environment or in a repo-root `.env` fil
 | `deliberate.py` | `DeliberateLLMBrain` (Delia), analysts + decision maker + gut-override counter |
 | `smoke_test.py` | Offline/stubbed checks, optional 5-call live check |
 | `estimate_cost.py` | Offline cost estimate: builds real prompts, counts tokens, prices the sample plan (`context/llm-budget.md`) |
+
+Experiments that run these brains or the LLM panel against real players live in [`experiments/llm/`](../../experiments/llm/README.md).
 
 ## Models and cost controls
 

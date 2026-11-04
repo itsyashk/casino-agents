@@ -1,1 +1,1 @@
-"""CasinoAgents brains: data loaders, imitation models, training, evaluation and the brain registry."""
+"""CasinoAgents brains: data loaders, imitation models, training and the brain registry (tests are in experiments/)."""

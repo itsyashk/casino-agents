@@ -8,7 +8,7 @@
                      so `train --all` and `evaluate` skip it; `train --game dice` works)
 
 Newall fun-stops (newall_funstops.py) is not a task of its own: it is the same roulette format and is
-pooled with the other Newall studies in agents/interventions.py.
+pooled with the other Newall studies in experiments/interventions.py.
 """
 TASKS = ("slots", "roulette", "blackjack", "roulette_sessions")
 EXTRA = ("dice",)

@@ -9,10 +9,18 @@ from torch import nn
 from agents.models.gru import GRU
 from agents.models.logistic import Logistic
 from agents.models.markov import Markov
+from agents.models.mlp import MLP
+from agents.models.prospect import Prospect
 from agents.models.transformer import Transformer
 from agents.paths import CHECKPOINTS
 
-MODELS = {"markov": Markov, "logistic": Logistic, "gru": GRU, "transformer": Transformer}
+MODELS = {"markov": Markov, "logistic": Logistic, "mlp": MLP, "gru": GRU, "transformer": Transformer, "prospect": Prospect,
+          "gail": MLP, "prospect_gail": Prospect}   # *gail: imitation fit, then GAIL fine-tuned on own rollouts (agents/gail.py)
+ONLY = {n: ("roulette", "interventions") for n in ("prospect", "gail", "prospect_gail")}   # game-specific models
+
+
+def fits(name, game):
+    return game in ONLY.get(name, (game,))
 
 
 def build(name, task):

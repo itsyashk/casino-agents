@@ -11,7 +11,7 @@ Cleaning (see data/roulette/newall-2022-fun-stops/SOURCE.md and the authors' e2_
   - total_amt_bet is negative: stake = abs(); start balance GBP 3; stakes GBP 0.10-1.00 (1-10 chips)
 
 load() builds the roulette task with newall_roulette.load(raw); pass a mix of Newall raw lists there
-to pool studies (agents/interventions.py).
+to pool studies (experiments/interventions.py).
 """
 import pandas as pd
 
