@@ -133,18 +133,19 @@ def report(ckpt):
              f"90-99 or days >= 20), {len(dec_ev):,} later hands with a preflop decision. Teacher-forced: the model sees "
              "exactly what the player saw. vol = first preflop action puts money in voluntarily; raise = it is a raise. "
              "Effect = loser minus winner (points), equity-matched, 95% CI = player bootstrap.\n",
-             "| window | metric | human | model | model, no memory of results | winners' level: human / model |",
-             "|---|---|---|---|---|---|"]
+             "| window | metric | human | model | model, no memory of results | human - model | winners' level: human / model |",
+             "|---|---|---|---|---|---|---|"]
     for lo, hi in ((1, 20), (1, 5), (6, 10), (11, 20)):
         w = (dec_k >= lo) & (dec_k <= hi)
         for metric, cut in (("vol", 2), ("raise", 3)):
-            cells, level = [], []
+            cells, level, ys = [], [], []
             for name, p in src.items():
                 x = (d["label"] >= cut).astype(float) if p is None else p[:, cut:].sum(1)
                 y = np.bincount(dec_ev[w], x[w], len(ev)) / np.maximum(np.bincount(dec_ev[w], minlength=len(ev)), 1)
                 y[np.bincount(dec_ev[w], minlength=len(ev)) == 0] = np.nan
                 r = estimate(y, ed, sel)
-                cells.append(fmt(r)); level.append(f"{100 * r['won_mean']:.1f}")
+                cells.append(fmt(r)); level.append(f"{100 * r['won_mean']:.1f}"); ys.append(y)
+            cells.append(fmt(estimate(ys[0] - ys[1], ed, sel)))
             lines.append(f"| hands {lo}-{hi} | {metric} | " + " | ".join(cells) + f" | {level[0]} / {level[1]} |")
     text = "\n".join(lines) + "\n"
     path = os.path.join(pt.ROOT, "outputs", "poker_tilt_models.md")
