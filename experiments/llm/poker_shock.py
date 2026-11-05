@@ -84,7 +84,7 @@ def run(pair, tag, prompts=PROMPTS):
             for i in range(0, len(rows), 8):
                 users = [r[cond] for r in rows[i:i + 8]]
                 with lm.t.no_grad():
-                    o = lm.m(**lm.enc(users, SYSTEM))
+                    o = lm.m(**lm.enc(users, SYSTEM), logits_to_keep=1)
                 probs.append(lm.t.softmax(o.logits[:, -1, lm.ids].float(), -1).cpu().numpy())
             p = np.concatenate(probs)
             res[f"{key}/{cond}"] = {"vol": estimate(per_event(p[:, 2] + p[:, 3]), ed, np.ones(len(evs), bool)),

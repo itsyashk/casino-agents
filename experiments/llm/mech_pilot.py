@@ -85,7 +85,7 @@ class LM:
         ps, hs = [], []
         for i in range(0, len(users), bs):
             with self.t.no_grad():
-                o = self.m(**self.enc(users[i:i + bs], system), output_hidden_states=hidden)
+                o = self.m(**self.enc(users[i:i + bs], system), output_hidden_states=hidden, logits_to_keep=1)
             ps += self.t.softmax(o.logits[:, -1, self.ids].float(), -1)[:, 0].tolist()
             if hidden:
                 hs.append(self.t.stack(o.hidden_states[1:], 1)[:, :, -1].float().cpu().numpy())
