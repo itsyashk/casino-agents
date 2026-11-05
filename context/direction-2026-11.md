@@ -49,14 +49,54 @@ Why this one:
   - if removing the refusal direction moves the "play the person" stop rate toward 10% and improves forecasts, then safety tuning is part of the problem;
   - if not, it isn't.
 
-### Pilot evidence (Qwen3-4B, about 1 h on Babak) [pilot]
+### The test battery: every answer comes from random variation in real data
 
-| model | stop rate playing the person | forecast: speed limit (real +8.9) | forecast: banner (real ~0) | forecast: pop-up (real ~0) |
-|---|---|---|---|---|
-| base | [pilot] | [pilot] | [pilot] | [pilot] |
-| chat-tuned | [pilot] | [pilot] | [pilot] | [pilot] |
-| chat-tuned, refusal direction removed | [pilot] | [pilot] | [pilot] | [pilot] |
-| pace model (no LLM) | n/a | +2.2 | -1.2 (yellow) | -0.9 (white) |
+| test | random variation | real effect | non-LLM model |
+|---|---|---|---|
+| speed limit, roulette trial | randomized arm | +8.9 points more stopping | pace model +2.2 |
+| "Take time to think" banner and pop-up | randomized arms | about 0 | 0 by construction |
+| roulette: last spin won vs lost | the wheel | +1.6 points more stopping | GRU +1.9 |
+| poker: lost a big all-in | the cards | +4.4 points more raising (hands 1-5) | poker transformer +1.7 |
+| Deal or No Deal: bad luck this round | the cases opened | -6.1 [-9.9, -1.8] points fewer deals | (logistic gets the sign) |
+
+KISS method, the same for every test:
+1. The LLM reads the situation and gives next-token probabilities.
+2. Run once without and once with **one sentence** describing the shock or intervention.
+3. Calibrate with 2 numbers on untreated data.
+4. Score the forecast effect against the real one with a player-level bootstrap.
+
+### Pilot evidence so far (Qwen3-4B on Babak)
+
+**Deal or No Deal** (1,335 decisions, 231 contestants):
+
+| model | without the luck sentence | with it | says "deal" (with) |
+|---|---|---|---|
+| base | +1.2 | 0.0 [-0.5, +0.5] | 61% |
+| chat-tuned | +5.3 | **-6.6 [-11.6, -3.4]** | 21% |
+| real contestants | | **-6.1 [-9.9, -1.8]** | 15% |
+
+- **First signal:** once told about the bad luck, the chat-tuned model forecasts the human reaction almost exactly. The base model ignores it.
+- **Open question:** does the chat model *simulate* the reaction, or *recall* Post et al. 2008, a famous paper? Checks queued:
+  - a placebo: another decision's luck sentence;
+  - the same prompts with the show's name removed.
+
+**Poker, random big loss** (775 held-out all-ins, 3,408 later preflop decisions, hands 1-5):
+
+| model | effect of losing on raising (with the loss sentence) | P(raise), winners vs losers |
+|---|---|---|
+| real players (this sample) | **+7.0 [+2.0, +11.3]** | 15.8% vs 22.9% |
+| base | -2.1 [-2.3, -1.9] | 9.0% vs 6.8% |
+| chat-tuned | about 0 (says "raise" with P = 0.0002, so the effect is squashed; still lower for losers) | 0.03% vs 0.00% |
+
+- Both models forecast the *wrong direction*: they expect losers to tighten up. Real players get more aggressive.
+- That's the "sensible player" story, not behavior. Tilt is widely described in poker writing, yet the models don't forecast it.
+
+**The emerging pattern** (2 shocks so far):
+- The chat model reproduces a famous textbook finding: Deal or No Deal path dependence.
+- It forecasts the opposite of what people do where the "advice" answer and the behavior answer disagree: tilt.
+- Working hypothesis: *LLM forecasts of human responses follow how behavior is described and advised in text, not how people behave.* That is testable with the remaining tests and the placebo / no-name checks.
+
+RCT forecasts: [running].
 
 ## 3. How it differs from prior work
 
