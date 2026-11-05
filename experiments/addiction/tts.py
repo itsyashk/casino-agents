@@ -12,7 +12,7 @@ SAMPLE = ("Ten people. One casino. Seven days. Nobody here has feelings. They're
           "job, a bank account and a stack of bills. Then I opened a casino down the street. By Day 7, we count the "
           "warning signs. Gary, the trucker, went six days out of seven. And Dana, the one with the least money of all, "
           "never walked through the door once.")
-VOICES = ["am_michael", "am_adam", "bm_george", "bm_fable", "af_heart"]
+VOICES = ["af_bella", "af_nicole", "af_sarah", "af_nova", "af_sky", "bf_emma", "bf_isabella", "bf_alice"]
 
 
 def speak(pipe, text, voice, path, speed=1.0):
@@ -27,7 +27,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--samples", action="store_true")
     ap.add_argument("--script")
-    ap.add_argument("--voice", default="am_michael")
+    ap.add_argument("--voice", default="af_nova")   # PI pick, 2026-11-04
     ap.add_argument("--speed", type=float, default=1.0)
     a = ap.parse_args()
     out = OUT / "voice"
