@@ -8,7 +8,7 @@
 #
 # Each job gets ~/casino-agents-run/jobs/JOB on the host. data/ and .venv link to the shared copies in
 # ~/casino-agents-run when they exist. Babak's drone queue: refuses to start while ~/drone_rl/BUSY exists,
-# unless REMOTE_FORCE=1 (only for light, short jobs).
+# unless REMOTE_FORCE=1 (only for light, short jobs). Refuses when available RAM < REMOTE_MIN_GB (default 16).
 set -euo pipefail
 host=$1 job=$2; shift 2
 base='~/casino-agents-run'; dir="$base/jobs/$job"
@@ -21,6 +21,8 @@ esac
 
 # preflight: reachable, free RAM / disk / load, nothing of ours already running under this name, drone queue
 ssh -o ConnectTimeout=8 "$host" "free -g | awk 'NR==2{print \"RAM free/avail GB:\", \$4, \$7}'; df -h ~ | awk 'NR==2{print \"disk free:\", \$4}'; uptime"
+avail=$(ssh "$host" "free -g | awk 'NR==2{print \$7}'")
+if [ "$avail" -lt "${REMOTE_MIN_GB:-16}" ]; then echo "$host: only ${avail} GB available (< ${REMOTE_MIN_GB:-16}). One GPU job per Jetson; wait."; exit 1; fi
 if ssh "$host" "tmux has-session -t '$job' 2>/dev/null"; then echo "tmux session '$job' already running on $host"; exit 1; fi
 if [ "${REMOTE_FORCE:-0}" != 1 ] && ssh "$host" "test -e ~/drone_rl/BUSY"; then
   echo "$host: ~/drone_rl/BUSY exists (drone queue). Wait, or REMOTE_FORCE=1 for a light job."; exit 1

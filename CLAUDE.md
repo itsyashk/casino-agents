@@ -45,6 +45,7 @@ Tailscale IPs and SSH users live in each person's local `~/.ssh/config` (Host = 
   - logs to `job.log` there.
 
   Check a job with `--status`. Pull results with `--fetch PATH` (into `outputs/remote/JOB/`). Keep checkpoints on the remote host.
+- **One GPU job per Jetson at a time.** CPU and GPU share memory on a Jetson, so cap each GPU process (`torch.cuda.set_per_process_memory_fraction`, default 0.25) and keep batches small. On 2026-11-04, two uncapped 4B jobs rebooted Babak, and an 8 GB Nano went down under a 1.7B model. The runner refuses to start when available RAM is under 16 GB (`REMOTE_MIN_GB`).
 - **Report** the host, the tmux session and the commands for status and recovery whenever you start a job.
 - **Babak is shared with the drone project:**
   - Don't start heavy work while `~/drone_rl/BUSY` exists, or while drone training, export or benchmark processes run.
