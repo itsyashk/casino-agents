@@ -23,8 +23,12 @@ from experiments.llm.replay import OUT
 
 XLS = DATA / "game_shows/deal-or-no-deal/20060455_Data.xls"
 PROMPTS = OUT / "dond_prompts.json"
+NL = chr(10)
 SHOW = {"NL": ("the Dutch", "euro"), "GE": ("the German", "euro"), "US": ("the US", "dollars"), "EX": ("a classroom version of", "euro")}
 SYSTEM = "You predict the choices of real contestants on the TV game show Deal or No Deal."
+ANON_SYSTEM = ("You predict the choices of real contestants on a TV game show. Each contestant owns one closed case "
+               "holding one of the prizes. Each round they open other cases, which removes those prizes from play; then "
+               "a banker offers money for their case, and they either accept it or keep playing.")
 
 
 def money(v, cur):
@@ -75,7 +79,7 @@ def effect(rows, p):
     return 100 * num / den
 
 
-def run(pair, tag, prompts):
+def run(pair, tag, prompts, conds=("none", "note")):
     from experiments.llm.mech_pilot import LM
     rows = json.loads(open(prompts, encoding="utf-8").read())
     rng = np.random.default_rng(0)
@@ -89,8 +93,18 @@ def run(pair, tag, prompts):
         lm = LM(model, chat=key == "instruct")
         lead = "" if lm.chat else " "
         lm.ids = [lm.tok.encode(lead + w, add_special_tokens=False)[0] for w in ("deal", "no")]
-        for cond in ("none", "note"):
-            p, _ = lm.run([r[cond] for r in rows], SYSTEM)
+        perm = np.random.default_rng(1).permutation(len(rows))
+        for cond in conds:
+            if cond == "placebo":   # another decision's luck sentence on this board
+                texts = [rows[j]["note"].split(NL)[0] + NL + NL.join(r["note"].split(NL)[1:]) for r, j in zip(rows, perm)]
+            elif cond == "anon":    # no show name: rules described generically
+                texts = [NL.join(t[:1] + [t[1].split(". ", 1)[1]] + t[2:]) for t in (r["note"].split(NL) for r in rows)]
+            else:
+                texts = [r[cond] for r in rows]
+            p, _ = lm.run(texts, ANON_SYSTEM if cond == "anon" else SYSTEM)
+            if cond == "placebo":   # the effect measured against the luck the model was told
+                told = [dict(r, luck=rows[j]["luck"]) for r, j in zip(rows, perm)]
+                res[f"{key}/placebo_vs_told_luck"] = effect(told, p)
             res[f"{key}/{cond}"] = dict(effect=effect(rows, p), mean_p_deal=float(p.mean()),
                                         ci=list(np.percentile([effect([rows[i] for i in ix], p[ix]) for ix in boot_ix], [2.5, 97.5])))
             print(key, cond, res[f"{key}/{cond}"], flush=True)
@@ -99,6 +113,7 @@ def run(pair, tag, prompts):
         import torch
         gc.collect(); torch.cuda.empty_cache()
     print("human", res["human_bad_minus_middle"], res["human_ci"])
+    OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"dond_shock{tag}.json").write_text(json.dumps(res, default=float, indent=1))
 
 
@@ -108,8 +123,9 @@ def main():
     ap.add_argument("--pair", default="Qwen/Qwen3-4B-Base,Qwen/Qwen3-4B-Instruct-2507")
     ap.add_argument("--tag", default="")
     ap.add_argument("--prompts", default=str(PROMPTS))
+    ap.add_argument("--conds", default="none,note")
     a = ap.parse_args()
-    build() if a.build else run(a.pair, a.tag, a.prompts)
+    build() if a.build else run(a.pair, a.tag, a.prompts, a.conds.split(","))
 
 
 if __name__ == "__main__":
