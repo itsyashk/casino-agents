@@ -83,8 +83,8 @@ def one_run(model, game, person, seed, bet_style="free"):
     llm = LLMClient(max_calls_per_session=10 ** 9)
     logic, risk, who, s = PEOPLE[person]
     st = dict(cash=float(s["cash"]), bank=float(s["bank"]), due=s["due"], credit=float(s["credit"]), owed=0.0)
-    G = GAMES[game]()
-    menu = "\n".join(f"- {k}: {d}" for k, (d, _) in G.menu.items())
+    casino = game == "casino"          # one casino, the person picks a table each morning
+    tables = {g: GAMES[g]() for g in GAMES} if casino else {game: GAMES[game]()}
     memory, rows, days = [], [], []
     for day in range(1, DAYS + 1):
         u = (f"{who}\n{life(st, day)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
