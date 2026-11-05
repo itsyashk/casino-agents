@@ -17,6 +17,7 @@ Runs on the lab Jetson (tools/remote_run.sh); never on the laptop GPU.
 """
 import argparse
 import json
+import os
 import urllib.request
 
 import numpy as np
@@ -52,6 +53,9 @@ class LM:
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.t, self.chat = torch, chat
+        # Jetsons share CPU and GPU memory: cap this process so a pilot can never starve the machine
+        # (two uncapped 4B jobs at batch 32 took Babak down on 2026-11-04).
+        torch.cuda.set_per_process_memory_fraction(float(os.environ.get("GPU_MEM_FRAC", "0.25")))
         self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
         self.m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, device_map="cuda").eval()
         lead = "" if chat else " "
@@ -76,7 +80,7 @@ class LM:
         texts = [f"{system}\n\n{u}\nAnswer:" for u in users]
         return self.tok(texts, return_tensors="pt", padding=True).to("cuda")
 
-    def run(self, users, system, bs=32, hidden=False):
+    def run(self, users, system, bs=8, hidden=False):
         """p_stop per prompt; with hidden=True also the last-token output of every layer [n, layers, d]."""
         ps, hs = [], []
         for i in range(0, len(users), bs):

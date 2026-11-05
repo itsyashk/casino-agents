@@ -81,8 +81,8 @@ def run(pair, tag, prompts=PROMPTS):
         lm.ids = [lm.tok.encode(lead + w, add_special_tokens=False)[0] for w in WORDS]
         for cond in ("none", "note"):
             probs = []
-            for i in range(0, len(rows), 32):
-                users = [r[cond] for r in rows[i:i + 32]]
+            for i in range(0, len(rows), 8):
+                users = [r[cond] for r in rows[i:i + 8]]
                 with lm.t.no_grad():
                     o = lm.m(**lm.enc(users, SYSTEM))
                 probs.append(lm.t.softmax(o.logits[:, -1, lm.ids].float(), -1).cpu().numpy())
