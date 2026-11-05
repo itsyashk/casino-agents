@@ -105,7 +105,65 @@ KISS method, the same for every test:
   3. **Base model:** weaker or no reactions to the sentence, as in the other tests.
 - **If (2) comes out about 0 instead,** the "follows descriptions" story is too simple, and we revise it.
 
-RCT forecasts: [running].
+**RCT forecasts** (Qwen3-4B; 2 calibration numbers fit on 1,000 control decisions; effect in points of stopping per decision, arm minus held-out control of the same study, 95% player bootstrap):
+
+| | speed limit | banner | pop-up |
+|---|---|---|---|
+| **real** | **+13.0 [+5.9, +17.3]** | -1.5 [-7.2, +2.9] | -3.2 [-9.3, +0.9] |
+| chat-tuned, told about it | +1.1 [+0.5, +1.7] | -0.1 [-0.9, +0.6] | -0.8 [-1.5, -0.1] |
+| chat-tuned, history only | +0.1 | +0.2 | +0.2 |
+| base, told about it (calibration flips its sign) | +3.8 | -4.4 | -5.2 |
+| Claude Haiku (ablation study, uncalibrated) | -0.3 | about 0 | +0.1 |
+
+(The real speed-limit effect here is +13.0 rather than the +8.9 in `outputs/pace.md`, because this pilot counts only decisions after the first spin.)
+
+**Scoring the pre-registered predictions honestly:**
+1. **Speed limit forecast positive: failed.** +1.1 against +13.0, about 8% of the effect.
+2. **Messages forecast positive (the advice direction): failed.** About 0.
+3. **Base model weaker: not testable.** Its calibration slope is negative (-2.05): its raw stop chances run opposite to real stopping, so its forecasts can't be read.
+
+What the RCT pilot actually shows:
+- **The forecast is limited by the per-decision signal.** On control players, the 4B chat model's stop chances barely track who stops (AUC 0.57, calibration slope -0.14). With a near-flat calibration, any reaction is squashed. The GRU and Claude reach AUC 0.71-0.73 on the same task. So the RCT test needs a model that first predicts control behavior (a bigger model, or Claude), or the calibration step must be fit differently.
+- **Qwen has no "stop habit".** Playing the person, the Qwen3-4B chat model stops 7% of the time (humans 10%). Claude stops 100%. The habit is Claude-specific, not a general effect of chat tuning.
+
+The revised hypothesis is in section 2b.
+
+**Deal or No Deal checks** (chat-tuned Qwen3-4B):
+
+| version | effect of bad luck on deal rate |
+|---|---|
+| real contestants | -6.1 [-9.9, -1.8] |
+| told the real luck | -6.6 [-11.6, -3.4] |
+| placebo: another decision's luck sentence | -1.3 [-6.0, +3.0] against the true luck; -0.5 against the luck it was told |
+| show name hidden, rules described generically | **-8.4 [-11.7, -4.2]** |
+
+- The effect needs the real luck information.
+- It survives without the show's name, so it is not recall of "Deal or No Deal" or Post et al.
+- The model seems to apply a general reference-point rule: compared with what they had a moment ago, losers gamble on.
+
+## 2b. What the pilots say, in one paragraph
+
+- **What worked:** across four tests with real random variation, a small open LLM forecast one human reaction correctly, and the effect was robust: bad luck makes game-show contestants refuse deals. That reaction follows from a well-known *theory* (reference dependence / prospect theory) applied to numbers in the prompt.
+- **What failed:** it got the opposite sign for poker tilt, where standard advice ("tighten up after a loss") contradicts what players do. It missed the speed-limit effect, where the answer comes from how play *feels* over time, not from the numbers on screen.
+- **Revised hypothesis:** *LLMs simulate the economics textbook, not the gambler.* They forecast reactions that a stated theory derives from the visible numbers. They miss reactions that come from experience (tilt, pace), and default to normative advice there.
+- **Why it matters:** this is a sharper, testable version of the description-experience gap. It tells applied economists exactly when an LLM simulator can be trusted to forecast a policy or shock.
+
+## 2c. Recommendation (updated after the pilots)
+
+**Option A, refined: "LLMs simulate the textbook, not the gambler."** A battery of causal-effect forecasts from random variation in real gambling, with a KISS method. The paper's three parts:
+1. **The battery.** 4 to 6 effects with known human answers:
+   - speed limit, messages and last spin (Newall);
+   - poker loss (PHH);
+   - Deal or No Deal luck (Post et al.; the classroom arms add a stakes check);
+   - a slot-machine near-miss (Palmer) as an "experience" effect.
+2. **The pattern.** Classify each effect *before* running it as "derivable from a textbook theory and the visible numbers" or "experience-driven". Then test whether LLM forecast accuracy splits along that line, across models: Qwen base and chat at 1.7B / 4B / 8B on the Jetsons, plus Claude Haiku and Sonnet via `claude -p`.
+3. **The fix (KISS).** For the experience-driven misses, test the cheapest thing that could work: one data-fit vector learned from untreated data, or the player's own recent history in the prompt. Does it close the gap without hurting the textbook cases?
+
+Why A over the alternatives:
+- It is the strongest contribution to "LLMs for behavioral economics and game theory".
+- It is pre-registrable.
+- It uses data we already hold.
+- Its first pilot already produced both a hit and a miss, which is what makes the claim falsifiable.
 
 ## 3. How it differs from prior work
 
@@ -139,10 +197,16 @@ RCT forecasts: [running].
 
 ## 6. Next 2 weeks if A is chosen
 
-1. **Week 1:**
-   - full runs: Qwen3 base vs chat at 1.7B / 4B / 8B, plus the refusal-removed version;
-   - all 3 RCTs, plus fun-stops yellow and white (2 more null arms);
-   - pre-registered pass/fail in an issue before scoring.
-2. **Week 2:**
-   - if forecasts fail, add one data-fit vector (still only control data) and test again;
-   - write up with the pace model and a logistic model as non-LLM baselines.
+1. **Day 1: pre-register.**
+   - The battery list.
+   - The "textbook vs experience" label for every effect, set before running.
+   - The pass rule: forecast interval overlaps the real one, and the sign is right.
+2. **Days 2-6: run the battery.**
+   - Qwen3 base and chat at 1.7B / 4B / 8B on Babak, one job at a time, memory-capped.
+   - Claude Haiku and Sonnet through `claude -p`.
+   - Calibration checked per model: drop any whose calibration slope isn't positive, and report that.
+3. **Days 7-10: the KISS fix on the misses** (one vector, or the player's own history), then the write-up. Non-LLM baselines: the pace model, the poker transformer, and a logistic model.
+
+Known issues fixed today:
+- Two GPU jobs at once rebooted Babak. Now: one job per Jetson, memory-capped, last-token logits only.
+- Gunter is down until power-cycled.
