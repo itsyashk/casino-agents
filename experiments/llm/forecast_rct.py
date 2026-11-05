@@ -101,10 +101,12 @@ def main():
             c_pp_y = per_player([ctl_test[i] for i in ctl_k], yt[ctl_k])
             c_pp_p = per_player([ctl_test[i] for i in ctl_k], pt[ctl_k])
             yk = quit_(ds)
-            p_note = pr(z(ds, f"ctl_{k}")[0])
-            p_none = pr(z(ds, "ctl")[0])
+            z_note, raw_note = z(ds, f"ctl_{k}")
+            z_none, raw_none = z(ds, "ctl")
+            p_note, p_none = pr(z_note), pr(z_none)
             eff = lambda g: np.concatenate(g[0]).mean() - np.concatenate(g[1]).mean()
-            row = {}
+            # the model's own reaction to the sentence, before calibration (a negative calibration slope flips signs)
+            row = {"raw_note_minus_none_points": float(100 * (raw_note.mean() - raw_none.mean()))}
             for name, vals, ctl in (("observed", yk, c_pp_y), ("forecast_with_note", p_note, c_pp_p),
                                     ("forecast_no_note", p_none, c_pp_p)):
                 g = [per_player(ds, vals), ctl]
