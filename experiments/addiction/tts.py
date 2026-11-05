@@ -39,9 +39,11 @@ def main():
             speak(pipe(v), SAMPLE, v, out / f"sample_{v}.wav")
             print("wrote", out / f"sample_{v}.wav", flush=True)
     if a.script:
-        paras = [p.strip() for p in open(a.script, encoding="utf-8").read().split("\n\n") if p.strip() and not p.startswith("#")]
+        blocks = open(a.script, encoding="utf-8").read().split("\n\n")
+        paras = [t for t in ("\n".join(l for l in b.splitlines() if not l.startswith("#")).strip() for b in blocks) if t]
         for i, p in enumerate(paras):
             speak(pipe(a.voice), p, a.voice, out / f"line_{i:03d}.wav", a.speed)
+        (out / "lines.txt").write_text("\n".join(f"line_{i:03d}.wav\t{p}" for i, p in enumerate(paras)), encoding="utf-8")
         print(f"wrote {len(paras)} clips to {out}")
 
 
