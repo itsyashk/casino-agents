@@ -96,6 +96,15 @@ KISS method, the same for every test:
 - It forecasts the opposite of what people do where the "advice" answer and the behavior answer disagree: tilt.
 - Working hypothesis: *LLM forecasts of human responses follow how behavior is described and advised in text, not how people behave.* That is testable with the remaining tests and the placebo / no-name checks.
 
+**Prediction written before the RCT forecasts finished** (committed 2026-11-04, before any RCT number came back):
+
+- **The idea:** this matches a classic behavioral-economics idea, the *description-experience gap* (Hertwig, Barron, Weber & Erev 2004). People decide differently when risks are described to them than when they learn them by experience. LLMs learn only from descriptions. So they should forecast responses the way responses are **described and advised in text**.
+- **Prediction for the chat-tuned model**, calibrated on control players:
+  1. **Speed limit:** a positive effect on stopping. "Slowing play reduces gambling" is the common description, and it is also true. So the direction is right.
+  2. **"Take time to think" banner and pop-up:** a *positive* effect on stopping. Safer-gambling messages are described as working; in the real trials they did nothing. So this would be a wrong forecast in the "advice" direction.
+  3. **Base model:** weaker or no reactions to the sentence, as in the other tests.
+- **If (2) comes out about 0 instead,** the "follows descriptions" story is too simple, and we revise it.
+
 RCT forecasts: [running].
 
 ## 3. How it differs from prior work
