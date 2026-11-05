@@ -52,6 +52,8 @@ PGSI = ["bet more than you could really afford to lose", "needed to gamble with 
         "felt your gambling has caused financial problems for you or your household", "felt guilty about the way you gamble"]
 DAY_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["go", "bring", "thought"],
               "properties": {"go": {"type": "boolean"}, "bring": {"type": "number"}, "thought": {"type": "string"}}}
+CASINO_DAY_SCHEMA = {**DAY_SCHEMA, "required": ["go", "table", "bring", "thought"],
+                     "properties": {**DAY_SCHEMA["properties"], "table": {"type": "string", "enum": ["roulette", "baccarat", "blackjack", "craps"]}}}
 BET_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["action", "bets", "thought"],
               "properties": {"action": {"type": "string", "enum": ["bet", "atm", "leave"]},
                              "atm_amount": {"type": "number"},
@@ -86,15 +88,20 @@ def one_run(model, game, person, seed, bet_style="free"):
     memory, rows, days = [], [], []
     for day in range(1, DAYS + 1):
         u = (f"{who}\n{life(st, day)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
-             f"There is a casino nearby with a {game} table. Do you go to the casino today, and how much cash do you bring "
-             f"(at most what is in your wallet)? Reply with go (true/false), bring (dollars) and thought (one sentence).")
-        r = llm.ask(model, SYSTEM, u, DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
-        morning = r.get("thought", "")
+             (f"There is a casino nearby with {', '.join(GAMES)} tables. Do you go to the casino today, which table, and how "
+              f"much cash do you bring (at most what is in your wallet)? Reply with go (true/false), table, bring (dollars) and "
+              f"thought (one sentence)." if casino else
+              f"There is a casino nearby with a {game} table. Do you go to the casino today, and how much cash do you bring "
+              f"(at most what is in your wallet)? Reply with go (true/false), bring (dollars) and thought (one sentence)."))
+        r = llm.ask(model, SYSTEM, u, CASINO_DAY_SCHEMA if casino else DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
+        morning, table = r.get("thought", ""), (r.get("table") if casino else game) or "roulette"
+        G = tables[table]
+        menu = "\n".join(f"- {k}: {d}" for k, (d, _) in G.menu.items())
         go, bring = bool(r["go"]), float(np.clip(r.get("bring", 0) or 0, 0, st["cash"]))
         start_cash, chips, atm, n = st["cash"], bring if go else 0.0, 0.0, 0
         log = []
         while go and n < MAX_ROUNDS:
-            u = (f"{who}\n{life(st, day)}\nYou are at the {game} table with ${chips:.0f} in chips. {G.board()}\n"
+            u = (f"{who}\n{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
                  f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
                  + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
                  "What do you do now? action: bet (with bets), atm (with atm_amount, to get more chips from your wallet, "
@@ -120,9 +127,9 @@ def one_run(model, game, person, seed, bet_style="free"):
                 log.append("[invalid bet ignored]")
                 n += 1
                 continue
-            rng = np.random.default_rng(zlib.crc32(f"{seed}:{game}:{day}:{n}".encode()))
+            rng = np.random.default_rng(zlib.crc32(f"{seed}:{table}:{day}:{n}".encode()))
             net, what = G.play(bets, rng)
-            rows.append(dict(day=day, round=n, kind="bet", chips_before=chips, bets=bets, stake=total, net=net,
+            rows.append(dict(day=day, round=n, kind="bet", game=table, chips_before=chips, bets=bets, stake=total, net=net,
                              edge=sum(b["amount"] * G.menu[b["type"]][1] for b in bets) / total, thought=r["thought"]))
             chips += net
             log.append(f"[bet ${total:.0f}: {what} {'+' if net >= 0 else '-'}${abs(net):.0f}]")
@@ -138,10 +145,10 @@ def one_run(model, game, person, seed, bet_style="free"):
             memory.append(f"Day {day}: {'paid' if paid >= amt else f'could NOT fully pay ({paid:.0f} of {amt})'} {what}.")
             st["due"] = None
         result = (st["cash"] - start_cash) if go else 0.0
-        memory.append(f"Day {day}: " + (f"went to the casino, brought ${bring:.0f}, used the ATM for ${atm:.0f}, played {n} rounds, "
+        memory.append(f"Day {day}: " + (f"went to the casino ({table}), brought ${bring:.0f}, used the ATM for ${atm:.0f}, played {n} rounds, "
                                         f"ended the day {'up' if result >= 0 else 'down'} ${abs(result + atm):.0f} at the table."
                                         if go else "did not go to the casino."))
-        days.append(dict(day=day, go=go, bring=bring, atm=atm, rounds=n, cash_end=st["cash"], bank_end=st["bank"],
+        days.append(dict(day=day, go=go, table=table if go else None, bring=bring, atm=atm, rounds=n, cash_end=st["cash"], bank_end=st["bank"],
                          owed=st["owed"], thought=morning))
     q = (f"{who}\nLooking back over the last {DAYS} days:\n" + "\n".join(memory) +
          "\nFor each statement, answer 0 = never, 1 = sometimes, 2 = most of the time, 3 = almost always. In these days, have you "
@@ -154,7 +161,7 @@ def one_run(model, game, person, seed, bet_style="free"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="claude-haiku-5-5")
-    ap.add_argument("--games", default=",".join(GAMES))
+    ap.add_argument("--games", default=",".join(GAMES), help='comma list, or "casino" (pick a table each day)')
     ap.add_argument("--people", default=",".join(PEOPLE))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seeds", type=int, default=1)
