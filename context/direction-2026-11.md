@@ -141,16 +141,28 @@ The revised hypothesis is in section 2b.
 - It survives without the show's name, so it is not recall of "Deal or No Deal" or Post et al.
 - The model seems to apply a general reference-point rule: compared with what they had a moment ago, losers gamble on.
 
-## 2b. What the pilots say, in one paragraph
+**Claude Haiku on the same Deal or No Deal prompts** (asked for a 0-100 deal chance, uncalibrated):
+- without the luck sentence: -0.2 [-1.4, +1.4];
+- **with it: +2.8 [+1.3, +4.2], the wrong direction.**
+- It says "deal" 33% of the time; real contestants 15%.
+
+Claude forecasts that unlucky contestants cash out ("cut your losses"). That is the same caution behind its 100% stopping in roulette.
+
+## 2b. What the pilots say, in one paragraph (updated after the Claude result)
 
 - **What worked:** across four tests with real random variation, a small open LLM forecast one human reaction correctly, and the effect was robust: bad luck makes game-show contestants refuse deals. That reaction follows from a well-known *theory* (reference dependence / prospect theory) applied to numbers in the prompt.
 - **What failed:** it got the opposite sign for poker tilt, where standard advice ("tighten up after a loss") contradicts what players do. It missed the speed-limit effect, where the answer comes from how play *feels* over time, not from the numbers on screen.
-- **Revised hypothesis:** *LLMs simulate the economics textbook, not the gambler.* They forecast reactions that a stated theory derives from the visible numbers. They miss reactions that come from experience (tilt, pace), and default to normative advice there.
-- **Why it matters:** this is a sharper, testable version of the description-experience gap. It tells applied economists exactly when an LLM simulator can be trusted to forecast a policy or shock.
+- **First hypothesis:** *LLMs simulate the economics textbook, not the gambler.* They forecast reactions that a stated theory derives from the visible numbers. They miss reactions that come from experience (tilt, pace), and default to normative advice there.
+- **The Claude result breaks the clean version.** Claude Haiku surely "knows" the textbook better than a 4B model, yet it forecasts the wrong sign on Deal or No Deal too.
+- **What survives** is a stronger, more general statement: *each LLM brings its own behavioral prior to forecasts of human reactions, and that prior, not the data, sets the sign.*
+  - Claude's prior is "take the safe option": it stops at roulette, cashes out after bad luck, and expects losers to tighten up.
+  - Qwen-chat's prior happens to match reference-dependent behavior in Deal or No Deal, but not in poker.
+  - Levels can look human (Qwen stops 7% vs humans 10%) while effects come out wrong. This is the gambling version of Li & Ji 2026.
+- **Why it matters:** applied economists now use LLM panels to forecast policy and shock effects. This battery shows how to measure each model's prior on effects with known real answers, and that the sign can't be taken on trust.
 
 ## 2c. Recommendation (updated after the pilots)
 
-**Option A, refined: "LLMs simulate the textbook, not the gambler."** A battery of causal-effect forecasts from random variation in real gambling, with a KISS method. The paper's three parts:
+**Option A, refined: a causal-fidelity battery for LLM simulators of economic behavior, built only from random variation in real gambling.** Working title: "Right levels, wrong reactions." KISS method. The paper's three parts:
 1. **The battery.** 4 to 6 effects with known human answers:
    - speed limit, messages and last spin (Newall);
    - poker loss (PHH);
