@@ -425,9 +425,16 @@ def wait_for_ram(min_gb=4.0):
         time.sleep(30)
 
 
-def call(cache, model, system, user, schema):
+def ckey(model, system, user, schema, effort="low"):
+    """Cache key. All entries on disk were made at low effort and have no effort in the key, so low keeps the old
+    key (the cache stays valid); any other effort is added to the key so it can never read a low-effort answer."""
+    parts = [model, system, user, schema] + ([] if effort == "low" else [effort])
+    return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+
+def call(cache, model, system, user, schema, effort="low"):
     """One cached `claude -p` call. Returns the four chances (dict) or None."""
-    k = hashlib.sha256(json.dumps([model, system, user, schema]).encode()).hexdigest()
+    k = ckey(model, system, user, schema, effort)
     if k in cache:
         return cache[k]["out"]
     if _state["stop"]:
@@ -437,7 +444,7 @@ def call(cache, model, system, user, schema):
     _local.c = cl
     for attempt in range(3):
         u0 = cl.usage["usd"]
-        out = cl.ask(model, system, user, schema, effort="low")
+        out = cl.ask(model, system, user, schema, effort=effort)
         usd = cl.usage["usd"] - u0
         if isinstance(out, dict) and all(isinstance(out.get(c), (int, float)) for c in CLASSES) and sum(out[c] for c in CLASSES) > 0:
             out = {c: float(out[c]) for c in CLASSES}
@@ -523,7 +530,7 @@ def llm_arrays(F, game, tag, model, cache):
     for i in S:
         got = []
         for w in (True, False):
-            k = hashlib.sha256(json.dumps([model, SYSTEM, build_prompt(f, int(i), game, w, ex), schema_for(game, int(i))]).encode()).hexdigest()
+            k = ckey(model, SYSTEM, build_prompt(f, int(i), game, w, ex), schema_for(game, int(i)))
             got.append(cache[k]["out"] if k in cache else None)
         if all(got):
             for P, o in zip((Pw, Pl), got):
