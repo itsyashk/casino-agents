@@ -25,7 +25,7 @@ All numbers are the effect of a win minus a loss, in percentage points, with 95%
 | goes on and raises the stake, per bet | −23.0 [−27.9, −18.3] | −16.1 [−18.9, −12.9] |
 | same, every player counted equally | −6.0 [−7.6, −4.1] | (not run) |
 
-- **Survived:** dropping 146 script-like players (−16.7), exact matching on the chosen odds (−22.9), redrawing every outcome from its known chance (p < 0.001), removing any single heavy player.
+- **Survived:** dropping the 24 players with a run of 5 or more doublings after losses (−18.81 [−23.28, −14.73], from `outputs/analysis/bet_trials.md`; an earlier red-team figure of 146 players, −16.7, has no saved result file), exact matching on the chosen odds (−22.9), redrawing every outcome from its known chance (p < 0.001), removing any single heavy player.
 - **Cut down by the red team:** the per-bet size is driven by heavy players. For a typical player it is about 6 to 10 points, not 23.
 - **What it looks like:** a doubling system on near-even bets. It is −35.8 at middle odds and about zero on long shots. 44% of raises after a loss are exactly double (64% in the lab). It fades within about 5 bets.
 - **Not new as a description:** Meng & Fu (2020) saw stakes rise after losses in this data. New here: it is causal, it survives matching on the bet, and it appears in both settings.

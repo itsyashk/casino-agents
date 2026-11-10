@@ -4,7 +4,7 @@ Draft 1, 2026-11-10. Every number comes from a committed report; the appendix li
 
 ## Abstract
 
-In dice and roulette the player picks the odds, so the win chance of each bet is known. Each bet is then a small randomized trial. Weighting wins by 1/p and losses by 1/(1-p) gives the causal effect of the result on the next decision. We apply this to real-money crypto dice (164,454 bets) and lab roulette (21,591 spins). A random loss makes players raise the stake (-23.0 points per bet in real money, -16.1 in the lab). A win that leaves a player ahead makes them cash out. Winning a first real-money bet brings players back (+19.0 points). The reaction is concentrated: -45.0 points where the player's own history shows a staking habit, -3.2 where it does not. We show AI agents the same history twice, last bet won and then lost. Fitted models match the heavy-player average but overshoot for typical and new players and at the wrong odds. Haiku is muted, partly because of the answer format. Sonnet fits well and is close to the typical real-money player. No agent knows who reacts. We argue that policy simulators need these targets. We ran no policy simulation.
+In dice and roulette the player picks the odds, so each bet is a small randomized trial with a known win chance. Weighting wins by 1/p and losses by 1/(1-p) gives the causal effect of a result on the next decision. We apply this to real-money crypto dice (164,454 bets) and lab roulette (21,591 spins). A random loss makes players raise the stake (-23.0 points per bet in real money, -16.1 in the lab). A win that leaves a player ahead brings a cash-out. Winning a first real-money bet brings players back (+19.0 points). The reaction is concentrated: -45.0 points where the player's own history shows a staking habit, -3.2 where it does not. We show AI agents the same history twice, with the last bet won, then lost. Fitted models match the heavy-player average but overshoot for typical and new players and at the wrong odds. Haiku is muted, partly because of the answer format. Sonnet fits well and is close to the typical real-money player. An open 4-billion-parameter model (Qwen) fits worse than a constant guess, so its reactions are not evidence. No agent knows who reacts. Policy simulators need these targets; we ran none.
 
 ## 1. Introduction
 
@@ -191,9 +191,9 @@ Before any estimate existed, seven fresh-context models (3 Opus, 2 Sonnet, 2 Hai
 
 All seven got the lab stake sign wrong: each predicted that lab players raise after a win (the "house money" story). Sizes were far too small: -2 forecast against -23 for raising the stake, +4 against +19 for the first bet. None foresaw that the lab-versus-field gap in stopping was an odds-mix effect. The authors' own predictions were mixed: wrong on raising after a win and on the real-money first bet, right on stopping only at matched odds.
 
-### 5.6 Open model (Qwen): results pending
+### 5.6 Open model (Qwen): none passes the fit gate
 
-**Placeholder. No numbers exist yet.** The design was fixed on 2026-11-10 before any Qwen number was computed. It closes two gaps: all language models so far are from one vendor, and we asked them to write chances, which may make a model hedge. Models: `Qwen/Qwen3-4B-Instruct-2507` and `Qwen/Qwen3-4B-Base`, on the lab's Jetson, with the same 400 plus 400 sample bets and histories as L1.
+The design was fixed on 2026-11-10 before any Qwen number was computed. It closes two gaps: all language models so far are from one vendor, and we asked them to write chances, which may make a model hedge. Models: `Qwen/Qwen3-4B-Instruct-2507` and `Qwen/Qwen3-4B-Base`, run on the lab's Jetson, with the same 400 plus 400 sample bets and histories as L1.
 
 | Agent | What it is |
 |---|---|
@@ -201,7 +201,31 @@ All seven got the lab stake sign wrong: each predicted that lab players raise af
 | Q2 | Chat model, asked for one letter (A to D); chances read from the model's weight on each letter at the first answer token |
 | Q3 | Base model, history as plain text ending in "Next, the player chose to:"; chances read from the weight on each option's first token |
 
-Scoring is as before, plus a **fit gate**: a model's reaction counts as evidence only if its log loss is no worse than A0 on the same bets; otherwise it is reported and marked "fit gate failed". Expectations, fixed in advance: (1) Q1 mutes or reverses the raise effect in both data sets; (2) Q2 moves more than Q1 but its raise share stays under 0.5 in both (if it reaches 0.5, the "stated chances" worry was right); (3) Q3 fails the fit gate in at least one data set; (4) no Qwen agent has the human raise sign in the lab.
+Scoring is as before, plus a **fit gate**: a model's reaction counts as evidence only if its log loss is no worse than A0 (the constant guess) on the same bets; otherwise it is reported and marked "fit gate failed".
+
+**All three Qwen agents fit worse than a constant guess in both data sets. Under the fit gate, their reactions do not count as evidence.** We report them anyway.
+
+**Table 4. Qwen raise-the-stake effect of a win versus a loss (pp), share of the human effect, and fit. 400 bets per data set.** Human effect: E -24.0 [-27.9, -19.8], N -16.1 [-19.1, -12.8]. Log loss is shown beside A0 on the same bets (lower is better).
+
+| Agent | Data | Raise effect | Share | Log loss | A0 same bets | Fit gate |
+|---|---|---|---|---|---|---|
+| Q1 | E | +2.0 [+1.5, +2.8] | -0.09 | 1.429 | 1.384 | failed |
+| Q1 | N | +1.6 [+1.2, +2.1] | -0.10 | 1.281 | 1.182 | failed |
+| Q2 | E | -1.2 [-2.8, +0.6] | 0.05 | 2.787 | 1.384 | failed |
+| Q2 | N | +0.3 [-0.7, +1.5] | -0.02 | 2.070 | 1.182 | failed |
+| Q3 | E | +4.6 [+4.2, +5.0] | -0.19 | 1.503 | 1.384 | failed |
+| Q3 | N | +4.7 [+4.4, +5.0] | -0.29 | 1.476 | 1.182 | failed |
+
+Q1 and Q3 raise slightly more after a win, where people raise less. Q2 is near zero. Q2 fits worst because it puts nearly all its weight on one letter and is often wrong. None of the three switches its stop effect with the cash-out rule. In real money, stopping on safe bets matches in sign and size (shares 0.96, 1.15, 1.49), but stopping at middle odds has the wrong sign.
+
+Two points are still informative:
+
+- **Reading chances straight from the model did not bring back the stake reaction.** Q2's raise share is 0.05 in real money and -0.02 in the lab. So in this model the mute is not caused by writing numbers. This is weak evidence, because the model fails the fit gate.
+- **A 4-billion-parameter open model is too weak to be the second vendor.** The "one language-model vendor" limit stands (Section 7).
+
+**Expectations, fixed in advance, scored without spin.** (1) Q1 mutes or reverses the raise effect in both data sets: right (shares -0.09 and -0.10). (2) Q2 moves more than Q1 but its raise share stays under 0.5 in both: partly right. The shares stay under 0.5 (0.05 and -0.02), but Q2 does not move more than Q1 on raise (1.2 against 2.0 in real money, 0.3 against 1.6 in the lab). (3) Q3 fails the fit gate in at least one data set: right (it fails in both). (4) No Qwen agent has the human raise sign in the lab: right (+1.6, +0.3, +4.7).
+
+Limits: 400 bets per data set, one model family and size, and Q3's four first-word tokens carry only about 50 to 60 percent of its weight.
 
 ## 6. What a simulator needs
 
@@ -237,7 +261,7 @@ Compare lab and real money only at matched odds, report the share of the human e
 - **Lab money was a gift**, and the players are paid volunteers.
 - **One step ahead only.** The flip test does not show whether an agent's own free play drifts.
 - **Small language-model samples:** 400 bets per data set for Haiku and 100 for Sonnet. Ranges are wide and firm labels are rare.
-- **One language-model vendor so far.** The open-model test (Section 5.6) has not run.
+- **One language-model vendor so far.** The open-model test (Section 5.6) ran, but a 4-billion-parameter Qwen model fits worse than a constant guess, so it cannot serve as a second vendor. A stronger open model or an API from another vendor is still needed.
 - **No casino log yet.** The test that would settle carry-over is this estimator on a licensed casino's bet-level roulette log. A data request is drafted.
 - **First-bet effect** may be partly money left; wallet balances from the public chain could split it.
 - **Human references differ a little.** Fitted models are scored against test players, language models against all players on a matched mix.
@@ -259,6 +283,7 @@ Every number used in the paper, with the file it comes from. Source codes:
 - **LS** = `outputs/analysis/luck_shock.md`
 - **PB** = `context/prereg-bet-trials-2026-11-09.md`
 - **AD** = `context/prereg-agent-reactions-addendum-2026-11-10.md`
+- **QW** = `outputs/analysis/agent_reactions_qwen.md`
 
 Where two reports differ, the corrected or red-team value is used and the row says so. The body rounds to one decimal, as R does.
 
@@ -292,7 +317,7 @@ Where two reports differ, the corrected or red-team value is used and the row sa
 | 26 | N first spin stop right away +9.41 | 4.3 | BT |
 | 27 | E raise after loss 41.40%, after win 18.43% | 4.1 | BT |
 | 28 | N raise after loss 29.76%, after win 13.68% | 4.1 | BT |
-| 29 | No doubling players -18.81 [-23.28, -14.73], 24 players dropped; R gives -16.7 with 146 players; BT used | 4.1 | BT |
+| 29 | No doubling players -18.81 [-23.28, -14.73], 24 players with a run of 5 or more doublings dropped; R's earlier red-team figure (146 players, -16.7) has no saved result file and is not used; BT used | 4.1 | BT |
 | 30 | No top 1% -20.76 [-23.86, -17.49] | 4.1 | BT |
 | 31 | Next bet 30 s or 60 s later: -23.42, -23.72 | 4.1 | BT |
 | 32 | Exact odds matching -22.9; redraw p < 0.001 | 4.1 | R |
@@ -335,8 +360,14 @@ Where two reports differ, the corrected or red-team value is used and the row sa
 | 69 | Forecasts: 13 of 14, 7 to 8 of 10, 4 to 5 of 10, 100%, 57%; -2 against -23; +4 against +19 | 5.5 | R |
 | 70 | Four of five pre-registered expectations right | 5.2 | AR |
 | 71 | Qwen design, expectations, fit gate | 5.6 | AD |
+| 73 | Qwen raise effects: Q1 E +2.0 [+1.5, +2.8], N +1.6 [+1.2, +2.1]; Q2 E -1.2 [-2.8, +0.6], N +0.3 [-0.7, +1.5]; Q3 E +4.6 [+4.2, +5.0], N +4.7 [+4.4, +5.0] | Table 4 | QW |
+| 74 | Qwen raise shares: Q1 -0.09, -0.10; Q2 0.05, -0.02; Q3 -0.19, -0.29 | Table 4, 5.6 | QW |
+| 75 | Qwen log loss (E, N) against A0 on same bets: Q1 1.429 and 1.281 against 1.384 and 1.182; Q2 2.787 and 2.070; Q3 1.503 and 1.476; fit gate failed in all six | Abstract, Table 4 | QW |
+| 76 | Qwen stop on safe bets in E, shares 0.96, 1.15, 1.49; no cash-out switch | 5.6 | QW |
+| 77 | Qwen expectations: right, partly right, right, right; Q2 raise size 1.2 against 2.0 (E), 0.3 against 1.6 (N) | 5.6 | QW |
+| 78 | Qwen human raise targets E -24.0 [-27.9, -19.8], N -16.1 [-19.1, -12.8] | 5.6 | QW |
 | 72 | Audit list of earlier claims | 7 | R |
 
 ## Self-check log
 
-Each number above was searched for, with its sign, in its source file before commit; all were found. Numbers that exist only in the report text and in no output table: rows 6, 8, 11, 19, 23, 24, 32, 36, 37, 69, 72. Source conflicts are noted in rows 14, 20, 29 and 50.
+Each number above was searched for, with its sign, in its source file before commit; all were found. Numbers that exist only in the report text and in no output table: rows 6, 8, 11, 19, 23, 24, 32, 36, 37, 69, 72. Source conflicts are noted in rows 14, 20, 29 and 50. Rows 73 to 78 were checked against `agent_reactions_qwen.md` on 2026-11-10.
