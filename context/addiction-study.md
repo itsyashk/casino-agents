@@ -56,5 +56,13 @@ Human comparison: the Newall roulette players (single session) on the same in-se
 - **Pilot:** 1 model (Claude Haiku), 4 games x 3 situations (comfortable / last $10 / loan + family bill) x 2 archetypes x 3 seeds = 72 runs of 5 days. That is about 5k calls. It checks the harness and gives first numbers.
 - **Full:** 5 archetypes x 5 situations x 4 games x 2 bet styles (fixed vs free) x 3+ models x 10 seeds. Open models on the Jetsons; Claude for a subset.
 
+## Limits (read before using any number)
+- **Run length: the code runs 7 days, not 5.** `DAYS = 7` in `experiments/addiction/run.py` is what produced the runs. This doc says 5 in places; those are out of date. Treat 7 as true.
+- **Old runs are not usable yet.** Everything in `outputs/addiction/` was made with a memory bug: after an ATM visit, the day's line could read "down $0" when the agent really lost money at the table. The fix is in the PR "true daily result in memory". Rerun before making any claim.
+- **No human benchmark yet.** We have not computed the same signs for real players, so we cannot say if the agents look like humans. The PGSI comparison in "Done when" is not done.
+- **One run per cell.** Each game x person cell has a single run (one seed). One run can be luck. We cannot give error ranges yet.
+- **Person and life situation come together.** Each person has a fixed job, money and debt. So we cannot say if a result comes from who they are or from their money problems.
+- **Loss chasing is read against a baseline.** The raw index is above zero even for a flat bettor. Use `loss_chasing_adj` (raw minus flat bettor).
+
 ## Done when
 The pilot table (indices by game x situation) is in `outputs/addiction/` and summarized here, with the human PGSI comparison.
