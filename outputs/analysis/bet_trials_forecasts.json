@@ -1,0 +1,20 @@
+{
+ "note": "Blind LLM forecasts, collected 2026-11-09 before any target was computed. Fresh context, no tools. Each row: [point, lo80, hi80], effect of a WIN minus a LOSS. Targets defined in context/prereg-bet-trials-2026-11-09.md and analysis/bet_trials.py.",
+ "targets": ["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12","F13","F14"],
+ "forecasters": [
+  {"model": "opus", "idx": 1, "theory": "Real-money players stop or raise martingale-style after a loss, reset down after a win, cash out big long-shot wins; lab players lock in wins.",
+   "f": [[-3,-6.5,1],[2.5,-1.5,7],[-2,-8,4],[3,-1,7],[3,-2,8],[-2,-6,2],[-1.5,-5,2],[0.5,-3,3.5],[4,-3,12],[-5,-11,0],[-1,-4,2.5],[4,-2,10],[12,-8,35],[0.3,-1.2,1.8]]},
+  {"model": "opus", "idx": 2, "theory": "A win is a gain to lock in, a loss is something to win back: stop more and lower the stake after wins, raise or take long shots after losses.",
+   "f": [[1,-3,5],[3,-1,7],[-4,-10,2],[1,-4,6],[3,-1,9],[-3,-7,1],[-2,-7,3],[-1,-5,3],[5,-3,13],[-4,-10,1],[1.5,-1.5,4],[4,-2,10],[15,-10,40],[-0.3,-1.5,1]]},
+  {"model": "opus", "idx": 3, "theory": "Martingale-style chasing in real money (raise after loss, reset after win); costly safe-bet losses make players quit; lab winners lock in gains.",
+   "f": [[-1.5,-4,1],[1,-2,4],[-4,-9,1],[2,-1.5,5.5],[4,-1,9],[-1.5,-5,2],[-1.5,-5,2],[0.5,-2,3],[2,-3,7],[-3,-8,1],[1,-1.5,3.5],[4,-2,10],[10,-10,30],[0.3,-1,1.5]]},
+  {"model": "sonnet", "idx": 4, "theory": "House money and momentum keep winners playing; real-money wins also trigger cash-out; lab wins matter less.",
+   "f": [[-0.5,-2.5,1.5],[0.8,-1,2.8],[2,-0.5,4.5],[1.5,-0.5,3.5],[-1.5,-4,0.8],[-1,-3,0.8],[0.8,-1.5,3],[0.5,-1.5,2.5],[0.5,-3,4],[-1,-4,2],[-2,-6,1.5],[1,-3,5],[5,-10,22],[0.1,-0.25,0.45]]},
+  {"model": "sonnet", "idx": 5, "theory": "House-money glow keeps winners playing and taking risk; losers chase with bigger stakes.",
+   "f": [[-0.8,-3,1.5],[-1.5,-4,1],[-2.5,-8,3],[1.5,-3,5],[2,-2,6],[-1.5,-4.5,2],[1.5,-2.5,6],[2,-1.5,6],[2.5,-1.5,8],[-1.5,-5,2],[0.3,-0.8,1.5],[2.5,-3,8],[10,-12,32],[0.4,-0.3,1.2]]},
+  {"model": "haiku", "idx": 6, "theory": "House money: winners raise stakes and keep betting; real money moves behavior more than gifted money.",
+   "f": [[-1,-3.5,1.5],[-0.5,-3,2],[3,0,6],[2,-1,5],[-2,-4,0],[-1.5,-4,1],[1,-1,3.5],[1.5,-2,5],[0,-4,4],[-1,-4,1.5],[-1.5,-4,1],[5,-2,12],[12,-10,35],[0.3,-0.5,1.2]]},
+  {"model": "haiku", "idx": 7, "theory": "House money: wins raise stake-raising and return visits; losses push toward long shots; big long-shot wins get cashed out.",
+   "f": [[1.5,-1.5,5],[1,-2,4],[3,-1,8],[3,-1,7],[-3,-7,1],[-2.5,-6.5,1.5],[-4,-9,2],[-2,-6,2],[3,-1,8],[-2,-5,1],[1,-1,3],[4,-2,10],[15,-5,45],[0.4,-0.3,1.5]]}
+ ]
+}
