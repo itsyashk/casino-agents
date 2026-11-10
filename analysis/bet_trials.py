@@ -55,7 +55,7 @@ def outcomes(f, p, stake):
 
 
 # ---------------------------------------------------------------- Etheroll
-def etheroll():
+def etheroll(full=False):
     d = pd.concat([pd.read_csv(DATA / f"dice/etheroll/data/c{i}.csv", sep=";").iloc[::-1] for i in range(1, 5)],
                   ignore_index=True)                      # each file is newest first: flip to oldest first
     d["pid"] = d["Player"].str.extract(r"#\s*(\d+)\s*$")[0].astype(int)
@@ -102,7 +102,12 @@ def etheroll():
                       "h7_session": np.where(h7, g["ns"].transform("any").to_numpy(float), np.nan),
                       "h7_log_bets": np.where(h7, np.log1p(g["n"].transform("sum").to_numpy(float)), np.nan),
                       "h7_log_stake": np.where(h7, np.log1p(g["s"].transform("sum").to_numpy(float)), np.nan)})
-    f = pd.concat([f, o], axis=1)[trial].reset_index(drop=True)
+    f = pd.concat([f, o], axis=1)
+    if full:                    # every row, for agents that need the whole history (experiments/agent_reactions.py)
+        f["trial"], f["labelled"] = trial, resolved & ~shares & ok_window
+        f["bet"], f["t"], f["res"] = bet, t, d["Result"].to_numpy()
+    else:
+        f = f[trial].reset_index(drop=True)
     info = dict(rows=len(d), players=int(d["pid"].nunique()), resolved=int(resolved.sum()),
                 zero_bet_days=[str((T0 + pd.Timedelta(days=z)).date()) for z in zero],
                 data_end=str(T0 + pd.Timedelta(seconds=end)), dropped_window=int((resolved & ~shares & (p >= 0.02)
@@ -113,7 +118,7 @@ def etheroll():
 
 
 # ---------------------------------------------------------------- Newall lab roulette
-def lab():
+def lab(full=False):
     D = newall_2022.D
     p = pd.read_csv(D / "participants_anon.csv")
     p = p[(p["progress"] == "outro") & p["exp_cond"].isin(["normal", "delay"])]
@@ -177,7 +182,7 @@ def lab():
                                       payoff_array_matches_return=float(a["pay_match"].mean())),
                 simple_share=float(f["simple"].mean()),
                 kept_after_loss_share_of_simple=float(keep[f["simple"]].mean()))
-    return main[main["trial"]].reset_index(drop=True), gain[gain["trial"]].reset_index(drop=True), info
+    return (main if full else main[main["trial"]].reset_index(drop=True)), gain[gain["trial"]].reset_index(drop=True), info
 
 
 # ---------------------------------------------------------------- estimator
