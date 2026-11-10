@@ -1,0 +1,855 @@
+{
+ "step0": {
+  "lab": {
+   "fun stops 2022": {
+    "0": 620,
+    "1-2": 381,
+    "3-7": 342,
+    "8+": 157,
+    "missing": 0,
+    "all": 1500
+   },
+   "speed 2022": {
+    "0": 327,
+    "1-2": 259,
+    "3-7": 300,
+    "8+": 116,
+    "missing": 0,
+    "all": 1002
+   },
+   "think 2023": {
+    "0": 935,
+    "1-2": 631,
+    "3-7": 502,
+    "8+": 210,
+    "missing": 0,
+    "all": 2278
+   },
+   "all three": {
+    "0": 1882,
+    "1-2": 1271,
+    "3-7": 1144,
+    "8+": 483,
+    "missing": 0,
+    "all": 4780
+   }
+  },
+  "palmer": {
+   "0": 146,
+   "1-2": 52,
+   "3-7": 21,
+   "8+": 0,
+   "all": 219
+  },
+  "banerjee": {
+   "blackjack": {
+    "players": 2635,
+    "score_zero_share": 0.551,
+    "q": [
+     0.0,
+     0.0,
+     1.12,
+     2.72
+    ],
+    "high": 207,
+    "high_matches_score_ge_3": true,
+    "sessions_median": 2.0
+   },
+   "roulette": {
+    "players": 1938,
+    "score_zero_share": 0.5015,
+    "q": [
+     0.0,
+     0.0,
+     1.41,
+     2.91
+    ],
+    "high": 185,
+    "high_matches_score_ge_3": true,
+    "sessions_median": 8.0
+   },
+   "slots": {
+    "players": 3961,
+    "score_zero_share": 0.1717,
+    "q": [
+     0.18,
+     1.57,
+     3.0,
+     3.99
+    ],
+    "high": 1042,
+    "high_matches_score_ge_3": true,
+    "sessions_median": 32.0
+   },
+   "dice (Mystery Arena)": {
+    "players": 3231,
+    "score_zero_share": 0.2123,
+    "q": [
+     0.24,
+     1.68,
+     3.04,
+     4.0
+    ],
+    "high": 969,
+    "high_matches_score_ge_3": true,
+    "sessions_median": 44.0
+   }
+  },
+  "bwin": {
+   "cases": 2068,
+   "controls": 2066,
+   "pairs_before_missing_date": 2066,
+   "with_casino_days_before_alert": {
+    "cases": 952,
+    "controls": 428
+   },
+   "paired_players": {
+    "cases": 2063,
+    "controls": 2063
+   },
+   "first_event_type_cases": {
+    "1.0": 23,
+    "2.0": 932,
+    "3.0": 19,
+    "4.0": 308,
+    "6.0": 41,
+    "7.0": 10,
+    "8.0": 20,
+    "9.0": 274,
+    "10.0": 334,
+    "11.0": 105,
+    "12.0": 1,
+    "13.0": 1
+   }
+  }
+ },
+ "lab": {
+  "primary": {
+   "n_train": 553,
+   "n_test": 266,
+   "pos_train": 129,
+   "pos_test": 73,
+   "auc": 0.6093,
+   "lo": 0.5314,
+   "hi": 0.6752,
+   "passed": true,
+   "regularization": "none",
+   "single_auc": {
+    "raise_after_loss": 0.519,
+    "raise_after_win": 0.5157,
+    "stake_share": 0.5795,
+    "stake_cv": 0.5284,
+    "n_spins": 0.543,
+    "mean_win_chance": 0.3853,
+    "bust": 0.5822,
+    "stake_trend": 0.5729
+   },
+   "top3": [
+    "mean_win_chance",
+    "bust",
+    "stake_share"
+   ],
+   "coef": {
+    "raise_after_loss": 0.134,
+    "raise_after_win": 0.1339,
+    "stake_share": 0.3286,
+    "stake_cv": -0.0702,
+    "n_spins": -0.118,
+    "mean_win_chance": -0.2827,
+    "bust": 0.0767,
+    "stake_trend": -0.0101
+   },
+   "nan_share": {
+    "raise_after_loss": 0.0379,
+    "raise_after_win": 0.0366,
+    "stake_share": 0.0,
+    "stake_cv": 0.0,
+    "n_spins": 0.0,
+    "mean_win_chance": 0.0,
+    "bust": 0.0,
+    "stake_trend": 0.0
+   }
+  },
+  "pgsi3_vs_0": {
+   "n_train": 868,
+   "n_test": 394,
+   "pos_train": 444,
+   "pos_test": 201,
+   "auc": 0.5705,
+   "lo": 0.5141,
+   "hi": 0.6238,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "raise_after_loss": 0.5127,
+    "raise_after_win": 0.5091,
+    "stake_share": 0.5637,
+    "stake_cv": 0.5068,
+    "n_spins": 0.5392,
+    "mean_win_chance": 0.4261,
+    "bust": 0.5584,
+    "stake_trend": 0.5414
+   },
+   "top3": [
+    "mean_win_chance",
+    "stake_share",
+    "bust"
+   ],
+   "coef": {
+    "raise_after_loss": 0.0793,
+    "raise_after_win": 0.1241,
+    "stake_share": 0.2946,
+    "stake_cv": 0.021,
+    "n_spins": -0.0655,
+    "mean_win_chance": -0.1766,
+    "bust": -0.0482,
+    "stake_trend": -0.0832
+   },
+   "nan_share": {
+    "raise_after_loss": 0.0333,
+    "raise_after_win": 0.0372,
+    "stake_share": 0.0,
+    "stake_cv": 0.0,
+    "n_spins": 0.0,
+    "mean_win_chance": 0.0,
+    "bust": 0.0,
+    "stake_trend": 0.0
+   }
+  },
+  "primary_score_auc_on_3plus_vs_0": 0.5919,
+  "spearman_score_pgsi_total": 0.1435,
+  "n_for_spearman": 528,
+  "min_spins_drops": {
+   "0": {
+    "before": 1882,
+    "spun": 1384,
+    "after": 617
+   },
+   "1-2": {
+    "before": 1271,
+    "spun": 1052,
+    "after": 470
+   },
+   "3-7": {
+    "before": 1144,
+    "spun": 959,
+    "after": 443
+   },
+   "8+": {
+    "before": 483,
+    "spun": 407,
+    "after": 202
+   }
+  }
+ },
+ "causal": {
+  "8+": {
+   "effect": 13.1347,
+   "ci_lo": 6.6959,
+   "ci_hi": 19.2639,
+   "after_loss": 28.0269,
+   "after_win": 14.8922,
+   "n_win": 990,
+   "n_loss": 1293,
+   "n_players": 348
+  },
+  "0": {
+   "effect": 15.6265,
+   "ci_lo": 10.6303,
+   "ci_hi": 20.7306,
+   "after_loss": 29.8294,
+   "after_win": 14.2029,
+   "n_win": 3771,
+   "n_loss": 4284,
+   "n_players": 1199
+  },
+  "diff": {
+   "effect": -2.4918,
+   "ci_lo": -10.4927,
+   "ci_hi": 5.3679,
+   "after_loss": null,
+   "after_win": null,
+   "n_win": 990,
+   "n_loss": 1293,
+   "n_players": 1547
+  }
+ },
+ "palmer": {
+  "result": {
+   "n_train": 123,
+   "n_test": 44,
+   "pos_train": 18,
+   "pos_test": 3,
+   "auc": 0.6707,
+   "lo": 0.2759,
+   "hi": 0.9767,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "raise_after_loss": 0.6179,
+    "raise_after_win": 0.6179,
+    "stake_share": 0.4431,
+    "stake_cv": 0.6138,
+    "stake_trend": 0.252
+   },
+   "top3": [
+    "stake_trend",
+    "raise_after_loss",
+    "raise_after_win"
+   ],
+   "coef": {
+    "raise_after_loss": -0.0247,
+    "raise_after_win": 0.1864,
+    "stake_share": -0.1451,
+    "stake_cv": -0.1099,
+    "stake_trend": -0.0768
+   },
+   "nan_share": {
+    "raise_after_loss": 0.0,
+    "raise_after_win": 0.0,
+    "stake_share": 0.0,
+    "stake_cv": 0.0,
+    "stake_trend": 0.0
+   }
+  },
+  "spearman_score_pgsi": 0.1498,
+  "groups": {
+   "0": 146,
+   "1-2": 52,
+   "3-7": 21,
+   "8+": 0,
+   "all": 219
+  }
+ },
+ "banerjee": {
+  "blackjack": {
+   "result": {
+    "n_train": 810,
+    "n_test": 354,
+    "pos_train": 62,
+    "pos_test": 50,
+    "auc": 0.5802,
+    "lo": 0.492,
+    "hi": 0.6653,
+    "passed": false,
+    "regularization": "none",
+    "single_auc": {
+     "stake_trend": 0.5341,
+     "stake_chg_loss_minus_win": 0.5187,
+     "log_gap_loss_minus_win": 0.445,
+     "session_minutes": 0.4278,
+     "n_sessions": 0.5341,
+     "stake_cv": 0.5724
+    },
+    "top3": [
+     "stake_cv",
+     "session_minutes",
+     "log_gap_loss_minus_win"
+    ],
+    "coef": {
+     "stake_trend": -0.1327,
+     "stake_chg_loss_minus_win": -0.1225,
+     "log_gap_loss_minus_win": -0.1855,
+     "session_minutes": -0.1964,
+     "n_sessions": 0.3668,
+     "stake_cv": 0.4465
+    },
+    "nan_share": {
+     "stake_trend": 0.0,
+     "stake_chg_loss_minus_win": 0.2655,
+     "log_gap_loss_minus_win": 0.2655,
+     "session_minutes": 0.0,
+     "n_sessions": 0.0,
+     "stake_cv": 0.0
+    }
+   },
+   "spearman_score": 0.1516
+  },
+  "roulette": {
+   "result": {
+    "n_train": 1258,
+    "n_test": 560,
+    "pos_train": 130,
+    "pos_test": 47,
+    "auc": 0.5909,
+    "lo": 0.504,
+    "hi": 0.6841,
+    "passed": false,
+    "regularization": "none",
+    "single_auc": {
+     "stake_trend": 0.5738,
+     "stake_chg_loss_minus_win": 0.5187,
+     "log_gap_loss_minus_win": 0.4501,
+     "session_minutes": 0.5577,
+     "n_sessions": 0.6468,
+     "stake_cv": 0.5974
+    },
+    "top3": [
+     "n_sessions",
+     "stake_cv",
+     "stake_trend"
+    ],
+    "coef": {
+     "stake_trend": 0.0583,
+     "stake_chg_loss_minus_win": 0.0661,
+     "log_gap_loss_minus_win": -0.2591,
+     "session_minutes": -0.4312,
+     "n_sessions": 0.3824,
+     "stake_cv": 0.0629
+    },
+    "nan_share": {
+     "stake_trend": 0.0,
+     "stake_chg_loss_minus_win": 0.2167,
+     "log_gap_loss_minus_win": 0.2167,
+     "session_minutes": 0.0,
+     "n_sessions": 0.0,
+     "stake_cv": 0.0
+    }
+   },
+   "spearman_score": 0.2107
+  },
+  "slots": {
+   "result": {
+    "n_train": 2764,
+    "n_test": 1181,
+    "pos_train": 713,
+    "pos_test": 329,
+    "auc": 0.6732,
+    "lo": 0.6438,
+    "hi": 0.708,
+    "passed": true,
+    "regularization": "none",
+    "single_auc": {
+     "stake_trend": 0.5234,
+     "stake_chg_loss_minus_win": 0.5373,
+     "log_gap_loss_minus_win": 0.4619,
+     "session_minutes": 0.558,
+     "n_sessions": 0.6479,
+     "stake_cv": 0.6152
+    },
+    "top3": [
+     "n_sessions",
+     "stake_cv",
+     "session_minutes"
+    ],
+    "coef": {
+     "stake_trend": 0.001,
+     "stake_chg_loss_minus_win": 0.0225,
+     "log_gap_loss_minus_win": -0.1612,
+     "session_minutes": 0.0682,
+     "n_sessions": 0.537,
+     "stake_cv": 0.2462
+    },
+    "nan_share": {
+     "stake_trend": 0.0,
+     "stake_chg_loss_minus_win": 0.0728,
+     "log_gap_loss_minus_win": 0.0725,
+     "session_minutes": 0.0,
+     "n_sessions": 0.0,
+     "stake_cv": 0.0
+    }
+   },
+   "spearman_score": 0.3587
+  },
+  "dice (Mystery Arena)": {
+   "result": {
+    "n_train": 2173,
+    "n_test": 924,
+    "pos_train": 658,
+    "pos_test": 257,
+    "auc": 0.6937,
+    "lo": 0.6468,
+    "hi": 0.7304,
+    "passed": true,
+    "regularization": "none",
+    "single_auc": {
+     "stake_trend": 0.5269,
+     "stake_chg_loss_minus_win": 0.56,
+     "log_gap_loss_minus_win": 0.428,
+     "session_minutes": 0.4821,
+     "n_sessions": 0.5703,
+     "stake_cv": 0.667
+    },
+    "top3": [
+     "stake_cv",
+     "log_gap_loss_minus_win",
+     "n_sessions"
+    ],
+    "coef": {
+     "stake_trend": 0.0296,
+     "stake_chg_loss_minus_win": 0.0615,
+     "log_gap_loss_minus_win": -0.034,
+     "session_minutes": -0.0056,
+     "n_sessions": 0.4622,
+     "stake_cv": 0.3348
+    },
+    "nan_share": {
+     "stake_trend": 0.0,
+     "stake_chg_loss_minus_win": 0.1156,
+     "log_gap_loss_minus_win": 0.1156,
+     "session_minutes": 0.0,
+     "n_sessions": 0.0,
+     "stake_cv": 0.0
+    }
+   },
+   "spearman_score": 0.3722
+  },
+  "pooled (markers standardized within game)": {
+   "result": {
+    "n_train": 7005,
+    "n_test": 3019,
+    "pos_train": 1563,
+    "pos_test": 683,
+    "auc": 0.6716,
+    "lo": 0.6486,
+    "hi": 0.6956,
+    "passed": true,
+    "regularization": "none",
+    "single_auc": {
+     "stake_trend": 0.5148,
+     "stake_chg_loss_minus_win": 0.5333,
+     "log_gap_loss_minus_win": 0.4451,
+     "session_minutes": 0.5151,
+     "n_sessions": 0.5901,
+     "stake_cv": 0.629
+    },
+    "top3": [
+     "stake_cv",
+     "n_sessions",
+     "log_gap_loss_minus_win"
+    ],
+    "coef": {
+     "stake_trend": 0.0069,
+     "stake_chg_loss_minus_win": 0.0415,
+     "log_gap_loss_minus_win": -0.119,
+     "session_minutes": -0.003,
+     "n_sessions": 0.4352,
+     "stake_cv": 0.2625
+    },
+    "nan_share": {
+     "stake_trend": 0.0,
+     "stake_chg_loss_minus_win": 0.1345,
+     "log_gap_loss_minus_win": 0.1344,
+     "session_minutes": 0.0,
+     "n_sessions": 0.0,
+     "stake_cv": 0.0
+    }
+   },
+   "spearman_score": 0.3167
+  }
+ },
+ "banerjee_drops": {
+  "blackjack": {
+   "high_before": 207,
+   "high_after": 112,
+   "rest_before": 2428,
+   "rest_after": 1052
+  },
+  "roulette": {
+   "high_before": 185,
+   "high_after": 177,
+   "rest_before": 1753,
+   "rest_after": 1641
+  },
+  "slots": {
+   "high_before": 1042,
+   "high_after": 1042,
+   "rest_before": 2919,
+   "rest_after": 2903
+  },
+  "dice (Mystery Arena)": {
+   "high_before": 969,
+   "high_after": 915,
+   "rest_before": 2262,
+   "rest_after": 2182
+  }
+ },
+ "banerjee_zero_by_sessions": {
+  "blackjack": {
+   "1": 0.578,
+   "2": 0.568,
+   "3-4": 0.625,
+   "5-9": 0.535,
+   "10-29": 0.543,
+   "30+": 0.288
+  },
+  "roulette": {
+   "1": 0.711,
+   "2": 0.683,
+   "3-4": 0.572,
+   "5-9": 0.519,
+   "10-29": 0.502,
+   "30+": 0.329
+  },
+  "slots": {
+   "1": 0.6,
+   "2": 0.636,
+   "3-4": 0.429,
+   "5-9": 0.374,
+   "10-29": 0.23,
+   "30+": 0.086
+  },
+  "dice (Mystery Arena)": {
+   "1": 0.203,
+   "2": 0.246,
+   "3-4": 0.212,
+   "5-9": 0.116,
+   "10-29": 0.26,
+   "30+": 0.198
+  }
+ },
+ "banerjee_corr_sessions_score": {
+  "blackjack": 0.1,
+  "roulette": 0.1879,
+  "slots": 0.321,
+  "dice (Mystery Arena)": 0.087
+ },
+ "bwin": {
+  "result": {
+   "n_train": 538,
+   "n_test": 213,
+   "pos_train": 437,
+   "pos_test": 161,
+   "auc": 0.635,
+   "lo": 0.558,
+   "hi": 0.7295,
+   "passed": true,
+   "regularization": "none",
+   "single_auc": {
+    "bets_per_day": 0.5755,
+    "stake_per_day": 0.6534,
+    "stake_per_day_cv": 0.5725,
+    "stake_trend30": 0.5281,
+    "loss_per_day": 0.5896,
+    "n_days": 0.6,
+    "stake_chg_loss_minus_win": 0.4897
+   },
+   "top3": [
+    "stake_per_day",
+    "n_days",
+    "loss_per_day"
+   ],
+   "coef": {
+    "bets_per_day": 0.6232,
+    "stake_per_day": -0.0954,
+    "stake_per_day_cv": 0.1832,
+    "stake_trend30": -0.0329,
+    "loss_per_day": 0.4119,
+    "n_days": 0.7604,
+    "stake_chg_loss_minus_win": -0.0873
+   },
+   "nan_share": {
+    "bets_per_day": 0.0,
+    "stake_per_day": 0.0,
+    "stake_per_day_cv": 0.0,
+    "stake_trend30": 0.0,
+    "loss_per_day": 0.0,
+    "n_days": 0.0,
+    "stake_chg_loss_minus_win": 0.0772
+   }
+  },
+  "drops": {
+   "cases_before": 952,
+   "cases_after": 598,
+   "controls_before": 428,
+   "controls_after": 153
+  },
+  "spearman_score_case": 0.2009
+ },
+ "volume_only": {
+  "lab (spins only)": {
+   "n_train": 553,
+   "n_test": 266,
+   "pos_train": 129,
+   "pos_test": 73,
+   "auc": 0.457,
+   "lo": 0.3854,
+   "hi": 0.5313,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "n_spins": 0.543
+   },
+   "top3": [
+    "n_spins"
+   ],
+   "coef": {
+    "n_spins": -0.2488
+   },
+   "nan_share": {
+    "n_spins": 0.0
+   }
+  },
+  "casino blackjack (sessions, session minutes)": {
+   "n_train": 810,
+   "n_test": 354,
+   "pos_train": 62,
+   "pos_test": 50,
+   "auc": 0.5824,
+   "lo": 0.4928,
+   "hi": 0.6666,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "n_sessions": 0.5341,
+    "session_minutes": 0.4278
+   },
+   "top3": [
+    "session_minutes",
+    "n_sessions"
+   ],
+   "coef": {
+    "n_sessions": 0.4253,
+    "session_minutes": -0.1919
+   },
+   "nan_share": {
+    "n_sessions": 0.0,
+    "session_minutes": 0.0
+   }
+  },
+  "casino roulette (sessions, session minutes)": {
+   "n_train": 1258,
+   "n_test": 560,
+   "pos_train": 130,
+   "pos_test": 47,
+   "auc": 0.5678,
+   "lo": 0.4715,
+   "hi": 0.6647,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "n_sessions": 0.6468,
+    "session_minutes": 0.5577
+   },
+   "top3": [
+    "n_sessions",
+    "session_minutes"
+   ],
+   "coef": {
+    "n_sessions": 0.3912,
+    "session_minutes": -0.4529
+   },
+   "nan_share": {
+    "n_sessions": 0.0,
+    "session_minutes": 0.0
+   }
+  },
+  "casino slots (sessions, session minutes)": {
+   "n_train": 2764,
+   "n_test": 1181,
+   "pos_train": 713,
+   "pos_test": 329,
+   "auc": 0.6535,
+   "lo": 0.6184,
+   "hi": 0.6907,
+   "passed": true,
+   "regularization": "none",
+   "single_auc": {
+    "n_sessions": 0.6479,
+    "session_minutes": 0.558
+   },
+   "top3": [
+    "n_sessions",
+    "session_minutes"
+   ],
+   "coef": {
+    "n_sessions": 0.6027,
+    "session_minutes": 0.07
+   },
+   "nan_share": {
+    "n_sessions": 0.0,
+    "session_minutes": 0.0
+   }
+  },
+  "casino dice (Mystery Arena) (sessions, session minutes)": {
+   "n_train": 2173,
+   "n_test": 924,
+   "pos_train": 658,
+   "pos_test": 257,
+   "auc": 0.5694,
+   "lo": 0.522,
+   "hi": 0.6143,
+   "passed": false,
+   "regularization": "none",
+   "single_auc": {
+    "n_sessions": 0.5703,
+    "session_minutes": 0.4821
+   },
+   "top3": [
+    "n_sessions",
+    "session_minutes"
+   ],
+   "coef": {
+    "n_sessions": 0.482,
+    "session_minutes": 0.0013
+   },
+   "nan_share": {
+    "n_sessions": 0.0,
+    "session_minutes": 0.0
+   }
+  },
+  "bwin (active days, bets per day, stake per day)": {
+   "n_train": 538,
+   "n_test": 213,
+   "pos_train": 437,
+   "pos_test": 161,
+   "auc": 0.62,
+   "lo": 0.5405,
+   "hi": 0.7027,
+   "passed": true,
+   "regularization": "none",
+   "single_auc": {
+    "n_days": 0.6,
+    "bets_per_day": 0.5755,
+    "stake_per_day": 0.6534
+   },
+   "top3": [
+    "stake_per_day",
+    "n_days",
+    "bets_per_day"
+   ],
+   "coef": {
+    "n_days": 0.847,
+    "bets_per_day": 0.6701,
+    "stake_per_day": 0.1075
+   },
+   "nan_share": {
+    "n_days": 0.0,
+    "bets_per_day": 0.0,
+    "stake_per_day": 0.0
+   }
+  }
+ },
+ "expectations": {
+  "1": {
+   "text": "Lab held-out AUC between 0.55 and 0.65.",
+   "value": "0.609",
+   "right": true
+  },
+  "2": {
+   "text": "Stake as a share of balance is the strongest single lab marker.",
+   "value": "top marker: mean_win_chance",
+   "right": false
+  },
+  "3": {
+   "text": "Loss chasing is larger for PGSI 8+ than PGSI 0, and the range of the difference includes 0.",
+   "value": "8+ +13.1 pp, 0 +15.6 pp, difference -2.5 [-10.5, +5.4]",
+   "right": false
+  },
+  "4": {
+   "text": "The casino score reaches a higher AUC than the lab one (judged on the mean of the four per-game AUCs).",
+   "value": "casino mean 0.634 vs lab 0.609",
+   "right": true
+  },
+  "5": {
+   "text": "Number of sessions is the strongest casino marker (judged: top single marker in at least 3 of the 4 games).",
+   "value": "top marker is n_sessions in 2 of 4 games",
+   "right": false
+  },
+  "6": {
+   "text": "bwin held-out AUC between 0.60 and 0.70, strongest single marker is bets per active day or number of active days.",
+   "value": "AUC 0.635, top marker stake_per_day",
+   "right": false
+  }
+ }
+}
