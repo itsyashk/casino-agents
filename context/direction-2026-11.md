@@ -1,3 +1,5 @@
+Superseded by context/roadmap-2026-11.md (2026-11-09). An audit found most pilot numbers here have no saved result files.
+
 # Direction memo (2026-11-04): what the casino project should be about next
 
 For the PI. Written after a referee-style review (#35), two days of new results, a literature search, and three pilots on the lab Jetsons. Status: **draft, numbers marked [pilot] fill in when the runs finish.**

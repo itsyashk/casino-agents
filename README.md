@@ -81,7 +81,7 @@ python -m pip install -r requirements.txt        # for CUDA torch see the note i
 
 python -m agents.train --all                      # house-game brains, ~6 min on an RTX 3050 Ti
 python -m experiments.evaluate                         # ~30 s -> outputs/scorecard.md
-python -m experiments.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ (full --cv: hours)
+python -m experiments.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ -> outputs/scorecard_cv.md (full --cv: hours)
 python -m experiments.interventions                    # ~5 min: control-only models vs held-out Newall arms -> outputs/interventions.md
 python -m simulation                              # open the casino (WASD, E inspect, C scorecard overlay, Tab follow, Space pause)
 python -m simulation --headless --rounds 500      # no window -> outputs/sim/
