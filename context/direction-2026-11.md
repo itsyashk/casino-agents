@@ -117,7 +117,7 @@ KISS method, the same for every test:
 | base, told about it (calibration flips its sign) | +3.8 | -4.4 | -5.2 |
 | Claude Haiku (ablation study, uncalibrated) | -0.3 | about 0 | +0.1 |
 
-(The real speed-limit effect here is +13.0 rather than the +8.9 in `outputs/pace.md`, because this pilot counts only decisions after the first spin.)
+(The real speed-limit effect here is +13.0 on a smaller pilot sample that drops the first spin. The number to quote is +8.9 [+4.2, +13.0] from `outputs/pace.md`: all decisions, 502 speed-limit vs 76 control players.)
 
 **Scoring the pre-registered predictions honestly:**
 1. **Speed limit forecast positive: failed.** +1.1 against +13.0, about 8% of the effect.
