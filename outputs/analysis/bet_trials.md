@@ -186,11 +186,11 @@ Terciles of (balance before - stake) over the N trial spins. Balances move in £
 
 | outcome | WIN minus LOSS [95%] | after loss / after win | n win / loss | players |
 |---|---|---|---|---|
-| stop | +0.31 [-2.08, +2.48] | 47.43 / 47.74 | 101,854 / 62,600 | 2,642 |
-| go on and raise the stake | -8.91 [-10.36, -7.23] | 21.60 / 12.69 | 101,854 / 62,600 | 2,642 |
-| go on and lower the stake | +1.24 [+0.35, +2.16] | 9.14 / 10.38 | 101,854 / 62,600 | 2,642 |
-| go on with a longer shot | -2.50 [-3.82, -1.12] | 17.78 / 15.28 | 101,854 / 62,600 | 2,642 |
-| go on with a safer bet | +3.17 [+2.19, +4.22] | 11.50 / 14.67 | 101,854 / 62,600 | 2,642 |
+| stop | -7.49 [-10.68, -4.74] | 52.81 / 45.32 | 101,854 / 62,600 | 2,642 |
+| go on and raise the stake | -5.95 [-7.62, -4.07] | 19.28 / 13.33 | 101,854 / 62,600 | 2,642 |
+| go on and lower the stake | +2.19 [+1.10, +3.27] | 8.58 / 10.77 | 101,854 / 62,600 | 2,642 |
+| go on with a longer shot | -1.03 [-2.60, +0.54] | 16.55 / 15.52 | 101,854 / 62,600 | 2,642 |
+| go on with a safer bet | +5.31 [+4.12, +6.51] | 10.22 / 15.52 | 101,854 / 62,600 | 2,642 |
 
 **Check 2 result seen (E):**
 
@@ -338,7 +338,7 @@ If only chance decides the result, the win rate matches the mean p, and the mean
 - E H7 windows count bets in (first bet, first bet + 30 days], resolved or not.
 - Raise / lower: next stake differs from this stake (to 1e-9). Longer / safer: next p lower / higher. In N the next spin's p is total_numbers_bet / 37 even when that spin is not simple.
 - Placebo (check 3): compares this bet with the player's previous bet (any time before; in E, the previous row in time order), only for bets that have one. Raise, lower, longer and safer all reported.
-- Check 1: a doubling = a lost bet followed by a next bet of exactly twice the stake; players with a run of 5 or more are dropped. Top 1% = players with more bets than the 99th percentile of bets per player. Equal weight: each player's IPW weights are divided by their total over that player's trial bets.
+- Check 1: a doubling = a lost bet followed by a next bet of exactly twice the stake; players with a run of 5 or more are dropped. Top 1% = players with more bets than the 99th percentile of bets per player. Equal weight: each player's IPW weights are divided by that player's number of trial bets (not by their weight total, which depends on the outcomes and biased the first version of this check).
 - Check 2 keeps bets with no next bet (stops).
 - Check 4 net-gain version: all 2023 spins (simple or not) with net-gain chance 0.02-0.98 and at least £0.10 left after a loss; p = numbers whose payout beats the stake / 37; longer / safer use that p too.
 - N simple rule for 2022 studies: |average_odds - 0.03 - (36/n - 1)| < 0.006. 2023 uses the payoff array (all covered numbers pay the same).

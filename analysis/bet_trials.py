@@ -208,7 +208,7 @@ class Est:
         a = np.ones(len(y)) if naive else self.ipw
         if equal:                                              # every player gets the same total weight
             with np.errstate(divide="ignore"):
-                a = a / np.bincount(self.c[m], a[m], self.P)[self.c]
+                a = a / np.bincount(self.c[m], None, self.P)[self.c]   # by bet count: fixed before the outcome
         yz = np.where(m, y, 0)
         pt, bt = self.agg(m, [a * g * v for g in (self.win, ~self.win) for v in (1, yz)])
         with np.errstate(invalid="ignore", divide="ignore"):
@@ -457,7 +457,8 @@ def main():
            "row in time order), only for bets that have one. Raise, lower, longer and safer all reported.",
            "- Check 1: a doubling = a lost bet followed by a next bet of exactly twice the stake; players with a run "
            "of 5 or more are dropped. Top 1% = players with more bets than the 99th percentile of bets per player. "
-           "Equal weight: each player's IPW weights are divided by their total over that player's trial bets.",
+           "Equal weight: each player's IPW weights are divided by that player's number of trial bets "
+           "(not by their weight total, which depends on the outcomes and biased the first version of this check).",
            "- Check 2 keeps bets with no next bet (stops).",
            "- Check 4 net-gain version: all 2023 spins (simple or not) with net-gain chance 0.02-0.98 and at least "
            "£0.10 left after a loss; p = numbers whose payout beats the stake / 37; longer / safer use that p too.",
