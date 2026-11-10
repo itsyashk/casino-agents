@@ -1,0 +1,1579 @@
+{
+ "prereg": "context/prereg-bet-trials-2026-11-09.md",
+ "units": "pp (percentage points), WIN minus LOSS, unless noted",
+ "targets": {
+  "F1": {
+   "effect": -0.8201,
+   "ci_lo": -1.9281,
+   "ci_hi": 0.5328,
+   "n_win": 101854,
+   "n_loss": 62600
+  },
+  "F2": {
+   "effect": 3.6766,
+   "ci_lo": 2.244,
+   "ci_hi": 5.2358,
+   "n_win": 9824,
+   "n_loss": 11767
+  },
+  "F3": {
+   "effect": -22.9699,
+   "ci_lo": -27.9027,
+   "ci_hi": -18.253,
+   "n_win": 101854,
+   "n_loss": 62600
+  },
+  "F4": {
+   "effect": -16.0777,
+   "ci_lo": -18.8967,
+   "ci_hi": -12.8943,
+   "n_win": 9824,
+   "n_loss": 11767
+  },
+  "F5": {
+   "effect": 9.4402,
+   "ci_lo": 6.3834,
+   "ci_hi": 13.0985,
+   "n_win": 101854,
+   "n_loss": 62600
+  },
+  "F6": {
+   "effect": 6.7226,
+   "ci_lo": 4.6724,
+   "ci_hi": 8.5552,
+   "n_win": 9824,
+   "n_loss": 11767
+  },
+  "F7": {
+   "effect": -1.3568,
+   "ci_lo": -3.4086,
+   "ci_hi": 0.4532,
+   "n_win": 101854,
+   "n_loss": 62600
+  },
+  "F8": {
+   "effect": 1.5251,
+   "ci_lo": 0.5999,
+   "ci_hi": 2.4203,
+   "n_win": 9824,
+   "n_loss": 11767
+  },
+  "F9": {
+   "effect": 1.0086,
+   "ci_lo": -0.825,
+   "ci_hi": 3.1325,
+   "n_win": 2045,
+   "n_loss": 11867
+  },
+  "F10": {
+   "effect": -5.0596,
+   "ci_lo": -6.5145,
+   "ci_hi": -3.8195,
+   "n_win": 58022,
+   "n_loss": 11338
+  },
+  "F11": {
+   "effect": 1.5015,
+   "ci_lo": 0.6309,
+   "ci_hi": 2.4347,
+   "n_win": 101854,
+   "n_loss": 62600
+  },
+  "F12": {
+   "effect": 18.9835,
+   "ci_lo": 13.1334,
+   "ci_hi": 24.2038,
+   "n_win": 1434,
+   "n_loss": 738
+  },
+  "F13": {
+   "effect": 57.5184,
+   "ci_lo": 37.5682,
+   "ci_hi": 77.0036,
+   "n_win": 1434,
+   "n_loss": 738
+  },
+  "F14": {
+   "effect": 0.1053,
+   "ci_lo": -1.3538,
+   "ci_hi": 1.3532,
+   "n_win": 1190,
+   "n_loss": 1541
+  }
+ },
+ "target_labels": {
+  "F1": "E stop",
+  "F2": "N stop",
+  "F3": "E go on and raise stake",
+  "F4": "N go on and raise stake",
+  "F5": "E go on and lower stake",
+  "F6": "N go on and lower stake",
+  "F7": "E go on with a longer shot",
+  "F8": "N go on with a longer shot (fewer numbers)",
+  "F9": "E stop, p < 0.3",
+  "F10": "E stop, p > 0.7",
+  "F11": "E bias for stop (naive minus F1)",
+  "F12": "E first bet: any new session in 30 days (pp)",
+  "F13": "E first bet: 100 x log(1 + further bets in 30 days)",
+  "F14": "N first spin: further spins (spins)"
+ },
+ "verdicts": {
+  "H1": "E: not shown (interval includes 0); N: yes, a win raises the chance of stopping",
+  "H2": "E raise: yes, a win lowers the chance to go on and raise the stake; E lower: yes, a win raises the chance to go on and lower the stake; N raise: yes, a win lowers the chance to go on and raise the stake; N lower: yes, a win raises the chance to go on and lower the stake",
+  "H3": "E: not shown (interval includes 0); N: yes, a win raises the chance to go on with a longer shot",
+  "H4": "E stop: material; E raise: not material; E lower: not material; E longer: material; E safer: material; N stop: material; N raise: not material; N lower: material; N longer: material; N safer: material",
+  "H5": "stop: lab only; raise: carried over; lower: carried over; longer: lab only; safer: neither shown",
+  "H7": "any new session in 30 days (pp): +; log(1 + further bets in 30 days) x 100: +; log(1 + further stake in ETH, 30 days) x 100: +; further spins (spins): 0; further stake (GBP): 0; stopped right away (pp): +",
+  "check5_same_sign": {
+   "E": true,
+   "N": true
+  }
+ },
+ "data_E": {
+  "rows": 185841,
+  "players": 2652,
+  "resolved": 183980,
+  "zero_bet_days": [
+   "2017-04-25",
+   "2017-04-26",
+   "2017-04-27",
+   "2017-04-28",
+   "2017-05-19",
+   "2017-05-20",
+   "2017-05-21",
+   "2017-05-22",
+   "2017-05-31"
+  ],
+  "data_end": "2017-12-12 04:16:00",
+  "dropped_window": 19,
+  "script_players": 24,
+  "top1_players": 27
+ },
+ "data_N": {
+  "spins": 29875,
+  "players": 3802,
+  "spins_by_study": {
+   "fun stops 2022": 11597,
+   "speed 2022": 4688,
+   "think 2023": 13590
+  },
+  "simple_rule_2023": {
+   "both": 10027,
+   "payoff_only": 8,
+   "odds_only": 4,
+   "neither": 3551,
+   "n_mismatch_on_simple": 7,
+   "payoff_array_matches_return": 1.0
+  },
+  "simple_share": 0.7495,
+  "kept_after_loss_share_of_simple": 0.9642
+ },
+ "n": {
+  "E_trial": 164454,
+  "E_players": 2642,
+  "N_trial": 21591,
+  "N_players": 3278,
+  "E_multi_next_share_of_go_on": 0.0214
+ },
+ "results": {
+  "E": {
+   "weighted": {
+    "stop": {
+     "effect": -0.8201,
+     "ci_lo": -1.9281,
+     "ci_hi": 0.5328,
+     "win_level": 12.93,
+     "loss_level": 13.7501,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "raise": {
+     "effect": -22.9699,
+     "ci_lo": -27.9027,
+     "ci_hi": -18.253,
+     "win_level": 18.4334,
+     "loss_level": 41.4032,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "lower": {
+     "effect": 9.4402,
+     "ci_lo": 6.3834,
+     "ci_hi": 13.0985,
+     "win_level": 24.0614,
+     "loss_level": 14.6212,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "longer": {
+     "effect": -1.3568,
+     "ci_lo": -3.4086,
+     "ci_hi": 0.4532,
+     "win_level": 20.8002,
+     "loss_level": 22.1571,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "safer": {
+     "effect": 0.9803,
+     "ci_lo": -2.6832,
+     "ci_hi": 4.0095,
+     "win_level": 20.5604,
+     "loss_level": 19.5802,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "log_ratio": {
+     "effect": -41.727,
+     "ci_lo": -50.5305,
+     "ci_hi": -33.3181,
+     "win_level": -14.6546,
+     "loss_level": 27.0724,
+     "n_win": 88913,
+     "n_loss": 55073,
+     "n_players": 1996
+    },
+    "dp": {
+     "effect": 1.9224,
+     "ci_lo": 1.0849,
+     "ci_hi": 2.8471,
+     "win_level": 0.3926,
+     "loss_level": -1.5297,
+     "n_win": 88913,
+     "n_loss": 55073,
+     "n_players": 1996
+    }
+   },
+   "naive": {
+    "stop": {
+     "effect": 0.6815,
+     "ci_lo": -0.7912,
+     "ci_hi": 2.0336,
+     "win_level": 12.7054,
+     "loss_level": 12.024,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "raise": {
+     "effect": -25.6932,
+     "ci_lo": -31.364,
+     "ci_hi": -20.3303,
+     "win_level": 18.5177,
+     "loss_level": 44.2109,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "lower": {
+     "effect": 11.3591,
+     "ci_lo": 8.5492,
+     "ci_hi": 14.5008,
+     "win_level": 23.4885,
+     "loss_level": 12.1294,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "longer": {
+     "effect": 6.1508,
+     "ci_lo": 3.9243,
+     "ci_hi": 8.3745,
+     "win_level": 23.3393,
+     "loss_level": 17.1885,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "safer": {
+     "effect": -4.3015,
+     "ci_lo": -7.3706,
+     "ci_hi": -1.3648,
+     "win_level": 17.7097,
+     "loss_level": 22.0112,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    }
+   },
+   "bias": {
+    "stop": {
+     "effect": 1.5015,
+     "ci_lo": 0.6309,
+     "ci_hi": 2.4347,
+     "n_win": 101854,
+     "n_loss": 62600
+    },
+    "raise": {
+     "effect": -2.7233,
+     "ci_lo": -4.2492,
+     "ci_hi": -0.9218,
+     "n_win": 101854,
+     "n_loss": 62600
+    },
+    "lower": {
+     "effect": 1.919,
+     "ci_lo": 0.9304,
+     "ci_hi": 3.0297,
+     "n_win": 101854,
+     "n_loss": 62600
+    },
+    "longer": {
+     "effect": 7.5076,
+     "ci_lo": 6.1187,
+     "ci_hi": 8.7671,
+     "n_win": 101854,
+     "n_loss": 62600
+    },
+    "safer": {
+     "effect": -5.2818,
+     "ci_lo": -8.609,
+     "ci_hi": -2.6242,
+     "n_win": 101854,
+     "n_loss": 62600
+    }
+   },
+   "H4_material": {
+    "stop": true,
+    "raise": false,
+    "lower": false,
+    "longer": true,
+    "safer": true
+   }
+  },
+  "N": {
+   "weighted": {
+    "stop": {
+     "effect": 3.6766,
+     "ci_lo": 2.244,
+     "ci_hi": 5.2358,
+     "win_level": 13.9833,
+     "loss_level": 10.3067,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "raise": {
+     "effect": -16.0777,
+     "ci_lo": -18.8967,
+     "ci_hi": -12.8943,
+     "win_level": 13.6806,
+     "loss_level": 29.7583,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "lower": {
+     "effect": 6.7226,
+     "ci_lo": 4.6724,
+     "ci_hi": 8.5552,
+     "win_level": 18.2391,
+     "loss_level": 11.5165,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "longer": {
+     "effect": 1.5251,
+     "ci_lo": 0.5999,
+     "ci_hi": 2.4203,
+     "win_level": 7.1361,
+     "loss_level": 5.611,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "safer": {
+     "effect": 0.0336,
+     "ci_lo": -1.2751,
+     "ci_hi": 1.0486,
+     "win_level": 10.3289,
+     "loss_level": 10.2953,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "log_ratio": {
+     "effect": -20.9093,
+     "ci_lo": -25.5148,
+     "ci_hi": -15.8373,
+     "win_level": -6.6806,
+     "loss_level": 14.2286,
+     "n_win": 8620,
+     "n_loss": 10520,
+     "n_players": 2674
+    },
+    "dp": {
+     "effect": -0.6371,
+     "ci_lo": -1.2937,
+     "ci_hi": 0.0219,
+     "win_level": 0.8948,
+     "loss_level": 1.5319,
+     "n_win": 8620,
+     "n_loss": 10520,
+     "n_players": 2674
+    }
+   },
+   "naive": {
+    "stop": {
+     "effect": 1.6583,
+     "ci_lo": 0.7158,
+     "ci_hi": 2.6172,
+     "win_level": 12.2557,
+     "loss_level": 10.5974,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "raise": {
+     "effect": -16.382,
+     "ci_lo": -18.9272,
+     "ci_hi": -13.5081,
+     "win_level": 13.1413,
+     "loss_level": 29.5232,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "lower": {
+     "effect": 8.9584,
+     "ci_lo": 7.1844,
+     "ci_hi": 10.7001,
+     "win_level": 19.5643,
+     "loss_level": 10.6059,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "longer": {
+     "effect": 3.749,
+     "ci_lo": 2.8781,
+     "ci_hi": 4.5766,
+     "win_level": 8.4996,
+     "loss_level": 4.7506,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    },
+    "safer": {
+     "effect": -4.1844,
+     "ci_lo": -5.153,
+     "ci_hi": -3.3465,
+     "win_level": 8.1637,
+     "loss_level": 12.3481,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "n_players": 3278
+    }
+   },
+   "bias": {
+    "stop": {
+     "effect": -2.0183,
+     "ci_lo": -3.0794,
+     "ci_hi": -0.9734,
+     "n_win": 9824,
+     "n_loss": 11767
+    },
+    "raise": {
+     "effect": -0.3043,
+     "ci_lo": -1.2771,
+     "ci_hi": 0.4892,
+     "n_win": 9824,
+     "n_loss": 11767
+    },
+    "lower": {
+     "effect": 2.2358,
+     "ci_lo": 1.3707,
+     "ci_hi": 3.042,
+     "n_win": 9824,
+     "n_loss": 11767
+    },
+    "longer": {
+     "effect": 2.2239,
+     "ci_lo": 1.5041,
+     "ci_hi": 2.967,
+     "n_win": 9824,
+     "n_loss": 11767
+    },
+    "safer": {
+     "effect": -4.218,
+     "ci_lo": -5.0021,
+     "ci_hi": -3.5119,
+     "n_win": 9824,
+     "n_loss": 11767
+    }
+   },
+   "H4_material": {
+    "stop": true,
+    "raise": false,
+    "lower": true,
+    "longer": true,
+    "safer": true
+   }
+  }
+ },
+ "H5": {
+  "stop": "lab only",
+  "raise": "carried over",
+  "lower": "carried over",
+  "longer": "lab only",
+  "safer": "neither shown"
+ },
+ "H6": {
+  "long shot p < 0.3": {
+   "stop": {
+    "effect": 1.0086,
+    "ci_lo": -0.825,
+    "ci_hi": 3.1325,
+    "win_level": 12.259,
+    "loss_level": 11.2503,
+    "n_win": 2045,
+    "n_loss": 11867,
+    "n_players": 628
+   },
+   "raise": {
+    "effect": -2.2466,
+    "ci_lo": -5.5905,
+    "ci_hi": 0.7148,
+    "win_level": 27.3961,
+    "loss_level": 29.6427,
+    "n_win": 2045,
+    "n_loss": 11867,
+    "n_players": 628
+   },
+   "lower": {
+    "effect": 3.7658,
+    "ci_lo": 1.7155,
+    "ci_hi": 6.5092,
+    "win_level": 12.4622,
+    "loss_level": 8.6963,
+    "n_win": 2045,
+    "n_loss": 11867,
+    "n_players": 628
+   },
+   "longer": {
+    "effect": 0.4376,
+    "ci_lo": -1.8382,
+    "ci_hi": 3.308,
+    "win_level": 17.8609,
+    "loss_level": 17.4233,
+    "n_win": 2045,
+    "n_loss": 11867,
+    "n_players": 628
+   },
+   "safer": {
+    "effect": 8.3294,
+    "ci_lo": 4.2106,
+    "ci_hi": 12.9104,
+    "win_level": 53.5379,
+    "loss_level": 45.2086,
+    "n_win": 2045,
+    "n_loss": 11867,
+    "n_players": 628
+   }
+  },
+  "middle 0.3-0.7": {
+   "stop": {
+    "effect": 2.4963,
+    "ci_lo": 1.0221,
+    "ci_hi": 4.1056,
+    "win_level": 13.9913,
+    "loss_level": 11.495,
+    "n_win": 41787,
+    "n_loss": 39395,
+    "n_players": 2038
+   },
+   "raise": {
+    "effect": -35.763,
+    "ci_lo": -42.4551,
+    "ci_hi": -29.0102,
+    "win_level": 15.2123,
+    "loss_level": 50.9753,
+    "n_win": 41787,
+    "n_loss": 39395,
+    "n_players": 2038
+   },
+   "lower": {
+    "effect": 18.3499,
+    "ci_lo": 13.7972,
+    "ci_hi": 23.3115,
+    "win_level": 29.9323,
+    "loss_level": 11.5824,
+    "n_win": 41787,
+    "n_loss": 39395,
+    "n_players": 2038
+   },
+   "longer": {
+    "effect": -0.3393,
+    "ci_lo": -1.8731,
+    "ci_hi": 1.0171,
+    "win_level": 14.3928,
+    "loss_level": 14.7321,
+    "n_win": 41787,
+    "n_loss": 39395,
+    "n_players": 2038
+   },
+   "safer": {
+    "effect": 3.3613,
+    "ci_lo": 1.0013,
+    "ci_hi": 5.3972,
+    "win_level": 18.3314,
+    "loss_level": 14.97,
+    "n_win": 41787,
+    "n_loss": 39395,
+    "n_players": 2038
+   }
+  },
+  "safe p > 0.7": {
+   "stop": {
+    "effect": -5.0596,
+    "ci_lo": -6.5145,
+    "ci_hi": -3.8195,
+    "win_level": 11.8184,
+    "loss_level": 16.878,
+    "n_win": 58022,
+    "n_loss": 11338,
+    "n_players": 1753
+   },
+   "raise": {
+    "effect": -12.1908,
+    "ci_lo": -17.162,
+    "ci_hi": -7.8284,
+    "win_level": 20.4019,
+    "loss_level": 32.5927,
+    "n_win": 58022,
+    "n_loss": 11338,
+    "n_players": 1753
+   },
+   "lower": {
+    "effect": 0.1657,
+    "ci_lo": -3.0677,
+    "ci_hi": 3.8521,
+    "win_level": 19.5123,
+    "loss_level": 19.3466,
+    "n_win": 58022,
+    "n_loss": 11338,
+    "n_players": 1753
+   },
+   "longer": {
+    "effect": -2.828,
+    "ci_lo": -6.9585,
+    "ci_hi": 1.1477,
+    "win_level": 28.9298,
+    "loss_level": 31.7578,
+    "n_win": 58022,
+    "n_loss": 11338,
+    "n_players": 1753
+   },
+   "safer": {
+    "effect": -3.3474,
+    "ci_lo": -9.5016,
+    "ci_hi": 2.5774,
+    "win_level": 16.4902,
+    "loss_level": 19.8376,
+    "n_win": 58022,
+    "n_loss": 11338,
+    "n_players": 1753
+   }
+  }
+ },
+ "H6_long_minus_safe": {
+  "stop": {
+   "effect": 6.0683,
+   "ci_lo": 3.8435,
+   "ci_hi": 8.5331,
+   "n_win": 2045,
+   "n_loss": 11867
+  },
+  "raise": {
+   "effect": 9.9442,
+   "ci_lo": 4.2217,
+   "ci_hi": 16.4087,
+   "n_win": 2045,
+   "n_loss": 11867
+  },
+  "lower": {
+   "effect": 3.6001,
+   "ci_lo": -0.5429,
+   "ci_hi": 8.0646,
+   "n_win": 2045,
+   "n_loss": 11867
+  },
+  "longer": {
+   "effect": 3.2657,
+   "ci_lo": -1.0236,
+   "ci_hi": 8.1733,
+   "n_win": 2045,
+   "n_loss": 11867
+  },
+  "safer": {
+   "effect": 11.6768,
+   "ci_lo": 4.1954,
+   "ci_hi": 19.8691,
+   "n_win": 2045,
+   "n_loss": 11867
+  }
+ },
+ "H7_E": {
+  "any new session in 30 days (pp)": {
+   "effect": 18.9835,
+   "ci_lo": 13.1334,
+   "ci_hi": 24.2038,
+   "win_level": 64.0819,
+   "loss_level": 45.0984,
+   "n_win": 1434,
+   "n_loss": 738,
+   "n_players": 2172
+  },
+  "log(1 + further bets in 30 days) x 100": {
+   "effect": 57.5184,
+   "ci_lo": 37.5682,
+   "ci_hi": 77.0036,
+   "win_level": 233.9412,
+   "loss_level": 176.4228,
+   "n_win": 1434,
+   "n_loss": 738,
+   "n_players": 2172
+  },
+  "log(1 + further stake in ETH, 30 days) x 100": {
+   "effect": 48.7707,
+   "ci_lo": 32.5197,
+   "ci_hi": 65.5148,
+   "win_level": 172.2089,
+   "loss_level": 123.4381,
+   "n_win": 1434,
+   "n_loss": 738,
+   "n_players": 2172
+  }
+ },
+ "H7_N": {
+  "further spins (spins)": {
+   "effect": 0.1053,
+   "ci_lo": -1.3538,
+   "ci_hi": 1.3532,
+   "win_level": 7.0718,
+   "loss_level": 6.9665,
+   "n_win": 1190,
+   "n_loss": 1541,
+   "n_players": 2731
+  },
+  "further stake (GBP)": {
+   "effect": -0.1284,
+   "ci_lo": -1.1088,
+   "ci_hi": 0.6317,
+   "win_level": 3.9563,
+   "loss_level": 4.0847,
+   "n_win": 1190,
+   "n_loss": 1541,
+   "n_players": 2731
+  },
+  "stopped right away (pp)": {
+   "effect": 9.4058,
+   "ci_lo": 5.7052,
+   "ci_hi": 13.3335,
+   "win_level": 22.7457,
+   "loss_level": 13.3399,
+   "n_win": 1190,
+   "n_loss": 1541,
+   "n_players": 2731
+  }
+ },
+ "N_stop_by_balance_after_loss": {
+  "low (<= 2.80)": {
+   "effect": 6.444,
+   "ci_lo": 4.139,
+   "ci_hi": 8.8334,
+   "win_level": 14.4015,
+   "loss_level": 7.9575,
+   "n_win": 3288,
+   "n_loss": 3978,
+   "n_players": 1792
+  },
+  "middle (2.80-4.30]": {
+   "effect": 3.8648,
+   "ci_lo": 1.2355,
+   "ci_hi": 6.6086,
+   "win_level": 16.6815,
+   "loss_level": 12.8167,
+   "n_win": 3310,
+   "n_loss": 3828,
+   "n_players": 2179
+  },
+  "high (> 4.30)": {
+   "effect": 0.7043,
+   "ci_lo": -1.4362,
+   "ci_hi": 2.5351,
+   "win_level": 10.8986,
+   "loss_level": 10.1944,
+   "n_win": 3226,
+   "n_loss": 3961,
+   "n_players": 1295
+  }
+ },
+ "checks": {
+  "1 scripts (E)": {
+   "no doubling players": {
+    "stop": {
+     "effect": -1.2975,
+     "ci_lo": -2.4922,
+     "ci_hi": 0.0818,
+     "win_level": 13.2438,
+     "loss_level": 14.5413,
+     "n_win": 94765,
+     "n_loss": 55709,
+     "n_players": 2618
+    },
+    "raise": {
+     "effect": -18.8055,
+     "ci_lo": -23.2759,
+     "ci_hi": -14.7331,
+     "win_level": 19.1957,
+     "loss_level": 38.0012,
+     "n_win": 94765,
+     "n_loss": 55709,
+     "n_players": 2618
+    },
+    "lower": {
+     "effect": 7.1553,
+     "ci_lo": 4.1603,
+     "ci_hi": 10.6354,
+     "win_level": 22.5692,
+     "loss_level": 15.4139,
+     "n_win": 94765,
+     "n_loss": 55709,
+     "n_players": 2618
+    },
+    "longer": {
+     "effect": -1.8073,
+     "ci_lo": -3.9878,
+     "ci_hi": 0.2697,
+     "win_level": 21.9062,
+     "loss_level": 23.7135,
+     "n_win": 94765,
+     "n_loss": 55709,
+     "n_players": 2618
+    },
+    "safer": {
+     "effect": 0.9231,
+     "ci_lo": -2.9964,
+     "ci_hi": 4.242,
+     "win_level": 21.7527,
+     "loss_level": 20.8295,
+     "n_win": 94765,
+     "n_loss": 55709,
+     "n_players": 2618
+    }
+   },
+   "no top 1% players": {
+    "stop": {
+     "effect": -1.6911,
+     "ci_lo": -2.8246,
+     "ci_hi": -0.4999,
+     "win_level": 14.8972,
+     "loss_level": 16.5884,
+     "n_win": 72899,
+     "n_loss": 42198,
+     "n_players": 2615
+    },
+    "raise": {
+     "effect": -20.7615,
+     "ci_lo": -23.8604,
+     "ci_hi": -17.4912,
+     "win_level": 18.855,
+     "loss_level": 39.6165,
+     "n_win": 72899,
+     "n_loss": 42198,
+     "n_players": 2615
+    },
+    "lower": {
+     "effect": 8.2013,
+     "ci_lo": 6.1678,
+     "ci_hi": 10.2525,
+     "win_level": 22.3978,
+     "loss_level": 14.1965,
+     "n_win": 72899,
+     "n_loss": 42198,
+     "n_players": 2615
+    },
+    "longer": {
+     "effect": -3.7489,
+     "ci_lo": -5.4024,
+     "ci_hi": -2.2078,
+     "win_level": 20.5872,
+     "loss_level": 24.3361,
+     "n_win": 72899,
+     "n_loss": 42198,
+     "n_players": 2615
+    },
+    "safer": {
+     "effect": 4.7768,
+     "ci_lo": 3.2634,
+     "ci_hi": 6.3708,
+     "win_level": 21.8927,
+     "loss_level": 17.1159,
+     "n_win": 72899,
+     "n_loss": 42198,
+     "n_players": 2615
+    }
+   },
+   "equal player weight": {
+    "stop": {
+     "effect": 0.3149,
+     "ci_lo": -2.0761,
+     "ci_hi": 2.4789,
+     "win_level": 47.7408,
+     "loss_level": 47.4259,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "raise": {
+     "effect": -8.9115,
+     "ci_lo": -10.3627,
+     "ci_hi": -7.2299,
+     "win_level": 12.6868,
+     "loss_level": 21.5983,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "lower": {
+     "effect": 1.2381,
+     "ci_lo": 0.3499,
+     "ci_hi": 2.1565,
+     "win_level": 10.3812,
+     "loss_level": 9.1431,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "longer": {
+     "effect": -2.5008,
+     "ci_lo": -3.8166,
+     "ci_hi": -1.1185,
+     "win_level": 15.2751,
+     "loss_level": 17.7759,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    },
+    "safer": {
+     "effect": 3.1726,
+     "ci_lo": 2.1925,
+     "ci_hi": 4.2227,
+     "win_level": 14.6715,
+     "loss_level": 11.4989,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "n_players": 2642
+    }
+   }
+  },
+  "2 result seen (E)": {
+   "next bet >= 30 s later or stop": {
+    "stop": {
+     "effect": -0.8237,
+     "ci_lo": -1.9363,
+     "ci_hi": 0.5576,
+     "win_level": 13.1757,
+     "loss_level": 13.9994,
+     "n_win": 100550,
+     "n_loss": 60966,
+     "n_players": 2642
+    },
+    "raise": {
+     "effect": -23.4207,
+     "ci_lo": -28.3873,
+     "ci_hi": -18.644,
+     "win_level": 18.4267,
+     "loss_level": 41.8474,
+     "n_win": 100550,
+     "n_loss": 60966,
+     "n_players": 2642
+    },
+    "lower": {
+     "effect": 9.6005,
+     "ci_lo": 6.4817,
+     "ci_hi": 13.3571,
+     "win_level": 24.1081,
+     "loss_level": 14.5076,
+     "n_win": 100550,
+     "n_loss": 60966,
+     "n_players": 2642
+    },
+    "longer": {
+     "effect": -1.4341,
+     "ci_lo": -3.5162,
+     "ci_hi": 0.3997,
+     "win_level": 20.6021,
+     "loss_level": 22.0363,
+     "n_win": 100550,
+     "n_loss": 60966,
+     "n_players": 2642
+    },
+    "safer": {
+     "effect": 0.9698,
+     "ci_lo": -2.6867,
+     "ci_hi": 4.0849,
+     "win_level": 20.4475,
+     "loss_level": 19.4778,
+     "n_win": 100550,
+     "n_loss": 60966,
+     "n_players": 2642
+    }
+   },
+   "next bet >= 60 s later or stop": {
+    "stop": {
+     "effect": -0.8591,
+     "ci_lo": -1.9996,
+     "ci_hi": 0.5482,
+     "win_level": 13.4167,
+     "loss_level": 14.2759,
+     "n_win": 99141,
+     "n_loss": 59362,
+     "n_players": 2642
+    },
+    "raise": {
+     "effect": -23.7184,
+     "ci_lo": -28.63,
+     "ci_hi": -18.8643,
+     "win_level": 18.389,
+     "loss_level": 42.1074,
+     "n_win": 99141,
+     "n_loss": 59362,
+     "n_players": 2642
+    },
+    "lower": {
+     "effect": 9.6995,
+     "ci_lo": 6.5085,
+     "ci_hi": 13.4987,
+     "win_level": 24.1448,
+     "loss_level": 14.4453,
+     "n_win": 99141,
+     "n_loss": 59362,
+     "n_players": 2642
+    },
+    "longer": {
+     "effect": -1.4554,
+     "ci_lo": -3.5218,
+     "ci_hi": 0.4247,
+     "win_level": 20.497,
+     "loss_level": 21.9525,
+     "n_win": 99141,
+     "n_loss": 59362,
+     "n_players": 2642
+    },
+    "safer": {
+     "effect": 0.9987,
+     "ci_lo": -2.7242,
+     "ci_hi": 4.175,
+     "win_level": 20.361,
+     "loss_level": 19.3623,
+     "n_win": 99141,
+     "n_loss": 59362,
+     "n_players": 2642
+    }
+   }
+  },
+  "3 placebo": {
+   "E": {
+    "raise": {
+     "effect": -0.7095,
+     "ci_lo": -1.3172,
+     "ci_hi": -0.1927,
+     "win_level": 31.5854,
+     "loss_level": 32.2949,
+     "n_win": 100169,
+     "n_loss": 61703,
+     "n_players": 2133
+    },
+    "lower": {
+     "effect": 0.3503,
+     "ci_lo": -0.0876,
+     "ci_hi": 0.8431,
+     "win_level": 22.9131,
+     "loss_level": 22.5628,
+     "n_win": 100169,
+     "n_loss": 61703,
+     "n_players": 2133
+    },
+    "longer": {
+     "effect": 0.6413,
+     "ci_lo": 0.1405,
+     "ci_hi": 1.151,
+     "win_level": 24.7123,
+     "loss_level": 24.071,
+     "n_win": 100169,
+     "n_loss": 61703,
+     "n_players": 2133
+    },
+    "safer": {
+     "effect": 0.4818,
+     "ci_lo": -0.1062,
+     "ci_hi": 1.0695,
+     "win_level": 23.4589,
+     "loss_level": 22.9771,
+     "n_win": 100169,
+     "n_loss": 61703,
+     "n_players": 2133
+    }
+   },
+   "N": {
+    "raise": {
+     "effect": 0.5845,
+     "ci_lo": -0.7982,
+     "ci_hi": 2.0165,
+     "win_level": 22.0167,
+     "loss_level": 21.4322,
+     "n_win": 8634,
+     "n_loss": 10226,
+     "n_players": 2689
+    },
+    "lower": {
+     "effect": 0.8139,
+     "ci_lo": -0.6224,
+     "ci_hi": 2.3532,
+     "win_level": 20.474,
+     "loss_level": 19.6601,
+     "n_win": 8634,
+     "n_loss": 10226,
+     "n_players": 2689
+    },
+    "longer": {
+     "effect": 1.174,
+     "ci_lo": -0.2575,
+     "ci_hi": 2.6311,
+     "win_level": 13.8431,
+     "loss_level": 12.6691,
+     "n_win": 8634,
+     "n_loss": 10226,
+     "n_players": 2689
+    },
+    "safer": {
+     "effect": 0.2994,
+     "ci_lo": -0.5245,
+     "ci_hi": 1.1506,
+     "win_level": 6.6203,
+     "loss_level": 6.3209,
+     "n_win": 8634,
+     "n_loss": 10226,
+     "n_players": 2689
+    }
+   }
+  },
+  "4 lab arms (N)": {
+   "control arms only": {
+    "stop": {
+     "effect": 5.3925,
+     "ci_lo": 3.237,
+     "ci_hi": 7.6693,
+     "win_level": 14.6298,
+     "loss_level": 9.2372,
+     "n_win": 3777,
+     "n_loss": 4489,
+     "n_players": 1211
+    },
+    "raise": {
+     "effect": -17.3392,
+     "ci_lo": -21.416,
+     "ci_hi": -12.7971,
+     "win_level": 14.2563,
+     "loss_level": 31.5955,
+     "n_win": 3777,
+     "n_loss": 4489,
+     "n_players": 1211
+    },
+    "lower": {
+     "effect": 7.5752,
+     "ci_lo": 4.5308,
+     "ci_hi": 10.3927,
+     "win_level": 19.2744,
+     "loss_level": 11.6992,
+     "n_win": 3777,
+     "n_loss": 4489,
+     "n_players": 1211
+    },
+    "longer": {
+     "effect": 1.06,
+     "ci_lo": -0.3345,
+     "ci_hi": 2.4293,
+     "win_level": 6.8965,
+     "loss_level": 5.8364,
+     "n_win": 3777,
+     "n_loss": 4489,
+     "n_players": 1211
+    },
+    "safer": {
+     "effect": -0.1417,
+     "ci_lo": -2.0023,
+     "ci_hi": 1.5663,
+     "win_level": 10.5413,
+     "loss_level": 10.683,
+     "n_win": 3777,
+     "n_loss": 4489,
+     "n_players": 1211
+    }
+   },
+   "speed 2022": {
+    "stop": {
+     "effect": 3.8387,
+     "ci_lo": -0.1374,
+     "ci_hi": 7.8293,
+     "win_level": 18.9155,
+     "loss_level": 15.0768,
+     "n_win": 1538,
+     "n_loss": 1752,
+     "n_players": 652
+    },
+    "raise": {
+     "effect": -24.1225,
+     "ci_lo": -31.1787,
+     "ci_hi": -15.628,
+     "win_level": 12.8415,
+     "loss_level": 36.9639,
+     "n_win": 1538,
+     "n_loss": 1752,
+     "n_players": 652
+    },
+    "lower": {
+     "effect": 11.1154,
+     "ci_lo": 5.6912,
+     "ci_hi": 15.736,
+     "win_level": 20.2316,
+     "loss_level": 9.1162,
+     "n_win": 1538,
+     "n_loss": 1752,
+     "n_players": 652
+    },
+    "longer": {
+     "effect": 1.3283,
+     "ci_lo": -0.3683,
+     "ci_hi": 3.0093,
+     "win_level": 5.0789,
+     "loss_level": 3.7506,
+     "n_win": 1538,
+     "n_loss": 1752,
+     "n_players": 652
+    },
+    "safer": {
+     "effect": -0.1637,
+     "ci_lo": -2.6929,
+     "ci_hi": 2.3088,
+     "win_level": 9.429,
+     "loss_level": 9.5928,
+     "n_win": 1538,
+     "n_loss": 1752,
+     "n_players": 652
+    }
+   },
+   "fun stops 2022": {
+    "stop": {
+     "effect": 3.9417,
+     "ci_lo": 1.9509,
+     "ci_hi": 5.7433,
+     "win_level": 11.6898,
+     "loss_level": 7.7481,
+     "n_win": 3923,
+     "n_loss": 4639,
+     "n_players": 1153
+    },
+    "raise": {
+     "effect": -18.3876,
+     "ci_lo": -23.2761,
+     "ci_hi": -13.0836,
+     "win_level": 12.8918,
+     "loss_level": 31.2794,
+     "n_win": 3923,
+     "n_loss": 4639,
+     "n_players": 1153
+    },
+    "lower": {
+     "effect": 7.9011,
+     "ci_lo": 4.2024,
+     "ci_hi": 11.2447,
+     "win_level": 19.7164,
+     "loss_level": 11.8153,
+     "n_win": 3923,
+     "n_loss": 4639,
+     "n_players": 1153
+    },
+    "longer": {
+     "effect": 1.592,
+     "ci_lo": -0.1123,
+     "ci_hi": 3.2927,
+     "win_level": 7.5345,
+     "loss_level": 5.9425,
+     "n_win": 3923,
+     "n_loss": 4639,
+     "n_players": 1153
+    },
+    "safer": {
+     "effect": -0.4566,
+     "ci_lo": -2.4459,
+     "ci_hi": 1.2046,
+     "win_level": 9.959,
+     "loss_level": 10.4156,
+     "n_win": 3923,
+     "n_loss": 4639,
+     "n_players": 1153
+    }
+   },
+   "think 2023": {
+    "stop": {
+     "effect": 3.3972,
+     "ci_lo": 1.1028,
+     "ci_hi": 5.8699,
+     "win_level": 14.3339,
+     "loss_level": 10.9367,
+     "n_win": 4363,
+     "n_loss": 5376,
+     "n_players": 1473
+    },
+    "raise": {
+     "effect": -11.378,
+     "ci_lo": -14.8401,
+     "ci_hi": -7.9304,
+     "win_level": 14.668,
+     "loss_level": 26.046,
+     "n_win": 4363,
+     "n_loss": 5376,
+     "n_players": 1473
+    },
+    "lower": {
+     "effect": 4.1903,
+     "ci_lo": 1.8045,
+     "ci_hi": 6.4143,
+     "win_level": 16.2458,
+     "loss_level": 12.0555,
+     "n_win": 4363,
+     "n_loss": 5376,
+     "n_players": 1473
+    },
+    "longer": {
+     "effect": 1.5432,
+     "ci_lo": 0.1284,
+     "ci_hi": 2.8364,
+     "win_level": 7.4855,
+     "loss_level": 5.9423,
+     "n_win": 4363,
+     "n_loss": 5376,
+     "n_players": 1473
+    },
+    "safer": {
+     "effect": 0.5404,
+     "ci_lo": -1.044,
+     "ci_hi": 2.2852,
+     "win_level": 10.965,
+     "loss_level": 10.4246,
+     "n_win": 4363,
+     "n_loss": 5376,
+     "n_players": 1473
+    }
+   },
+   "think 2023, net-gain chance, win = net gain": {
+    "stop": {
+     "effect": 3.5457,
+     "ci_lo": 1.8784,
+     "ci_hi": 5.5147,
+     "win_level": 13.7732,
+     "loss_level": 10.2275,
+     "n_win": 5271,
+     "n_loss": 7678,
+     "n_players": 1690
+    },
+    "raise": {
+     "effect": -8.3221,
+     "ci_lo": -11.1264,
+     "ci_hi": -5.6378,
+     "win_level": 15.4812,
+     "loss_level": 23.8033,
+     "n_win": 5271,
+     "n_loss": 7678,
+     "n_players": 1690
+    },
+    "lower": {
+     "effect": 2.0114,
+     "ci_lo": -0.1338,
+     "ci_hi": 3.8832,
+     "win_level": 18.8728,
+     "loss_level": 16.8615,
+     "n_win": 5271,
+     "n_loss": 7678,
+     "n_players": 1690
+    },
+    "longer": {
+     "effect": -0.0897,
+     "ci_lo": -1.3215,
+     "ci_hi": 1.0942,
+     "win_level": 13.6536,
+     "loss_level": 13.7432,
+     "n_win": 5271,
+     "n_loss": 7678,
+     "n_players": 1690
+    },
+    "safer": {
+     "effect": 0.8433,
+     "ci_lo": -0.8932,
+     "ci_hi": 2.6171,
+     "win_level": 13.2042,
+     "loss_level": 12.3609,
+     "n_win": 5271,
+     "n_loss": 7678,
+     "n_players": 1690
+    }
+   }
+  },
+  "5 split halves": {
+   "E": {
+    "half 0": {
+     "effect": -0.1206,
+     "ci_lo": -1.8704,
+     "ci_hi": 2.0921,
+     "win_level": 13.9182,
+     "loss_level": 14.0388,
+     "n_win": 53359,
+     "n_loss": 31913,
+     "n_players": 1339
+    },
+    "half 1": {
+     "effect": -1.5786,
+     "ci_lo": -2.776,
+     "ci_hi": -0.4054,
+     "win_level": 11.8616,
+     "loss_level": 13.4402,
+     "n_win": 48495,
+     "n_loss": 30687,
+     "n_players": 1303
+    }
+   },
+   "N": {
+    "half 0": {
+     "effect": 5.0292,
+     "ci_lo": 2.9273,
+     "ci_hi": 7.1469,
+     "win_level": 15.05,
+     "loss_level": 10.0208,
+     "n_win": 4892,
+     "n_loss": 5679,
+     "n_players": 1611
+    },
+    "half 1": {
+     "effect": 2.3422,
+     "ci_lo": 0.6086,
+     "ci_hi": 4.2888,
+     "win_level": 12.9198,
+     "loss_level": 10.5776,
+     "n_win": 4932,
+     "n_loss": 6088,
+     "n_players": 1667
+    }
+   }
+  }
+ },
+ "calibration": {
+  "E all": {
+   "effect": 0.1265,
+   "ci_lo": -0.0578,
+   "ci_hi": 0.2997,
+   "n": 164454,
+   "win_rate": 61.9346,
+   "mean_p": 61.8081,
+   "z": 1.1927,
+   "mean_w_win": 1.003,
+   "mean_w_loss": 0.9973
+  },
+  "E long shot p < 0.3": {
+   "effect": 0.3812,
+   "ci_lo": -0.2217,
+   "ci_hi": 0.9278,
+   "n": 13912,
+   "win_rate": 14.6995,
+   "mean_p": 14.3184,
+   "z": 1.3118,
+   "mean_w_win": 1.0114,
+   "mean_w_loss": 0.995
+  },
+  "E middle 0.3-0.7": {
+   "effect": 0.21,
+   "ci_lo": -0.0821,
+   "ci_hi": 0.5168,
+   "n": 81182,
+   "win_rate": 51.4732,
+   "mean_p": 51.2632,
+   "z": 1.215,
+   "mean_w_win": 1.0043,
+   "mean_w_loss": 0.9956
+  },
+  "E safe p > 0.7": {
+   "effect": -0.0223,
+   "ci_lo": -0.3136,
+   "ci_hi": 0.241,
+   "n": 69360,
+   "win_rate": 83.6534,
+   "mean_p": 83.6757,
+   "z": -0.1617,
+   "mean_w_win": 0.9998,
+   "mean_w_loss": 0.9996
+  },
+  "N all": {
+   "effect": -0.5361,
+   "ci_lo": -1.1452,
+   "ci_hi": 0.1723,
+   "n": 21591,
+   "win_rate": 45.5004,
+   "mean_p": 46.0366,
+   "z": -1.6538,
+   "mean_w_win": 0.9959,
+   "mean_w_loss": 1.0059
+  },
+  "N speed 2022": {
+   "effect": -0.1306,
+   "ci_lo": -1.6216,
+   "ci_hi": 1.6212,
+   "n": 3290,
+   "win_rate": 46.7477,
+   "mean_p": 46.8783,
+   "z": -0.1562,
+   "mean_w_win": 1.002,
+   "mean_w_loss": 0.9982
+  },
+  "N fun stops 2022": {
+   "effect": -0.2134,
+   "ci_lo": -1.2176,
+   "ci_hi": 0.7923,
+   "n": 8562,
+   "win_rate": 45.8187,
+   "mean_p": 46.0321,
+   "z": -0.413,
+   "mean_w_win": 1.0001,
+   "mean_w_loss": 0.9992
+  },
+  "N think 2023": {
+   "effect": -0.9569,
+   "ci_lo": -1.9197,
+   "ci_hi": -0.1046,
+   "n": 9739,
+   "win_rate": 44.7993,
+   "mean_p": 45.7561,
+   "z": -1.9934,
+   "mean_w_win": 0.9901,
+   "mean_w_loss": 1.0145
+  },
+  "N think 2023 net gain": {
+   "effect": -0.4734,
+   "ci_lo": -1.3121,
+   "ci_hi": 0.3762,
+   "n": 12949,
+   "win_rate": 40.7058,
+   "mean_p": 41.1792,
+   "z": -1.1444,
+   "mean_w_win": 0.998,
+   "mean_w_loss": 1.0113
+  }
+ }
+}
