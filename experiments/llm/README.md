@@ -51,7 +51,7 @@ About 25,000 Haiku calls on the subscription. Full tables are in `outputs/llm/ab
    - The dose sweep (PGSI shown as 0, 8 or 20) gives a stop chance of 11.3% → 8.7% and a stake of £0.43 → £0.56. That is the same direction as real players.
    - Swapping in another player's PGSI hurts only a little (+0.0008 [+0.0001, +0.0015]). Removing the "8+ = problem" label changes nothing.
 4. **It ignores the last spin.** We flipped the last even-money spin, loss to win, keeping everything else the same. The LLM's stop chance moves +0.0 points. The GRU moves +1.9, close to real players' +1.6. Only 3% of its reasons mention the last spin.
-5. **It can't predict a new intervention.** The 60-second speed limit raised real stopping by +7.2 points [+3.3, +11.7]. Telling the LLM about the limit moved it −0.3. It also gets "no effect" for the banner and pop-up, but only because it has no arm input, so that is zero by construction.
+5. **It can't predict a new intervention.** The 60-second speed limit raised real stopping by +8.9 points [+4.2, +13.0] (all decisions, 502 speed-limit vs 76 control players; the ablation's own 400-decision sample gave +7.2). Telling the LLM about the limit moved it −0.3. It also gets "no effect" for the banner and pop-up, but only because it has no arm input, so that is zero by construction.
 6. **Bigger models don't help, and samples are stable.**
    - Sonnet scores the same as Haiku (−0.0000), and Opus is slightly worse (+0.0018 [−0.0000, +0.0038]).
    - Asking the same prompt twice gives answers that correlate at 0.95.

@@ -18,10 +18,10 @@ All tests use held-out players: no model was fit on them. Reports go to `outputs
 | LLM panel ablation study: which input does the work? | `powershell -File experiments/llm/ablation.ps1` | hours, resumable | `outputs/llm/ablation.md` | The crowd number does the work; traits add nothing; an LLM + GRU mix beats the GRU by a small margin |
 
 Note on the speed-limit effect. It appears as +7.2, +8.9 and +13.0 across `outputs/llm/ablation.md`, `outputs/pace.md` and `context/direction-2026-11.md`. These are three different samples, not three estimates of one number:
-- **+8.9** (`pace.md`) counts the stop before the first spin and compares with held-out controls. This is the one to quote.
+- **+8.9 [+4.2, +13.0]** (`pace.md`) uses every decision, the stop before the first spin included: 2,169 decisions from 502 speed-limit players against 522 decisions from 76 held-out control players. It is the largest clean sample, so it is the one number to quote.
 - **+7.2** (`ablation.md`) uses 400 decisions, sampled equally from each win/loss x up/down group.
-- **+13.0** (direction memo) drops the first spin.
-The ranges overlap, so none of them is wrong. Do not mix them in one sentence.
+- **+13.0** (direction memo, LLM pilot) drops the first spin. It is only a pilot comparison number. (Note: +13.0 is also the top of the +8.9 range.)
+The ranges overlap, so none of them is wrong. Quote +8.9 with its sample. Do not mix them in one sentence.
 
 ## Files
 
