@@ -1,0 +1,1223 @@
+{
+ "prereg": "context/prereg-luck-shock-2026-11-09.md",
+ "units": "pp (percentage points) unless noted",
+ "rows": 152821,
+ "players": 52732,
+ "runtime_s": 9,
+ "targets": {
+  "T1": {
+   "effect": 11.1568,
+   "ci_lo": 10.3869,
+   "ci_hi": 11.9639,
+   "lost_mean": 8.9165,
+   "won_mean": -2.2404,
+   "n_lost": 13415,
+   "n_won": 14230
+  },
+  "T2": {
+   "effect": 4.2426,
+   "ci_lo": 3.6961,
+   "ci_hi": 4.8563,
+   "lost_mean": 2.6864,
+   "won_mean": -1.5562,
+   "n_lost": 15382,
+   "n_won": 16384
+  },
+  "T3": {
+   "effect": 2.272,
+   "ci_lo": 1.8956,
+   "ci_hi": 2.6561,
+   "lost_mean": 1.6252,
+   "won_mean": -0.6468,
+   "n_lost": 24820,
+   "n_won": 29138
+  },
+  "T4": {
+   "effect": 2.0551,
+   "ci_lo": 1.5394,
+   "ci_hi": 2.6337,
+   "lost_mean": 2.6013,
+   "won_mean": 0.5462,
+   "n_lost": 15962,
+   "n_won": 18125
+  },
+  "T5": {
+   "effect": 2.0797,
+   "ci_lo": 1.0868,
+   "ci_hi": 3.0586,
+   "lost_mean": 3.3802,
+   "won_mean": 1.3005,
+   "n_lost": 9688,
+   "n_won": 2323
+  },
+  "T6": {
+   "effect": 1.4209,
+   "ci_lo": 0.4092,
+   "ci_hi": 2.3071,
+   "lost_mean": 2.7575,
+   "won_mean": 1.3366,
+   "n_lost": 3103,
+   "n_won": 3172
+  },
+  "T7": {
+   "effect": 2.2302,
+   "ci_lo": 1.419,
+   "ci_hi": 3.0245,
+   "lost_mean": 1.9322,
+   "won_mean": -0.298,
+   "n_lost": 3171,
+   "n_won": 12630
+  },
+  "T8": {
+   "effect": 1.5601,
+   "ci_lo": 0.9619,
+   "ci_hi": 2.1309,
+   "lost_mean": 2.1237,
+   "won_mean": 0.5636,
+   "n_lost": 11617,
+   "n_won": 13407
+  },
+  "T9": {
+   "effect": 3.353,
+   "ci_lo": 2.3463,
+   "ci_hi": 4.5145,
+   "lost_mean": 3.8481,
+   "won_mean": 0.4951,
+   "n_lost": 4345,
+   "n_won": 4718
+  },
+  "T10": {
+   "effect": 1.1964,
+   "ci_lo": 0.5633,
+   "ci_hi": 1.776,
+   "lost_mean": 2.6723,
+   "won_mean": 1.4759,
+   "n_lost": 9370,
+   "n_won": 10668
+  },
+  "T11": {
+   "effect": 0.9118,
+   "ci_lo": 0.3572,
+   "ci_hi": 1.4003,
+   "lost_mean": 2.325,
+   "won_mean": 1.4132,
+   "n_lost": 9370,
+   "n_won": 10668
+  },
+  "T12": {
+   "effect": 27.9863,
+   "ci_lo": 27.0317,
+   "ci_hi": 28.8351,
+   "lost_mean": 29.6149,
+   "won_mean": 1.6285,
+   "n_lost": 53617,
+   "n_won": 59752
+  },
+  "T13": {
+   "effect": -0.8936,
+   "ci_lo": -1.3289,
+   "ci_hi": -0.4655,
+   "lost_mean": 2.3177,
+   "won_mean": 3.2114,
+   "n_lost": 15899,
+   "n_won": 18163
+  },
+  "T14": {
+   "effect": 2.7434,
+   "ci_lo": 1.9975,
+   "ci_hi": 3.4907,
+   "lost_mean": 0.5315,
+   "won_mean": -2.2119,
+   "n_lost": 15962,
+   "n_won": 18125
+  }
+ },
+ "context": {
+  "all covered, S >= 20, pfr_adj 1-5": {
+   "effect": 4.3185,
+   "ci_lo": 4.0609,
+   "ci_hi": 4.5704,
+   "lost_mean": 3.4417,
+   "won_mean": -0.8768,
+   "n_lost": 69579,
+   "n_won": 77877
+  },
+  "all covered, S >= 50, pfr_adj 1-5": {
+   "effect": 4.9252,
+   "ci_lo": 4.3732,
+   "ci_hi": 5.4071,
+   "lost_mean": 4.1228,
+   "won_mean": -0.8024,
+   "n_lost": 18020,
+   "n_won": 19910
+  },
+  "T10 sample (present all 20), pfr_adj 1-5": {
+   "effect": 2.0802,
+   "ci_lo": 1.4375,
+   "ci_hi": 2.7115,
+   "lost_mean": 2.8608,
+   "won_mean": 0.7807,
+   "n_lost": 9370,
+   "n_won": 10668
+  }
+ },
+ "hypotheses": {
+  "pfr_adj": {
+   "H1": {
+    "effect": 2.0551,
+    "ci_lo": 1.5394,
+    "ci_hi": 2.6337,
+    "lost_mean": 2.6013,
+    "won_mean": 0.5462,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H2": {
+    "under 20": {
+     "effect": 11.1568,
+     "ci_lo": 10.3869,
+     "ci_hi": 11.9639,
+     "lost_mean": 8.9165,
+     "won_mean": -2.2404,
+     "n_lost": 13415,
+     "n_won": 14230
+    },
+    "20-50": {
+     "effect": 4.2426,
+     "ci_lo": 3.6961,
+     "ci_hi": 4.8563,
+     "lost_mean": 2.6864,
+     "won_mean": -1.5562,
+     "n_lost": 15382,
+     "n_won": 16384
+    },
+    "50-100": {
+     "effect": 2.272,
+     "ci_lo": 1.8956,
+     "ci_hi": 2.6561,
+     "lost_mean": 1.6252,
+     "won_mean": -0.6468,
+     "n_lost": 24820,
+     "n_won": 29138
+    },
+    "100 and up": {
+     "effect": 2.0551,
+     "ci_lo": 1.5394,
+     "ci_hi": 2.6337,
+     "lost_mean": 2.6013,
+     "won_mean": 0.5462,
+     "n_lost": 15962,
+     "n_won": 18125
+    }
+   },
+   "all_covered_S20": {
+    "effect": 4.3185,
+    "ci_lo": 4.0609,
+    "ci_hi": 4.5704,
+    "lost_mean": 3.4417,
+    "won_mean": -0.8768,
+    "n_lost": 69579,
+    "n_won": 77877
+   },
+   "all_covered_S50": {
+    "effect": 4.9252,
+    "ci_lo": 4.3732,
+    "ci_hi": 5.4071,
+    "lost_mean": 4.1228,
+    "won_mean": -0.8024,
+    "n_lost": 18020,
+    "n_won": 19910
+   },
+   "H2_share": {
+    "effect": 0.4759,
+    "ci_lo": 0.3699,
+    "ci_hi": 0.5958
+   },
+   "H2_drop": {
+    "effect": 9.1017,
+    "ci_lo": 8.1881,
+    "ci_hi": 10.064
+   },
+   "H3": {
+    "under 0.4": {
+     "effect": 2.0797,
+     "ci_lo": 1.0868,
+     "ci_hi": 3.0586,
+     "lost_mean": 3.3802,
+     "won_mean": 1.3005,
+     "n_lost": 9688,
+     "n_won": 2323
+    },
+    "0.4-0.6": {
+     "effect": 1.4209,
+     "ci_lo": 0.4092,
+     "ci_hi": 2.3071,
+     "lost_mean": 2.7575,
+     "won_mean": 1.3366,
+     "n_lost": 3103,
+     "n_won": 3172
+    },
+    "over 0.6": {
+     "effect": 2.2302,
+     "ci_lo": 1.419,
+     "ci_hi": 3.0245,
+     "lost_mean": 1.9322,
+     "won_mean": -0.298,
+     "n_lost": 3171,
+     "n_won": 12630
+    }
+   },
+   "H3_fav_minus_dog": {
+    "effect": 0.1504,
+    "ci_lo": -1.1247,
+    "ci_hi": 1.3719
+   },
+   "H3_slope_per_0.1_equity": {
+    "effect": 0.0532,
+    "ci_lo": -0.1622,
+    "ci_hi": 0.2729,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H4": {
+    "20-50": {
+     "effect": 1.5601,
+     "ci_lo": 0.9619,
+     "ci_hi": 2.1309,
+     "lost_mean": 2.1237,
+     "won_mean": 0.5636,
+     "n_lost": 11617,
+     "n_won": 13407
+    },
+    "50 and up": {
+     "effect": 3.353,
+     "ci_lo": 2.3463,
+     "ci_hi": 4.5145,
+     "lost_mean": 3.8481,
+     "won_mean": 0.4951,
+     "n_lost": 4345,
+     "n_won": 4718
+    }
+   },
+   "H4_big_minus_small": {
+    "effect": 1.793,
+    "ci_lo": 0.6813,
+    "ci_hi": 3.0405
+   },
+   "H4_slope_per_unit_lnS": {
+    "effect": 1.9992,
+    "ci_lo": 1.0686,
+    "ci_hi": 2.9002,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H5": {
+    "1-5": {
+     "effect": 2.0802,
+     "ci_lo": 1.4375,
+     "ci_hi": 2.7115,
+     "lost_mean": 2.8608,
+     "won_mean": 0.7807,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "6-10": {
+     "effect": 1.1964,
+     "ci_lo": 0.5633,
+     "ci_hi": 1.776,
+     "lost_mean": 2.6723,
+     "won_mean": 1.4759,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "11-20": {
+     "effect": 0.9118,
+     "ci_lo": 0.3572,
+     "ci_hi": 1.4003,
+     "lost_mean": 2.325,
+     "won_mean": 1.4132,
+     "n_lost": 9370,
+     "n_won": 10668
+    }
+   },
+   "H5_first_minus_last": {
+    "effect": 1.1683,
+    "ci_lo": 0.53,
+    "ci_hi": 1.8966
+   },
+   "check1_balance": {
+    "-5 to -1": {
+     "effect": 0.4624,
+     "ci_lo": -0.0169,
+     "ci_hi": 0.9325,
+     "lost_mean": 2.6557,
+     "won_mean": 2.1933,
+     "n_lost": 16165,
+     "n_won": 18911
+    },
+    "-20 to -1": {
+     "effect": 0.2678,
+     "ci_lo": -0.1053,
+     "ci_hi": 0.5888,
+     "lost_mean": 2.5631,
+     "won_mean": 2.2954,
+     "n_lost": 16165,
+     "n_won": 18911
+    }
+   },
+   "check2_did": {
+    "effect": 1.7697,
+    "ci_lo": 1.1992,
+    "ci_hi": 2.3557,
+    "lost_mean": 0.0138,
+    "won_mean": -1.7559,
+    "n_lost": 15839,
+    "n_won": 17963
+   },
+   "check3_attrition": {
+    "1-5": {
+     "stay_lost": 98.1287,
+     "stay_won": 95.3132,
+     "gap": 2.8155,
+     "lee_lo": 0.3892,
+     "lee_hi": 2.8873,
+     "trimmed": "losers"
+    },
+    "H5 1-5": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": 0.3678,
+     "lee_hi": 3.0555,
+     "trimmed": "losers"
+    },
+    "H5 6-10": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.4916,
+     "lee_hi": 2.1381,
+     "trimmed": "losers"
+    },
+    "H5 11-20": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.416,
+     "lee_hi": 1.7076,
+     "trimmed": "losers"
+    }
+   },
+   "check4_left_150": {
+    "effect": 2.3499,
+    "ci_lo": 1.5845,
+    "ci_hi": 3.1179,
+    "lost_mean": 3.2101,
+    "won_mean": 0.8601,
+    "n_lost": 7545,
+    "n_won": 8637
+   },
+   "check5_halves": {
+    "buckets 0-49": {
+     "effect": 1.729,
+     "ci_lo": 1.136,
+     "ci_hi": 2.5184,
+     "lost_mean": 2.484,
+     "won_mean": 0.755,
+     "n_lost": 7857,
+     "n_won": 8872
+    },
+    "buckets 50-99": {
+     "effect": 2.3677,
+     "ci_lo": 1.5595,
+     "ci_hi": 3.1211,
+     "lost_mean": 2.7157,
+     "won_mean": 0.348,
+     "n_lost": 8105,
+     "n_won": 9253
+    }
+   },
+   "verdicts": {
+    "H1_exists": "yes: interval above 0",
+    "H1_size": "meaningful: interval above +1",
+    "H2": "falls across the 4 stack bins (point estimates); under-20 minus 100-and-up: above 0",
+    "H3": "flat: interval within +-2",
+    "H4": "larger for big pots: interval above 0",
+    "H5": "fades: hands 1-5 minus 11-20 above 0; hands 11-20 still above 0"
+   }
+  },
+  "vpip_adj": {
+   "H1": {
+    "effect": 2.7434,
+    "ci_lo": 1.9975,
+    "ci_hi": 3.4907,
+    "lost_mean": 0.5315,
+    "won_mean": -2.2119,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H2": {
+    "under 20": {
+     "effect": 7.51,
+     "ci_lo": 6.5382,
+     "ci_hi": 8.4636,
+     "lost_mean": 9.4446,
+     "won_mean": 1.9346,
+     "n_lost": 13415,
+     "n_won": 14230
+    },
+    "20-50": {
+     "effect": 3.9439,
+     "ci_lo": 3.159,
+     "ci_hi": 4.7673,
+     "lost_mean": 6.329,
+     "won_mean": 2.3851,
+     "n_lost": 15382,
+     "n_won": 16384
+    },
+    "50-100": {
+     "effect": 2.9484,
+     "ci_lo": 2.4135,
+     "ci_hi": 3.4611,
+     "lost_mean": -1.2366,
+     "won_mean": -4.1851,
+     "n_lost": 24820,
+     "n_won": 29138
+    },
+    "100 and up": {
+     "effect": 2.7434,
+     "ci_lo": 1.9975,
+     "ci_hi": 3.4907,
+     "lost_mean": 0.5315,
+     "won_mean": -2.2119,
+     "n_lost": 15962,
+     "n_won": 18125
+    }
+   },
+   "all_covered_S20": {
+    "effect": 3.9561,
+    "ci_lo": 3.6035,
+    "ci_hi": 4.2708,
+    "lost_mean": 2.7973,
+    "won_mean": -1.1589,
+    "n_lost": 69579,
+    "n_won": 77877
+   },
+   "all_covered_S50": {
+    "effect": 4.6478,
+    "ci_lo": 3.9249,
+    "ci_hi": 5.2911,
+    "lost_mean": 0.6584,
+    "won_mean": -3.9894,
+    "n_lost": 18020,
+    "n_won": 19910
+   },
+   "H2_share": {
+    "effect": 0.6935,
+    "ci_lo": 0.5247,
+    "ci_hi": 0.8747
+   },
+   "H2_drop": {
+    "effect": 4.7666,
+    "ci_lo": 3.5142,
+    "ci_hi": 5.994
+   },
+   "H3": {
+    "under 0.4": {
+     "effect": 2.3742,
+     "ci_lo": 1.019,
+     "ci_hi": 3.8187,
+     "lost_mean": 3.079,
+     "won_mean": 0.7049,
+     "n_lost": 9688,
+     "n_won": 2323
+    },
+    "0.4-0.6": {
+     "effect": 1.5864,
+     "ci_lo": 0.3643,
+     "ci_hi": 2.8396,
+     "lost_mean": -1.4789,
+     "won_mean": -3.0653,
+     "n_lost": 3103,
+     "n_won": 3172
+    },
+    "over 0.6": {
+     "effect": 3.2565,
+     "ci_lo": 2.1983,
+     "ci_hi": 4.303,
+     "lost_mean": -0.6574,
+     "won_mean": -3.914,
+     "n_lost": 3171,
+     "n_won": 12630
+    }
+   },
+   "H3_fav_minus_dog": {
+    "effect": 0.8824,
+    "ci_lo": -0.9462,
+    "ci_hi": 2.5679
+   },
+   "H3_slope_per_0.1_equity": {
+    "effect": 0.2089,
+    "ci_lo": -0.1335,
+    "ci_hi": 0.5076,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H4": {
+    "20-50": {
+     "effect": 1.8936,
+     "ci_lo": 0.978,
+     "ci_hi": 2.6994,
+     "lost_mean": 0.0605,
+     "won_mean": -1.8332,
+     "n_lost": 11617,
+     "n_won": 13407
+    },
+    "50 and up": {
+     "effect": 5.0824,
+     "ci_lo": 3.6285,
+     "ci_hi": 6.3099,
+     "lost_mean": 1.7613,
+     "won_mean": -3.3211,
+     "n_lost": 4345,
+     "n_won": 4718
+    }
+   },
+   "H4_big_minus_small": {
+    "effect": 3.1888,
+    "ci_lo": 1.603,
+    "ci_hi": 4.7693
+   },
+   "H4_slope_per_unit_lnS": {
+    "effect": 2.5094,
+    "ci_lo": 1.3208,
+    "ci_hi": 3.7188,
+    "n_lost": 15962,
+    "n_won": 18125
+   },
+   "H5": {
+    "1-5": {
+     "effect": 2.4351,
+     "ci_lo": 1.6138,
+     "ci_hi": 3.2059,
+     "lost_mean": -0.2249,
+     "won_mean": -2.6599,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "6-10": {
+     "effect": 1.5608,
+     "ci_lo": 0.7107,
+     "ci_hi": 2.4482,
+     "lost_mean": -0.6275,
+     "won_mean": -2.1883,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "11-20": {
+     "effect": 1.154,
+     "ci_lo": 0.4614,
+     "ci_hi": 1.8097,
+     "lost_mean": -1.07,
+     "won_mean": -2.224,
+     "n_lost": 9370,
+     "n_won": 10668
+    }
+   },
+   "H5_first_minus_last": {
+    "effect": 1.2811,
+    "ci_lo": 0.4922,
+    "ci_hi": 2.1064
+   },
+   "check1_balance": {
+    "-5 to -1": {
+     "effect": 0.9748,
+     "ci_lo": 0.3242,
+     "ci_hi": 1.6018,
+     "lost_mean": 0.7448,
+     "won_mean": -0.2301,
+     "n_lost": 16165,
+     "n_won": 18911
+    },
+    "-20 to -1": {
+     "effect": 0.7734,
+     "ci_lo": 0.2652,
+     "ci_hi": 1.2731,
+     "lost_mean": 0.5797,
+     "won_mean": -0.1937,
+     "n_lost": 16165,
+     "n_won": 18911
+    }
+   },
+   "check2_did": {
+    "effect": 1.9554,
+    "ci_lo": 1.2154,
+    "ci_hi": 2.6157,
+    "lost_mean": -0.0852,
+    "won_mean": -2.0406,
+    "n_lost": 15839,
+    "n_won": 17963
+   },
+   "check3_attrition": {
+    "1-5": {
+     "stay_lost": 98.1287,
+     "stay_won": 95.3132,
+     "gap": 2.8155,
+     "lee_lo": 0.7431,
+     "lee_hi": 3.8824,
+     "trimmed": "losers"
+    },
+    "H5 1-5": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": 0.3708,
+     "lee_hi": 3.7021,
+     "trimmed": "losers"
+    },
+    "H5 6-10": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.5489,
+     "lee_hi": 2.7982,
+     "trimmed": "losers"
+    },
+    "H5 11-20": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.7732,
+     "lee_hi": 2.2883,
+     "trimmed": "losers"
+    }
+   },
+   "check4_left_150": {
+    "effect": 3.0816,
+    "ci_lo": 1.9963,
+    "ci_hi": 4.1211,
+    "lost_mean": 1.5961,
+    "won_mean": -1.4855,
+    "n_lost": 7545,
+    "n_won": 8637
+   },
+   "check5_halves": {
+    "buckets 0-49": {
+     "effect": 2.5612,
+     "ci_lo": 1.6108,
+     "ci_hi": 3.6473,
+     "lost_mean": 0.0291,
+     "won_mean": -2.532,
+     "n_lost": 7857,
+     "n_won": 8872
+    },
+    "buckets 50-99": {
+     "effect": 2.9292,
+     "ci_lo": 1.9061,
+     "ci_hi": 3.8679,
+     "lost_mean": 1.0212,
+     "won_mean": -1.908,
+     "n_lost": 8105,
+     "n_won": 9253
+    }
+   },
+   "verdicts": {
+    "H1_exists": "yes: interval above 0",
+    "H1_size": "meaningful: interval above +1",
+    "H2": "falls across the 4 stack bins (point estimates); under-20 minus 100-and-up: above 0",
+    "H3": "unclear: not flat, sign not shown",
+    "H4": "larger for big pots: interval above 0",
+    "H5": "fades: hands 1-5 minus 11-20 above 0; hands 11-20 still above 0"
+   }
+  },
+  "raise_freq_adj": {
+   "H1": {
+    "effect": 2.0027,
+    "ci_lo": 1.5348,
+    "ci_hi": 2.483,
+    "lost_mean": 1.4584,
+    "won_mean": -0.5442,
+    "n_lost": 15952,
+    "n_won": 18108
+   },
+   "H2": {
+    "under 20": {
+     "effect": 10.5641,
+     "ci_lo": 9.8566,
+     "ci_hi": 11.2984,
+     "lost_mean": 9.4298,
+     "won_mean": -1.1343,
+     "n_lost": 13398,
+     "n_won": 14215
+    },
+    "20-50": {
+     "effect": 4.2977,
+     "ci_lo": 3.8018,
+     "ci_hi": 4.7618,
+     "lost_mean": 3.4623,
+     "won_mean": -0.8355,
+     "n_lost": 15367,
+     "n_won": 16370
+    },
+    "50-100": {
+     "effect": 2.0211,
+     "ci_lo": 1.6503,
+     "ci_hi": 2.3848,
+     "lost_mean": 0.7,
+     "won_mean": -1.3211,
+     "n_lost": 24814,
+     "n_won": 29124
+    },
+    "100 and up": {
+     "effect": 2.0027,
+     "ci_lo": 1.5348,
+     "ci_hi": 2.483,
+     "lost_mean": 1.4584,
+     "won_mean": -0.5442,
+     "n_lost": 15952,
+     "n_won": 18108
+    }
+   },
+   "all_covered_S20": {
+    "effect": 4.1054,
+    "ci_lo": 3.8555,
+    "ci_hi": 4.3388,
+    "lost_mean": 3.0998,
+    "won_mean": -1.0056,
+    "n_lost": 69531,
+    "n_won": 77817
+   },
+   "all_covered_S50": {
+    "effect": 4.8095,
+    "ci_lo": 4.3155,
+    "ci_hi": 5.2875,
+    "lost_mean": 3.1495,
+    "won_mean": -1.6599,
+    "n_lost": 18006,
+    "n_won": 19892
+   },
+   "H2_share": {
+    "effect": 0.4878,
+    "ci_lo": 0.3831,
+    "ci_hi": 0.5953
+   },
+   "H2_drop": {
+    "effect": 8.5614,
+    "ci_lo": 7.7369,
+    "ci_hi": 9.4109
+   },
+   "H3": {
+    "under 0.4": {
+     "effect": 1.9659,
+     "ci_lo": 1.1205,
+     "ci_hi": 2.9699,
+     "lost_mean": 2.592,
+     "won_mean": 0.6261,
+     "n_lost": 9682,
+     "n_won": 2322
+    },
+    "0.4-0.6": {
+     "effect": 1.471,
+     "ci_lo": 0.5665,
+     "ci_hi": 2.3197,
+     "lost_mean": 1.3128,
+     "won_mean": -0.1581,
+     "n_lost": 3102,
+     "n_won": 3169
+    },
+    "over 0.6": {
+     "effect": 2.1508,
+     "ci_lo": 1.4196,
+     "ci_hi": 2.837,
+     "lost_mean": 0.632,
+     "won_mean": -1.5188,
+     "n_lost": 3168,
+     "n_won": 12617
+    }
+   },
+   "H3_fav_minus_dog": {
+    "effect": 0.1849,
+    "ci_lo": -1.0591,
+    "ci_hi": 1.3161
+   },
+   "H3_slope_per_0.1_equity": {
+    "effect": 0.0596,
+    "ci_lo": -0.1456,
+    "ci_hi": 0.2575,
+    "n_lost": 15952,
+    "n_won": 18108
+   },
+   "H4": {
+    "20-50": {
+     "effect": 1.4925,
+     "ci_lo": 0.961,
+     "ci_hi": 2.0099,
+     "lost_mean": 1.1502,
+     "won_mean": -0.3423,
+     "n_lost": 11609,
+     "n_won": 13396
+    },
+    "50 and up": {
+     "effect": 3.3993,
+     "ci_lo": 2.4698,
+     "ci_hi": 4.3652,
+     "lost_mean": 2.2635,
+     "won_mean": -1.1358,
+     "n_lost": 4343,
+     "n_won": 4712
+    }
+   },
+   "H4_big_minus_small": {
+    "effect": 1.9068,
+    "ci_lo": 0.8874,
+    "ci_hi": 3.0065
+   },
+   "H4_slope_per_unit_lnS": {
+    "effect": 2.0214,
+    "ci_lo": 1.1281,
+    "ci_hi": 2.8987,
+    "n_lost": 15952,
+    "n_won": 18108
+   },
+   "H5": {
+    "1-5": {
+     "effect": 2.0688,
+     "ci_lo": 1.4659,
+     "ci_hi": 2.6517,
+     "lost_mean": 1.445,
+     "won_mean": -0.6239,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "6-10": {
+     "effect": 1.1122,
+     "ci_lo": 0.5079,
+     "ci_hi": 1.6644,
+     "lost_mean": 1.2737,
+     "won_mean": 0.1615,
+     "n_lost": 9370,
+     "n_won": 10668
+    },
+    "11-20": {
+     "effect": 0.8933,
+     "ci_lo": 0.4575,
+     "ci_hi": 1.3264,
+     "lost_mean": 0.9353,
+     "won_mean": 0.042,
+     "n_lost": 9370,
+     "n_won": 10668
+    }
+   },
+   "H5_first_minus_last": {
+    "effect": 1.1755,
+    "ci_lo": 0.5749,
+    "ci_hi": 1.8232
+   },
+   "check1_balance": {
+    "-5 to -1": {
+     "effect": 0.1969,
+     "ci_lo": -0.2247,
+     "ci_hi": 0.6552,
+     "lost_mean": 1.4448,
+     "won_mean": 1.2479,
+     "n_lost": 16160,
+     "n_won": 18899
+    },
+    "-20 to -1": {
+     "effect": 0.1545,
+     "ci_lo": -0.1628,
+     "ci_hi": 0.4403,
+     "lost_mean": 1.5062,
+     "won_mean": 1.3517,
+     "n_lost": 16160,
+     "n_won": 18899
+    }
+   },
+   "check2_did": {
+    "effect": 1.9117,
+    "ci_lo": 1.3383,
+    "ci_hi": 2.4153,
+    "lost_mean": -0.0595,
+    "won_mean": -1.9712,
+    "n_lost": 15824,
+    "n_won": 17937
+   },
+   "check3_attrition": {
+    "1-5": {
+     "stay_lost": 98.1287,
+     "stay_won": 95.3132,
+     "gap": 2.8155,
+     "lee_lo": 0.4723,
+     "lee_hi": 2.8252,
+     "trimmed": "losers"
+    },
+    "H5 1-5": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": 0.4321,
+     "lee_hi": 3.0325,
+     "trimmed": "losers"
+    },
+    "H5 6-10": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.4487,
+     "lee_hi": 2.0352,
+     "trimmed": "losers"
+    },
+    "H5 11-20": {
+     "stay_lost": 58.178,
+     "stay_won": 56.1736,
+     "gap": 2.0044,
+     "lee_lo": -0.367,
+     "lee_hi": 1.6476,
+     "trimmed": "losers"
+    }
+   },
+   "check4_left_150": {
+    "effect": 2.2758,
+    "ci_lo": 1.6003,
+    "ci_hi": 2.9784,
+    "lost_mean": 1.8758,
+    "won_mean": -0.4,
+    "n_lost": 7541,
+    "n_won": 8625
+   },
+   "check5_halves": {
+    "buckets 0-49": {
+     "effect": 1.973,
+     "ci_lo": 1.3807,
+     "ci_hi": 2.657,
+     "lost_mean": 1.4817,
+     "won_mean": -0.4913,
+     "n_lost": 7854,
+     "n_won": 8864
+    },
+    "buckets 50-99": {
+     "effect": 2.0302,
+     "ci_lo": 1.3076,
+     "ci_hi": 2.7056,
+     "lost_mean": 1.4357,
+     "won_mean": -0.5945,
+     "n_lost": 8098,
+     "n_won": 9244
+    }
+   },
+   "verdicts": {
+    "H1_exists": "yes: interval above 0",
+    "H1_size": "meaningful: interval above +1",
+    "H2": "falls across the 4 stack bins (point estimates); under-20 minus 100-and-up: above 0",
+    "H3": "flat: interval within +-2",
+    "H4": "larger for big pots: interval above 0",
+    "H5": "fades: hands 1-5 minus 11-20 above 0; hands 11-20 still above 0"
+   }
+  }
+ },
+ "leaving_reload": {
+  "stack-neutral": {
+   "left_now": {
+    "effect": -0.8936,
+    "ci_lo": -1.3289,
+    "ci_hi": -0.4655,
+    "lost_mean": 2.3177,
+    "won_mean": 3.2114,
+    "n_lost": 15899,
+    "n_won": 18163
+   },
+   "gone_20": {
+    "effect": -1.2266,
+    "ci_lo": -2.4474,
+    "ci_hi": -0.0363,
+    "lost_mean": 22.1146,
+    "won_mean": 23.3412,
+    "n_lost": 12760,
+    "n_won": 14566
+   },
+   "reload": {
+    "effect": -0.167,
+    "ci_lo": -0.5411,
+    "ci_hi": 0.2927,
+    "lost_mean": 1.7613,
+    "won_mean": 1.9283,
+    "n_lost": 15962,
+    "n_won": 18125
+   }
+  },
+  "stack-shocked": {
+   "left_now": {
+    "effect": 0.242,
+    "ci_lo": -0.0822,
+    "ci_hi": 0.5665,
+    "lost_mean": 4.3345,
+    "won_mean": 4.0925,
+    "n_lost": 54102,
+    "n_won": 60083
+   },
+   "gone_20": {
+    "effect": 3.8978,
+    "ci_lo": 2.98,
+    "ci_hi": 4.7747,
+    "lost_mean": 35.7482,
+    "won_mean": 31.8504,
+    "n_lost": 40531,
+    "n_won": 45291
+   },
+   "reload": {
+    "effect": 27.9863,
+    "ci_lo": 27.0317,
+    "ci_hi": 28.8351,
+    "lost_mean": 29.6149,
+    "won_mean": 1.6285,
+    "n_lost": 53617,
+    "n_won": 59752
+   }
+  },
+  "all covered": {
+   "left_now": {
+    "effect": -0.0239,
+    "ci_lo": -0.29,
+    "ci_hi": 0.24,
+    "lost_mean": 3.8703,
+    "won_mean": 3.8942,
+    "n_lost": 70001,
+    "n_won": 78246
+   },
+   "gone_20": {
+    "effect": 2.6029,
+    "ci_lo": 1.8553,
+    "ci_hi": 3.4074,
+    "lost_mean": 32.4419,
+    "won_mean": 29.839,
+    "n_lost": 53291,
+    "n_won": 59857
+   },
+   "reload": {
+    "effect": 21.4435,
+    "ci_lo": 20.7252,
+    "ci_hi": 22.1207,
+    "lost_mean": 23.1397,
+    "won_mean": 1.6962,
+    "n_lost": 69579,
+    "n_won": 77877
+   }
+  }
+ },
+ "sanity_loss_rate": {
+  "all covered": {
+   "n": 152821,
+   "loss_rate": 46.934,
+   "expected": 47.3226,
+   "mean_w_lost": 0.9835,
+   "mean_w_won": 1.0033
+  },
+  "left if lost under 20": {
+   "n": 29149,
+   "loss_rate": 49.096,
+   "expected": 49.3785,
+   "mean_w_lost": 0.9938,
+   "mean_w_won": 1.0021
+  },
+  "left if lost 20-50": {
+   "n": 32763,
+   "loss_rate": 48.1885,
+   "expected": 48.5147,
+   "mean_w_lost": 0.9862,
+   "mean_w_won": 1.006
+  },
+  "left if lost 50-100": {
+   "n": 55530,
+   "loss_rate": 45.6222,
+   "expected": 46.1363,
+   "mean_w_lost": 0.9795,
+   "mean_w_won": 1.0129
+  },
+  "left if lost 100 and up": {
+   "n": 35379,
+   "loss_rate": 46.0499,
+   "expected": 46.3871,
+   "mean_w_lost": 0.9787,
+   "mean_w_won": 0.9866
+  },
+  "left if lost 150 and up": {
+   "n": 16833,
+   "loss_rate": 45.7138,
+   "expected": 45.9366,
+   "mean_w_lost": 0.9838,
+   "mean_w_won": 0.9873
+  },
+  "stack-neutral, present all 20": {
+   "n": 20038,
+   "loss_rate": 46.7612,
+   "expected": 46.4371,
+   "mean_w_lost": 1.0053,
+   "mean_w_won": 0.9785
+  },
+  "stack-neutral, equity under 0.4": {
+   "n": 12327,
+   "loss_rate": 80.3196,
+   "expected": 79.5206,
+   "mean_w_lost": 1.0092,
+   "mean_w_won": 0.9352
+  },
+  "stack-neutral, equity 0.4-0.6": {
+   "n": 6499,
+   "loss_rate": 48.8383,
+   "expected": 49.9852,
+   "mean_w_lost": 0.9743,
+   "mean_w_won": 1.0205
+  },
+  "stack-neutral, equity over 0.6": {
+   "n": 16553,
+   "loss_rate": 19.4345,
+   "expected": 20.2999,
+   "mean_w_lost": 0.9577,
+   "mean_w_won": 1.0116
+  },
+  "stack-neutral, S 20-50": {
+   "n": 25866,
+   "loss_rate": 45.8169,
+   "expected": 46.5765,
+   "mean_w_lost": 0.9677,
+   "mean_w_won": 1.0
+  },
+  "stack-neutral, S 50 and up": {
+   "n": 9513,
+   "loss_rate": 46.6835,
+   "expected": 45.8721,
+   "mean_w_lost": 1.0086,
+   "mean_w_won": 0.9503
+  },
+  "stack-neutral, buckets 0-49": {
+   "n": 17371,
+   "loss_rate": 46.2437,
+   "expected": 46.4972,
+   "mean_w_lost": 0.9855,
+   "mean_w_won": 0.9793
+  },
+  "stack-neutral, buckets 50-99": {
+   "n": 18008,
+   "loss_rate": 45.8629,
+   "expected": 46.2809,
+   "mean_w_lost": 0.9722,
+   "mean_w_won": 0.9937
+  }
+ },
+ "sanity_next_stack": {
+  "next_stack": {
+   "effect": -85.5917,
+   "ci_lo": -88.5607,
+   "ci_hi": -82.6204,
+   "lost_mean": 172.498,
+   "won_mean": 258.0897,
+   "n_lost": 15962,
+   "n_won": 18125
+  },
+  "raw_lost_mean": 171.6777,
+  "raw_won_mean": 258.8408,
+  "share_losers_under_100": 0.2631,
+  "share_losers_below_expected_by_1": 1.3282,
+  "n_losers_with_next_hand": 15962
+ }
+}
