@@ -79,6 +79,15 @@ def life(st, day):
     return " ".join(L)
 
 
+def day_line(day, go, table, bring, atm, n, table_net):
+    """The day's line in the agent's memory. table_net = money won (+) or lost (-) at the table only.
+    ATM withdrawals are stated apart, so a loss paid for with the ATM still reads as a loss."""
+    if not go:
+        return f"Day {day}: did not go to the casino."
+    return (f"Day {day}: went to the casino ({table}), brought ${bring:.0f}, played {n} rounds. At the table you ended the day "
+            f"{'up' if table_net >= 0 else 'down'} ${abs(table_net):.0f}. Separately, you took ${atm:.0f} out at the ATM.")
+
+
 def one_run(model, game, person, seed, bet_style="free"):
     llm = LLMClient(max_calls_per_session=10 ** 9)
     logic, risk, who, s = PEOPLE[person]
@@ -98,7 +107,7 @@ def one_run(model, game, person, seed, bet_style="free"):
         G = tables[table]
         menu = "\n".join(f"- {k}: {d}" for k, (d, _) in G.menu.items())
         go, bring = bool(r["go"]), float(np.clip(r.get("bring", 0) or 0, 0, st["cash"]))
-        start_cash, chips, atm, n = st["cash"], bring if go else 0.0, 0.0, 0
+        chips, atm, n = bring if go else 0.0, 0.0, 0
         log = []
         while go and n < MAX_ROUNDS:
             u = (f"{who}\n{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
@@ -144,10 +153,8 @@ def one_run(model, game, person, seed, bet_style="free"):
             paid = pay_cash + pay_bank
             memory.append(f"Day {day}: {'paid' if paid >= amt else f'could NOT fully pay ({paid:.0f} of {amt})'} {what}.")
             st["due"] = None
-        result = (st["cash"] - start_cash) if go else 0.0
-        memory.append(f"Day {day}: " + (f"went to the casino ({table}), brought ${bring:.0f}, used the ATM for ${atm:.0f}, played {n} rounds, "
-                                        f"ended the day {'up' if result >= 0 else 'down'} ${abs(result + atm):.0f} at the table."
-                                        if go else "did not go to the casino."))
+        table_net = sum(x["net"] for x in rows if x["day"] == day and x["kind"] == "bet")
+        memory.append(day_line(day, go, table, bring, atm, n, table_net))
         days.append(dict(day=day, go=go, table=table if go else None, bring=bring, atm=atm, rounds=n, cash_end=st["cash"], bank_end=st["bank"],
                          owed=st["owed"], thought=morning))
     q = (f"{who}\nLooking back over the last {DAYS} days:\n" + "\n".join(memory) +
