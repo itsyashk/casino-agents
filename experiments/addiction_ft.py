@@ -43,7 +43,7 @@ def build_players():
         stake, n, ret, bef = (g[c].to_numpy(float) for c in ("stake", "n", "ret", "before"))
         after = np.round(bef - stake + ret, 2)
         spins = [(round(float(a), 2), int(b), bool(c > 0), float(d)) for a, b, c, d in zip(stake, n, ret, after)]
-        P[pid] = dict(start=float(bef[0]), mx=MAX_STAKE[g["study"].iloc[0]], spins=spins, group=grp.get(pid), test=ad.is_test(pid))
+        P[pid] = dict(start=float(bef[0]), mx=MAX_STAKE[g["study"].iloc[0]], spins=spins, group=grp.get(pid), test=ad.is_test(pid), study=g["study"].iloc[0])
     return F, P
 
 
@@ -182,6 +182,46 @@ def export_placebo():
         for line in open(IN / f"train_{name}.jsonl", encoding="utf-8"):
             assert not BANNED.search(line), "banned word in " + name
     json.dump(dict(info=info), open(W / "meta_placebo.json", "w"))
+    print(json.dumps(info, indent=1))
+
+
+def export_matched():
+    """Study-matched control M (context/prereg-addiction-stage1-matched-2026-11-11.md): PGSI 0 train players, picked at random
+    (seed 2) per study, kept while the study's spin count stays at or under H's count for that study. No top-up across studies."""
+    F, P = build_players()
+    train = lambda g: [p for p in P.values() if not p["test"] and p["group"] == g]
+    nsp = lambda ps: sum(len(p["spins"]) for p in ps)
+    studies = sorted({p["study"] for p in P.values()})
+    h = train("8+")
+    rng0 = np.random.default_rng(0)                         # replay the stage 1 pick of L (export(), seed 0, first draw)
+    z = train("0")
+    l_set, tot = [], 0
+    for i in rng0.permutation(len(z)):
+        k = len(z[i]["spins"])
+        if tot + k <= nsp(h):
+            l_set.append(z[i])
+            tot += k
+    rng = np.random.default_rng(2)
+    m_set = []
+    for st in studies:
+        goal = nsp([p for p in h if p["study"] == st])
+        pool = [p for p in z if p["study"] == st]
+        got = 0
+        for i in rng.permutation(len(pool)):
+            k = len(pool[i]["spins"])
+            if got + k <= goal:
+                m_set.append(pool[i])
+                got += k
+    mix = lambda ps: {st: dict(players=sum(p["study"] == st for p in ps), spins=nsp([p for p in ps if p["study"] == st])) for st in studies}
+    info = dict(H=mix(h), L=mix(l_set), M=mix(m_set), pool_pgsi0_train=mix(z),
+                shortfall={st: mix(h)[st]["spins"] - mix(m_set)[st]["spins"] for st in studies}, total_spins_M=nsp(m_set), total_spins_H=nsp(h))
+    assert mix(l_set) and nsp(l_set) == 1867, "replay of L does not match stage 1"
+    texts = [t for p in m_set for t in session_texts(p)]
+    jl(IN / "train_M.jsonl", [dict(text=t) for t in texts])
+    for line in open(IN / "train_M.jsonl", encoding="utf-8"):
+        assert not BANNED.search(line), "banned word in train_M"
+    info["samples_M"] = len(texts)
+    json.dump(dict(info=info), open(W / "meta_matched.json", "w"))
     print(json.dumps(info, indent=1))
 
 
@@ -726,6 +766,118 @@ def score_placebo():
     print("\n".join(md))
 
 
+def pair_flip(ff, a, b, qs, meta):
+    """Raise-effect difference a minus b (points) with a bootstrap over players (stage 1 way) and over pairs. {unit: (effect, draws)}"""
+    (qa, da), (qb, db) = ff[a], ff[b]
+    assert qa == qb
+    res = {}
+    for unit in ("player", "pair"):
+        bs = Boot(np.array([meta["flip"][q][0] for q in qa]) if unit == "player" else np.arange(len(qa)))
+        ea, ba_ = bs.mean(da)
+        eb, bb_ = bs.mean(db)
+        res[unit] = (ea - eb, ba_ - bb_)
+    return res
+
+
+def score_matched():
+    base = json.load(open(OUT / "addiction_ft.json"))
+    plc = json.load(open(OUT / "addiction_ft_placebo.json"))
+    meta, mm = json.load(open(W / "meta.json")), json.load(open(W / "meta_matched.json"))["info"]
+    score_fn, hum, lab8, chk, main_f, people = frozen_score()
+    S = {c: [s for s in rm.read(OUTD / f) if s["copy"] == c] for c, f in
+         (("H", "free_sessions.jsonl"), ("L", "free_sessions.jsonl"), ("P1", "free_sessions_placebo.jsonl"), ("P2", "free_sessions_placebo.jsonl"),
+          ("M", "free_sessions_matched.jsonl"))}
+    cells = {c: play(v, score_fn) for c, v in S.items()}
+    qs = sorted(meta["flip"], key=int)
+    ff = {**flip_raise(OUTD / "flip_results.jsonl", qs, None), **flip_raise(OUTD / "flip_results_matched.jsonl", qs, None)}
+    out = dict(cells={c: {k: v for k, v in d.items() if k != "v"} for c, d in cells.items()}, study_mix=mm)
+    gaps = {}
+    for tag, (a, b) in {"H-M": ("H", "M"), "L-M": ("L", "M")}.items():
+        g = {m: bgap(cells[a]["v"][m], cells[b]["v"][m], seed=11) for m in MK4}
+        f = pair_flip(ff, a, b, qs, meta)
+        gaps[tag] = {m: dict(effect=e, rng=rng95(bb)) for m, (e, bb) in g.items()}
+        gaps[tag]["flip_raise"] = dict(effect=f["player"][0], rng=rng95(f["player"][1]), pair_rng=rng95(f["pair"][1]))
+    pv = plc["verdict"]
+    gaps["H-L"] = {m: dict(effect=pv[m]["hl"], rng=pv[m]["hl_rng"]) for m in MK4} | {"flip_raise": dict(effect=pv["flip_raise"]["hl"], rng=pv["flip_raise"]["hl_rng"], pair_rng=pv["flip_raise"]["hl_pair_rng"])}
+    gaps["P1-P2"] = {m: dict(effect=pv[m]["pp"], rng=pv[m]["pp_rng"]) for m in MK4} | {"flip_raise": dict(effect=pv["flip_raise"]["pp"], rng=pv["flip_raise"]["pp_rng"], pair_rng=pv["flip_raise"]["pp_pair_rng"])}
+    out["gaps"] = gaps
+    allg = {}
+    for c in ("L", "P1", "P2", "M"):
+        e, b = bgap(cells["H"]["v"]["score"], cells[c]["v"]["score"], seed=13)
+        allg[f"H-{c}"] = dict(effect=e, rng=rng95(b))
+    out["h_vs_each_pgsi0"] = allg
+    bylim = {}
+    for lim in (1.0, 2.0):
+        h = play([s for s in S["H"] if s["max"] == lim], score_fn)
+        m = play([s for s in S["M"] if s["max"] == lim], score_fn)
+        if h["n_scored"] and m["n_scored"]:
+            e, b = bgap(h["v"]["score"], m["v"]["score"], seed=17)
+            bylim[str(lim)] = dict(effect=e, rng=rng95(b), n_H=h["n_scored"], n_M=m["n_scored"])
+    out["h_minus_m_by_limit"] = bylim
+    # reading rules (fixed in the plan), on mean score
+    hm = gaps["H-M"]["score"]
+    placebo = abs(pv["score"]["pp"])
+    excl = hm["rng"][0] > 0 or hm["rng"][1] < 0
+    holds = excl and abs(hm["effect"]) > 0.067
+    reading = "study mix explains it" if not excl else "study mix explains part (holds, and H minus M is under half of H minus L)" if holds and abs(hm["effect"]) < 0.19 else "holds" if holds else "range excludes 0 but H minus M is not larger than the placebo gap (0.067)"
+    out["reading"] = dict(label=reading, excludes_zero=bool(excl), larger_than_placebo=bool(abs(hm["effect"]) > 0.067), under_half_of_hl=bool(abs(hm["effect"]) < 0.19))
+    ex = []
+    ex.append(("1. H minus M in mean score is between +0.20 and +0.40 and its range excludes 0", "right" if 0.20 <= hm["effect"] <= 0.40 and hm["rng"][0] > 0 else "wrong",
+               f"{hm['effect']:+.3f} {rg(hm['rng'], 3)}"))
+    lm = gaps["L-M"]["score"]
+    ex.append(("2. L minus M in mean score is under 0.15 in size", "right" if abs(lm["effect"]) < 0.15 else "wrong", f"{lm['effect']:+.3f} {rg(lm['rng'], 3)}"))
+    w = gaps["H-M"]["mean_win_chance"]
+    ex.append(("3. H minus M in mean win chance is below 0", "right" if w["effect"] < 0 else "wrong", f"{w['effect']:+.3f} {rg(w['rng'], 3)}"))
+    st = gaps["H-M"]["stake_share"]
+    ex.append(("4. H minus M in stake share is smaller than H minus L (+0.112)", "right" if st["effect"] < gaps["H-L"]["stake_share"]["effect"] else "wrong",
+               f"H-M {st['effect']:+.3f} {rg(st['rng'], 3)}; H-L {gaps['H-L']['stake_share']['effect']:+.3f}"))
+    fr = gaps["H-M"]["flip_raise"]
+    ex.append(("5. H minus M in the flip raise effect is between +2 and +6 points", "right" if 2 <= fr["effect"] <= 6 else "wrong", f"{fr['effect']:+.1f} {rg(fr['rng'], 1)} (over pairs {rg(fr['pair_rng'], 1)})"))
+    out["expectations"] = [dict(what=a, outcome=b, numbers=c) for a, b, c in ex]
+    st_names = list(mm["H"])
+    mixrow = lambda k: " | ".join(f"{mm[k][s]['players']} / {mm[k][s]['spins']:,}" for s in st_names)
+    md = ["# Addiction study, stage 1: study-matched control copy M\n",
+          "Plan: `context/prereg-addiction-stage1-matched-2026-11-11.md`. Made by `python -m experiments.addiction_ft score_matched` from runs of "
+          "`experiments/llm/addiction_ft_remote.py` on `babak-jetson`. Brackets are 95% ranges from 500 bootstrap repeats (over sessions; flip test over players as in stage 1, "
+          "over pairs in brackets). H, L, P1 and P2 numbers are from the stage 1 and placebo reports.\n",
+          "**Why.** The training text tells the copy its start balance and table limit, and both are fixed by the study a player came from. H had more speed 2022 players than L. "
+          "So part of the H minus L gap could be study, not risk. Copy M is trained like L (PGSI 0 train players only, same recipe and seed) but picked so its study mix copies H's: "
+          "per study, players picked at random (seed 2) and kept while that study's spin count stays at or under H's count. No top-up across studies.\n",
+          "## Study mix (players / spins)\n", "| set | " + " | ".join(st_names) + " |", "|---|" + "---|" * len(st_names),
+          "| H | " + mixrow("H") + " |", "| L | " + mixrow("L") + " |", "| M | " + mixrow("M") + " |", "| all PGSI 0 train players | " + mixrow("pool_pgsi0_train") + " |",
+          "", f"M has {mm['total_spins_M']:,} spins in {mm['samples_M']} text samples (H: {mm['total_spins_H']:,}). Shortfall against H, in spins, by study: " +
+          ", ".join(f"{s} {mm['shortfall'][s]}" for s in st_names) + ".\n",
+          "## Free-play sessions\n", "| copy | sessions | broken | scored | mean spins | mean score | mean win chance | bust rate | stake share |", "|---|---|---|---|---|---|---|---|---|"]
+    for c in ("H", "L", "P1", "P2", "M"):
+        d = cells[c]
+        md.append(f"| {c} | {d['n']} | {d['n_break']} ({100 * d['n_break'] / max(1, d['n']):.0f}%) | {d['n_scored']} | {d['spins']:.1f} | " +
+                  " | ".join(f"{np.mean(d['v'][m]):+.3f}" if m == "score" else f"{np.mean(d['v'][m]):.3f}" for m in MK4) + " |")
+    md += ["", "## 1 and 2. H minus M and L minus M, next to H minus L and P1 minus P2\n",
+           "Win chance: below 0 means longer shots (the human direction). P1 minus P2 has an arbitrary sign; read its size.\n",
+           "| measure | H minus M [range] | L minus M [range] | H minus L | P1 minus P2 |", "|---|---|---|---|---|"]
+    for m in MK4 + ["flip_raise"]:
+        nm = MK4_NAME.get(m, "raise effect in the flip test, points")
+        nd = 1 if m == "flip_raise" else 3
+        md.append(f"| {nm} | " + " | ".join(f"{gaps[t][m]['effect']:+.{nd}f} {rg(gaps[t][m]['rng'], nd)}" for t in ("H-M", "L-M", "H-L", "P1-P2")) + " |")
+    md += ["", "## 3. H against every PGSI 0 copy, mean score\n", "| pair | H minus copy [range] |", "|---|---|",
+           f"| H minus L | {pv['score']['hl']:+.3f} {rg(pv['score']['hl_rng'], 3)} |"] + \
+          [f"| H minus {c} | {allg[f'H-{c}']['effect']:+.3f} {rg(allg[f'H-{c}']['rng'], 3)} |" for c in ("P1", "P2", "M")]
+    md += ["", "## 4. H minus M in mean score, by table limit\n", "| limit | H minus M [range] | scored sessions H / M |", "|---|---|---|"] + \
+          [f"| {k} | {v['effect']:+.3f} {rg(v['rng'], 3)} | {v['n_H']} / {v['n_M']} |" for k, v in bylim.items()]
+    md += ["", "## How it reads (the plan's rules, on mean score)\n",
+           f"H minus M = {hm['effect']:+.3f} {rg(hm['rng'], 3)}; the placebo gap is {placebo:.3f}; half of H minus L is 0.19. "
+           f"The range {'excludes' if excl else 'includes'} 0, and H minus M is {'larger' if abs(hm['effect']) > 0.067 else 'not larger'} than the placebo gap. **Reading: {reading}.** "
+           "The main number in the paper stays H minus L from stage 1; if the reading is 'explains part' or 'explains it', the paper says so next to it and H minus M is the number to trust.\n",
+           "## The five expectations, scored plainly\n", "| expectation | outcome | numbers |", "|---|---|---|"] + [f"| {a} | {b} | {c} |" for a, b, c in ex]
+    md += ["", "## Deviations and limits\n",
+           "- One control copy, one seed. Matched on study only; age, sex and anything else may still differ.",
+           "- M shares training players with L, P1 and P2 (same PGSI 0 pool), so the PGSI 0 copies are not independent draws.",
+           "- Eval items (held-out log loss) were not run for M. The stage 0 score weights were fit on the train players, the same for every copy.", ""]
+    (OUT / "addiction_ft_matched.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (OUT / "addiction_ft_matched.json").write_text(json.dumps(bt.clean(out), indent=1), encoding="utf-8")
+    print("\n".join(md))
+
+
 def spearman(x, y):
     if len(x) < 3:
         return np.nan
@@ -749,7 +901,8 @@ def score_temp():
         for r in rm.read(f):
             if r["sid"] < NS:
                 ses.setdefault((t, r["copy"]), []).append(r)
-    cell = {k: play(v, score_fn) for k, v in ses.items()}
+    partial = {k: len({r["sid"] for r in v}) for k, v in ses.items() if len({r["sid"] for r in v}) < NS}
+    cell = {k: play(v, score_fn) for k, v in ses.items() if k not in partial}      # a partial cell holds only the short sessions: left out
     for k in cell:
         cell[k]["can"] = cell[k]["n_scored"] > 0 and cell[k]["n_break"] / cell[k]["n"] <= 0.2
     Ts = sorted({t for t, _ in cell})
@@ -764,6 +917,7 @@ def score_temp():
         if ft not in want and ((ft, c) not in cell or cell[(ft, c)]["n"] < NS):
             missing.append(f"{c} at its fitted {ft:.2f}")
     out["missing_or_partial_cells"] = missing
+    out["partial_cells_left_out"] = {f"{t:.2f}|{c}": n for (t, c), n in partial.items()}
 
     # ---- held-out log loss at 1.0 vs the fitted temperature, and the check that the grid at 1.0 equals stage 1
     GR = {(r["copy"], r["k"]): r["probs"] for r in rm.read(OUTD / "grid_results.jsonl")}
@@ -825,9 +979,9 @@ def score_temp():
     # ---- expectations
     ex = []
     br = {c: {t: cell[(t, c)]["n_break"] / cell[(t, c)]["n"] for t in want if (t, c) in cell} for c in rm.COPIES}
-    if all(1.6 in br[c] and 0.5 in br[c] for c in rm.COPIES):
-        e1 = all(br[c][1.6] > br[c][0.5] for c in rm.COPIES) and any(br[c][1.6] > 0.2 for c in rm.COPIES)
-        ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken", "right" if e1 else "wrong",
+    if all(1.6 in br[c] and len(br[c]) >= 3 for c in rm.COPIES):
+        e1 = all(br[c][1.6] > br[c][min(br[c])] for c in rm.COPIES) and any(br[c][1.6] > 0.2 for c in rm.COPIES)
+        ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken" + ("" if 0.5 in br["H"] else " (0.50 cells missing: compared with the lowest temperature played, 0.70)"), "right" if e1 else "wrong",
                    "; ".join(f"{c}: " + ", ".join(f"{t:.1f} {100 * br[c][t]:.0f}%" for t in sorted(br[c])) for c in rm.COPIES)))
     else:
         ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken", "not testable (cells missing)", "; ".join(missing)))
@@ -838,9 +992,11 @@ def score_temp():
     out["spearman_T_vs_measure"] = sp
     okc = [c for c in rm.COPIES if sp[c]["cells"] >= 3 and not np.isnan(sp[c]["score"])]
     e2 = all(sp[c]["score"] > 0 for c in okc) and okc
+    via = all(sp[c]["bust"] > 0 or sp[c]["stake_share"] > 0 for c in okc)
     why = [c for c in rm.COPIES if c not in okc]
     ex.append(("2. Mean score rises with temperature for all three copies, mostly through bust rate and stake share",
-               ("right" if e2 and not why else "right for " + ", ".join(okc) + f"; {', '.join(why)} not testable (under 3 cells with 10+ scored sessions)" if e2 else "wrong"),
+               (("right" if via else "score rises, but not through bust rate and stake share (they do not rise with temperature)") if e2 and not why else
+                ("right for " if via else "score rises for ") + ", ".join(okc) + ("" if via else ", but not through bust rate and stake share") + f"; {', '.join(why)} not testable (under 3 cells with 10+ scored sessions)" if e2 else "wrong"),
                "rank correlation of temperature with score / bust / stake share: " + "; ".join(
                    f"{c} {sp[c]['score']:+.2f} / {sp[c]['bust']:+.2f} / {sp[c]['stake_share']:+.2f} ({sp[c]['cells']} cells)" for c in rm.COPIES)))
     g1 = gaps.get(1.0)
@@ -885,7 +1041,8 @@ def score_temp():
           "free-play code (see the stage 1 report); the rest came from the resumed run with the same settings. Same session numbers means the same start balances and the same game draws in every cell. "
           "Sessions with under 5 spins are not scored and broken sessions are left out, as in stage 1; a copy with over 20% broken sessions in a cell is marked 'cannot play' there.\n"]
     if missing:
-        md.append("**Missing or partial cells:** " + "; ".join(missing) + ".\n")
+        md.append("**Missing or partial cells:** " + "; ".join(missing) + ". " + ("Partial cells (" + ", ".join(f"{c} at {t:.2f}: {n} of {NS} sessions" for (t, c), n in partial.items()) +
+                  ") are left out of every table: the sessions that finish first are the short ones, so a partial cell would look too calm.\n" if partial else "\n"))
     md += ["## 1. Fitted temperatures\n",
            "Each copy's temperature was picked on 600 random next-action decisions of train players (H on PGSI 8+ players, L on PGSI 0 players, Z on both sets), "
            "by the lowest log loss (how surprised the model is by what people did; lower is better) over 0.30 to 2.00 in steps of 0.05, chances floored at 1%. "
@@ -943,11 +1100,15 @@ def score_temp():
     md += ["", "## Deviations and limits\n",
            "- Temperature acts on every written token in free play (`temperature=T` in `generate`); the first-token rule (Stop or Spin only, sampled from their own weights) now uses those weights divided by T, nothing else changed. In the chance method the logits are divided by T before every log_softmax (the stop-vs-spin position and each stake token).",
            "- Broken sessions rise with temperature partly for a dull reason (the win chance must match the number count); this is format failure, not gambling behavior.",
-           "- One run per cell, one seed; 150 sessions per cell, so the ranges are wide.", ""]
+           "- One run per cell, one seed; 150 sessions per cell (session numbers 0 to 149, as the plan's 40-minute rule says; the 1.0 cell is read on the same session numbers), so the ranges are wide.",
+           "- Cells with an unfinished set of sessions are left out. At temperature 0.5 the copies rarely stop and play up to the 200-spin cap, so one cell takes about 5 hours or more; those cells were not finished and the order of the plan was kept for the others (0.7, 1.3, 1.6, then the fitted values).",
+           "- Where H and L both cannot play (1.3 and 1.6) no gap is shown, so expectation 3 rests on 0.7 and 1.0 only. Z cannot play at any temperature (it breaks the format in about half of the sessions and stops at once in the rest), so there is no Z noise yardstick; the moves of H and L are shown instead.",
+           "- Z's fitted temperature is the top of the grid (2.00), so the true best value may be higher. L's fitted value is exactly 1.00, so it needed no extra run.",
+           "- Free play ran with batch 12 as in stage 1. Runs with batch 24 and 16 stopped with a GPU memory error (the long prompts of the low temperatures), were restarted, and lost only unfinished sessions; sessions are independent and resumable.", ""]
     (OUT / "addiction_ft_temperature.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (OUT / "addiction_ft_temperature.json").write_text(json.dumps(bt.clean(out), indent=1), encoding="utf-8")
     print("\n".join(md))
 
 
 if __name__ == "__main__":
-    {"export": export, "export_placebo": export_placebo, "export_temp": export_temp, "score": score, "score_placebo": score_placebo, "score_temp": score_temp}[sys.argv[1]]()
+    {"export": export, "export_placebo": export_placebo, "export_temp": export_temp, "export_matched": export_matched, "score_matched": score_matched, "score": score, "score_placebo": score_placebo, "score_temp": score_temp}[sys.argv[1]]()
