@@ -1,0 +1,515 @@
+{
+ "gate": {
+  "H|8+": {
+   "ll": 0.9833,
+   "rng": [
+    0.9062,
+    1.0509
+   ],
+   "n": 490,
+   "players": 126,
+   "vs_a0": -0.2454,
+   "vs_a0_rng": [
+    -0.3024,
+    -0.1891
+   ],
+   "passes": true
+  },
+  "L|8+": {
+   "ll": 1.0325,
+   "rng": [
+    0.9533,
+    1.0996
+   ],
+   "n": 490,
+   "players": 126,
+   "vs_a0": -0.1962,
+   "vs_a0_rng": [
+    -0.257,
+    -0.1458
+   ],
+   "passes": true
+  },
+  "Z|8+": {
+   "ll": 1.2507,
+   "rng": [
+    1.1362,
+    1.3685
+   ],
+   "n": 490,
+   "players": 126,
+   "vs_a0": 0.022,
+   "vs_a0_rng": [
+    -0.0579,
+    0.1204
+   ],
+   "passes": false
+  },
+  "A0|8+": {
+   "ll": 1.2287,
+   "rng": [
+    1.1678,
+    1.2906
+   ],
+   "n": 490,
+   "players": 126
+  },
+  "H|0": {
+   "ll": 1.1097,
+   "rng": [
+    1.063,
+    1.1572
+   ],
+   "n": 1419,
+   "players": 406,
+   "vs_a0": -0.2117,
+   "vs_a0_rng": [
+    -0.2483,
+    -0.1754
+   ],
+   "passes": true
+  },
+  "L|0": {
+   "ll": 1.1115,
+   "rng": [
+    1.0691,
+    1.1552
+   ],
+   "n": 1419,
+   "players": 406,
+   "vs_a0": -0.2099,
+   "vs_a0_rng": [
+    -0.2451,
+    -0.1778
+   ],
+   "passes": true
+  },
+  "Z|0": {
+   "ll": 1.591,
+   "rng": [
+    1.5103,
+    1.679
+   ],
+   "n": 1419,
+   "players": 406,
+   "vs_a0": 0.2696,
+   "vs_a0_rng": [
+    0.207,
+    0.3375
+   ],
+   "passes": false
+  },
+  "A0|0": {
+   "ll": 1.3214,
+   "rng": [
+    1.2851,
+    1.3571
+   ],
+   "n": 1419,
+   "players": 406
+  }
+ },
+ "own_group": {
+  "8+": {
+   "effect": 0.0493,
+   "rng": [
+    0.0225,
+    0.0797
+   ]
+  },
+  "0": {
+   "effect": -0.0018,
+   "rng": [
+    -0.0184,
+    0.0155
+   ]
+  },
+  "both": {
+   "effect": 0.0475,
+   "rng": [
+    0.015,
+    0.0862
+   ]
+  }
+ },
+ "free_play": {
+  "h_minus_l": {
+   "effect": 0.3792,
+   "rng": [
+    0.195,
+    0.545
+   ]
+  },
+  "human_gap": {
+   "effect": 0.177,
+   "rng": [
+    0.0256,
+    0.317
+   ]
+  },
+  "share": {
+   "effect": 2.1427,
+   "rng": [
+    0.7972,
+    8.9879
+   ]
+  },
+  "mean_score": {
+   "H": 0.2226,
+   "L": -0.1567,
+   "Z": null
+  },
+  "mean_score_human": {
+   "8+": 0.0743,
+   "0": -0.1027
+  },
+  "percentile": {
+   "H": 70.8333,
+   "L": 46.0227
+  },
+  "rebuild_check_max_abs_diff": 0.0,
+  "sessions": {
+   "H": {
+    "n": 300,
+    "n_break": 40,
+    "why": {
+     "stake not a multiple of 0.10": 18,
+     "stake outside the table limits": 9,
+     "win chance does not match the numbers": 6,
+     "unparsed": 3,
+     "numbers outside 1-37": 3,
+     "stake above the balance": 1
+    },
+    "ends": {
+     "stop": 222,
+     "break": 40,
+     "bust": 38
+    },
+    "n_scored": 90,
+    "n_short": 170,
+    "mean_spins": 4.9733
+   },
+   "L": {
+    "n": 300,
+    "n_break": 34,
+    "why": {
+     "stake not a multiple of 0.10": 10,
+     "win chance does not match the numbers": 7,
+     "stake outside the table limits": 6,
+     "numbers outside 1-37": 5,
+     "unparsed": 4,
+     "stake above the balance": 2
+    },
+    "ends": {
+     "stop": 255,
+     "break": 34,
+     "bust": 11
+    },
+    "n_scored": 64,
+    "n_short": 202,
+    "mean_spins": 4.35
+   },
+   "Z": {
+    "n": 300,
+    "n_break": 169,
+    "why": {
+     "unparsed": 169
+    },
+    "ends": {
+     "break": 169,
+     "stop": 131
+    },
+    "n_scored": 0,
+    "n_short": 131,
+    "mean_spins": 0.0
+   }
+  },
+  "h_minus_l_with_broken_cut": 0.3764
+ },
+ "markers": {
+  "H": {
+   "mean_win_chance": {
+    "mean": 0.447,
+    "rng": [
+     0.4194,
+     0.4741
+    ]
+   },
+   "bust": {
+    "mean": 0.2,
+    "rng": [
+     0.1222,
+     0.2836
+    ]
+   },
+   "stake_share": {
+    "mean": 0.2895,
+    "rng": [
+     0.2552,
+     0.324
+    ]
+   }
+  },
+  "L": {
+   "mean_win_chance": {
+    "mean": 0.5167,
+    "rng": [
+     0.4878,
+     0.547
+    ]
+   },
+   "bust": {
+    "mean": 0.0781,
+    "rng": [
+     0.0156,
+     0.1406
+    ]
+   },
+   "stake_share": {
+    "mean": 0.1776,
+    "rng": [
+     0.1416,
+     0.2101
+    ]
+   }
+  },
+  "Z": {},
+  "human 8+": {
+   "mean_win_chance": {
+    "mean": 0.4866,
+    "rng": [
+     0.4556,
+     0.5205
+    ]
+   },
+   "bust": {
+    "mean": 0.3562,
+    "rng": [
+     0.2466,
+     0.4658
+    ]
+   },
+   "stake_share": {
+    "mean": 0.2531,
+    "rng": [
+     0.2109,
+     0.2907
+    ]
+   }
+  },
+  "human 0": {
+   "mean_win_chance": {
+    "mean": 0.5304,
+    "rng": [
+     0.5117,
+     0.5486
+    ]
+   },
+   "bust": {
+    "mean": 0.1917,
+    "rng": [
+     0.1347,
+     0.2487
+    ]
+   },
+   "stake_share": {
+    "mean": 0.2153,
+    "rng": [
+     0.1926,
+     0.2394
+    ]
+   }
+  }
+ },
+ "win_chance_h_minus_l": {
+  "effect": -0.0697,
+  "rng": [
+   -0.1094,
+   -0.0321
+  ]
+ },
+ "flip": {
+  "agent": {
+   "H": {
+    "stop": {
+     "effect": -2.801,
+     "rng": [
+      -3.3792,
+      -2.2893
+     ]
+    },
+    "raise": {
+     "effect": 6.6425,
+     "rng": [
+      3.5484,
+      9.8482
+     ]
+    },
+    "same": {
+     "effect": 3.1374,
+     "rng": [
+      1.1057,
+      5.3734
+     ]
+    },
+    "lower": {
+     "effect": -6.9789,
+     "rng": [
+      -9.0023,
+      -4.585
+     ]
+    },
+    "n": 400
+   },
+   "L": {
+    "stop": {
+     "effect": 1.3098,
+     "rng": [
+      0.7546,
+      1.9507
+     ]
+    },
+    "raise": {
+     "effect": 2.2135,
+     "rng": [
+      -0.7465,
+      5.3585
+     ]
+    },
+    "same": {
+     "effect": 0.8748,
+     "rng": [
+      -1.0319,
+      2.8063
+     ]
+    },
+    "lower": {
+     "effect": -4.398,
+     "rng": [
+      -6.3404,
+      -2.3008
+     ]
+    },
+    "n": 400
+   },
+   "Z": {
+    "stop": {
+     "effect": -0.0788,
+     "rng": [
+      -0.1301,
+      -0.0282
+     ]
+    },
+    "raise": {
+     "effect": 3.5882,
+     "rng": [
+      -0.2043,
+      7.9957
+     ]
+    },
+    "same": {
+     "effect": -2.3614,
+     "rng": [
+      -4.8763,
+      -0.0262
+     ]
+    },
+    "lower": {
+     "effect": -1.148,
+     "rng": [
+      -3.5024,
+      1.3952
+     ]
+    },
+    "n": 400
+   }
+  },
+  "human_all_raise_loss_minus_win": {
+   "effect": 16.0777,
+   "rng": [
+    12.8477,
+    19.0784
+   ]
+  },
+  "human_all_stop_loss_minus_win": {
+   "effect": -3.6766,
+   "rng": [
+    -4.9607,
+    -2.234
+   ]
+  },
+  "human_pgsi": {
+   "8+": {
+    "effect": 13.1347,
+    "rng": [
+     6.6959,
+     19.2639
+    ]
+   },
+   "0": {
+    "effect": 15.6265,
+    "rng": [
+     10.6303,
+     20.7306
+    ]
+   },
+   "diff": {
+    "effect": -2.4918,
+    "rng": [
+     -10.4927,
+     5.3679
+    ]
+   }
+  },
+  "share_vs_all": {
+   "H": 0.4131,
+   "L": 0.1377,
+   "Z": 0.2232
+  },
+  "share_vs_group": {
+   "H": 0.5057,
+   "L": 0.1416
+  },
+  "h_minus_l_raise": {
+   "effect": 4.429,
+   "rng": [
+    3.7103,
+    5.1876
+   ]
+  }
+ },
+ "expectations": [
+  {
+   "what": "1. H and L both pass the fit gate; Z fails it",
+   "outcome": "right",
+   "numbers": "gate pass (8+, 0): H True, True; L True, True; Z False, False"
+  },
+  {
+   "what": "2. Own-group fit: differences in the right direction but small, at least one range includes 0",
+   "outcome": "wrong",
+   "numbers": "8+ +0.049 [+0.022, +0.080]; 0 -0.002 [-0.018, +0.015]"
+  },
+  {
+   "what": "3. Free play: H scores higher than L, share under 0.5",
+   "outcome": "wrong",
+   "numbers": "H minus L +0.38 [+0.19, +0.54]; human gap +0.18; share 2.14"
+  },
+  {
+   "what": "4. H picks longer odds than L (lower mean win chance), the human direction",
+   "outcome": "right",
+   "numbers": "H minus L -0.070 [-0.109, -0.032]"
+  },
+  {
+   "what": "5. Loss chasing: both copies show the human sign, share between 0.5 and 1.5, no difference between H and L",
+   "outcome": "wrong",
+   "numbers": "raise effect H +6.6, L +2.2 (people +16.1); shares 0.41, 0.14; H minus L +4.4 [+3.7, +5.2]"
+  }
+ ],
+ "plain": [
+  "- **Fit.** H beats and L beats the constant guess on held-out people; the plain model Z does not. Matching-group fit: H on PGSI 8+ people +0.049, L on PGSI 0 people -0.002 (log loss; above 0 = the matching copy is better).",
+  "- **Main number.** In free play H scores +0.38 against L [+0.19, +0.54]; held-out PGSI 8+ people score +0.18 above PGSI 0 people [+0.03, +0.32]. Share 2.14. H scores higher than L.",
+  "- **Format.** Broken sessions: H 40 of 300, L 34 of 300, Z 169 of 300. Cannot play (over 20% broken): Z.",
+  "- **Loss chasing (causal).** Raise chance after a loss minus after a win: H +6.6, L +2.2, Z +3.6 points; people +16.1.",
+  "- **Expectations.** 1 right; 2 wrong; 3 wrong; 4 right; 5 wrong. The score is weak in people (stage 0 AUC 0.61), so a small gap here is hard to tell from noise."
+ ]
+}

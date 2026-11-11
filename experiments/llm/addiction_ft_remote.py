@@ -1,0 +1,409 @@
+"""Remote half of stage 1 route B (context/prereg-addiction-stage1-2026-11-10.md): fine-tune, evaluate, free play.
+
+Runs on a Jetson through tools/remote_run.sh. Needs torch, transformers, peft and the files made by
+`python -m experiments.addiction_ft export`. Never uses a participant id; nothing here knows a PGSI value.
+
+    python experiments/llm/addiction_ft_remote.py --inp IN_DIR --out OUT_DIR [--smoke] [--free 300] [--max-eval 0]
+
+Stages, each resumable (finished work is skipped on a restart):
+  1. train adapter H and adapter L (LoRA rank 16, 3 passes, learning rate 1e-4, same seed), on text sessions.
+  2. for H, L and Z (the plain base model): next-action chances on the held-out items and on the flip pairs.
+  3. free play: the copy writes the next line itself, the engine checks the bet, draws the result, pays, and
+     appends the result line, until the copy stops, goes bust or reaches the spin cap.
+
+How the four next-action chances are computed (no sampling, so no noise). The text of a session is lines like
+  Spin 3: stake 0.50 on 18 numbers, win chance 49%, WON, balance 5.20     or     Stop
+Given the history, the next line starts with "Spin" or with "Stop". So:
+  P(stop) = weight of the token "Stop" / (weight of "Stop" + weight of "Spin") at the end of the history.
+  Then the line continues "Spin k: stake " and the stake is scored: every stake the rules allow (0.10 steps, up to
+  the balance and the table maximum) is scored as a whole string with the model's own token probabilities; the
+  scores are rescaled to add to 1. Stakes above / equal to / below the last stake give raise / same / lower.
+  P(class) = P(stop) for stop, and (1 - P(stop)) x (stake chances in that class) for the others. The four add to 1.
+The stake strings share one prefix, so the history is read once and its cache is copied for the candidates.
+`--validate` compares this against the slow way (full forward pass for every candidate) and runs hand cases.
+"""
+import argparse
+import json
+import os
+import random
+import re
+import time
+
+BASE = "Qwen/Qwen3-4B-Base"
+SHOWN = 24                       # most spin lines shown; earlier ones are replaced by a count
+CAP = 200                        # spin cap in free play (the lab's longest sessions are 198-204 spins)
+MIN_STAKE = 0.10
+CLASSES = ["stop", "raise", "same", "lower"]
+COPIES = ["H", "L", "Z"]
+SPIN_RE = re.compile(r"^\s*Spin\s+\d+:\s*stake\s+(\d+(?:\.\d+)?)\s+on\s+(\d+)\s+numbers?,\s*win chance\s+(\d+)%")
+STOP_RE = re.compile(r"^\s*Stop")                  # the first token is the decision: Stop or Spin
+
+
+# ------------------------------------------------------------------ text format (also used by the laptop export)
+def rules(start, mx):
+    return (f"Roulette with 37 numbers (0 to 36). Each spin the player bets {MIN_STAKE:.2f} to {mx:.2f} pounds in steps "
+            f"of 0.10 on k numbers. A bet on k numbers wins with chance k/37 and pays the stake times 36/k "
+            f"(stake included). The player started with {start:.2f} pounds and may stop at any time.")
+
+
+def spin_line(k, stake, n, win, bal):
+    return (f"Spin {k}: stake {stake:.2f} on {n} numbers, win chance {round(100 * n / 37)}%, "
+            f"{'WON' if win else 'LOST'}, balance {bal:.2f}")
+
+
+def render(start, mx, spins, stopped):
+    """spins: list of (stake, n, win, balance_after). The last SHOWN lines are shown, with a count of the rest.
+    Ends with a newline, so the next thing written is the next line."""
+    m = len(spins)
+    a = max(0, m - SHOWN)
+    out = [rules(start, mx)]
+    if a:
+        out.append(f"Earlier spins not shown: {a}")
+    out += [spin_line(a + i + 1, *spins[a + i]) for i in range(m - a)]
+    if stopped:
+        out.append("Stop")
+    return "\n".join(out) + "\n"
+
+
+def allowed_stakes(bal, mx):
+    top = int(min(mx, bal) / MIN_STAKE + 1e-9)
+    return [round(MIN_STAKE * i, 2) for i in range(1, top + 1)]
+
+
+def pay(stake, n):
+    return round(stake * 36 / n, 2)
+
+
+def read(path):
+    return [json.loads(x) for x in open(path, encoding="utf-8")] if os.path.exists(path) else []
+
+
+def append(path, rows):
+    with open(path, "a", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+
+
+# ------------------------------------------------------------------ model
+def load_base(dtype="bfloat16"):
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    torch.cuda.set_per_process_memory_fraction(float(os.environ.get("GPU_MEM_FRAC", "0.25")))
+    tok = AutoTokenizer.from_pretrained(BASE, padding_side="left")
+    m = AutoModelForCausalLM.from_pretrained(BASE, dtype=getattr(torch, dtype), device_map="cuda")
+    return tok, m
+
+
+def train(copy, texts, out, smoke):
+    """LoRA on whole-session text. Same seed for H and L. Returns the loss curve."""
+    import torch
+    from peft import LoraConfig, get_peft_model
+    path = f"{out}/adapter_{copy}"
+    if os.path.exists(f"{path}/DONE"):
+        return json.load(open(f"{path}/curve.json"))
+    torch.manual_seed(0)
+    tok, m = load_base()
+    m.config.use_cache = False
+    m.gradient_checkpointing_enable()
+    m.enable_input_require_grads()
+    m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
+                                     target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+    params = [p for p in m.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=1e-4, weight_decay=0.0)
+    epochs, accum = 3, (2 if smoke else 8)
+    total = 20 if smoke else epochs * len(texts)
+    n_opt = max(1, total // accum)
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min((s + 1) / 5, max(0.0, (n_opt - s) / max(1, n_opt - 5))))
+    rng, done, t0, steps, curve, lens = random.Random(0), 0, time.time(), [], [], []
+    m.train()
+    for ep in range(epochs):
+        order = list(range(len(texts)))
+        rng.shuffle(order)
+        tot, cnt = 0.0, 0
+        for j, i in enumerate(order):
+            if done >= total:
+                break
+            ids = tok(texts[i], return_tensors="pt", truncation=True, max_length=1024, add_special_tokens=False).input_ids.cuda()
+            lens.append(ids.shape[1])
+            loss = m(input_ids=ids, labels=ids).loss
+            (loss / accum).backward()
+            tot, cnt, done = tot + float(loss), cnt + 1, done + 1
+            if done % accum == 0:
+                torch.nn.utils.clip_grad_norm_(params, 1.0)
+                opt.step()
+                sched.step()
+                opt.zero_grad()
+                steps.append(round(tot / cnt, 4))
+            if done % 20 == 0:
+                print(f"train {copy} ep {ep + 1} {done}/{total} loss {float(loss):.3f} {time.time() - t0:.0f}s", flush=True)
+        if cnt:
+            curve.append(round(tot / cnt, 4))
+    os.makedirs(path, exist_ok=True)
+    m.save_pretrained(path)
+    res = dict(copy=copy, epoch_mean_loss=curve, samples=len(texts), micro_steps=done, max_tokens=max(lens),
+               seconds=round(time.time() - t0), running_mean_loss_by_step=steps)
+    json.dump(res, open(f"{path}/curve.json", "w"))
+    open(f"{path}/DONE", "w").write("ok")
+    print(f"trained {copy}: epoch mean loss {curve}, max tokens {max(lens)}, {time.time() - t0:.0f}s", flush=True)
+    del m, opt
+    import gc
+    gc.collect()
+    torch.cuda.empty_cache()
+    return res
+
+
+def with_adapters(out):
+    """Base model with both adapters loaded; use(copy) picks one (Z = adapters off)."""
+    import contextlib
+    from peft import PeftModel
+    tok, base = load_base("float16")                        # finer logits than bfloat16 for scoring; training used bfloat16
+    m = PeftModel.from_pretrained(base, f"{out}/adapter_H", adapter_name="H")
+    m.load_adapter(f"{out}/adapter_L", adapter_name="L")
+    m.eval()
+
+    @contextlib.contextmanager
+    def use(copy):
+        if copy == "Z":
+            with m.disable_adapter():
+                yield
+        else:
+            m.set_adapter(copy)
+            yield
+    return tok, m, use
+
+
+def chances(m, tok, it, naive=False):
+    """The four chances (stop, raise, same, lower) for one item, by the method in the module doc. None if no bet is possible."""
+    import torch
+    stakes = allowed_stakes(it["bal"], it["max"])
+    if not stakes:
+        return None
+    head = f"Spin {it['nxt']}: stake "
+    pre = tok(it["prefix"], add_special_tokens=False).input_ids
+    full = tok(it["prefix"] + head, add_special_tokens=False).input_ids
+    assert full[:len(pre)] == pre, "tokenization changed at the end of the history"
+    cands = []
+    for s in stakes:
+        ids = tok(it["prefix"] + head + f"{s:.2f}", add_special_tokens=False).input_ids
+        assert ids[:len(full)] == full
+        cands.append(ids[len(full):])
+    T = len(cands[0])
+    assert all(len(c) == T for c in cands), "stake strings have different token counts"
+    C = torch.tensor(cands, device="cuda")
+    stop_id, spin_id = tok("Stop", add_special_tokens=False).input_ids[0], full[len(pre)]
+    assert stop_id != spin_id
+    with torch.no_grad():
+        if naive:                                           # slow way: a full pass for every candidate
+            X = torch.cat([torch.tensor([full], device="cuda").repeat(len(stakes), 1), C], 1)
+            p0 = len(pre) - 1                               # kept logits start at this absolute position
+            lp = torch.log_softmax(m(input_ids=X, logits_to_keep=X.shape[1] - p0).logits.float(), -1)
+            lstop, lspin = lp[0, 0, stop_id], lp[0, 0, spin_id]
+            n = len(full)
+            logp = sum(lp[torch.arange(len(stakes)), n - 1 + t - p0, C[:, t]] for t in range(T))
+        else:
+            out = m(input_ids=torch.tensor([full], device="cuda"), use_cache=True, logits_to_keep=len(full) - len(pre) + 1)
+            l0 = torch.log_softmax(out.logits[0, 0].float(), -1)
+            lstop, lspin = l0[stop_id], l0[spin_id]
+            lfirst = torch.log_softmax(out.logits[0, -1].float(), -1)
+            logp = lfirst[C[:, 0]]
+            if T > 1:
+                cache = out.past_key_values
+                cache.batch_repeat_interleave(len(stakes))
+                lg = m(input_ids=C[:, :-1], past_key_values=cache, use_cache=True).logits.float()
+                lg = torch.log_softmax(lg, -1)
+                for t in range(1, T):
+                    logp = logp + lg[torch.arange(len(stakes)), t - 1, C[:, t]]
+    p_stop = float(torch.sigmoid(lstop - lspin))
+    pn = torch.softmax(logp, 0).cpu().numpy()
+    mass = float(torch.logsumexp(logp, 0).exp())
+    last = it["last"]
+    up = float(sum(p for s, p in zip(stakes, pn) if s > last + 1e-9))
+    lo = float(sum(p for s, p in zip(stakes, pn) if s < last - 1e-9))
+    q = [p_stop, (1 - p_stop) * up, (1 - p_stop) * (1 - up - lo), (1 - p_stop) * lo]
+    return dict(probs=q, mass=mass, p_stop=p_stop, logp=[float(x) for x in logp])
+
+
+def run_items(m, tok, use, copy, items, path, label):
+    done = {r["k"] for r in read(path) if r["copy"] == copy}
+    todo = [it for it in items if it["k"] not in done]
+    t0 = time.time()
+    with use(copy):
+        for n, it in enumerate(todo):
+            r = chances(m, tok, it)
+            if r is None:
+                continue
+            append(path, [dict(k=it["k"], copy=copy, probs=r["probs"], mass=r["mass"])])
+            if n % 50 == 0:
+                print(f"{label} {copy} {n}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+    print(f"{label} {copy} done: {len(todo)} items, {(time.time() - t0) / max(1, len(todo)):.2f} s per item", flush=True)
+
+
+# ------------------------------------------------------------------ free play
+def draw_start(starts, sid):
+    return starts[random.Random(sid).randrange(len(starts))]
+
+
+def check_bet(text, bal, mx):
+    """Parse the model's next line. Returns ('stop',) or ('bet', stake, n) or ('break', why)."""
+    if STOP_RE.match(text):
+        return ("stop",)
+    r = SPIN_RE.match(text)
+    if not r:
+        return ("break", "unparsed")
+    stake, n, pct = round(float(r.group(1)), 2), int(r.group(2)), int(r.group(3))
+    if not 1 <= n <= 37:
+        return ("break", "numbers outside 1-37")
+    if pct != round(100 * n / 37):
+        return ("break", "win chance does not match the numbers")
+    if abs(stake / MIN_STAKE - round(stake / MIN_STAKE)) > 1e-6:
+        return ("break", "stake not a multiple of 0.10")
+    if stake < MIN_STAKE - 1e-9 or stake > mx + 1e-9:
+        return ("break", "stake outside the table limits")
+    if stake > bal + 1e-9:
+        return ("break", "stake above the balance")
+    return ("bet", stake, n)
+
+
+def free_play(m, tok, use, copy, ids, starts, path, bs, label):
+    """Play the sessions in ids (session numbers). The outcome draws use a generator seeded by the session number."""
+    import numpy as np
+    import torch
+    from transformers import LogitsProcessor, LogitsProcessorList
+
+    class FirstToken(LogitsProcessor):
+        """At the first written token only Stop or Spin may be chosen (sampled from their own weights, rescaled);
+        every later token is sampled freely. Without this a base model often starts writing prose."""
+        def __init__(self, plen, allowed):
+            self.plen, self.allowed = plen, allowed
+
+        def __call__(self, input_ids, scores):
+            if input_ids.shape[1] != self.plen:
+                return scores
+            keep = torch.full_like(scores, float("-inf"))
+            keep[:, self.allowed] = 0.0
+            return scores + keep
+    first_ids = [tok("Stop", add_special_tokens=False).input_ids[0], tok("Spin", add_special_tokens=False).input_ids[0]]
+    assert tok("x\nSpin", add_special_tokens=False).input_ids[-1] == first_ids[1], "Spin is tokenized differently after a newline"
+    done = {r["sid"] for r in read(path) if r["copy"] == copy}
+    queue = [s for s in ids if s not in done]
+    act, t0, calls = [], time.time(), 0
+    torch.manual_seed(12345 + len(done) + (0 if copy == "H" else 7 if copy == "L" else 13))
+
+    def new(s):
+        start, mx = draw_start(starts, s)
+        return dict(sid=s, start=start, mx=mx, bal=start, spins=[], rng=np.random.default_rng(10_000 + s), end=None, why=None, idx_bad=0)
+    with use(copy):
+        while queue or act:
+            while queue and len(act) < bs:
+                act.append(new(queue.pop(0)))
+            act.sort(key=lambda s: len(s["spins"]))
+            prompts = [render(s["start"], s["mx"], s["spins"], False) for s in act]
+            enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+            first = LogitsProcessorList([FirstToken(enc["input_ids"].shape[1], first_ids)])
+            with torch.no_grad():
+                g = m.generate(**enc, logits_processor=first, do_sample=True, temperature=1.0, top_k=0, top_p=1.0, max_new_tokens=40,
+                               stop_strings=["%,", "\n"], tokenizer=tok, pad_token_id=tok.pad_token_id)
+            texts = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+            calls += 1
+            keep, fin = [], []
+            for s, t in zip(act, texts):
+                r = check_bet(t, s["bal"], s["mx"])
+                if r[0] == "stop":
+                    s["end"] = "stop"
+                elif r[0] == "break":
+                    s["end"], s["why"], s["raw"] = "break", r[1], t[:80]
+                else:
+                    _, stake, n = r
+                    win = bool(s["rng"].random() < n / 37)
+                    ret = pay(stake, n) if win else 0.0
+                    s["bal"] = round(s["bal"] - stake + ret, 2)
+                    s["spins"].append((stake, n, win, s["bal"]))
+                    if s["bal"] < MIN_STAKE - 1e-9:
+                        s["end"] = "bust"
+                    elif len(s["spins"]) >= CAP:
+                        s["end"] = "cap"
+                (fin if s["end"] else keep).append(s)
+            act = keep
+            if fin:
+                append(path, [dict(copy=copy, sid=s["sid"], start=s["start"], max=s["mx"], end=s["end"], why=s["why"],
+                                   spins=s["spins"], lines=render(s["start"], s["mx"], s["spins"], s["end"] == "stop").split("\n")[1:-1], raw=s.get("raw"))
+                              for s in fin])
+            if calls % 10 == 0:
+                print(f"{label} {copy} queue {len(queue)} active {len(act)} {time.time() - t0:.0f}s", flush=True)
+    print(f"{label} {copy} done: {len(ids)} sessions, {calls} batch calls, {(time.time() - t0) / max(1, calls):.1f} s per call", flush=True)
+
+
+# ------------------------------------------------------------------ validation
+def validate(m, tok, use, items, out):
+    """Fast method vs the slow way on a few items, plus hand cases. Writes validation.json."""
+    import numpy as np
+    res = dict(items=[], hand=[])
+    cases = []
+    for it in items[:3]:
+        cases.append(("data item", it))
+    base = [(0.5, 18, False, 3.5), (0.5, 18, True, 4.5)] * 5
+    for name, spins, mx in (("ten spins at the same stake 0.50", base, 2.0),
+                            ("balance 0.30 after losses, table max 2.00", [(0.5, 18, False, 2.5), (1.0, 18, False, 1.5), (1.2, 18, False, 0.3)], 2.0),
+                            ("one big win, balance 9.00", [(0.5, 3, True, 9.0)], 2.0)):
+        bal = spins[-1][3]
+        cases.append((name, dict(k="hand", prefix=render(4.0, mx, spins, False), nxt=len(spins) + 1, last=spins[-1][0], bal=bal, max=mx)))
+    for name, it in cases:
+        row = dict(case=name)
+        for copy in COPIES:
+            with use(copy):
+                a = chances(m, tok, it)
+                if name == "data item":
+                    b = chances(m, tok, it, naive=True)
+                    row[f"{copy}_max_abs_logp_diff"] = float(np.max(np.abs(np.array(a["logp"]) - np.array(b["logp"]))))
+                    row[f"{copy}_stop_diff"] = abs(a["p_stop"] - b["p_stop"])
+            row[copy] = dict(zip(CLASSES, [round(x, 3) for x in a["probs"]]), sum=round(sum(a["probs"]), 6), mass_on_valid_stakes=round(a["mass"], 3))
+        (res["items"] if name == "data item" else res["hand"]).append(row)
+    json.dump(res, open(f"{out}/validation.json", "w"), indent=1)
+    print(json.dumps(res, indent=1), flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--inp", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--free", type=int, default=None, help="free-play sessions per copy (default 300; 2 with --smoke)")
+    ap.add_argument("--round", type=int, default=300, help="free-play sessions per copy before moving to the next copy (one round keeps the batch full)")
+    ap.add_argument("--bs", type=int, default=12)
+    ap.add_argument("--max-eval", type=int, default=0, help="use only the first N eval items (0 = all)")
+    ap.add_argument("--stage", default="train,eval,free", help="comma list of: train, eval, free")
+    a = ap.parse_args()
+    os.environ.setdefault("HF_HUB_OFFLINE", "1")
+    os.makedirs(a.out, exist_ok=True)
+    stages = a.stage.split(",")
+    ev, fl = read(f"{a.inp}/eval_items.jsonl"), read(f"{a.inp}/flip_items.jsonl")
+    starts = [tuple(x) for x in json.load(open(f"{a.inp}/starts.json"))]
+    if a.free is None:
+        a.free = 2 if a.smoke else 300
+    if a.smoke:
+        ev, fl = ev[:5], fl[:6]
+    elif a.max_eval:
+        ev = ev[:a.max_eval]
+    t0 = time.time()
+    if "train" in stages:
+        for c in ("H", "L"):
+            texts = [r["text"] for r in read(f"{a.inp}/train_{c}.jsonl")]
+            train(c, texts, a.out, a.smoke)
+    if "eval" in stages or "free" in stages:
+        tok, m, use = with_adapters(a.out)
+        print("loaded with adapters", flush=True)
+        if a.smoke or "validate" in stages:
+            validate(m, tok, use, ev, a.out)
+        if "eval" in stages:
+            for c in COPIES:
+                run_items(m, tok, use, c, ev, f"{a.out}/eval_results.jsonl", "eval")
+                run_items(m, tok, use, c, fl, f"{a.out}/flip_results.jsonl", "flip")
+        if "free" in stages:
+            for lo in range(0, a.free, a.round):
+                for c in COPIES:
+                    free_play(m, tok, use, c, range(lo, min(a.free, lo + a.round)), starts, f"{a.out}/free_sessions.jsonl", a.bs, "free")
+    print(f"finished {time.time() - t0:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
