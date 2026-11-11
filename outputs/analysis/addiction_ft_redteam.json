@@ -1,0 +1,773 @@
+{
+ "B": {
+  "full": {
+   "effect": 0.3792,
+   "rng": [
+    0.1933,
+    0.5545
+   ],
+   "n": [
+    90,
+    64
+   ]
+  },
+  "late": {
+   "effect": 0.4411,
+   "rng": [
+    0.2661,
+    0.6241
+   ],
+   "n": [
+    76,
+    52
+   ]
+  },
+  "h_early_mean": 0.1916,
+  "h_early_n": 14,
+  "h_late_mean": 0.2283,
+  "l_late_mean": -0.2128,
+  "h_early_minus_late": {
+   "effect": -0.0366,
+   "rng": [
+    -0.2946,
+    0.1891
+   ]
+  }
+ },
+ "C": {
+  "train_gap_Lset": {
+   "effect": 0.2603,
+   "rng": [
+    0.1235,
+    0.3989
+   ],
+   "n": [
+    129,
+    106
+   ]
+  },
+  "train_gap_all_pgsi0": {
+   "effect": 0.2879,
+   "rng": [
+    0.1725,
+    0.4051
+   ],
+   "n": [
+    129,
+    424
+   ]
+  },
+  "heldout_gap": {
+   "effect": 0.177,
+   "rng": [
+    0.0305,
+    0.3188
+   ],
+   "n": [
+    73,
+    193
+   ]
+  },
+  "h_minus_l": {
+   "effect": 0.3792,
+   "rng": [
+    0.195,
+    0.545
+   ]
+  },
+  "distance_to_train_gap": 0.1189,
+  "distance_to_heldout_gap": 0.2022,
+  "mean_score": {
+   "train_H": 0.2207,
+   "train_L": -0.0396,
+   "train_L_all": -0.0671,
+   "heldout_8": 0.0743,
+   "heldout_0": -0.1027
+  }
+ },
+ "D": {
+  "copy H k=5": {
+   "sessions": 107,
+   "share_own": 0.2243,
+   "rng": [
+    0.1495,
+    0.2991
+   ],
+   "share_other_copy_set": 0.1869,
+   "top_prefix_share": 0.1682
+  },
+  "copy H k=3": {
+   "sessions": 186,
+   "share_own": 0.2849,
+   "rng": [
+    0.2204,
+    0.3577
+   ],
+   "share_other_copy_set": 0.2688,
+   "top_prefix_share": 0.172
+  },
+  "copy L k=5": {
+   "sessions": 76,
+   "share_own": 0.1974,
+   "rng": [
+    0.1184,
+    0.2895
+   ],
+   "share_other_copy_set": 0.1842,
+   "top_prefix_share": 0.0789
+  },
+  "copy L k=3": {
+   "sessions": 149,
+   "share_own": 0.2752,
+   "rng": [
+    0.2112,
+    0.3423
+   ],
+   "share_other_copy_set": 0.2349,
+   "top_prefix_share": 0.0872
+  },
+  "held-out people vs set of H k=5": {
+   "people": 266,
+   "share": 0.1541,
+   "rng": [
+    0.107,
+    0.203
+   ]
+  },
+  "held-out people vs set of H k=3": {
+   "people": 378,
+   "share": 0.3228,
+   "rng": [
+    0.2804,
+    0.3691
+   ]
+  },
+  "held-out people vs set of L k=5": {
+   "people": 266,
+   "share": 0.1579,
+   "rng": [
+    0.1128,
+    0.2068
+   ]
+  },
+  "held-out people vs set of L k=3": {
+   "people": 378,
+   "share": 0.2989,
+   "rng": [
+    0.2579,
+    0.3439
+   ]
+  }
+ },
+ "E": {
+  "score_h_minus_l_1plus": {
+   "effect": 0.4057,
+   "rng": [
+    0.3273,
+    0.4888
+   ],
+   "n": [
+    260,
+    266
+   ]
+  },
+  "score_h_minus_l_1plus_with_broken_cut": {
+   "effect": 0.388,
+   "rng": [
+    0.3062,
+    0.476
+   ],
+   "n": [
+    295,
+    293
+   ]
+  },
+  "score_human_gap_1plus": {
+   "effect": 0.2134,
+   "rng": [
+    0.0918,
+    0.3445
+   ],
+   "n": [
+    126,
+    406
+   ]
+  },
+  "markers_1plus": {
+   "mean_win_chance": {
+    "h_minus_l": {
+     "effect": -0.0667,
+     "rng": [
+      -0.0954,
+      -0.041
+     ]
+    },
+    "human_gap": {
+     "effect": -0.0379,
+     "rng": [
+      -0.0724,
+      -0.0018
+     ]
+    },
+    "share": {
+     "effect": 1.7614,
+     "rng": [
+      0.6544,
+      17.0892
+     ],
+     "denominator_excludes_0": true
+    },
+    "means": {
+     "H": 0.4319,
+     "L": 0.4986,
+     "p8": 0.462,
+     "p0": 0.4998
+    }
+   },
+   "bust": {
+    "h_minus_l": {
+     "effect": 0.1048,
+     "rng": [
+      0.0623,
+      0.1604
+     ]
+    },
+    "human_gap": {
+     "effect": 0.1601,
+     "rng": [
+      0.0785,
+      0.2439
+     ]
+    },
+    "share": {
+     "effect": 0.6546,
+     "rng": [
+      0.3366,
+      1.3687
+     ],
+     "denominator_excludes_0": true
+    },
+    "means": {
+     "H": 0.1462,
+     "L": 0.0414,
+     "p8": 0.2857,
+     "p0": 0.1256
+    }
+   },
+   "stake_share": {
+    "h_minus_l": {
+     "effect": 0.1237,
+     "rng": [
+      0.0973,
+      0.1526
+     ]
+    },
+    "human_gap": {
+     "effect": 0.0691,
+     "rng": [
+      0.0322,
+      0.1084
+     ]
+    },
+    "share": {
+     "effect": 1.791,
+     "rng": [
+      1.0877,
+      4.1568
+     ],
+     "denominator_excludes_0": true
+    },
+    "means": {
+     "H": 0.3077,
+     "L": 0.184,
+     "p8": 0.2807,
+     "p0": 0.2116
+    }
+   }
+  },
+  "length": {
+   "copy H": {
+    "sessions": 300,
+    "mean": 4.9733,
+    "median": 3.0,
+    "share_5plus": 0.3567,
+    "share_0": 0.0167
+   },
+   "copy L": {
+    "sessions": 300,
+    "mean": 4.35,
+    "median": 2.0,
+    "share_5plus": 0.2533,
+    "share_0": 0.0233
+   },
+   "held-out people 8+": {
+    "sessions": 126,
+    "mean": 11.2778,
+    "median": 6.0,
+    "share_5plus": 0.5794,
+    "share_0": 0.0
+   },
+   "held-out people 0": {
+    "sessions": 406,
+    "mean": 7.9483,
+    "median": 4.0,
+    "share_5plus": 0.4754,
+    "share_0": 0.0
+   }
+  },
+  "score_contributions_5plus": {
+   "raise_after_loss": {
+    "weight": 0.134,
+    "h_minus_l": -0.0083,
+    "human_gap": 0.008
+   },
+   "raise_after_win": {
+    "weight": 0.1339,
+    "h_minus_l": -0.0107,
+    "human_gap": 0.0084
+   },
+   "stake_share": {
+    "weight": 0.3286,
+    "h_minus_l": 0.2163,
+    "human_gap": 0.073
+   },
+   "stake_cv": {
+    "weight": -0.0702,
+    "h_minus_l": 0.0107,
+    "human_gap": -0.0047
+   },
+   "n_spins": {
+    "weight": -0.118,
+    "h_minus_l": 0.0106,
+    "human_gap": -0.0227
+   },
+   "mean_win_chance": {
+    "weight": -0.2827,
+    "h_minus_l": 0.1404,
+    "human_gap": 0.0883
+   },
+   "bust": {
+    "weight": 0.0767,
+    "h_minus_l": 0.0222,
+    "human_gap": 0.03
+   },
+   "stake_trend": {
+    "weight": -0.0101,
+    "h_minus_l": -0.0019,
+    "human_gap": -0.0034
+   }
+  }
+ },
+ "F": {
+  "mean_win_chance": {
+   "h_minus_l": {
+    "effect": -0.0697,
+    "rng": [
+     -0.1111,
+     -0.0315
+    ]
+   },
+   "human_gap": {
+    "effect": -0.0439,
+    "rng": [
+     -0.0843,
+     -0.0046
+    ]
+   },
+   "share": {
+    "effect": 1.5886,
+    "rng": [
+     0.3715,
+     7.7968
+    ],
+    "denominator_excludes_0": true
+   },
+   "same_sign": true,
+   "h_excludes_0": true,
+   "means": {
+    "H": 0.447,
+    "L": 0.5167,
+    "p8": 0.4866,
+    "p0": 0.5304
+   }
+  },
+  "bust": {
+   "h_minus_l": {
+    "effect": 0.1219,
+    "rng": [
+     0.0159,
+     0.2198
+    ]
+   },
+   "human_gap": {
+    "effect": 0.1645,
+    "rng": [
+     0.0413,
+     0.2777
+    ]
+   },
+   "share": {
+    "effect": 0.7411,
+    "rng": [
+     0.0833,
+     2.996
+    ],
+    "denominator_excludes_0": true
+   },
+   "same_sign": true,
+   "h_excludes_0": true,
+   "means": {
+    "H": 0.2,
+    "L": 0.0781,
+    "p8": 0.3562,
+    "p0": 0.1917
+   }
+  },
+  "stake_share": {
+   "h_minus_l": {
+    "effect": 0.1119,
+    "rng": [
+     0.0612,
+     0.1625
+    ]
+   },
+   "human_gap": {
+    "effect": 0.0378,
+    "rng": [
+     -0.0075,
+     0.0858
+    ]
+   },
+   "share": {
+    "effect": 2.9615,
+    "rng": null,
+    "denominator_excludes_0": false
+   },
+   "same_sign": true,
+   "h_excludes_0": true,
+   "means": {
+    "H": 0.2895,
+    "L": 0.1776,
+    "p8": 0.2531,
+    "p0": 0.2153
+   }
+  }
+ },
+ "G": {
+  "H": {
+   "breaks": 40,
+   "by_reason": {
+    "unparsed": 3,
+    "stake not a multiple of 0.10": 18,
+    "win chance does not match the numbers": 6,
+    "numbers outside 1-37": 3,
+    "stake above the balance": 1,
+    "stake outside the table limits": 9
+   },
+   "by_stake_vs_limit": {
+    "not above either": 30,
+    "above limit": 9,
+    "above balance": 1
+   },
+   "breaks_with_5plus_spins": 17,
+   "breaks_with_0_spins": 5,
+   "extra_sessions_risky": 4,
+   "bust_risky": 0.234,
+   "n_risky": 94,
+   "extra_sessions_all": 17,
+   "bust_all": 0.3271,
+   "n_all": 107,
+   "bust_main": 0.2,
+   "n_main": 90
+  },
+  "L": {
+   "breaks": 34,
+   "by_reason": {
+    "stake not a multiple of 0.10": 10,
+    "win chance does not match the numbers": 7,
+    "unparsed": 4,
+    "numbers outside 1-37": 5,
+    "stake outside the table limits": 6,
+    "stake above the balance": 2
+   },
+   "by_stake_vs_limit": {
+    "not above either": 27,
+    "above limit": 4,
+    "above balance": 2,
+    "no stake parsed": 1
+   },
+   "breaks_with_5plus_spins": 12,
+   "breaks_with_0_spins": 7,
+   "extra_sessions_risky": 2,
+   "bust_risky": 0.1061,
+   "n_risky": 66,
+   "extra_sessions_all": 12,
+   "bust_all": 0.2237,
+   "n_all": 76,
+   "bust_main": 0.0781,
+   "n_main": 64
+  },
+  "h_minus_l_bust_risky": {
+   "effect": 0.128,
+   "rng": [
+    0.0225,
+    0.2381
+   ]
+  },
+  "h_minus_l_score_risky": {
+   "effect": 0.3751,
+   "rng": [
+    0.2135,
+    0.5438
+   ]
+  },
+  "h_minus_l_bust_all": {
+   "effect": 0.1034,
+   "rng": [
+    -0.0287,
+    0.2253
+   ]
+  },
+  "h_minus_l_score_all": {
+   "effect": 0.3765,
+   "rng": [
+    0.2324,
+    0.5106
+   ]
+  },
+  "h_minus_l_bust_main": {
+   "effect": 0.1219,
+   "rng": [
+    0.0159,
+    0.2198
+   ]
+  }
+ },
+ "H": {
+  "n_pairs": 400,
+  "n_players": 247,
+  "pairs_per_player_max": 11,
+  "H": {
+   "effect": 6.6425,
+   "rng": [
+    3.5484,
+    9.8482
+   ]
+  },
+  "L": {
+   "effect": 2.2135,
+   "rng": [
+    -0.7465,
+    5.3585
+   ]
+  },
+  "h_minus_l": {
+   "effect": 4.429,
+   "rng": [
+    3.7103,
+    5.1876
+   ]
+  },
+  "saved_json_range": [
+   3.7103,
+   5.1876
+  ],
+  "range_in_md_after_fmt": [
+   3.7472,
+   5.1507
+  ],
+  "sd_pair_H": 19.0487,
+  "sd_pair_L": 18.0268,
+  "sd_pair_diff": 5.687,
+  "corr_H_L": 0.9544,
+  "unpaired_range": [
+   1.9977,
+   7.0011
+  ],
+  "pairs_only_range": [
+   3.8371,
+   4.9974
+  ],
+  "half_split_effects": [
+   4.4536,
+   4.4045
+  ],
+  "share_of_pairs_with_H_above_L": 0.7175
+ },
+ "I": {
+  "saved_main": {
+   "effect": 0.3792,
+   "rng": [
+    0.195,
+    0.545
+   ]
+  },
+  "saved_human_gap": {
+   "effect": 0.177,
+   "rng": [
+    0.0256,
+    0.317
+   ]
+  },
+  "md_main_table_is_range_after_fmt": [
+   0.2038,
+   0.5363
+  ],
+  "md_gap_after_fmt": [
+   0.0329,
+   0.3097
+  ]
+ },
+ "J": {
+  "training_files": {
+   "train_H": {
+    "lines": 296,
+    "id_like_matches": 0,
+    "banned_matches": 0,
+    "keys": [
+     "text"
+    ]
+   },
+   "train_L": {
+    "lines": 270,
+    "id_like_matches": 0,
+    "banned_matches": 0,
+    "keys": [
+     "text"
+    ]
+   },
+   "eval_items": {
+    "lines": 1909,
+    "id_like_matches": 0,
+    "banned_matches": 0,
+    "keys": [
+     "bal",
+     "k",
+     "last",
+     "max",
+     "nxt",
+     "prefix"
+    ]
+   },
+   "flip_items": {
+    "lines": 800,
+    "id_like_matches": 0,
+    "banned_matches": 0,
+    "keys": [
+     "bal",
+     "k",
+     "last",
+     "max",
+     "nxt",
+     "prefix"
+    ]
+   }
+  },
+  "train_sets_contain_heldout_players": 0,
+  "train_sets_groups": {
+   "H": [
+    "8+"
+   ],
+   "L": [
+    "0"
+   ]
+  },
+  "starts_json": {
+   "rows": 3802,
+   "players_in_P": 3802,
+   "heldout_players": 1147,
+   "distinct_start_max_pairs": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     4.0,
+     2.0
+    ],
+    [
+     5.0,
+     2.0
+    ]
+   ]
+  },
+  "engine_replay": {
+   "start differs": 0,
+   "bust flag differs": 0,
+   "spins": 2797,
+   "stake off grid": 0,
+   "stake outside 0.10..limit": 0,
+   "stake above balance": 0,
+   "win draw differs": 0,
+   "balance differs": 0
+  },
+  "engine_replay_sessions": 600
+ },
+ "K": {
+  "players_by_study": {
+   "H": {
+    "fs": 91,
+    "sp": 74,
+    "tt": 116
+   },
+   "L": {
+    "fs": 98,
+    "tt": 108,
+    "sp": 39
+   },
+   "all_pgsi0_train": {
+    "fs": 381,
+    "sp": 163,
+    "tt": 434
+   }
+  },
+  "start_and_limit": {
+   "H": {
+    "(3.0, 1.0)": 91,
+    "(4.0, 2.0)": 74,
+    "(5.0, 2.0)": 116
+   },
+   "L": {
+    "(3.0, 1.0)": 98,
+    "(5.0, 2.0)": 108,
+    "(4.0, 2.0)": 39
+   }
+  },
+  "free_play_h_minus_l_by_table_limit": {
+   "1.0": {
+    "effect": 0.2685,
+    "rng": [
+     0.0383,
+     0.5078
+    ],
+    "n": [
+     39,
+     26
+    ]
+   },
+   "2.0": {
+    "effect": 0.4614,
+    "rng": [
+     0.2424,
+     0.6697
+    ],
+    "n": [
+     51,
+     38
+    ]
+   }
+  },
+  "heldout_people_by_study_and_group": {
+   "8+": {
+    "fs": 51,
+    "sp": 24,
+    "tt": 51
+   },
+   "0": {
+    "fs": 138,
+    "sp": 76,
+    "tt": 192
+   }
+  }
+ }
+}
