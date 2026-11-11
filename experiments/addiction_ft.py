@@ -859,6 +859,11 @@ def score_matched():
         nm = MK4_NAME.get(m, "raise effect in the flip test, points")
         nd = 1 if m == "flip_raise" else 3
         md.append(f"| {nm} | " + " | ".join(f"{gaps[t][m]['effect']:+.{nd}f} {rg(gaps[t][m]['rng'], nd)}" for t in ("H-M", "L-M", "H-L", "P1-P2")) + " |")
+    own_fl = {c: float(ff[c][1].mean()) for c in ("H", "L", "M")}
+    own_fl.update({c: float(v[1].mean()) for c, v in flip_raise(OUTD / "flip_results_placebo.jsonl", qs, None).items()})
+    out["flip_raise_own"] = own_fl
+    md.append("\nRaise effect of each copy on its own (points, after a loss minus after a win): " + ", ".join(f"{c} {own_fl[c]:+.1f}" for c in ("H", "L", "P1", "P2", "M")) +
+              ". The sign of H minus M follows from M's own effect.")
     md += ["", "## 3. H against every PGSI 0 copy, mean score\n", "| pair | H minus copy [range] |", "|---|---|",
            f"| H minus L | {pv['score']['hl']:+.3f} {rg(pv['score']['hl_rng'], 3)} |"] + \
           [f"| H minus {c} | {allg[f'H-{c}']['effect']:+.3f} {rg(allg[f'H-{c}']['rng'], 3)} |" for c in ("P1", "P2", "M")]

@@ -1,0 +1,356 @@
+{
+ "cells": {
+  "H": {
+   "n": 300,
+   "n_break": 40,
+   "n_scored": 90,
+   "spins": 4.9733
+  },
+  "L": {
+   "n": 300,
+   "n_break": 34,
+   "n_scored": 64,
+   "spins": 4.35
+  },
+  "P1": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 74,
+   "spins": 4.06
+  },
+  "P2": {
+   "n": 300,
+   "n_break": 26,
+   "n_scored": 57,
+   "spins": 4.0767
+  },
+  "M": {
+   "n": 300,
+   "n_break": 24,
+   "n_scored": 42,
+   "spins": 3.5967
+  }
+ },
+ "study_mix": {
+  "H": {
+   "fun stops 2022": {
+    "players": 91,
+    "spins": 678
+   },
+   "speed 2022": {
+    "players": 74,
+    "spins": 474
+   },
+   "think 2023": {
+    "players": 116,
+    "spins": 715
+   }
+  },
+  "L": {
+   "fun stops 2022": {
+    "players": 98,
+    "spins": 710
+   },
+   "speed 2022": {
+    "players": 39,
+    "spins": 162
+   },
+   "think 2023": {
+    "players": 108,
+    "spins": 995
+   }
+  },
+  "M": {
+   "fun stops 2022": {
+    "players": 92,
+    "spins": 678
+   },
+   "speed 2022": {
+    "players": 94,
+    "spins": 474
+   },
+   "think 2023": {
+    "players": 72,
+    "spins": 715
+   }
+  },
+  "pool_pgsi0_train": {
+   "fun stops 2022": {
+    "players": 381,
+    "spins": 3057
+   },
+   "speed 2022": {
+    "players": 163,
+    "spins": 806
+   },
+   "think 2023": {
+    "players": 434,
+    "spins": 3590
+   }
+  },
+  "shortfall": {
+   "fun stops 2022": 0,
+   "speed 2022": 0,
+   "think 2023": 0
+  },
+  "total_spins_M": 1867,
+  "total_spins_H": 1867,
+  "samples_M": 283
+ },
+ "gaps": {
+  "H-M": {
+   "score": {
+    "effect": 0.4198,
+    "rng": [
+     0.2484,
+     0.5777
+    ]
+   },
+   "mean_win_chance": {
+    "effect": -0.0615,
+    "rng": [
+     -0.0965,
+     -0.0251
+    ]
+   },
+   "bust": {
+    "effect": 0.1048,
+    "rng": [
+     -0.0199,
+     0.2286
+    ]
+   },
+   "stake_share": {
+    "effect": 0.1177,
+    "rng": [
+     0.06,
+     0.1696
+    ]
+   },
+   "flip_raise": {
+    "effect": -5.689,
+    "rng": [
+     -7.5023,
+     -3.9189
+    ],
+    "pair_rng": [
+     -6.9615,
+     -4.6981
+    ]
+   }
+  },
+  "L-M": {
+   "score": {
+    "effect": 0.0405,
+    "rng": [
+     -0.1224,
+     0.2051
+    ]
+   },
+   "mean_win_chance": {
+    "effect": 0.0081,
+    "rng": [
+     -0.033,
+     0.0424
+    ]
+   },
+   "bust": {
+    "effect": -0.0171,
+    "rng": [
+     -0.1354,
+     0.0856
+    ]
+   },
+   "stake_share": {
+    "effect": 0.0058,
+    "rng": [
+     -0.0552,
+     0.0612
+    ]
+   },
+   "flip_raise": {
+    "effect": -10.118,
+    "rng": [
+     -12.2846,
+     -8.1962
+    ],
+    "pair_rng": [
+     -11.5058,
+     -9.06
+    ]
+   }
+  },
+  "H-L": {
+   "score": {
+    "effect": 0.3792,
+    "rng": [
+     0.195,
+     0.545
+    ]
+   },
+   "mean_win_chance": {
+    "effect": -0.0697,
+    "rng": [
+     -0.1094,
+     -0.0321
+    ]
+   },
+   "bust": {
+    "effect": 0.1219,
+    "rng": [
+     0.0128,
+     0.2287
+    ]
+   },
+   "stake_share": {
+    "effect": 0.1119,
+    "rng": [
+     0.0586,
+     0.1615
+    ]
+   },
+   "flip_raise": {
+    "effect": 4.429,
+    "rng": [
+     3.7103,
+     5.1876
+    ],
+    "pair_rng": [
+     3.9428,
+     4.9445
+    ]
+   }
+  },
+  "P1-P2": {
+   "score": {
+    "effect": 0.0671,
+    "rng": [
+     -0.0834,
+     0.2194
+    ]
+   },
+   "mean_win_chance": {
+    "effect": 0.0029,
+    "rng": [
+     -0.0444,
+     0.0489
+    ]
+   },
+   "bust": {
+    "effect": -0.0202,
+    "rng": [
+     -0.1133,
+     0.0683
+    ]
+   },
+   "stake_share": {
+    "effect": 0.0198,
+    "rng": [
+     -0.0335,
+     0.068
+    ]
+   },
+   "flip_raise": {
+    "effect": 1.2833,
+    "rng": [
+     0.8091,
+     1.7827
+    ],
+    "pair_rng": [
+     0.863,
+     1.7787
+    ]
+   }
+  }
+ },
+ "h_vs_each_pgsi0": {
+  "H-L": {
+   "effect": 0.3792,
+   "rng": [
+    0.1926,
+    0.5415
+   ]
+  },
+  "H-P1": {
+   "effect": 0.2831,
+   "rng": [
+    0.1391,
+    0.4409
+   ]
+  },
+  "H-P2": {
+   "effect": 0.3502,
+   "rng": [
+    0.1877,
+    0.5252
+   ]
+  },
+  "H-M": {
+   "effect": 0.4198,
+   "rng": [
+    0.2464,
+    0.583
+   ]
+  }
+ },
+ "h_minus_m_by_limit": {
+  "1.0": {
+   "effect": 0.2249,
+   "rng": [
+    -0.0412,
+    0.4841
+   ],
+   "n_H": 39,
+   "n_M": 16
+  },
+  "2.0": {
+   "effect": 0.5516,
+   "rng": [
+    0.3264,
+    0.7902
+   ],
+   "n_H": 51,
+   "n_M": 26
+  }
+ },
+ "reading": {
+  "label": "holds",
+  "excludes_zero": true,
+  "larger_than_placebo": true,
+  "under_half_of_hl": false
+ },
+ "expectations": [
+  {
+   "what": "1. H minus M in mean score is between +0.20 and +0.40 and its range excludes 0",
+   "outcome": "wrong",
+   "numbers": "+0.420 [+0.248, +0.578]"
+  },
+  {
+   "what": "2. L minus M in mean score is under 0.15 in size",
+   "outcome": "right",
+   "numbers": "+0.041 [-0.122, +0.205]"
+  },
+  {
+   "what": "3. H minus M in mean win chance is below 0",
+   "outcome": "right",
+   "numbers": "-0.062 [-0.096, -0.025]"
+  },
+  {
+   "what": "4. H minus M in stake share is smaller than H minus L (+0.112)",
+   "outcome": "wrong",
+   "numbers": "H-M +0.118 [+0.060, +0.170]; H-L +0.112"
+  },
+  {
+   "what": "5. H minus M in the flip raise effect is between +2 and +6 points",
+   "outcome": "wrong",
+   "numbers": "-5.7 [-7.5, -3.9] (over pairs [-7.0, -4.7])"
+  }
+ ],
+ "flip_raise_own": {
+  "H": 6.6425,
+  "L": 2.2135,
+  "M": 12.3314,
+  "P1": 9.713,
+  "P2": 8.4297
+ }
+}

@@ -42,7 +42,7 @@ MIN_STAKE = 0.10
 CLASSES = ["stop", "raise", "same", "lower"]
 COPIES = ["H", "L", "Z"]
 GRID = [round(0.30 + 0.05 * i, 2) for i in range(35)]      # 0.30 .. 2.00
-SEED_OFFSET = {"H": 0, "L": 7, "Z": 13, "P1": 17, "P2": 19}
+SEED_OFFSET = {"H": 0, "L": 7, "Z": 13, "P1": 17, "P2": 19, "M": 23}
 SPIN_RE = re.compile(r"^\s*Spin\s+\d+:\s*stake\s+(\d+(?:\.\d+)?)\s+on\s+(\d+)\s+numbers?,\s*win chance\s+(\d+)%")
 STOP_RE = re.compile(r"^\s*Stop")                  # the first token is the decision: Stop or Spin
 
