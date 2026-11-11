@@ -48,8 +48,8 @@ Why sessions broke: H: stake not a multiple of 0.10 18, stake outside the table 
 
 | | value [range] |
 |---|---|
-| H minus L, mean score | +0.379 [+0.204, +0.536] |
-| People: held-out PGSI 8+ minus PGSI 0, mean score (+0.07 vs -0.10) | +0.177 [+0.033, +0.310] |
+| H minus L, mean score | +0.379 [+0.195, +0.545] |
+| People: held-out PGSI 8+ minus PGSI 0, mean score (+0.07 vs -0.10) | +0.177 [+0.026, +0.317] |
 | Share = H minus L divided by the human gap | 2.14 [0.80, 8.99] |
 
 The human gap range excludes 0, so the share is a usable ratio. Check: the score rebuilt here matches the stage 0 score on held-out people to 2.2e-16.
@@ -75,12 +75,12 @@ Same last spin shown twice, once won and once lost, with the payout and balance 
 
 | who | raise after loss minus after win [range] | share of human (all players) | share of human (own group) | stop effect |
 |---|---|---|---|---|
-| people, all | +16.1 [+13.0, +18.9] | | | -3.7 |
-| people PGSI 8+ | +13.1 [+7.0, +18.9] | | | |
-| people PGSI 0 | +15.6 [+10.9, +20.5] | | | |
-| H | +6.6 [+3.7, +9.7] | 0.41 | 0.51 | -2.8 |
-| L | +2.2 [-0.6, +5.2] | 0.14 | 0.14 | +1.3 |
-| Z | +3.6 [+0.0, +7.8] | 0.22 |  | -0.1 |
+| people, all | +16.1 [+12.8, +19.1] | | | -3.7 |
+| people PGSI 8+ | +13.1 [+6.7, +19.3] | | | |
+| people PGSI 0 | +15.6 [+10.6, +20.7] | | | |
+| H | +6.6 [+3.5, +9.8] | 0.41 | 0.51 | -2.8 |
+| L | +2.2 [-0.7, +5.4] | 0.14 | 0.14 | +1.3 |
+| Z | +3.6 [-0.2, +8.0] | 0.22 |  | -0.1 |
 
 H minus L, raise effect: +4.4 [+3.7, +5.2].
 
@@ -113,6 +113,7 @@ H minus L, raise effect: +4.4 [+3.7, +5.2].
 - Free play: the first written token may only be Stop or Spin (sampled from their own weights, rescaled); every later token is sampled freely. Text starting with Stop counts as a stop. Without this the plain model Z started writing prose; even so it breaks the format in 56% of sessions and stops at once in the rest, so Z has no scored sessions.
 - The check of the chance method (hand cases and fast vs slow) was run in the smoke run, with adapters trained for only 20 samples, not with the final adapters. Evaluation and free play use float16; training used bfloat16.
 - Not tested here: limit breaking, the new-game test, memory route A. One run, one seed.
+- Corrected on 2026-11-11: some table ranges were printed 2.5% too narrow at each end (a formatting bug); no estimate or verdict changed.
 
 ## In plain words
 

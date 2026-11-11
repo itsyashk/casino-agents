@@ -1,0 +1,179 @@
+{
+ "cells": {
+  "H": {
+   "n": 300,
+   "n_break": 40,
+   "n_scored": 90,
+   "spins": 4.9733
+  },
+  "L": {
+   "n": 300,
+   "n_break": 34,
+   "n_scored": 64,
+   "spins": 4.35
+  },
+  "P1": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 74,
+   "spins": 4.06
+  },
+  "P2": {
+   "n": 300,
+   "n_break": 26,
+   "n_scored": 57,
+   "spins": 4.0767
+  }
+ },
+ "gaps": {},
+ "flip": {
+  "pair|H": {
+   "effect": 4.429,
+   "rng": [
+    3.9428,
+    4.9445
+   ]
+  },
+  "pair|P1": {
+   "effect": 1.2833,
+   "rng": [
+    0.863,
+    1.7787
+   ]
+  },
+  "player|H": {
+   "effect": 4.429,
+   "rng": [
+    3.7103,
+    5.1876
+   ]
+  },
+  "player|P1": {
+   "effect": 1.2833,
+   "rng": [
+    0.8091,
+    1.7827
+   ]
+  }
+ },
+ "own_means": {
+  "H": {
+   "score": 0.2226,
+   "mean_win_chance": 0.447,
+   "bust": 0.2,
+   "stake_share": 0.2895
+  },
+  "L": {
+   "score": -0.1567,
+   "mean_win_chance": 0.5167,
+   "bust": 0.0781,
+   "stake_share": 0.1776
+  },
+  "P1": {
+   "score": -0.0606,
+   "mean_win_chance": 0.4816,
+   "bust": 0.0676,
+   "stake_share": 0.189
+  },
+  "P2": {
+   "score": -0.1277,
+   "mean_win_chance": 0.4788,
+   "bust": 0.0877,
+   "stake_share": 0.1692
+  }
+ },
+ "verdict": {
+  "score": {
+   "hl": 0.3792,
+   "hl_rng": [
+    0.195,
+    0.545
+   ],
+   "pp": 0.0671,
+   "pp_rng": [
+    -0.0834,
+    0.2194
+   ],
+   "bigger": true,
+   "ratio": 0.1769,
+   "boot_share_bigger": 0.998
+  },
+  "mean_win_chance": {
+   "hl": -0.0697,
+   "hl_rng": [
+    -0.1094,
+    -0.0321
+   ],
+   "pp": 0.0029,
+   "pp_rng": [
+    -0.0444,
+    0.0489
+   ],
+   "bigger": true,
+   "ratio": 0.0411,
+   "boot_share_bigger": 0.974
+  },
+  "bust": {
+   "hl": 0.1219,
+   "hl_rng": [
+    0.0128,
+    0.2287
+   ],
+   "pp": -0.0202,
+   "pp_rng": [
+    -0.1133,
+    0.0683
+   ],
+   "bigger": true,
+   "ratio": 0.1653,
+   "boot_share_bigger": 0.894
+  },
+  "stake_share": {
+   "hl": 0.1119,
+   "hl_rng": [
+    0.0586,
+    0.1615
+   ],
+   "pp": 0.0198,
+   "pp_rng": [
+    -0.0335,
+    0.068
+   ],
+   "bigger": true,
+   "ratio": 0.1767,
+   "boot_share_bigger": 0.996
+  },
+  "flip_raise": {
+   "hl": 4.429,
+   "hl_rng": [
+    3.7103,
+    5.1876
+   ],
+   "pp": 1.2833,
+   "pp_rng": [
+    0.8091,
+    1.7827
+   ],
+   "bigger": true,
+   "ratio": 0.2897,
+   "hl_pair_rng": [
+    3.9428,
+    4.9445
+   ],
+   "pp_pair_rng": [
+    0.863,
+    1.7787
+   ],
+   "hl_pair": 4.429,
+   "pp_pair": 1.2833,
+   "bigger_pair": true,
+   "boot_share_bigger": 1.0
+  }
+ },
+ "expectation_1": {
+  "outcome": "right",
+  "hl": 0.3792,
+  "pp": 0.0671,
+  "half": 0.1896
+ }
+}

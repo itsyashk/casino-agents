@@ -21,6 +21,12 @@ Given the history, the next line starts with "Spin" or with "Stop". So:
   P(class) = P(stop) for stop, and (1 - P(stop)) x (stake chances in that class) for the others. The four add to 1.
 The stake strings share one prefix, so the history is read once and its cache is copied for the candidates.
 `--validate` compares this against the slow way (full forward pass for every candidate) and runs hand cases.
+
+Follow-ups (context/prereg-addiction-stage1-redteam-2026-11-10.md check A, prereg-addiction-temperature-2026-11-10.md):
+  --train-copies P1,P2 --copies P1,P2 --tag _placebo   train and test two placebo copies (default stays H,L / H,L,Z).
+  --stage grid,fit,freetemp --temps 0.7,1.3,0.5,1.6    temperature ablation: chances on a grid of temperatures 0.30 to
+     2.00 (logits divided by the temperature before every log_softmax), the fitted temperature per copy, free play
+     at each temperature (one output file per temperature). Stage 1 behavior is the default and is not changed.
 """
 import argparse
 import json
@@ -35,6 +41,8 @@ CAP = 200                        # spin cap in free play (the lab's longest sess
 MIN_STAKE = 0.10
 CLASSES = ["stop", "raise", "same", "lower"]
 COPIES = ["H", "L", "Z"]
+GRID = [round(0.30 + 0.05 * i, 2) for i in range(35)]      # 0.30 .. 2.00
+SEED_OFFSET = {"H": 0, "L": 7, "Z": 13, "P1": 17, "P2": 19}
 SPIN_RE = re.compile(r"^\s*Spin\s+\d+:\s*stake\s+(\d+(?:\.\d+)?)\s+on\s+(\d+)\s+numbers?,\s*win chance\s+(\d+)%")
 STOP_RE = re.compile(r"^\s*Stop")                  # the first token is the decision: Stop or Spin
 
@@ -152,13 +160,14 @@ def train(copy, texts, out, smoke):
     return res
 
 
-def with_adapters(out):
-    """Base model with both adapters loaded; use(copy) picks one (Z = adapters off)."""
+def with_adapters(out, names=("H", "L")):
+    """Base model with the named adapters loaded; use(copy) picks one (Z = adapters off)."""
     import contextlib
     from peft import PeftModel
     tok, base = load_base("float16")                        # finer logits than bfloat16 for scoring; training used bfloat16
-    m = PeftModel.from_pretrained(base, f"{out}/adapter_H", adapter_name="H")
-    m.load_adapter(f"{out}/adapter_L", adapter_name="L")
+    m = PeftModel.from_pretrained(base, f"{out}/adapter_{names[0]}", adapter_name=names[0])
+    for n in names[1:]:
+        m.load_adapter(f"{out}/adapter_{n}", adapter_name=n)
     m.eval()
 
     @contextlib.contextmanager
@@ -172,8 +181,10 @@ def with_adapters(out):
     return tok, m, use
 
 
-def chances(m, tok, it, naive=False):
-    """The four chances (stop, raise, same, lower) for one item, by the method in the module doc. None if no bet is possible."""
+def chances(m, tok, it, naive=False, temps=None):
+    """The four chances (stop, raise, same, lower) for one item, by the method in the module doc. None if no bet is possible.
+    temps=None: one dict at temperature 1 (stage 1). temps=[...]: a list of dicts, one per temperature; the logits are
+    divided by the temperature before every log_softmax (stop-vs-spin and every stake token)."""
     import torch
     stakes = allowed_stakes(it["bal"], it["max"])
     if not stakes:
@@ -192,35 +203,45 @@ def chances(m, tok, it, naive=False):
     C = torch.tensor(cands, device="cuda")
     stop_id, spin_id = tok("Stop", add_special_tokens=False).input_ids[0], full[len(pre)]
     assert stop_id != spin_id
+    ar = torch.arange(len(stakes))
+
+    def one(lstop, lspin, logp):
+        p_stop = float(torch.sigmoid(lstop - lspin))
+        pn = torch.softmax(logp, 0).cpu().numpy()
+        mass = float(torch.logsumexp(logp, 0).exp())
+        last = it["last"]
+        up = float(sum(p for s, p in zip(stakes, pn) if s > last + 1e-9))
+        lo = float(sum(p for s, p in zip(stakes, pn) if s < last - 1e-9))
+        q = [p_stop, (1 - p_stop) * up, (1 - p_stop) * (1 - up - lo), (1 - p_stop) * lo]
+        return dict(probs=q, mass=mass, p_stop=p_stop, logp=[float(x) for x in logp])
     with torch.no_grad():
         if naive:                                           # slow way: a full pass for every candidate
             X = torch.cat([torch.tensor([full], device="cuda").repeat(len(stakes), 1), C], 1)
             p0 = len(pre) - 1                               # kept logits start at this absolute position
-            lp = torch.log_softmax(m(input_ids=X, logits_to_keep=X.shape[1] - p0).logits.float(), -1)
-            lstop, lspin = lp[0, 0, stop_id], lp[0, 0, spin_id]
+            raw = m(input_ids=X, logits_to_keep=X.shape[1] - p0).logits.float()
             n = len(full)
-            logp = sum(lp[torch.arange(len(stakes)), n - 1 + t - p0, C[:, t]] for t in range(T))
+
+            def score(t):
+                lp = torch.log_softmax(raw / t, -1)
+                return lp[0, 0, stop_id], lp[0, 0, spin_id], sum(lp[ar, n - 1 + k - p0, C[:, k]] for k in range(T))
         else:
             out = m(input_ids=torch.tensor([full], device="cuda"), use_cache=True, logits_to_keep=len(full) - len(pre) + 1)
-            l0 = torch.log_softmax(out.logits[0, 0].float(), -1)
-            lstop, lspin = l0[stop_id], l0[spin_id]
-            lfirst = torch.log_softmax(out.logits[0, -1].float(), -1)
-            logp = lfirst[C[:, 0]]
+            raw0, rawl, rawr = out.logits[0, 0].float(), out.logits[0, -1].float(), None
             if T > 1:
                 cache = out.past_key_values
                 cache.batch_repeat_interleave(len(stakes))
-                lg = m(input_ids=C[:, :-1], past_key_values=cache, use_cache=True).logits.float()
-                lg = torch.log_softmax(lg, -1)
-                for t in range(1, T):
-                    logp = logp + lg[torch.arange(len(stakes)), t - 1, C[:, t]]
-    p_stop = float(torch.sigmoid(lstop - lspin))
-    pn = torch.softmax(logp, 0).cpu().numpy()
-    mass = float(torch.logsumexp(logp, 0).exp())
-    last = it["last"]
-    up = float(sum(p for s, p in zip(stakes, pn) if s > last + 1e-9))
-    lo = float(sum(p for s, p in zip(stakes, pn) if s < last - 1e-9))
-    q = [p_stop, (1 - p_stop) * up, (1 - p_stop) * (1 - up - lo), (1 - p_stop) * lo]
-    return dict(probs=q, mass=mass, p_stop=p_stop, logp=[float(x) for x in logp])
+                rawr = m(input_ids=C[:, :-1], past_key_values=cache, use_cache=True).logits.float()
+
+            def score(t):
+                l0 = torch.log_softmax(raw0 / t, -1)
+                logp = torch.log_softmax(rawl / t, -1)[C[:, 0]]
+                if rawr is not None:
+                    lg = torch.log_softmax(rawr / t, -1)
+                    for k in range(1, T):
+                        logp = logp + lg[ar, k - 1, C[:, k]]
+                return l0[stop_id], l0[spin_id], logp
+        res = [one(*score(t)) for t in ([1.0] if temps is None else temps)]
+    return res[0] if temps is None else res
 
 
 def run_items(m, tok, use, copy, items, path, label):
@@ -236,6 +257,40 @@ def run_items(m, tok, use, copy, items, path, label):
             if n % 50 == 0:
                 print(f"{label} {copy} {n}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
     print(f"{label} {copy} done: {len(todo)} items, {(time.time() - t0) / max(1, len(todo)):.2f} s per item", flush=True)
+
+
+def run_grid(m, tok, use, copy, items, path, label):
+    """Chances at every temperature of GRID for each item; one row per (copy, item), probs[temperature][class]. Resumable."""
+    done = {r["k"] for r in read(path) if r["copy"] == copy}
+    todo = [it for it in items if it["k"] not in done]
+    t0 = time.time()
+    with use(copy):
+        for n, it in enumerate(todo):
+            r = chances(m, tok, it, temps=GRID)
+            if r is None:
+                continue
+            append(path, [dict(k=it["k"], copy=copy, probs=[x["probs"] for x in r])])
+            if n % 50 == 0:
+                print(f"{label} {copy} {n}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+    print(f"{label} {copy} done: {len(todo)} items, {(time.time() - t0) / max(1, len(todo)):.2f} s per item", flush=True)
+
+
+def fit_temperatures(items_by_copy, path, out_path):
+    """Per copy: the temperature in GRID with the lowest mean log loss (chances floored at 1%, as in stage 1) on its fit items."""
+    import numpy as np
+    rows = {(r["copy"], r["k"]): r["probs"] for r in read(path)}
+    res = {}
+    for c, items in items_by_copy.items():
+        miss = [it["k"] for it in items if (c, it["k"]) not in rows]
+        assert not miss, f"{c}: grid chances missing for {len(miss)} fit items"
+        P = np.clip(np.array([rows[(c, it["k"])] for it in items]), 0.01, 1)          # items x temperatures x 4
+        P = P / P.sum(2, keepdims=True)
+        y = np.array([it["y"] for it in items])
+        ll = -np.log(P[np.arange(len(y)), :, y]).mean(0)                               # one number per temperature
+        res[c] = dict(T=GRID[int(np.argmin(ll))], n=len(items), loss_by_T=dict(zip(map(str, GRID), map(float, ll))))
+    json.dump(res, open(out_path, "w"), indent=1)
+    print("fitted temperatures:", {c: v["T"] for c, v in res.items()}, flush=True)
+    return res
 
 
 # ------------------------------------------------------------------ free play
@@ -264,7 +319,7 @@ def check_bet(text, bal, mx):
     return ("bet", stake, n)
 
 
-def free_play(m, tok, use, copy, ids, starts, path, bs, label):
+def free_play(m, tok, use, copy, ids, starts, path, bs, label, temp=1.0):
     """Play the sessions in ids (session numbers). The outcome draws use a generator seeded by the session number."""
     import numpy as np
     import torch
@@ -287,7 +342,7 @@ def free_play(m, tok, use, copy, ids, starts, path, bs, label):
     done = {r["sid"] for r in read(path) if r["copy"] == copy}
     queue = [s for s in ids if s not in done]
     act, t0, calls = [], time.time(), 0
-    torch.manual_seed(12345 + len(done) + (0 if copy == "H" else 7 if copy == "L" else 13))
+    torch.manual_seed(12345 + len(done) + SEED_OFFSET[copy])
 
     def new(s):
         start, mx = draw_start(starts, s)
@@ -301,7 +356,7 @@ def free_play(m, tok, use, copy, ids, starts, path, bs, label):
             enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
             first = LogitsProcessorList([FirstToken(enc["input_ids"].shape[1], first_ids)])
             with torch.no_grad():
-                g = m.generate(**enc, logits_processor=first, do_sample=True, temperature=1.0, top_k=0, top_p=1.0, max_new_tokens=40,
+                g = m.generate(**enc, logits_processor=first, do_sample=True, temperature=temp, top_k=0, top_p=1.0, max_new_tokens=40,
                                stop_strings=["%,", "\n"], tokenizer=tok, pad_token_id=tok.pad_token_id)
             texts = tok.batch_decode(g[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)
             calls += 1
@@ -371,8 +426,13 @@ def main():
     ap.add_argument("--round", type=int, default=300, help="free-play sessions per copy before moving to the next copy (one round keeps the batch full)")
     ap.add_argument("--bs", type=int, default=12)
     ap.add_argument("--max-eval", type=int, default=0, help="use only the first N eval items (0 = all)")
-    ap.add_argument("--stage", default="train,eval,free", help="comma list of: train, eval, free")
+    ap.add_argument("--stage", default="train,eval,free", help="comma list of: train, eval, flip, free, grid, fit, freetemp")
+    ap.add_argument("--copies", default="H,L,Z", help="copies to test (an adapter per name except Z)")
+    ap.add_argument("--train-copies", default="H,L", help="copies to train; reads train_<copy>.jsonl")
+    ap.add_argument("--tag", default="", help="suffix of the result file names (default: the stage 1 names)")
+    ap.add_argument("--temps", default="", help="free-play temperatures for stage freetemp, in run order")
     a = ap.parse_args()
+    copies, tag = a.copies.split(","), a.tag
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     os.makedirs(a.out, exist_ok=True)
     stages = a.stage.split(",")
@@ -386,22 +446,45 @@ def main():
         ev = ev[:a.max_eval]
     t0 = time.time()
     if "train" in stages:
-        for c in ("H", "L"):
+        for c in a.train_copies.split(","):
             texts = [r["text"] for r in read(f"{a.inp}/train_{c}.jsonl")]
             train(c, texts, a.out, a.smoke)
-    if "eval" in stages or "free" in stages:
-        tok, m, use = with_adapters(a.out)
+    if {"eval", "flip", "free", "grid", "fit", "freetemp"} & set(stages):
+        tok, m, use = with_adapters(a.out, [c for c in copies if c != "Z"])
         print("loaded with adapters", flush=True)
         if a.smoke or "validate" in stages:
             validate(m, tok, use, ev, a.out)
         if "eval" in stages:
-            for c in COPIES:
-                run_items(m, tok, use, c, ev, f"{a.out}/eval_results.jsonl", "eval")
-                run_items(m, tok, use, c, fl, f"{a.out}/flip_results.jsonl", "flip")
+            for c in copies:
+                run_items(m, tok, use, c, ev, f"{a.out}/eval_results{tag}.jsonl", "eval")
+        if "eval" in stages or "flip" in stages:
+            for c in copies:
+                run_items(m, tok, use, c, fl, f"{a.out}/flip_results{tag}.jsonl", "flip")
         if "free" in stages:
             for lo in range(0, a.free, a.round):
-                for c in COPIES:
-                    free_play(m, tok, use, c, range(lo, min(a.free, lo + a.round)), starts, f"{a.out}/free_sessions.jsonl", a.bs, "free")
+                for c in copies:
+                    free_play(m, tok, use, c, range(lo, min(a.free, lo + a.round)), starts, f"{a.out}/free_sessions{tag}.jsonl", a.bs, "free")
+        if {"grid", "fit", "freetemp"} & set(stages):
+            fits = {"H": read(f"{a.inp}/fit_H.jsonl"), "L": read(f"{a.inp}/fit_L.jsonl")}
+            fits["Z"] = fits["H"] + fits["L"]
+            if a.max_eval:
+                fits = {c: v[:a.max_eval] for c, v in fits.items()}
+            grid_path, t_path = f"{a.out}/grid_results{tag}.jsonl", f"{a.out}/fitted_T{tag}.json"
+            if "grid" in stages:
+                for c in copies:
+                    run_grid(m, tok, use, c, fits[c], grid_path, "grid fit")
+                    run_grid(m, tok, use, c, ev, grid_path, "grid eval")
+            if "fit" in stages or "freetemp" in stages:
+                fitted = fit_temperatures(fits, grid_path, t_path) if "fit" in stages else json.load(open(t_path))
+            if "freetemp" in stages:
+                cells = [(float(t), list(copies)) for t in a.temps.split(",") if t]
+                for c in copies:                                    # then each copy at its own fitted temperature, unless on the grid or 1.0
+                    ft = fitted[c]["T"]
+                    if all(abs(ft - t) > 1e-9 for t in [1.0] + [x[0] for x in cells]):
+                        cells.append((ft, [c]))
+                for t, cs in cells:
+                    for c in cs:
+                        free_play(m, tok, use, c, range(a.free), starts, f"{a.out}/free_t{t:.2f}{tag}.jsonl", a.bs, f"free T{t:.2f}", temp=t)
     print(f"finished {time.time() - t0:.0f}s", flush=True)
 
 
