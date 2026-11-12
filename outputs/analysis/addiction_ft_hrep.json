@@ -1,0 +1,278 @@
+{
+ "cells": {
+  "H": {
+   "n": 300,
+   "n_break": 40,
+   "n_scored": 90,
+   "spins": 4.9733
+  },
+  "L": {
+   "n": 300,
+   "n_break": 34,
+   "n_scored": 64,
+   "spins": 4.35
+  },
+  "P1": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 74,
+   "spins": 4.06
+  },
+  "P2": {
+   "n": 300,
+   "n_break": 26,
+   "n_scored": 57,
+   "spins": 4.0767
+  },
+  "M": {
+   "n": 300,
+   "n_break": 24,
+   "n_scored": 42,
+   "spins": 3.5967
+  },
+  "H2": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 61,
+   "spins": 3.6133
+  },
+  "H3": {
+   "n": 300,
+   "n_break": 17,
+   "n_scored": 53,
+   "spins": 3.3767
+  }
+ },
+ "own_means": {
+  "H": {
+   "score": 0.2226,
+   "mean_win_chance": 0.447,
+   "bust": 0.2,
+   "stake_share": 0.2895,
+   "flip_raise": 6.6425
+  },
+  "H2": {
+   "score": 0.0978,
+   "mean_win_chance": 0.4644,
+   "bust": 0.1311,
+   "stake_share": 0.2413,
+   "flip_raise": 7.2758
+  },
+  "H3": {
+   "score": 0.1275,
+   "mean_win_chance": 0.4396,
+   "bust": 0.1509,
+   "stake_share": 0.2541,
+   "flip_raise": 5.3662
+  },
+  "L": {
+   "score": -0.1567,
+   "mean_win_chance": 0.5167,
+   "bust": 0.0781,
+   "stake_share": 0.1776,
+   "flip_raise": 2.2135
+  },
+  "P1": {
+   "score": -0.0606,
+   "mean_win_chance": 0.4816,
+   "bust": 0.0676,
+   "stake_share": 0.189,
+   "flip_raise": 9.713
+  },
+  "P2": {
+   "score": -0.1277,
+   "mean_win_chance": 0.4788,
+   "bust": 0.0877,
+   "stake_share": 0.1692,
+   "flip_raise": 8.4297
+  },
+  "M": {
+   "score": -0.1972,
+   "mean_win_chance": 0.5085,
+   "bust": 0.0952,
+   "stake_share": 0.1718,
+   "flip_raise": 12.3314
+  }
+ },
+ "gaps_score": {
+  "H-L": {
+   "effect": 0.3792,
+   "rng": [
+    0.2104,
+    0.5621
+   ]
+  },
+  "H-P1": {
+   "effect": 0.2831,
+   "rng": [
+    0.1408,
+    0.4399
+   ]
+  },
+  "H-P2": {
+   "effect": 0.3502,
+   "rng": [
+    0.1657,
+    0.5292
+   ]
+  },
+  "H-M": {
+   "effect": 0.4198,
+   "rng": [
+    0.2572,
+    0.5863
+   ]
+  },
+  "H2-L": {
+   "effect": 0.2545,
+   "rng": [
+    0.0781,
+    0.4478
+   ]
+  },
+  "H2-P1": {
+   "effect": 0.1584,
+   "rng": [
+    0.0077,
+    0.3158
+   ]
+  },
+  "H2-P2": {
+   "effect": 0.2255,
+   "rng": [
+    0.038,
+    0.4231
+   ]
+  },
+  "H2-M": {
+   "effect": 0.295,
+   "rng": [
+    0.1055,
+    0.4815
+   ]
+  },
+  "H3-L": {
+   "effect": 0.2842,
+   "rng": [
+    0.1086,
+    0.4623
+   ]
+  },
+  "H3-P1": {
+   "effect": 0.1881,
+   "rng": [
+    0.0433,
+    0.3329
+   ]
+  },
+  "H3-P2": {
+   "effect": 0.2552,
+   "rng": [
+    0.0669,
+    0.4391
+   ]
+  },
+  "H3-M": {
+   "effect": 0.3247,
+   "rng": [
+    0.156,
+    0.5059
+   ]
+  }
+ },
+ "copy_level": {
+  "order": [
+   "H",
+   "H3",
+   "H2",
+   "P1",
+   "P2",
+   "L",
+   "M"
+  ],
+  "rank": {
+   "H": 1,
+   "H2": 3,
+   "H3": 2,
+   "L": 6,
+   "P1": 4,
+   "P2": 5,
+   "M": 7
+  },
+  "h_rank_sum": 6,
+  "ways": 35,
+  "ways_at_least_as_favorable": 1,
+  "exact_top3": true,
+  "chance": 0.0286
+ },
+ "spread": {
+  "H": 0.1248,
+  "PGSI0": 0.1366
+ },
+ "rank_other": {
+  "mean_win_chance": [
+   "L",
+   "M",
+   "P1",
+   "P2",
+   "H2",
+   "H",
+   "H3"
+  ],
+  "bust": [
+   "H",
+   "H3",
+   "H2",
+   "M",
+   "P2",
+   "L",
+   "P1"
+  ],
+  "stake_share": [
+   "H",
+   "H3",
+   "H2",
+   "P1",
+   "L",
+   "M",
+   "P2"
+  ],
+  "flip_raise": [
+   "M",
+   "P1",
+   "P2",
+   "H2",
+   "H",
+   "H3",
+   "L"
+  ]
+ },
+ "reading": "holds at the copy level",
+ "expectations": [
+  {
+   "what": "1. H2 and H3 both have a mean score above +0.05",
+   "outcome": "right",
+   "numbers": "H2 +0.098, H3 +0.127"
+  },
+  {
+   "what": "2. All three H copies score above all four PGSI 0 copies",
+   "outcome": "right",
+   "numbers": "lowest H +0.098 (H2), highest PGSI 0 -0.061 (P1)"
+  },
+  {
+   "what": "3. The spread among the three H copies is under 0.20",
+   "outcome": "right",
+   "numbers": "0.125 (PGSI 0 copies: 0.137)"
+  },
+  {
+   "what": "4. The flip raise effects of H2 and H3 both fall between +2 and +13 points",
+   "outcome": "right",
+   "numbers": "H2 +7.3, H3 +5.4"
+  },
+  {
+   "what": "5. H2 and H3 both pick a mean win chance below 0.475, lower than every PGSI 0 copy",
+   "outcome": "right",
+   "numbers": "H2 0.464, H3 0.440; lowest PGSI 0 0.479"
+  }
+ ]
+}
