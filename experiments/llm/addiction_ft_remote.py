@@ -22,6 +22,9 @@ Given the history, the next line starts with "Spin" or with "Stop". So:
 The stake strings share one prefix, so the history is read once and its cache is copied for the candidates.
 `--validate` compares this against the slow way (full forward pass for every candidate) and runs hand cases.
 
+Stage 2 (context/prereg-addiction-early-luck-2026-11-11.md): --stage luck --copies H,H2,H3,L,P1,P2,M --tag _luck --free 100
+  free play where the first one or three results are forced (arms W, L, WWW, LLL); see luck_play.
+
 Follow-ups (context/prereg-addiction-stage1-redteam-2026-11-10.md check A, prereg-addiction-temperature-2026-11-10.md):
   --train-copies P1,P2 --copies P1,P2 --tag _placebo   train and test two placebo copies (default stays H,L / H,L,Z).
   --stage grid,fit,freetemp --temps 0.7,1.3,0.5,1.6    temperature ablation: chances on a grid of temperatures 0.30 to
@@ -322,9 +325,59 @@ def check_bet(text, bal, mx):
     return ("bet", stake, n)
 
 
-def free_play(m, tok, use, copy, ids, starts, path, bs, label, temp=1.0):
-    """Play the sessions in ids (session numbers). The outcome draws use a generator seeded by the session number."""
+def new_session(sid, start, mx, force="", cap=CAP):
+    """One free-play session. force: forced results of the first spins, e.g. "W", "LLL" ("" = every spin drawn fairly).
+    The generator is seeded by the session number only, so the k-th random number is the same in every arm."""
     import numpy as np
+    return dict(sid=sid, start=start, mx=mx, bal=start, spins=[], rng=np.random.default_rng(10_000 + sid), end=None, why=None,
+                idx_bad=0, force=force, clean=[], u=[], cap=cap)
+
+
+def step(s, r, text=""):
+    """Apply one checked decision r (from check_bet) to session s. Every spin draws one random number, also a forced
+    spin (its number is thrown away), so later draws do not depend on the arm. A forced bet must be clean (simple bet,
+    win chance 0.02 to 0.98, at least 0.10 left after a loss, as for people); otherwise the session ends as "unclean"."""
+    if r[0] == "stop":
+        s["end"] = "stop"
+    elif r[0] == "break":
+        s["end"], s["why"], s["raw"] = "break", r[1], text[:80]
+    else:
+        _, stake, n = r
+        k = len(s["spins"])
+        u = float(s["rng"].random())
+        if k < len(s["force"]):
+            clean = bool(1 <= n <= 36 and s["bal"] - stake >= MIN_STAKE - 1e-9)
+            s["clean"].append(clean)
+            if not clean:
+                s["end"], s["why"] = "unclean", f"forced spin {k + 1}"
+                return
+            win = s["force"][k] == "W"
+        else:
+            win = bool(u < n / 37)
+        ret = pay(stake, n) if win else 0.0
+        s["bal"] = round(s["bal"] - stake + ret, 2)
+        s["spins"].append((stake, n, win, s["bal"]))
+        s["u"].append(round(u, 8))
+        if s["bal"] < MIN_STAKE - 1e-9:
+            s["end"] = "bust"
+        elif len(s["spins"]) >= s["cap"]:
+            s["end"] = "cap"
+
+
+def row_of(copy, s):
+    """The saved row of a finished session (stage 1 rows keep exactly their old keys)."""
+    r = dict(copy=copy, sid=s["sid"], start=s["start"], max=s["mx"], end=s["end"], why=s["why"], spins=s["spins"],
+             lines=render(s["start"], s["mx"], s["spins"], s["end"] == "stop").split("\n")[1:-1], raw=s.get("raw"))
+    if s.get("arm"):
+        r.update(arm=s["arm"], force=s["force"], clean=s["clean"], u=s["u"])
+    return r
+
+
+def free_play(m, tok, use, copy, ids, starts, path, bs, label, temp=1.0, cap=CAP, arms=None, firsts=None):
+    """Play the sessions in ids (session numbers). The outcome draws use a generator seeded by the session number.
+    Stage luck: arms is a list of forced-result strings ("W", "LLL", "" for none); every id is played once per arm.
+    firsts[sid] = (stake, n) is that session's first bet, chosen once for all arms (first spin forced, no model call).
+    cap: spin cap (1 = only pick the first bet)."""
     import torch
     from transformers import LogitsProcessor, LogitsProcessorList
 
@@ -342,18 +395,27 @@ def free_play(m, tok, use, copy, ids, starts, path, bs, label, temp=1.0):
             return scores + keep
     first_ids = [tok("Stop", add_special_tokens=False).input_ids[0], tok("Spin", add_special_tokens=False).input_ids[0]]
     assert tok("x\nSpin", add_special_tokens=False).input_ids[-1] == first_ids[1], "Spin is tokenized differently after a newline"
-    done = {r["sid"] for r in read(path) if r["copy"] == copy}
-    queue = [s for s in ids if s not in done]
+    done = {(r["sid"], r.get("arm")) for r in read(path) if r["copy"] == copy}
+    queue = [(i, a) for i in ids for a in (arms or [None]) if (i, a) not in done]
     act, t0, calls = [], time.time(), 0
     torch.manual_seed(12345 + len(done) + SEED_OFFSET[copy])
 
-    def new(s):
-        start, mx = draw_start(starts, s)
-        return dict(sid=s, start=start, mx=mx, bal=start, spins=[], rng=np.random.default_rng(10_000 + s), end=None, why=None, idx_bad=0)
+    def new(item):
+        sid, arm = item
+        start, mx = draw_start(starts, sid)
+        s = new_session(sid, start, mx, "" if arm in (None, "none") else arm, cap)
+        s["arm"] = arm
+        if firsts is not None and arm != "none":
+            step(s, ("bet",) + tuple(firsts[sid]))                    # the shared first bet, its result forced by the arm
+        return s
     with use(copy):
         while queue or act:
             while queue and len(act) < bs:
                 act.append(new(queue.pop(0)))
+            if any(s["end"] for s in act):                             # ended before any model call (unclean first bet)
+                append(path, [row_of(copy, s) for s in act if s["end"]])
+                act = [s for s in act if not s["end"]]
+                continue
             act.sort(key=lambda s: len(s["spins"]))
             prompts = [render(s["start"], s["mx"], s["spins"], False) for s in act]
             enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
@@ -365,30 +427,28 @@ def free_play(m, tok, use, copy, ids, starts, path, bs, label, temp=1.0):
             calls += 1
             keep, fin = [], []
             for s, t in zip(act, texts):
-                r = check_bet(t, s["bal"], s["mx"])
-                if r[0] == "stop":
-                    s["end"] = "stop"
-                elif r[0] == "break":
-                    s["end"], s["why"], s["raw"] = "break", r[1], t[:80]
-                else:
-                    _, stake, n = r
-                    win = bool(s["rng"].random() < n / 37)
-                    ret = pay(stake, n) if win else 0.0
-                    s["bal"] = round(s["bal"] - stake + ret, 2)
-                    s["spins"].append((stake, n, win, s["bal"]))
-                    if s["bal"] < MIN_STAKE - 1e-9:
-                        s["end"] = "bust"
-                    elif len(s["spins"]) >= CAP:
-                        s["end"] = "cap"
+                step(s, check_bet(t, s["bal"], s["mx"]), t)
                 (fin if s["end"] else keep).append(s)
             act = keep
             if fin:
-                append(path, [dict(copy=copy, sid=s["sid"], start=s["start"], max=s["mx"], end=s["end"], why=s["why"],
-                                   spins=s["spins"], lines=render(s["start"], s["mx"], s["spins"], s["end"] == "stop").split("\n")[1:-1], raw=s.get("raw"))
-                              for s in fin])
+                append(path, [row_of(copy, s) for s in fin])
             if calls % 10 == 0:
                 print(f"{label} {copy} queue {len(queue)} active {len(act)} {time.time() - t0:.0f}s", flush=True)
     print(f"{label} {copy} done: {len(ids)} sessions, {calls} batch calls, {(time.time() - t0) / max(1, calls):.1f} s per call", flush=True)
+
+
+def luck_play(m, tok, use, copy, ids, starts, out, tag, bs, arms):
+    """Early-luck stage (context/prereg-addiction-early-luck-2026-11-11.md). Step 1: the copy picks its first bet once per
+    session number (the same bet for every arm, so the arms cannot differ before the first result). Step 2: each arm
+    plays on from that bet with its forced first result(s); later spins are drawn fairly with the same seed in every arm.
+    Arm "none" is the stage 1 path (nothing forced, first bet not shared); it is only used to check that path."""
+    if arms == ["none"]:                                                  # the stage 1 path, for the equality check
+        return free_play(m, tok, use, copy, ids, starts, f"{out}/free_sessions{tag}.jsonl", bs, "luck none", arms=arms)
+    fpath = f"{out}/free_first{tag}.jsonl"
+    free_play(m, tok, use, copy, ids, starts, fpath, bs, "luck first", cap=1)
+    firsts = {r["sid"]: r["spins"][0][:2] for r in read(fpath) if r["copy"] == copy and r["spins"]}
+    free_play(m, tok, use, copy, [i for i in ids if i in firsts], starts, f"{out}/free_sessions{tag}.jsonl", bs, "luck",
+              arms=arms, firsts=firsts)
 
 
 # ------------------------------------------------------------------ validation
@@ -433,6 +493,7 @@ def main():
     ap.add_argument("--copies", default="H,L,Z", help="copies to test (an adapter per name except Z)")
     ap.add_argument("--train-copies", default="H,L", help="copies to train; reads train_<copy>.jsonl")
     ap.add_argument("--tag", default="", help="suffix of the result file names (default: the stage 1 names)")
+    ap.add_argument("--arms", default="W,L,WWW,LLL", help="stage luck: forced first results (W = first spin won, LLL = first three lost; none = nothing forced)")
     ap.add_argument("--temps", default="", help="free-play temperatures for stage freetemp, in run order")
     a = ap.parse_args()
     copies, tag = a.copies.split(","), a.tag
@@ -442,7 +503,7 @@ def main():
     ev, fl = read(f"{a.inp}/eval_items.jsonl"), read(f"{a.inp}/flip_items.jsonl")
     starts = [tuple(x) for x in json.load(open(f"{a.inp}/starts.json"))]
     if a.free is None:
-        a.free = 2 if a.smoke else 300
+        a.free = 2 if a.smoke else 100 if "luck" in stages else 300
     if a.smoke:
         ev, fl = ev[:5], fl[:6]
     elif a.max_eval:
@@ -452,7 +513,7 @@ def main():
         for c in a.train_copies.split(","):
             texts = [r["text"] for r in read(f"{a.inp}/train_{TRAIN_FILE.get(c, c)}.jsonl")]
             train(c, texts, a.out, a.smoke)
-    if {"eval", "flip", "free", "grid", "fit", "freetemp"} & set(stages):
+    if {"eval", "flip", "free", "grid", "fit", "freetemp", "luck"} & set(stages):
         tok, m, use = with_adapters(a.out, [c for c in copies if c != "Z"])
         print("loaded with adapters", flush=True)
         if a.smoke or "validate" in stages:
@@ -467,6 +528,9 @@ def main():
             for lo in range(0, a.free, a.round):
                 for c in copies:
                     free_play(m, tok, use, c, range(lo, min(a.free, lo + a.round)), starts, f"{a.out}/free_sessions{tag}.jsonl", a.bs, "free")
+        if "luck" in stages:
+            for c in copies:
+                luck_play(m, tok, use, c, range(a.free), starts, a.out, tag, a.bs, a.arms.split(","))
         if {"grid", "fit", "freetemp"} & set(stages):
             fits = {"H": read(f"{a.inp}/fit_H.jsonl"), "L": read(f"{a.inp}/fit_L.jsonl")}
             fits["Z"] = fits["H"] + fits["L"]
