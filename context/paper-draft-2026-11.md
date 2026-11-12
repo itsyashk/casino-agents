@@ -320,12 +320,13 @@ Scored sessions are those with 5 or more spins and no format break: 90 for H and
 - Placebo pair: two copies trained the same way on two halves of the PGSI 0 players differ by only +0.067 [-0.083, +0.219]. H minus L is larger on all five measures (PL).
 - Study-matched control: M has H's mix of studies. H minus M is +0.420 [+0.248, +0.578] (MT). So the mix of studies does not explain the gap.
 - Temperature: see the appendix note after the claims table. The sign holds at 0.5, 0.7 and 1.0 (TP).
+- Repeat copies of H: H2 and H3 use the same training text and recipe as H and differ only in the training seed. Mean scores are H +0.223, H2 +0.098, H3 +0.127. All three H copies score above all four PGSI 0 copies (L -0.157, P1 -0.061, P2 -0.128, M -0.197). The three H copies are exactly the top three of seven, which happens by luck in 1 of 35 ways (0.029). All 12 gaps of an H copy minus a PGSI 0 copy have ranges that exclude 0. The smallest is H2 minus P1, +0.158 [+0.008, +0.316] (HR).
 
-**Claim 3: the copies overshoot.** The gap in the copies is about twice the held-out human gap (share 2.14, range 0.80 to 8.99; FT). On the sessions the copies were trained on, the same score gives a gap of +0.260 [+0.123, +0.399] (FR). So the copies exaggerate the group difference, and part of the excess comes from the training sample itself. Stake share carries most of it: H minus L is +0.112 against a human gap of +0.038, and the human range includes 0 (FR). L bets a smaller share of its balance than either group of people.
+**Claim 3: the copies pass on the gap in their own training sample, and the first H made it look larger.** For the first pair, H minus L, the gap is about twice the held-out human gap (share 2.14, range 0.80 to 8.99; FT). With all seven copies the picture is milder. A plain average over copies gives +0.285 (mean of the three H copy means, +0.149, minus the mean of the four PGSI 0 copy means, -0.136; no range). That is about 1.6 times the held-out human gap of +0.177 [+0.026, +0.317] and close to the gap in the training sessions, +0.260 [+0.123, +0.399] (HR, FT, FR). The 2.14 share belongs to that one pair only. Stake share still carries most of the excess in the first pair: H minus L is +0.112 against a human gap of +0.038, and the human range includes 0 (FR). L bets a smaller share of its balance than either group of people.
 
 ### 9.3 What did not hold
 
-- **"H chases losses more than L" is dropped.** The raise-after-loss effect (chance of raising the stake after a loss minus after a win, in points) was +6.6 for H and +2.2 for L, so H minus L was +4.4 [+3.7, +5.2] (FT). That range was narrow only because both copies read the same 400 pairs and move together (FR). The other PGSI 0 copies show +9.7 (P1), +8.4 (P2) and +12.3 (M) (MT). H (+6.6) sits inside the range of the four PGSI 0 copies, and L was the odd one out. All copies react less than people do (+16.1 [+12.8, +19.1]; FT). People in the two groups do not differ either (Section 9.1). We claim no difference in loss chasing.
+- **"H chases losses more than L" is dropped.** The raise-after-loss effect (chance of raising the stake after a loss minus after a win, in points) was +6.6 for H and +2.2 for L, so H minus L was +4.4 [+3.7, +5.2] (FT). That range was narrow only because both copies read the same 400 pairs and move together (FR). The other PGSI 0 copies show +9.7 (P1), +8.4 (P2) and +12.3 (M) (MT). H (+6.6) sits inside the range of the four PGSI 0 copies, and L was the odd one out. The repeat copies sit mixed in with the PGSI 0 copies (H2 +7.3, H3 +5.4; HR). All copies react less than people do (+16.1 [+12.8, +19.1]; FT). People in the two groups do not differ either (Section 9.1). We claim no difference in loss chasing.
 - **Three of the five stage 1 expectations were wrong** (FT). Own-group fit for PGSI 8+ people was +0.049 [+0.022, +0.080] and the other copy fit PGSI 0 people equally well. The overshoot share was above 0.5 (2.14). The loss-chasing expectation failed.
 - **Small results of the earlier agent study did not replicate** when every language-model answer was drawn again (RC). The main picture did: the three language-model agents still mute or reverse the stake reaction, and the fitted models still reproduce it. These small cells changed:
   - L2, stop effect at middle odds, real-money data: +0.6 to -0.0 points.
@@ -339,7 +340,7 @@ Scored sessions are those with 5 or more spins and no format break: 90 for H and
 
 ### 9.4 Limits
 
-- **One training run of H.** All the gaps use the same single H. Two repeat copies, H2 and H3 (same data, new training seeds), are pre-registered in `context/prereg-addiction-stage1-h-repeats-2026-11-11.md`. They have not been run, so there is no result yet.
+- **Three training runs of H, seven copies in all.** H, H2 and H3 differ only in the training seed. H was the highest of the three; H2 and H3 score about 0.10 to 0.13 lower (+0.098 and +0.127 against +0.223). The spread among the three H copies is 0.125 and among the four PGSI 0 copies 0.137. Seven copies is a small number: the best the copy-level test can show is 1 in 35. The H copies share training players, and the PGSI 0 copies share a seed and some players, so the copies are not independent draws (HR).
 - **The copies play much shorter sessions than people.** Mean spins are 5.0 (H) and 4.3 (L) against 11.3 (held-out PGSI 8+) and 7.9 (PGSI 0). Medians are 3 and 2 against 6 and 4 (FR). The score is read on the longer-staying part of each copy.
 - **Replay.** The first 5 spins of 22% of H sessions and 20% of L sessions equal a training session of that copy. Held-out people match the same sets 15% and 16% of the time, and H matches L's set almost as often as its own (19%). Most of this is common opening bets (FR).
 - **The score is weak in people** (AUC 0.609), and its weights were fit on the train players, who are also the players H and L were trained on (AS, FR).
@@ -349,9 +350,8 @@ Scored sessions are those with 5 or more spins and no format break: 90 for H and
 
 ### 9.5 What comes next
 
-1. Repeat copies H2 and H3.
-2. Memory route (stage 1 route A): the same question without fine-tuning, giving a model a memory of randomized early wins or losses. The memory is set by chance, from a plan. We never tell a model to chase losses.
-3. Limit breaking and a new-game test.
+1. Memory route (stage 1 route A): the same question without fine-tuning, giving a model a memory of randomized early wins or losses. The memory is set by chance, from a plan. We never tell a model to chase losses.
+2. Limit breaking and a new-game test.
 
 ## Appendix: claims table
 
@@ -372,6 +372,7 @@ Every number used in the paper, with the file it comes from. Source codes:
 - **MT** = `outputs/analysis/addiction_ft_matched.md`
 - **TP** = `outputs/analysis/addiction_ft_temperature.md`
 - **RC** = `outputs/analysis/agent_reactions_replication_compare.md`
+- **HR** = `outputs/analysis/addiction_ft_hrep.md`
 
 Where two reports differ, the corrected or red-team value is used and the row says so. The body rounds to one decimal, as R does.
 
@@ -478,6 +479,11 @@ Where two reports differ, the corrected or red-team value is used and the row sa
 | 99 | Temperature, H minus L, first 150 sessions: 0.5 +0.51 [+0.33, +0.69]; 0.7 +0.13 [-0.14, +0.42]; 1.0 +0.29 [+0.07, +0.50] | Appendix note | TP |
 | 100 | Broken sessions H and L: 0.5 3% and 1%; 0.7 3% and 2%; 1.0 13% and 10%; 1.3 31% and 23%; 1.6 52% and 49%; Z 49% to 61% at every temperature | Appendix note | TP |
 | 101 | Fitted temperature H 0.95, L 1.00; at each copy's fitted value H minus L +0.30 [+0.08, +0.52] | Appendix note | TP |
+| 102 | Repeat copies mean score: H +0.223, H2 +0.098, H3 +0.127; L -0.157, P1 -0.061, P2 -0.128, M -0.197 | 9.2 | HR |
+| 103 | H copies are the top three of seven; chance by luck 1 in 35 (0.029); all 12 gaps exclude 0; smallest H2 minus P1 +0.158 [+0.008, +0.316] | 9.2 | HR |
+| 104 | Average over copies: H copies +0.149, PGSI 0 copies -0.136, gap +0.285 (plain average, no range; computed from the means in row 102) | 9.2 | HR |
+| 105 | Raise effect of repeat copies: H2 +7.3, H3 +5.4 | 9.3 | HR |
+| 106 | Spread of mean score: three H copies 0.125, four PGSI 0 copies 0.137 | 9.4 | HR |
 
 ### Appendix note: temperature check (Section 9)
 

@@ -31,30 +31,29 @@ The question is now: **can a language model be made to act like an at-risk gambl
 
 - Stage 0: a frozen "addiction score" built from lab roulette play (#69 plan, #71 result, #73 red team). It separates PGSI 8+ people (PGSI is a 9-question screen for gambling problems) from PGSI 0 people only weakly: held-out AUC 0.609.
 - Stage 1, route B: small adapter copies of an open model fine-tuned on real sessions. H on PGSI 8+ players; L on PGSI 0 players (#72 plan, #77 result).
-- Checks on it: red team of saved files (#78 plan, #79), placebo pair P1 and P2 (#80), study-matched control M (#81 plan, #83), temperature check (#76 plan, #82, #84), repeat copies H2 and H3 pre-registered (#85).
+- Checks on it: red team of saved files (#78 plan, #79), placebo pair P1 and P2 (#80), study-matched control M (#81 plan, #83), temperature check (#76 plan, #82, #84), repeat copies H2 and H3 (#85 plan, #88 result).
 - Replay of the earlier agent study (#74).
 
 **What holds:**
 
-- H scores above all four PGSI 0 copies on the frozen score (+0.28 to +0.42). Main number H minus L: +0.379 [+0.195, +0.545]. H picks longer odds and bets a bigger share of its balance.
+- H scores above all four PGSI 0 copies on the frozen score (+0.28 to +0.42). The repeat copies H2 and H3 do too: the three H copies are exactly the top three of seven copies (1 in 35 by luck). Main number H minus L: +0.379 [+0.195, +0.545]. H picks longer odds and bets a bigger share of its balance.
 - It survived the red team, the placebo pair (P1 minus P2 only +0.067), the matched control (H minus M +0.420 [+0.248, +0.578]) and the temperature check (same sign at 0.5, 0.7 and 1.0).
 - The earlier agent study mostly replicated; a few small results did not (`agent_reactions_replication_compare.md`).
 
-**Overshoot:** the copy gap is about twice the held-out human gap (+0.177 [+0.026, +0.317]) and about 1.5 times the training-session gap (+0.260). The copies exaggerate the group difference.
+**Overshoot, softened:** for the first pair, H minus L is about twice the held-out human gap (+0.177 [+0.026, +0.317]). Averaged over all seven copies the gap is +0.285 (plain average, no range): about 1.6 times the human gap and close to the training-session gap (+0.260). The copies mostly pass on the gap in their own training sample; the first H made it look larger.
 
-**Dropped:** "H chases losses more than L". The raise-after-loss effect is +2.2 to +12.3 points across the four PGSI 0 copies, and H (+6.6) sits inside. All copies react less than people (+16.1).
+**Dropped:** "H chases losses more than L". The raise-after-loss effect is +2.2 to +12.3 points across the four PGSI 0 copies, and H (+6.6), H2 (+7.3) and H3 (+5.4) sit inside. All copies react less than people (+16.1).
 
-**Limits:** one training run of H so far; copies play much shorter sessions than people; the score is weak in people; one lab game; no real individuals.
+**Limits:** seven copies is a small number (H2 and H3 score 0.10 to 0.13 below the first H); copies play much shorter sessions than people; the score is weak in people; one lab game; no real individuals.
 
 ## Order of work
 
-Done: part 2 (agent reactions), its red team and the addendum; #53 audit fixes (closed); the paper draft (`paper-draft-2026-11.md`); addiction stage 0 and stage 1 with their checks (above).
+Done: part 2 (agent reactions), its red team and the addendum; #53 audit fixes (closed); the paper draft (`paper-draft-2026-11.md`); addiction stage 0 and stage 1 with their checks (above); repeat copies H2 and H3 (#88): all three H copies score above all four PGSI 0 copies (H2 +0.098, H3 +0.127, H +0.223; PGSI 0 copies -0.197 to -0.061).
 
-1. **Repeat copies H2 and H3.** Pre-registered (#85), not run. Asks if H's high score comes back when H is trained again. No result yet.
-2. **Memory route (stage 1 route A).** The same question without fine-tuning: give a model a memory of randomized early wins or losses and see if it plays more like an at-risk gambler.
-3. **Limit breaking and a new-game test.** Needs an agent that can state a limit or switch games.
-4. **Policy simulation for part 3.** Test a loss limit or stake cap on agents that get the reactions right. Waits on 1 to 3.
-5. **Rebuild local files lost on 2026-11-10.** The small `data/` set is restored. Still missing: the poker data (18 GB), checkpoints, `outputs/cv` and the LLM answer cache.
+1. **Memory route (stage 1 route A).** The same question without fine-tuning: give a model a memory of randomized early wins or losses and see if it plays more like an at-risk gambler.
+2. **Limit breaking and a new-game test.** Needs an agent that can state a limit or switch games.
+3. **Policy simulation for part 3.** Test a loss limit or stake cap on agents that get the reactions right. Waits on 1 and 2.
+4. **Rebuild local files lost on 2026-11-10.** The small `data/` set is restored. Still missing: the poker data (18 GB), checkpoints, `outputs/cv` and the LLM answer cache.
 
 ## Parked
 
