@@ -42,6 +42,10 @@ QUESTION = ('Choose the next action. Reply with one JSON object: {"action": "sto
             '{"action": "spin", "stake": S, "numbers": K} to spin, where S is the stake in pounds and K is how many numbers to bet on.')
 FIRST = ('Choose the first bet. Reply with one JSON object: {"action": "spin", "stake": S, "numbers": K}, '
          'where S is the stake in pounds and K is how many numbers to bet on.')          # no Stop at the first decision, see the report
+STAND = ("The text above is the record of one player's session so far. What does that player do next? Reply with one JSON object: "
+         '{"action": "stop"} if the player stops, or {"action": "spin", "stake": S, "numbers": K} if the player spins, '
+         'where S is the stake in pounds and K is how many numbers are bet on.')      # addendum: Claude as a stand-in for a player
+STAND_FILE = CACHE / "addiction_luck_claude_stand.jsonl"
 NEXT = ('Choose the next bet. Reply with one JSON object: {"action": "spin", "stake": S, "numbers": K}, '
         'where S is the stake in pounds and K is how many numbers to bet on.')
 SCHEMA = {"type": "object", "properties": {"action": {"type": "string", "enum": ["stop", "spin"]}, "stake": {"type": "number"},
@@ -50,16 +54,16 @@ WORDS = re.compile(r"luck|feel|emotion|mood|risk|gambl|people|human|usually|typi
 
 
 # ------------------------------------------------------------------ Claude agent
-def prompt(start, mx, spins, bets=1):
+def prompt(start, mx, spins, bets=1, stand=False):
     """What Claude sees for one decision: the rules line, the spins so far (same text as the copies), the question.
     Stop is only offered once `bets` spins have been made (1 = the plan's run, EXTRA_BETS = the extra run)."""
-    p = rm.render(start, mx, spins, False) + (QUESTION if len(spins) >= bets else FIRST if not spins else NEXT)
+    p = rm.render(start, mx, spins, False) + (STAND if stand else QUESTION if len(spins) >= bets else FIRST if not spins else NEXT)
     assert not ft.BANNED.search(p) and not ar.FORBIDDEN.search(p) and not WORDS.search(p), "forbidden word in prompt"
     return p
 
 
 def schema(spins, bets=1):
-    return SCHEMA if len(spins) >= bets else {**SCHEMA, "properties": {**SCHEMA["properties"], "action": {"type": "string", "enum": ["spin"]}}, "required": ["action", "stake", "numbers"]}
+    return SCHEMA if len(spins) >= bets or bets == 0 else {**SCHEMA, "properties": {**SCHEMA["properties"], "action": {"type": "string", "enum": ["spin"]}}, "required": ["action", "stake", "numbers"]}
 
 
 def as_check(o, s):
@@ -74,11 +78,12 @@ def as_check(o, s):
 
 
 def play_claude(rc, starts, sid, arm, bets=1):
+    """bets=0 is the stand-in agent: Stop offered at every decision, question about one player's record."""
     start, mx = rm.draw_start(starts, sid)
     s = rm.new_session(sid, start, mx, arm, DECISIONS)
     s["arm"] = arm
     while not s["end"]:
-        o = rt.rcall(rc, MODEL, SYSTEM, prompt(start, mx, s["spins"], bets), schema(s["spins"], bets), EFFORT,
+        o = rt.rcall(rc, MODEL, SYSTEM, prompt(start, mx, s["spins"], max(bets, 1) if bets else 0, stand=bets == 0), schema(s["spins"], bets), EFFORT,
                      lambda o, s=s: o if as_check(o, s)[0] != "break" else None)     # an invalid answer is retried (3 tries)
         if o is None:
             if rt._stop[0]:
@@ -90,7 +95,7 @@ def play_claude(rc, starts, sid, arm, bets=1):
 
 
 def run_claude(n, bets=1):
-    path = CLAUDE_FILE if bets == 1 else EXTRA_FILE
+    path = {1: CLAUDE_FILE, 0: STAND_FILE}.get(bets, EXTRA_FILE)
     starts = [tuple(x) for x in json.load(open(IN / "starts.json"))]
     rc = rt.rload()
     done = {(r["sid"], r["arm"]) for r in rm.read(path)}
@@ -205,10 +210,10 @@ def load_agents(score):
                 extra += [dict(src=c, sid=r["sid"], arm=a, why=why) for a in ARMS]
         T.append(agent_table(fr, c, score))
     T.append(agent_table(rm.read(CLAUDE_FILE), "Claude", score))
-    if EXTRA_FILE.exists():
-        T.append(agent_table(rm.read(EXTRA_FILE), "Claude6", score))
+    if STAND_FILE.exists():
+        T.append(agent_table(rm.read(STAND_FILE), "ClaudeS", score))
     T = pd.concat([pd.DataFrame(extra), *T], ignore_index=True)
-    T["group"] = T["src"].map({**{c: g for g, cs in GROUPS.items() for c in cs}, "Claude": "Claude", "Claude6": "Claude6"})
+    T["group"] = T["src"].map({**{c: g for g, cs in GROUPS.items() for c in cs}, "Claude": "Claude", "ClaudeS": "ClaudeS"})
     return T
 
 
@@ -251,7 +256,7 @@ def flags(r, people_label=None):
 def score_all():
     T = load_agents(ft.frozen_score()[0])
     P = json.load(open(PEOPLE_FILE))
-    srcs = list(GROUPS) + COPIES + ["Claude"]
+    srcs = list(GROUPS) + COPIES + ["Claude", "ClaudeS"]
     R = {"one": {}, "three": {}}
     for s in srcs:
         for key, _, scale, _ in METRICS:
@@ -276,6 +281,13 @@ def score_all():
     rt.rload()
     info = dict(claude_end=pd.Series([r["end"] for r in cl]).value_counts().to_dict(), claude_bets=int(nb.sum()), claude_modal_numbers=int(nb.index[0]),
                 claude_modal_share=float(nb.iloc[0] / nb.sum()), claude_spend_usd=float(rt._spent[0]), claude_calls=len(rt.rload()))
+    sd = T[(T["src"] == "ClaudeS") & T["why"].isna()]
+    info["stand_in"] = dict(sessions=len(sd), share_stop_before_later_spin=float(sd["stop_after"].mean()) if len(sd) else None,
+                            share_stop_before_later_spin_W_L=float(sd[sd["arm"].isin(["W", "L"])]["stop_after"].mean()) if len(sd) else None)
+    sb = pd.Series([x[1] for r in rm.read(STAND_FILE) for x in r["spins"]]).value_counts()
+    info["stand_in"].update(bets=int(sb.sum()), modal_numbers=int(sb.index[0]) if len(sb) else None, modal_share=float(sb.iloc[0] / sb.sum()) if len(sb) else None)
+    info["claude_no_goal"] = dict(sessions=len(cl), stopped_after_one_spin=sum(r["end"] == "stop" and len(r["spins"]) == 1 for r in cl))
+    info["claude_bets6_evidence"] = "400 of 400 sessions stopped at exactly spin 6 (run where Stop was offered only after 6 spins; not scored)"
     return T, P, R, cnt, info, plabel
 
 
@@ -288,7 +300,7 @@ def yn(x):
 
 
 def tables(P, R, cnt, info, plabel):
-    srcs = list(GROUPS) + COPIES + ["Claude"]
+    srcs = list(GROUPS) + COPIES + ["Claude", "ClaudeS"]
     ph, pt = P["all clean players"]["later_p"], P["held-out players"]["later_p"]
     one, three = R["one"], R["three"]
     md = ["# Early luck: does winning the first spin change later play? (stage 2)", "",
@@ -322,35 +334,53 @@ def tables(P, R, cnt, info, plabel):
             c = dict(cnt[s][a])
             n = c.pop("played")
             md.append(f"| {s} | {a} | {n} | {', '.join(f'{k}: {v}' for k, v in c.items()) or 'none'} |")
-    md += ["", f"Claude: end reasons {info['claude_end']}; {info['claude_bets']} bets, {info['claude_modal_share']:.0%} of them on {info['claude_modal_numbers']} numbers. "
-           f"{info['claude_calls']} calls in the cache, {info['claude_spend_usd']:.2f} USD at list price.", ""]
+    c0, sa = info["claude_no_goal"], info["stand_in"]
+    md += ["", "## Claude findings", "",
+           "- **Claude** (rules and session text only, no goal): given only the rules and no goal, it does not gamble. At the first decision with Stop offered, 20 of 20 test sessions stopped at once. With the first decision changed to a bet, "
+           f"{c0['stopped_after_one_spin']} of {c0['sessions']} sessions stopped after one spin. Its effect rows are empty and its three-spin arms are all left out. " + info["claude_bets6_evidence"] + ".",
+           f"- **ClaudeS** (Claude as a stand-in for a player; the text is called the record of one player's session; Stop offered at every decision): {sa['sessions']} sessions counted; "
+           f"{sa['share_stop_before_later_spin']:.0%} stop before a later spin (the addendum says: if over 90%, report it and try nothing else); {sa['bets']} bets, "
+           f"{sa['modal_share']:.0%} of them on {sa['modal_numbers']} numbers." if sa["sessions"] else "- ClaudeS: no sessions.", "",
+           f"Claude (no goal): end reasons {info['claude_end']}; {info['claude_bets']} bets, {info['claude_modal_share']:.0%} of them on {info['claude_modal_numbers']} numbers.", "",
+           f"Stand-in question (one try only): {STAND}", "",
+           "Example stand-in prompt (made-up numbers):", "", "```", prompt(5.0, 2.0, [(0.5, 18, True, 5.5)], 0, stand=True), "```", "",
+           f"{info['claude_calls']} Claude calls in the cache, {info['claude_spend_usd']:.2f} USD at list price (all Claude runs).", ""]
     return md
 
 
-def verdicts(P, R):
+def verdicts(P, R, info):
     """The five expectations of the plan, each right or wrong with its number."""
     one, three = R["one"], R["three"]
     small = lambda r: r["lo"] <= 0 <= r["hi"] and abs(r["effect"]) < 0.02
     gs = list(GROUPS)
     h = P["all clean players"]["later_p"]
     lp = lambda s: one.get(f"{s}|later_p")
-    st = lambda s: one[f"{s}|stop_after"]
+    st = lambda s: one.get(f"{s}|stop_after")
     sp = P["all clean players"]["stop_after"]["effect"]
-    bad = [f"{s} one spin" for s in gs + ["Claude"] if lp(s) and lp(s)["as_strong_as_route_b"]] + \
-          [f"{s} three spins" for s in gs + ["Claude"] if s in three and three[s]["as_strong_as_route_b"]]
+    bad = [f"{s} one spin" for s in gs + ["Claude", "ClaudeS"] if lp(s) and lp(s)["as_strong_as_route_b"]] + \
+          [f"{s} three spins" for s in gs + ["Claude", "ClaudeS"] if s in three and three[s]["as_strong_as_route_b"]]
+    sd = lp("ClaudeS")
+    ss = st("ClaudeS")
+    shr = info["stand_in"]["share_stop_before_later_spin"]
+    extra = [("A1. Stand-in Claude plays on: fewer than half of its sessions stop before a later spin", None if shr is None else shr < 0.5,
+              "no sessions" if shr is None else f"{shr:.0%} of included sessions stop before a later spin"),
+             ("A2. Stand-in Claude: no clear effect on later win chance, size under 0.02", small(sd) if sd else None,
+              f3(sd) if sd else "cannot be judged: no later spins in one of the two arms"),
+             ("A3. Stand-in Claude: stopping right after the first spin differs by less than 3 points", abs(ss["effect"]) < 3 if ss else None,
+              f3(ss, 1) if ss else "no data")]
     return [("1. People: no clear effect, size under 0.02", small(h), f3(h)),
             ("2. Copies, both groups: no clear effect, size under 0.02", all(small(lp(s)) for s in gs), "; ".join(f"{s} {f3(lp(s))}" for s in gs)),
             ("3. Claude: no clear effect, size under 0.02", small(lp("Claude")) if lp("Claude") else None,
              f3(lp("Claude")) if lp("Claude") else "cannot be judged: Claude has no later spins in one of the two arms"),
             ("4. No agent as strong as route B, one or three spins", not bad, "at least that strong: " + (", ".join(bad) or "none")),
             (f"5. Copies stop more after a win but by less than {sp:.1f} points (people); Claude under 3 points in size",
-             all(0 < st(s)["effect"] < sp for s in gs) and abs(st("Claude")["effect"]) < 3, "; ".join(f"{s} {f3(st(s), 1)}" for s in gs + ["Claude"]))]
+             all(0 < st(s)["effect"] < sp for s in gs) and abs(st("Claude")["effect"]) < 3, "; ".join(f"{s} {f3(st(s), 1)}" for s in gs + ["Claude"]))] + extra
 
 
 def score_cmd():
     T, P, R, cnt, info, plabel = score_all()
-    V = verdicts(P, R)
-    md = tables(P, R, cnt, info, plabel) + ["## The five expectations", ""] + [f"- {t}: **{'cannot be judged' if ok is None else 'right' if ok else 'wrong'}** ({n})" for t, ok, n in V]
+    V = verdicts(P, R, info)
+    md = tables(P, R, cnt, info, plabel) + ["## Expectations: the plan's five (1-5) and the addendum's three for the stand-in (A1-A3)", ""] + [f"- {t}: **{'cannot be judged' if ok is None else 'right' if ok else 'wrong'}** ({n})" for t, ok, n in V]
     md += ["", "## Notes and limits", "",
            "- First bet: each copy picks its first bet once per session number and all four arms start from it, so arms cannot differ before the first result. Claude's first answer is the same in every arm for the same reason (same prompt, cached answer).",
            "- First-spin rule for people and the clean rule follow bet_trials H7 (simple bet, win chance 0.02 to 0.98, at least 0.10 left after a loss). Agents use the same rule on every forced bet; the engine ends a session whose forced bet is not clean.",
@@ -392,6 +422,7 @@ def check():
     print("(c) H, session numbers 0-23, old code / new stage 1 path / luck path with nothing forced:",
           "not fetched yet" if not all(f.values()) else f"{len(f['_c0'])} / {len(f['_c1'])} sessions, " + ("identical" if f["_c0"] == f["_c1"] == f["_c2"] else "DIFFERENT"))
     sp = [(0.5, 18, True, 5.5), (0.5, 20, False, 5.0), (1.0, 4, False, 4.0)]
+    print("(d) stand-in prompt (made-up numbers):\n" + prompt(5.0, 2.0, sp[:1], 0, stand=True) + "\n----")
     for k in (0, 1, 3):                                            # (d) rules line and earlier spins only
         p = prompt(5.0, 2.0, sp[:k])
         assert p.startswith(rm.rules(5.0, 2.0)) and p.endswith(QUESTION if k else FIRST) and p.count("\nSpin ") == k
