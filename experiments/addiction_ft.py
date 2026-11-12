@@ -986,7 +986,7 @@ def score_temp():
     br = {c: {t: cell[(t, c)]["n_break"] / cell[(t, c)]["n"] for t in want if (t, c) in cell} for c in rm.COPIES}
     if all(1.6 in br[c] and len(br[c]) >= 3 for c in rm.COPIES):
         e1 = all(br[c][1.6] > br[c][min(br[c])] for c in rm.COPIES) and any(br[c][1.6] > 0.2 for c in rm.COPIES)
-        ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken" + ("" if 0.5 in br["H"] else " (0.50 cells missing: compared with the lowest temperature played, 0.70)"), "right" if e1 else "wrong",
+        ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken" + ("" if 0.5 in br["H"] else " (0.50 cells missing: compared with the lowest temperature played, 0.70)"), ("right" if e1 else "right for H and L, wrong for Z (Z breaks the format at every temperature)" if all(br[c][1.6] > br[c][min(br[c])] for c in ("H", "L")) and any(br[c][1.6] > 0.2 for c in ("H", "L")) else "wrong"),
                    "; ".join(f"{c}: " + ", ".join(f"{t:.1f} {100 * br[c][t]:.0f}%" for t in sorted(br[c])) for c in rm.COPIES)))
     else:
         ex.append(("1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken", "not testable (cells missing)", "; ".join(missing)))
@@ -1106,7 +1106,7 @@ def score_temp():
            "- Temperature acts on every written token in free play (`temperature=T` in `generate`); the first-token rule (Stop or Spin only, sampled from their own weights) now uses those weights divided by T, nothing else changed. In the chance method the logits are divided by T before every log_softmax (the stop-vs-spin position and each stake token).",
            "- Broken sessions rise with temperature partly for a dull reason (the win chance must match the number count); this is format failure, not gambling behavior.",
            "- One run per cell, one seed; 150 sessions per cell (session numbers 0 to 149, as the plan's 40-minute rule says; the 1.0 cell is read on the same session numbers), so the ranges are wide.",
-           "- Cells with an unfinished set of sessions are left out. At temperature 0.5 the copies rarely stop and play up to the 200-spin cap, so one cell takes about 5 hours or more; those cells were not finished and the order of the plan was kept for the others (0.7, 1.3, 1.6, then the fitted values).",
+           "- Cells with an unfinished set of sessions are left out of the tables (none in this version). The 0.50 cells were run last and finished in a later job: at 0.5 the copies rarely stop and play up to the 200-spin cap, so these cells took many hours. Their runs were stopped by the memory guard twice (another user's jobs took the shared memory) and resumed; only unfinished sessions were lost.",
            "- Where H and L both cannot play (1.3 and 1.6) no gap is shown, so expectation 3 rests on 0.7 and 1.0 only. Z cannot play at any temperature (it breaks the format in about half of the sessions and stops at once in the rest), so there is no Z noise yardstick; the moves of H and L are shown instead.",
            "- Z's fitted temperature is the top of the grid (2.00), so the true best value may be higher. L's fitted value is exactly 1.00, so it needed no extra run.",
            "- Free play ran with batch 12 as in stage 1. Runs with batch 24 and 16 stopped with a GPU memory error (the long prompts of the low temperatures), were restarted, and lost only unfinished sessions; sessions are independent and resumable.", ""]

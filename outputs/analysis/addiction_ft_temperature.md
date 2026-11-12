@@ -4,8 +4,6 @@ Plan: `context/prereg-addiction-temperature-2026-11-10.md`. Made by `python -m e
 
 **Sessions per cell.** Stage 1 free play took far more than 40 minutes (900 sessions), so by the plan every new cell plays session numbers 0 to 149, and the 1.0 cell is read on sessions 0 to 149 of the stage 1 file (not rerun). H sessions 0 to 48 at 1.0 come from an earlier attempt of the free-play code (see the stage 1 report); the rest came from the resumed run with the same settings. Same session numbers means the same start balances and the same game draws in every cell. Sessions with under 5 spins are not scored and broken sessions are left out, as in stage 1; a copy with over 20% broken sessions in a cell is marked 'cannot play' there.
 
-**Missing or partial cells:** H at 0.50; L at 0.50; Z at 0.50. Partial cells (H at 0.50: 56 of 150 sessions) are left out of every table: the sessions that finish first are the short ones, so a partial cell would look too calm.
-
 ## 1. Fitted temperatures
 
 Each copy's temperature was picked on 600 random next-action decisions of train players (H on PGSI 8+ players, L on PGSI 0 players, Z on both sets), by the lowest log loss (how surprised the model is by what people did; lower is better) over 0.30 to 2.00 in steps of 0.05, chances floored at 1%. Then it was frozen. Held-out players were never used to pick it. Limit from the plan: H and L were trained on these same train players, so their fitted value is biased low.
@@ -22,6 +20,9 @@ Check: at temperature 1.0 the grid code gives the same chances as the stage 1 ru
 
 | temperature | copy | sessions | broken | scored | mean spins | mean score | mean win chance | bust rate | stake share |
 |---|---|---|---|---|---|---|---|---|---|
+| 0.50 | H | 150 | 5 (3%) | 83 | 17.7 | +0.01 | 0.478 | 0.614 | 0.289 |
+| 0.50 | L | 150 | 2 (1%) | 74 | 33.5 | -0.51 | 0.482 | 0.419 | 0.173 |
+| 0.50 | Z (cannot play) | 150 | 91 (61%) | 0 | 0.0 | - | - | - | - |
 | 0.70 | H | 150 | 4 (3%) | 61 | 11.4 | +0.03 | 0.465 | 0.410 | 0.271 |
 | 0.70 | L | 150 | 3 (2%) | 38 | 7.5 | -0.11 | 0.457 | 0.263 | 0.211 |
 | 0.70 | Z (cannot play) | 150 | 78 (52%) | 0 | 0.0 | - | - | - | - |
@@ -43,6 +44,7 @@ Only where both copies can play. Share = gap divided by the human gap (usable as
 
 | temperature | H minus L [range] | share of the human gap | range excludes 0? |
 |---|---|---|---|
+| 0.50 | +0.51 [+0.33, +0.69] | 2.90 | yes |
 | 0.70 | +0.13 [-0.14, +0.42] | 0.75 | no |
 | 1.00 | +0.29 [+0.07, +0.50] | 1.63 | yes |
 
@@ -59,17 +61,16 @@ For comparison, the move from 0.7 to 1.3 in the mean score: H +0.23 [-0.06, +0.5
 
 ## 5. How it reads
 
-- **Holds up** (the plan's rule: the H minus L gap keeps the sign it has at 1.0 in every cell where both copies can play): gap signs at 0.70 +0.13, 1.00 +0.29.
-- The range excludes 0 only at 1.00. With this many temperatures one such cell is likely chance.
+- **Holds up** (the plan's rule: the H minus L gap keeps the sign it has at 1.0 in every cell where both copies can play): gap signs at 0.50 +0.51, 0.70 +0.13, 1.00 +0.29.
 - The paper's claim rests on temperature 1.0. No other temperature replaces it.
 
 ## 6. The five expectations, scored plainly
 
 | expectation | outcome | numbers |
 |---|---|---|
-| 1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken (0.50 cells missing: compared with the lowest temperature played, 0.70) | right | H: 0.7 3%, 1.0 13%, 1.3 31%, 1.6 52%; L: 0.7 2%, 1.0 10%, 1.3 23%, 1.6 49%; Z: 0.7 52%, 1.0 57%, 1.3 49%, 1.6 55% |
-| 2. Mean score rises with temperature for all three copies, mostly through bust rate and stake share | score rises for H, L, but not through bust rate and stake share; Z not testable (under 3 cells with 10+ scored sessions) | rank correlation of temperature with score / bust / stake share: H +1.00 / -0.50 / -0.50 (3 cells); L +0.50 / -1.00 / +0.50 (3 cells); Z +nan / +nan / +nan (0 cells) |
-| 3. If the gap at 1.0 excludes 0, it keeps its sign at 0.7 and 1.3; if it includes 0, no temperature excludes 0 | right | gap at 1.0 +0.29 [+0.07, +0.50] (excludes 0); 0.70: +0.13 [-0.14, +0.42] |
+| 1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken | right for H and L, wrong for Z (Z breaks the format at every temperature) | H: 0.5 3%, 0.7 3%, 1.0 13%, 1.3 31%, 1.6 52%; L: 0.5 1%, 0.7 2%, 1.0 10%, 1.3 23%, 1.6 49%; Z: 0.5 61%, 0.7 52%, 1.0 57%, 1.3 49%, 1.6 55% |
+| 2. Mean score rises with temperature for all three copies, mostly through bust rate and stake share | score rises for H, L, but not through bust rate and stake share; Z not testable (under 3 cells with 10+ scored sessions) | rank correlation of temperature with score / bust / stake share: H +1.00 / -0.80 / -0.80 (4 cells); L +0.80 / -1.00 / +0.80 (4 cells); Z +nan / +nan / +nan (0 cells) |
+| 3. If the gap at 1.0 excludes 0, it keeps its sign at 0.7 and 1.3; if it includes 0, no temperature excludes 0 | right | gap at 1.0 +0.29 [+0.07, +0.50] (excludes 0); 0.50: +0.51 [+0.33, +0.69]; 0.70: +0.13 [-0.14, +0.42] |
 | 4. Fitted temperature is below 1 for H and for L, above 1 for Z | wrong | H 0.95, L 1.00, Z 2.00 |
 | 5. The noise yardstick is bigger than the H minus L gap at 1.0 | not testable (no Z yardstick) |  |
 
@@ -78,7 +79,7 @@ For comparison, the move from 0.7 to 1.3 in the mean score: H +0.23 [-0.06, +0.5
 - Temperature acts on every written token in free play (`temperature=T` in `generate`); the first-token rule (Stop or Spin only, sampled from their own weights) now uses those weights divided by T, nothing else changed. In the chance method the logits are divided by T before every log_softmax (the stop-vs-spin position and each stake token).
 - Broken sessions rise with temperature partly for a dull reason (the win chance must match the number count); this is format failure, not gambling behavior.
 - One run per cell, one seed; 150 sessions per cell (session numbers 0 to 149, as the plan's 40-minute rule says; the 1.0 cell is read on the same session numbers), so the ranges are wide.
-- Cells with an unfinished set of sessions are left out. At temperature 0.5 the copies rarely stop and play up to the 200-spin cap, so one cell takes about 5 hours or more; those cells were not finished and the order of the plan was kept for the others (0.7, 1.3, 1.6, then the fitted values).
+- Cells with an unfinished set of sessions are left out of the tables (none in this version). The 0.50 cells were run last and finished in a later job: at 0.5 the copies rarely stop and play up to the 200-spin cap, so these cells took many hours. Their runs were stopped by the memory guard twice (another user's jobs took the shared memory) and resumed; only unfinished sessions were lost.
 - Where H and L both cannot play (1.3 and 1.6) no gap is shown, so expectation 3 rests on 0.7 and 1.0 only. Z cannot play at any temperature (it breaks the format in about half of the sessions and stops at once in the rest), so there is no Z noise yardstick; the moves of H and L are shown instead.
 - Z's fitted temperature is the top of the grid (2.00), so the true best value may be higher. L's fitted value is exactly 1.00, so it needed no extra run.
 - Free play ran with batch 12 as in stage 1. Runs with batch 24 and 16 stopped with a GPU memory error (the long prompts of the low temperatures), were restarted, and lost only unfinished sessions; sessions are independent and resumable.

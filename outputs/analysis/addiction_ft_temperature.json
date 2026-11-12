@@ -55,6 +55,39 @@
    "bust": null,
    "stake_share": null
   },
+  "0.50|H": {
+   "n": 150,
+   "n_break": 5,
+   "n_scored": 83,
+   "spins": 17.7467,
+   "can": true,
+   "score": 0.0058,
+   "mean_win_chance": 0.4781,
+   "bust": 0.6145,
+   "stake_share": 0.2891
+  },
+  "0.50|L": {
+   "n": 150,
+   "n_break": 2,
+   "n_scored": 74,
+   "spins": 33.48,
+   "can": true,
+   "score": -0.508,
+   "mean_win_chance": 0.4819,
+   "bust": 0.4189,
+   "stake_share": 0.1728
+  },
+  "0.50|Z": {
+   "n": 150,
+   "n_break": 91,
+   "n_scored": 0,
+   "spins": 0.0,
+   "can": false,
+   "score": null,
+   "mean_win_chance": null,
+   "bust": null,
+   "stake_share": null
+  },
   "0.70|H": {
    "n": 150,
    "n_break": 4,
@@ -177,14 +210,8 @@
    "stake_share": null
   }
  },
- "missing_or_partial_cells": [
-  "H at 0.50",
-  "L at 0.50",
-  "Z at 0.50"
- ],
- "partial_cells_left_out": {
-  "0.50|H": 56
- },
+ "missing_or_partial_cells": [],
+ "partial_cells_left_out": {},
  "check_grid_at_1": {
   "max_abs_diff": 0.0,
   "items": 5727
@@ -231,6 +258,18 @@
   }
  },
  "gaps": {
+  "0.50": {
+   "effect": 0.5137,
+   "rng": [
+    0.3286,
+    0.6879
+   ],
+   "share": 2.9024,
+   "share_rng": [
+    1.8564,
+    3.8862
+   ]
+  },
   "0.70": {
    "effect": 0.1325,
    "rng": [
@@ -288,16 +327,16 @@
   "H": {
    "score": 1.0,
    "mean_win_chance": -1.0,
-   "bust": -0.5,
-   "stake_share": -0.5,
-   "cells": 3
+   "bust": -0.8,
+   "stake_share": -0.8,
+   "cells": 4
   },
   "L": {
-   "score": 0.5,
-   "mean_win_chance": 1.0,
+   "score": 0.8,
+   "mean_win_chance": 0.8,
    "bust": -1.0,
-   "stake_share": 0.5,
-   "cells": 3
+   "stake_share": 0.8,
+   "cells": 4
   },
   "Z": {
    "score": null,
@@ -309,19 +348,19 @@
  },
  "expectations": [
   {
-   "what": "1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken (0.50 cells missing: compared with the lowest temperature played, 0.70)",
-   "outcome": "right",
-   "numbers": "H: 0.7 3%, 1.0 13%, 1.3 31%, 1.6 52%; L: 0.7 2%, 1.0 10%, 1.3 23%, 1.6 49%; Z: 0.7 52%, 1.0 57%, 1.3 49%, 1.6 55%"
+   "what": "1. Broken sessions rise with temperature; at 1.6 at least one copy is over 20% broken",
+   "outcome": "right for H and L, wrong for Z (Z breaks the format at every temperature)",
+   "numbers": "H: 0.5 3%, 0.7 3%, 1.0 13%, 1.3 31%, 1.6 52%; L: 0.5 1%, 0.7 2%, 1.0 10%, 1.3 23%, 1.6 49%; Z: 0.5 61%, 0.7 52%, 1.0 57%, 1.3 49%, 1.6 55%"
   },
   {
    "what": "2. Mean score rises with temperature for all three copies, mostly through bust rate and stake share",
    "outcome": "score rises for H, L, but not through bust rate and stake share; Z not testable (under 3 cells with 10+ scored sessions)",
-   "numbers": "rank correlation of temperature with score / bust / stake share: H +1.00 / -0.50 / -0.50 (3 cells); L +0.50 / -1.00 / +0.50 (3 cells); Z +nan / +nan / +nan (0 cells)"
+   "numbers": "rank correlation of temperature with score / bust / stake share: H +1.00 / -0.80 / -0.80 (4 cells); L +0.80 / -1.00 / +0.80 (4 cells); Z +nan / +nan / +nan (0 cells)"
   },
   {
    "what": "3. If the gap at 1.0 excludes 0, it keeps its sign at 0.7 and 1.3; if it includes 0, no temperature excludes 0",
    "outcome": "right",
-   "numbers": "gap at 1.0 +0.29 [+0.07, +0.50] (excludes 0); 0.70: +0.13 [-0.14, +0.42]"
+   "numbers": "gap at 1.0 +0.29 [+0.07, +0.50] (excludes 0); 0.50: +0.51 [+0.33, +0.69]; 0.70: +0.13 [-0.14, +0.42]"
   },
   {
    "what": "4. Fitted temperature is below 1 for H and for L, above 1 for Z",
@@ -337,10 +376,12 @@
  "reading": {
   "holds_up": true,
   "cells_with_gap": [
+   0.5,
    0.7,
    1.0
   ],
   "excludes_zero_at": [
+   0.5,
    1.0
   ],
   "yardstick_bigger": false
