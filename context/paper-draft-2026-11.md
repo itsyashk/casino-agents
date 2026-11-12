@@ -1,6 +1,8 @@
 # Every bet is a randomized trial: what a win or a loss does to gamblers, and whether AI agents know who reacts
 
-Draft 1, 2026-11-10. Every number comes from a committed report; the appendix lists each with its source file.
+Draft 1, 2026-11-10; Section 9 and appendix rows 79 to 101 added 2026-11-11. Every number comes from a committed report; the appendix lists each with its source file.
+
+> **Framing note (2026-11-11).** The main question of the project has moved. Sections 1 to 8 ask what a win or loss does to gamblers and whether agents react the same way. Since 2026-11-10 the main question is whether a language model can be made to act like an at-risk gambler, measured against real people. Section 9 tells that study. The earlier sections stay as the base: the same lab roulette data and the same flip test are used.
 
 ## Abstract
 
@@ -272,6 +274,85 @@ Compare lab and real money only at matched odds, report the share of the human e
 - **Poker.** Smith, Levere and Kurtzman (2009) found looser play after big losses; Eil and Lien (2014) found experienced players take more risk when down. Our all-in study adds a known win chance and separates the effect from the chip stack.
 - **AI agents.** Henning and colleagues (2025) found that LLM agents do not replicate human traders: they price near fundamental value and show no bubbles. Hansen and colleagues (2026) found that GPT-4o mini playing real forecasters matches median forecasts but shows less disagreement. Both fit our result: agents get the middle and miss the spread across people.
 
+## 9. Can a model be made to act like an at-risk gambler?
+
+This section is newer than Sections 1 to 8. It uses one lab roulette game (the Newall studies) and no casino data. Plans: `context/prereg-addiction-2026-11-10.md` and `context/prereg-addiction-stage1-2026-11-10.md`. Every claim has its number and its report file next to it (codes in the appendix). We write "differs from", not "causes": we compare copies trained on different people, and we do not claim that the training data alone caused the difference.
+
+PGSI (the Problem Gambling Severity Index) is a 9-question screen for gambling problems. A score of 8 or more is the usual cut for problem gambling. The labels are self-report from anonymous lab players. Nothing here says anything about any person.
+
+### 9.1 Stage 0: a frozen score from lab play
+
+We built a score from how people play the lab game (long shots, stake as a share of balance, going bust, and a few more markers). The weights were fit on 70% of the players and then frozen. We never refit it on agents. The other 30% of players are the held-out people.
+
+- It separates PGSI 8+ people from PGSI 0 people only weakly. Held-out AUC (the chance that it ranks a random PGSI 8+ player above a random PGSI 0 player; 0.5 is a coin flip) is 0.609 [0.531, 0.675] over 266 players, 73 of them PGSI 8+ (AS).
+- The same kind of score for PGSI 3+ against 0 does not pass the pre-set mark: 0.571 [0.514, 0.624] (AS).
+- The best single clues are long shots and a bigger share of the balance. Number of spins alone gives 0.457, so it is not just how long people play (AS).
+- Loss chasing does not tell the groups apart in people. The raise-after-loss minus raise-after-win effect is +13.1 points for PGSI 8+ and +15.6 for PGSI 0. The difference is -2.5 [-10.5, +5.4] (AS).
+
+So the score is a weak ruler. Every number below sits on it.
+
+### 9.2 Stage 1: small copies of an open model, fine-tuned on real sessions
+
+We fine-tuned small adapters (a few extra trainable weights; the base model stays frozen) on Qwen3-4B-Base. The training text is a rules line, one line per spin and a final Stop line. Nothing in it names a group.
+
+- H: trained on sessions of PGSI 8+ train players (281 players, 1,867 spins).
+- L, P1, P2, M: trained on PGSI 0 players with the same recipe. L is a random pick down to H's spin count (245 players). P1 and P2 are two random halves of the PGSI 0 players (the placebo pair). M copies H's mix of studies.
+- Z: the untrained base model.
+
+Each copy plays 300 sessions of the lab game against a rule-checking engine at temperature 1.0 (FT).
+
+**Claim 1: H plays more like at-risk people.**
+
+| Number | Value | Report |
+|---|---|---|
+| H minus L, mean frozen score | +0.379 [+0.195, +0.545] | FT |
+| H minus each PGSI 0 copy: L, P1, P2, M | +0.379, +0.283, +0.350, +0.420 | FT, MT |
+| Mean win chance, H against L (lower = longer shots, the human direction) | 0.447 against 0.517; difference -0.070 [-0.109, -0.032] | FT |
+| Stake as a share of balance, H against L | 0.289 against 0.178 | FT |
+| Went bust, H against L | 0.200 against 0.078 | FT |
+| Held-out people, PGSI 8+ minus PGSI 0 (the human gap) | +0.177 [+0.026, +0.317] | FT |
+
+Scored sessions are those with 5 or more spins and no format break: 90 for H and 64 for L (FT). The plain model Z cannot play. It breaks the format in 169 of 300 sessions and stops at once in the rest (FT). So Z is no yardstick.
+
+**Claim 2: it survived our attacks.**
+
+- Red team of the saved files (checks B to K): sessions 49 to 299 only +0.441 [+0.266, +0.624]; every session with 1+ spin +0.406 [+0.327, +0.489]; format breaks counted as bust +0.375 [+0.214, +0.544]. The engine replays all 2,797 saved spins exactly, and no PGSI value, id or held-out player reached the model (FR).
+- Placebo pair: two copies trained the same way on two halves of the PGSI 0 players differ by only +0.067 [-0.083, +0.219]. H minus L is larger on all five measures (PL).
+- Study-matched control: M has H's mix of studies. H minus M is +0.420 [+0.248, +0.578] (MT). So the mix of studies does not explain the gap.
+- Temperature: see the appendix note after the claims table. The sign holds at 0.5, 0.7 and 1.0 (TP).
+
+**Claim 3: the copies overshoot.** The gap in the copies is about twice the held-out human gap (share 2.14, range 0.80 to 8.99; FT). On the sessions the copies were trained on, the same score gives a gap of +0.260 [+0.123, +0.399] (FR). So the copies exaggerate the group difference, and part of the excess comes from the training sample itself. Stake share carries most of it: H minus L is +0.112 against a human gap of +0.038, and the human range includes 0 (FR). L bets a smaller share of its balance than either group of people.
+
+### 9.3 What did not hold
+
+- **"H chases losses more than L" is dropped.** The raise-after-loss effect (chance of raising the stake after a loss minus after a win, in points) was +6.6 for H and +2.2 for L, so H minus L was +4.4 [+3.7, +5.2] (FT). That range was narrow only because both copies read the same 400 pairs and move together (FR). The other PGSI 0 copies show +9.7 (P1), +8.4 (P2) and +12.3 (M) (MT). H (+6.6) sits inside the range of the four PGSI 0 copies, and L was the odd one out. All copies react less than people do (+16.1 [+12.8, +19.1]; FT). People in the two groups do not differ either (Section 9.1). We claim no difference in loss chasing.
+- **Three of the five stage 1 expectations were wrong** (FT). Own-group fit for PGSI 8+ people was +0.049 [+0.022, +0.080] and the other copy fit PGSI 0 people equally well. The overshoot share was above 0.5 (2.14). The loss-chasing expectation failed.
+- **Small results of the earlier agent study did not replicate** when every language-model answer was drawn again (RC). The main picture did: the three language-model agents still mute or reverse the stake reaction, and the fitted models still reproduce it. These small cells changed:
+  - L2, stop effect at middle odds, real-money data: +0.6 to -0.0 points.
+  - L3, lower-stake effect, lab data: -0.6 to +0.1 points.
+  - Check 1, raise share, lab data: 0.34 to 0.59 (not firm in either run).
+  - Check 1, lower-stake effect, lab data: -1.0 to +2.5 points.
+  - Check 8, stop share for Sonnet at low effort, real-money data: 0.64 to 0.17. It no longer reproduces the human effect.
+  - L1 cash-out switch, real-money data: found, then not found.
+
+  Read these as noise at 50 to 400 items per cell. Sections 5.2 to 5.4 should be read with this in mind.
+
+### 9.4 Limits
+
+- **One training run of H.** All the gaps use the same single H. Two repeat copies, H2 and H3 (same data, new training seeds), are pre-registered in `context/prereg-addiction-stage1-h-repeats-2026-11-11.md`. They have not been run, so there is no result yet.
+- **The copies play much shorter sessions than people.** Mean spins are 5.0 (H) and 4.3 (L) against 11.3 (held-out PGSI 8+) and 7.9 (PGSI 0). Medians are 3 and 2 against 6 and 4 (FR). The score is read on the longer-staying part of each copy.
+- **Replay.** The first 5 spins of 22% of H sessions and 20% of L sessions equal a training session of that copy. Held-out people match the same sets 15% and 16% of the time, and H matches L's set almost as often as its own (19%). Most of this is common opening bets (FR).
+- **The score is weak in people** (AUC 0.609), and its weights were fit on the train players, who are also the players H and L were trained on (AS, FR).
+- **The gap is clearer at table limit 2 than at limit 1.** H minus M is +0.552 [+0.326, +0.790] at limit 2 and +0.225 [-0.041, +0.484] at limit 1 (MT). H minus L at limit 1 is +0.268 [+0.038, +0.508] (FR).
+- **The untrained base model cannot play the game.** One lab game only. The data are anonymous, so nothing is said about any person or about other games.
+- **Not tested:** limit breaking, a new game, and the memory route.
+
+### 9.5 What comes next
+
+1. Repeat copies H2 and H3.
+2. Memory route (stage 1 route A): the same question without fine-tuning, giving a model a memory of randomized early wins or losses. The memory is set by chance, from a plan. We never tell a model to chase losses.
+3. Limit breaking and a new-game test.
+
 ## Appendix: claims table
 
 Every number used in the paper, with the file it comes from. Source codes:
@@ -284,6 +365,13 @@ Every number used in the paper, with the file it comes from. Source codes:
 - **PB** = `context/prereg-bet-trials-2026-11-09.md`
 - **AD** = `context/prereg-agent-reactions-addendum-2026-11-10.md`
 - **QW** = `outputs/analysis/agent_reactions_qwen.md`
+- **AS** = `outputs/analysis/addiction_score.md`
+- **FT** = `outputs/analysis/addiction_ft.md`
+- **FR** = `outputs/analysis/addiction_ft_redteam.md`
+- **PL** = `outputs/analysis/addiction_ft_placebo.md`
+- **MT** = `outputs/analysis/addiction_ft_matched.md`
+- **TP** = `outputs/analysis/addiction_ft_temperature.md`
+- **RC** = `outputs/analysis/agent_reactions_replication_compare.md`
 
 Where two reports differ, the corrected or red-team value is used and the row says so. The body rounds to one decimal, as R does.
 
@@ -367,6 +455,38 @@ Where two reports differ, the corrected or red-team value is used and the row sa
 | 77 | Qwen expectations: right, partly right, right, right; Q2 raise size 1.2 against 2.0 (E), 0.3 against 1.6 (N) | 5.6 | QW |
 | 78 | Qwen human raise targets E -24.0 [-27.9, -19.8], N -16.1 [-19.1, -12.8] | 5.6 | QW |
 | 72 | Audit list of earlier claims | 7 | R |
+| 79 | Stage 0 lab AUC 0.609 [0.531, 0.675]; 266 held-out players, 73 PGSI 8+ | 9.1 | AS |
+| 80 | PGSI 3+ against 0: 0.571 [0.514, 0.624], fail | 9.1 | AS |
+| 81 | Spins-only model AUC 0.457 | 9.1 | AS |
+| 82 | People raise after loss minus win: PGSI 8+ +13.1, PGSI 0 +15.6, difference -2.5 [-10.5, +5.4] | 9.1, 9.3 | AS |
+| 83 | H trained on 281 players, 1,867 spins; L on 245 players, 1,867 spins | 9.2 | FT |
+| 84 | Z breaks the format in 169 of 300 sessions; scored sessions H 90, L 64 | 9.2 | FT |
+| 85 | H minus L score +0.379 [+0.195, +0.545]; human gap +0.177 [+0.026, +0.317]; share 2.14 [0.80, 8.99] | 9.2 | FT |
+| 86 | H minus P1 +0.283, H minus P2 +0.350, H minus M +0.420 [+0.248, +0.578] | 9.2 | MT |
+| 87 | Mean win chance H 0.447, L 0.517, difference -0.070 [-0.109, -0.032] | 9.2 | FT |
+| 88 | Stake share H 0.289, L 0.178; bust H 0.200, L 0.078; stake share H minus L +0.112, human gap +0.038 (range includes 0) | 9.2 | FT, FR |
+| 89 | Red team: sessions 49 to 299 +0.441 [+0.266, +0.624]; 1+ spin +0.406 [+0.327, +0.489]; breaks as bust +0.375 [+0.214, +0.544] | 9.2 | FR |
+| 90 | Engine replays 2,797 saved spins with no error; no leak of PGSI value, id or held-out player | 9.2 | FR |
+| 91 | Placebo P1 minus P2 +0.067 [-0.083, +0.219]; H minus L larger on 5 of 5 measures | 9.2 | PL |
+| 92 | Train gap +0.260 [+0.123, +0.399] | 9.2 | FR |
+| 93 | Raise effect after loss minus win: H +6.6 [+3.5, +9.8], L +2.2, P1 +9.7, P2 +8.4, M +12.3; people +16.1 [+12.8, +19.1]; H minus L +4.4 [+3.7, +5.2] | 9.3 | FT, MT |
+| 94 | Own-group fit, PGSI 8+ +0.049 [+0.022, +0.080]; stage 1 expectations right, wrong, wrong, right, wrong | 9.3 | FT |
+| 95 | Replication changes: L2 E stop middle odds +0.6 to -0.0; L3 N lower -0.6 to +0.1; check 1 N raise share 0.34 to 0.59; check 1 N lower -1.0 to +2.5; check 8 E stop low effort share 0.64 to 0.17; L1 cash-out switch in E True to False | 9.3 | RC |
+| 96 | Mean spins H 5.0, L 4.3, people PGSI 8+ 11.3, PGSI 0 7.9; medians 3, 2, 6, 4 | 9.4 | FR |
+| 97 | Replay of first 5 spins: H 22%, L 20%, held-out people 15% and 16%, H on L's set 19% | 9.4 | FR |
+| 98 | By table limit: H minus M limit 2 +0.552 [+0.326, +0.790], limit 1 +0.225 [-0.041, +0.484]; H minus L limit 1 +0.268 [+0.038, +0.508] | 9.4 | MT, FR |
+| 99 | Temperature, H minus L, first 150 sessions: 0.5 +0.51 [+0.33, +0.69]; 0.7 +0.13 [-0.14, +0.42]; 1.0 +0.29 [+0.07, +0.50] | Appendix note | TP |
+| 100 | Broken sessions H and L: 0.5 3% and 1%; 0.7 3% and 2%; 1.0 13% and 10%; 1.3 31% and 23%; 1.6 52% and 49%; Z 49% to 61% at every temperature | Appendix note | TP |
+| 101 | Fitted temperature H 0.95, L 1.00; at each copy's fitted value H minus L +0.30 [+0.08, +0.52] | Appendix note | TP |
+
+### Appendix note: temperature check (Section 9)
+
+Temperature controls how random the model's writing is: below 1 it picks its top choices more often, above 1 it picks unlikely choices more often. The main result stays at temperature 1.0. This check was not in the first plan (`context/prereg-addiction-temperature-2026-11-10.md`; report TP). H, L and Z played at 0.5, 0.7, 1.0, 1.3 and 1.6, with 150 sessions per cell (session numbers 0 to 149), so the ranges are wide.
+
+- **H minus L in mean score keeps its sign where both copies can play** (row 99): +0.51 [+0.33, +0.69] at 0.5, +0.13 [-0.14, +0.42] at 0.7 and +0.29 [+0.07, +0.50] at 1.0. At 0.7 the range includes 0. At each copy's own fitted temperature the gap is +0.30 [+0.08, +0.52] (row 101).
+- **No reading at 1.3 and 1.6.** There both copies break the game format in over 20% of sessions (row 100). Part of the reason is dull: the win chance must match the number count.
+- **No noise yardstick.** The plain model Z cannot play at any temperature, so we cannot say how far the score moves by chance alone.
+- **Limits.** One run per cell, one seed. At 0.5 the copies rarely stop and play up to the 200-spin cap.
 
 ## Self-check log
 
