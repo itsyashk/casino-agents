@@ -595,7 +595,8 @@ def write(out, rows, hum, sessions, own, gate, tab, mw, meta, N):
            "- Free play: the first written token may only be Stop or Spin (sampled from their own weights, rescaled); every later token is sampled freely. Text starting with Stop counts as a stop. Without this the plain model Z started writing prose; even so it breaks the format in 56% of sessions and stops at once in the rest, so Z has no scored sessions.",
            "- The check of the chance method (hand cases and fast vs slow) was run in the smoke run, with adapters trained for only 20 samples, not with the final adapters. Evaluation and free play use float16; training used bfloat16.",
            "- Not tested here: limit breaking, the new-game test, memory route A. One run, one seed.",
-           "- Corrected on 2026-11-11: some table ranges were printed 2.5% too narrow at each end (a formatting bug); no estimate or verdict changed.", "", "## In plain words\n"]
+           "- Corrected on 2026-11-11: some table ranges were printed 2.5% too narrow at each end (a formatting bug); no estimate or verdict changed.",
+           "- Corrected on 2026-11-11: the line 'H minus L, raise effect: +4.4' is not a group difference. Across four PGSI 0 copies the raise effect runs from +2.2 to +12.3 and H (+6.6) is inside that spread (see addiction_ft_matched.md). Do not read it as H chasing losses more.", "", "## In plain words\n"]
     out["plain"] = plain(out, rows, ex, cannot)
     md += out["plain"]
     (OUT / "addiction_ft.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -883,6 +884,97 @@ def score_matched():
     print("\n".join(md))
 
 
+
+def score_hrep():
+    """Repeat copies H2 and H3 (plan: context/prereg-addiction-stage1-h-repeats-2026-11-11.md)."""
+    from itertools import combinations
+    meta = json.load(open(W / "meta.json"))
+    score_fn, *_ = frozen_score()
+    files = {"H": "free_sessions.jsonl", "L": "free_sessions.jsonl", "P1": "free_sessions_placebo.jsonl", "P2": "free_sessions_placebo.jsonl",
+             "M": "free_sessions_matched.jsonl", "H2": "free_sessions_hrep.jsonl", "H3": "free_sessions_hrep.jsonl"}
+    HC, PC = ["H", "H2", "H3"], ["L", "P1", "P2", "M"]
+    ALL = HC + PC
+    cells = {c: play([s for s in rm.read(OUTD / f) if s["copy"] == c], score_fn) for c, f in files.items()}
+    qs = sorted(meta["flip"], key=int)
+    ff = {}
+    for f in ("flip_results.jsonl", "flip_results_placebo.jsonl", "flip_results_matched.jsonl", "flip_results_hrep.jsonl"):
+        ff.update(flip_raise(OUTD / f, qs, None))
+    own = {c: {m: float(np.mean(cells[c]["v"][m])) for m in MK4} | {"flip_raise": float(ff[c][1].mean())} for c in ALL}
+    out = dict(cells={c: {k: v for k, v in d.items() if k != "v"} for c, d in cells.items()}, own_means=own)
+    gap = {}
+    for i, h in enumerate(HC):
+        for j, c in enumerate(PC):
+            e, b = bgap(cells[h]["v"]["score"], cells[c]["v"]["score"], seed=100 + 10 * i + j)
+            gap[f"{h}-{c}"] = dict(effect=e, rng=rng95(b))
+    out["gaps_score"] = gap
+    # 3. copy-level test: rank 1 = highest. Chance of an H rank sum at least as good, over the 35 ways to pick 3 of 7.
+    sc = {c: own[c]["score"] for c in ALL}
+    order = sorted(ALL, key=lambda c: -sc[c])
+    rank = {c: order.index(c) + 1 for c in ALL}
+    hs = sum(rank[c] for c in HC)
+    ways = [sum(t) for t in combinations(range(1, 8), 3)]
+    atleast = sum(w <= hs for w in ways)
+    top3 = set(order[:3]) == set(HC)
+    out["copy_level"] = dict(order=order, rank=rank, h_rank_sum=hs, ways=len(ways), ways_at_least_as_favorable=atleast, exact_top3=top3, chance=atleast / len(ways))
+    spread = lambda g: max(sc[c] for c in g) - min(sc[c] for c in g)
+    out["spread"] = dict(H=spread(HC), PGSI0=spread(PC))
+    rk = {m: sorted(ALL, key=lambda c: -own[c][m]) for m in MK4[1:] + ["flip_raise"]}
+    out["rank_other"] = rk
+    holds = min(sc[c] for c in HC) > max(sc[c] for c in PC)
+    out["reading"] = "holds at the copy level" if holds else "fragile"
+    wc = lambda c: own[c]["mean_win_chance"]
+    ex = [("1. H2 and H3 both have a mean score above +0.05", all(sc[c] > 0.05 for c in ("H2", "H3")), f"H2 {sc['H2']:+.3f}, H3 {sc['H3']:+.3f}"),
+          ("2. All three H copies score above all four PGSI 0 copies", holds,
+           f"lowest H {min(sc[c] for c in HC):+.3f} ({min(HC, key=sc.get)}), highest PGSI 0 {max(sc[c] for c in PC):+.3f} ({max(PC, key=sc.get)})"),
+          ("3. The spread among the three H copies is under 0.20", out["spread"]["H"] < 0.20, f"{out['spread']['H']:.3f} (PGSI 0 copies: {out['spread']['PGSI0']:.3f})"),
+          ("4. The flip raise effects of H2 and H3 both fall between +2 and +13 points", all(2 <= own[c]["flip_raise"] <= 13 for c in ("H2", "H3")),
+           f"H2 {own['H2']['flip_raise']:+.1f}, H3 {own['H3']['flip_raise']:+.1f}"),
+          ("5. H2 and H3 both pick a mean win chance below 0.475, lower than every PGSI 0 copy",
+           all(wc(c) < 0.475 and wc(c) < min(wc(d) for d in PC) for c in ("H2", "H3")),
+           f"H2 {wc('H2'):.3f}, H3 {wc('H3'):.3f}; lowest PGSI 0 {min(wc(d) for d in PC):.3f}")]
+    out["expectations"] = [dict(what=a, outcome="right" if b else "wrong", numbers=c) for a, b, c in ex]
+    md = ["# Addiction study, stage 1: repeat copies H2 and H3\n",
+          "Plan: `context/prereg-addiction-stage1-h-repeats-2026-11-11.md`. Made by `python -m experiments.addiction_ft score_hrep` from runs of "
+          "`experiments/llm/addiction_ft_remote.py` on `babak-jetson`. Brackets are 95% ranges from 500 bootstrap repeats over sessions. "
+          "The H, L, P1, P2 and M numbers are from the earlier reports.\n",
+          "**The question.** H (trained on PGSI 8+ players) scores above the four PGSI 0 copies. But there was only one H. Does the high score come back when H is trained again? "
+          "H2 and H3 use the same training text as H and the same recipe. Only the training seed differs (1 and 2; H used 0). The seed sets the starting adapter weights, "
+          "the dropout masks and the order of the training samples. Free play: sessions 0 to 299, temperature 1, batch 12.\n",
+          "## 1. Free-play sessions\n", "| copy | sessions | broken | scored | mean spins | mean score | mean win chance | bust rate | stake share |", "|---|---|---|---|---|---|---|---|---|"]
+    for c in ALL:
+        d = cells[c]
+        md.append(f"| {c} | {d['n']} | {d['n_break']} ({100 * d['n_break'] / max(1, d['n']):.0f}%) | {d['n_scored']} | {d['spins']:.1f} | " +
+                  " | ".join(f"{own[c][m]:+.3f}" if m == "score" else f"{own[c][m]:.3f}" for m in MK4) + " |")
+    md += ["", "## 2. Mean score of each H copy minus each PGSI 0 copy [range]\n", "| | " + " | ".join(PC) + " |", "|---|" + "---|" * len(PC)]
+    for h in HC:
+        md.append(f"| {h} | " + " | ".join(f"{gap[f'{h}-{c}']['effect']:+.3f} {rg(gap[f'{h}-{c}']['rng'], 3)}" for c in PC) + " |")
+    md += ["", "## 3. Copy-level test\n", "Rank of each copy by mean score (1 = highest): " + ", ".join(f"{c} {rank[c]} ({sc[c]:+.3f})" for c in order) + ".\n"]
+    if top3:
+        md.append("The three H copies are exactly the top three. If risk group did not matter, any 3 of the 7 copies could be the top three (35 ways), so the chance of this by luck is 1 in 35 (0.029).\n")
+    else:
+        md.append(f"The three H copies are not exactly the top three. Rank sum of the H copies: {hs} (best possible: 6). Of the 35 ways to pick 3 of 7 copies, "
+                  f"{atleast} have a rank sum at least this good, so the chance of a ranking at least this favorable to H by luck is {atleast}/35 = {atleast / 35:.3f}.\n")
+    md += ["## 4. Spread in mean score (highest minus lowest)\n",
+           f"Three H copies: {out['spread']['H']:.3f}. Four PGSI 0 copies: {out['spread']['PGSI0']:.3f}. The two groups vary in different ways (H copies share players and differ in seed; "
+           "PGSI 0 copies differ in players and share a seed), so the two spreads do not measure the same noise.\n",
+           "## 5. Rank on the other measures (for reading only; first = highest)\n", "| measure | order | values |", "|---|---|---|"]
+    for m in MK4[1:] + ["flip_raise"]:
+        nm = MK4_NAME.get(m, "flip raise effect, points")
+        md.append(f"| {nm} | " + " > ".join(rk[m]) + " | " + ", ".join(f"{c} {own[c][m]:+.1f}" if m == "flip_raise" else f"{c} {own[c][m]:.3f}" for c in rk[m]) + " |")
+    md += ["", "## How it reads (the plan's rule, on mean score)\n",
+           f"**{out['reading'].capitalize()}.** " + ("All three H copies score above all four PGSI 0 copies." if holds else
+            "At least one PGSI 0 copy scores above an H copy, so the paper says the stage 1 result depends on the training run.") +
+           " The flip raise effect is already dropped as a claim and is not brought back by this check.\n",
+           "## The five expectations, scored plainly\n", "| expectation | outcome | numbers |", "|---|---|---|"] + [f"| {e['what']} | {e['outcome']} | {e['numbers']} |" for e in out["expectations"]]
+    md += ["", "## Deviations and limits\n",
+           "- Seven copies is a small number; the best the copy-level test can show is 1 in 35.",
+           "- The H copies share players; the PGSI 0 copies share a seed and some players. They are not independent draws.",
+           "- Eval items (held-out log loss) were not run for H2 and H3. The stage 0 score weights were fit on the train players, the same for every copy.", ""]
+    (OUT / "addiction_ft_hrep.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (OUT / "addiction_ft_hrep.json").write_text(json.dumps(bt.clean(out), indent=1), encoding="utf-8")
+    print("\n".join(md))
+
+
 def spearman(x, y):
     if len(x) < 3:
         return np.nan
@@ -1116,4 +1208,4 @@ def score_temp():
 
 
 if __name__ == "__main__":
-    {"export": export, "export_placebo": export_placebo, "export_temp": export_temp, "export_matched": export_matched, "score_matched": score_matched, "score": score, "score_placebo": score_placebo, "score_temp": score_temp}[sys.argv[1]]()
+    {"export": export, "export_placebo": export_placebo, "export_temp": export_temp, "export_matched": export_matched, "score_matched": score_matched, "score": score, "score_placebo": score_placebo, "score_temp": score_temp, "score_hrep": score_hrep}[sys.argv[1]]()

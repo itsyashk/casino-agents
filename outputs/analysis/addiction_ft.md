@@ -114,6 +114,7 @@ H minus L, raise effect: +4.4 [+3.7, +5.2].
 - The check of the chance method (hand cases and fast vs slow) was run in the smoke run, with adapters trained for only 20 samples, not with the final adapters. Evaluation and free play use float16; training used bfloat16.
 - Not tested here: limit breaking, the new-game test, memory route A. One run, one seed.
 - Corrected on 2026-11-11: some table ranges were printed 2.5% too narrow at each end (a formatting bug); no estimate or verdict changed.
+- Corrected on 2026-11-11: the line 'H minus L, raise effect: +4.4' is not a group difference. Across four PGSI 0 copies the raise effect runs from +2.2 to +12.3 and H (+6.6) is inside that spread (see addiction_ft_matched.md). Do not read it as H chasing losses more.
 
 ## In plain words
 

@@ -42,7 +42,9 @@ MIN_STAKE = 0.10
 CLASSES = ["stop", "raise", "same", "lower"]
 COPIES = ["H", "L", "Z"]
 GRID = [round(0.30 + 0.05 * i, 2) for i in range(35)]      # 0.30 .. 2.00
-SEED_OFFSET = {"H": 0, "L": 7, "Z": 13, "P1": 17, "P2": 19, "M": 23}
+SEED_OFFSET = {"H": 0, "L": 7, "Z": 13, "P1": 17, "P2": 19, "M": 23, "H2": 29, "H3": 31}
+TRAIN_SEED = {"H2": 1, "H3": 2}                  # training seed per copy; every other copy uses 0 (stage 1)
+TRAIN_FILE = {"H2": "H", "H3": "H"}              # repeat copies train on the same text as H; the rest read train_<copy>.jsonl
 SPIN_RE = re.compile(r"^\s*Spin\s+\d+:\s*stake\s+(\d+(?:\.\d+)?)\s+on\s+(\d+)\s+numbers?,\s*win chance\s+(\d+)%")
 STOP_RE = re.compile(r"^\s*Stop")                  # the first token is the decision: Stop or Spin
 
@@ -109,7 +111,8 @@ def train(copy, texts, out, smoke):
     path = f"{out}/adapter_{copy}"
     if os.path.exists(f"{path}/DONE"):
         return json.load(open(f"{path}/curve.json"))
-    torch.manual_seed(0)
+    seed = TRAIN_SEED.get(copy, 0)
+    torch.manual_seed(seed)                       # LoRA start weights and dropout masks
     tok, m = load_base()
     m.config.use_cache = False
     m.gradient_checkpointing_enable()
@@ -122,7 +125,7 @@ def train(copy, texts, out, smoke):
     total = 20 if smoke else epochs * len(texts)
     n_opt = max(1, total // accum)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min((s + 1) / 5, max(0.0, (n_opt - s) / max(1, n_opt - 5))))
-    rng, done, t0, steps, curve, lens = random.Random(0), 0, time.time(), [], [], []
+    rng, done, t0, steps, curve, lens = random.Random(seed), 0, time.time(), [], [], []
     m.train()
     for ep in range(epochs):
         order = list(range(len(texts)))
@@ -447,7 +450,7 @@ def main():
     t0 = time.time()
     if "train" in stages:
         for c in a.train_copies.split(","):
-            texts = [r["text"] for r in read(f"{a.inp}/train_{c}.jsonl")]
+            texts = [r["text"] for r in read(f"{a.inp}/train_{TRAIN_FILE.get(c, c)}.jsonl")]
             train(c, texts, a.out, a.smoke)
     if {"eval", "flip", "free", "grid", "fit", "freetemp"} & set(stages):
         tok, m, use = with_adapters(a.out, [c for c in copies if c != "Z"])
