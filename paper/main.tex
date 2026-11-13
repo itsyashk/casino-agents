@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newcommand{\ci}[2]{[$#1$, $#2$]}
+\newcommand{\pts}[1]{$#1$}
+\setlength{\parskip}{0pt}
+\linespread{1.04}
+
+\title{What a random loss does to gamblers,\\and whether AI agents can copy it}
+\author{Yash Kakade}
+\date{Working paper, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Dice and roulette players choose their own odds, and the game then draws the result at those odds. Given the bet, a win is luck. We use this to measure what a loss does to the next decision, in 164,454 real-money dice bets and 21,591 lab roulette spins, weighting each result by the inverse of its chance. A loss raises the chance that the next stake is larger by 23.0 percentage points in real money and by 16.1 in the lab. The average hides who reacts. In the half of bets where the player's own recent history shows a staking habit, the effect is 45.0 points; in the other half it is 3.2. We then show AI agents the same history twice, once ending in a win and once in a loss. Models fitted to the data match the per-bet average but are several times too strong for the typical player. Claude Haiku barely reacts, and Claude Sonnet is close to the typical player. No agent picks out the players who react. Last, we fine-tune small open-model copies on real sessions. On a frozen risk score, all three copies trained on PGSI 8+ players (the usual cut for problem gambling) rank above all four copies trained on PGSI 0 players, and the gap is about the size of the gap in their training sessions.
+\end{abstract}
+
+\section{Introduction}
+
+Many gambling rules are bets on a reaction. A loss limit assumes that players who have lost want to keep going. A stake cap assumes they want to bet more. Before an operator or a regulator tries such a rule on customers, it would help to try it on simulated players, and agents built on language models are an obvious candidate. That only works if the agents react to a win or a loss the way people do, and if the right people react.
+
+Measuring the human reaction is harder than it looks. A player who bets on long shots loses more often than one who bets near even money, and also plays differently in other ways. A comparison of what people do after losses with what they do after wins therefore mixes the result with the kind of bet and the kind of player. Studies of online casino logs find that people bet more after a single loss, bet less when they are down overall, and return sooner after wins \citep{zhang2024within,zhang2024between,banerjee2026}. They cannot use the win chance of each bet, because in most casino games it is fixed or unknown \citep[see the review by][]{banerjee2023}.
+
+In dice and roulette the player picks the win chance, so each bet is a small randomized trial with a known probability of a win. Weighting each result by the inverse of that probability gives a fair comparison of what follows a win and what follows a loss.
+
+Three results follow. A loss makes people raise their next stake, mostly by doubling it on near-even bets, and a win that brings a player back to even makes them leave. The reaction sits in a minority of players and bets, and this is where agents fail. Models fitted to the data get the average right and give it to everyone. Language models react too little, and they also react in the wrong places. The third result is more hopeful. A small open model fine-tuned on the sessions of PGSI 8+ players plays more like them than the same model fine-tuned on PGSI 0 players. PGSI is the Problem Gambling Severity Index, and 8 or more is its usual cut for problem gambling. The copies reproduce the difference that was in their training sessions, and they do not invent one where people show none.
+
+Our agent results fit a pattern seen elsewhere. Language-model traders in experimental asset markets price near fundamental value and do not form the bubbles that human traders form \citep{henning2025}. A language model standing in for professional forecasters matches the median forecast but shows less disagreement than the forecasters do \citep{hansen2026}. In both cases, and in ours, the agents get the middle of the distribution and miss the spread across people.
+
+\section{Data}
+
+\paragraph{Real-money data.} Etheroll was a dice game on the Ethereum blockchain, studied before by \citet{meng2020}. Every bet is public. We use 185,841 bets by 2,652 players from April to December 2017. A player picks a win chance and a stake in Ether. The house edge is 1\% and the median gap between bets is three minutes. The record has no wallet balance, and we count a player as having stopped when no further bet follows within 30 minutes.
+
+\paragraph{Lab data.} \citet{newall2022} and \citet{newall2023} ran online roulette studies with UK gamblers recruited on Prolific. Players received a small gift balance and kept what was left. We pool three studies, with 29,875 spins by 3,802 players, each of whom answered the PGSI. A player can bet on any set of the 37 numbers. We keep only simple spins, in which every covered number pays the same; they are 75.0\% of all spins.
+
+\paragraph{Trial bets.} We keep bets with a win chance between 0.02 and 0.98. In the lab we also drop spins that would leave less than \pounds0.10 if lost, because going broke forces a stop. That leaves 164,454 bets by 2,642 players in the real-money data and 21,591 spins by 3,278 players in the lab data. The two menus differ a lot. Safe bets are 42\% of real-money bets and 2.7\% of lab spins, so we compare the two settings only at matched odds.
+
+\section{Method}
+
+\paragraph{The loss effect.} For each trial bet we record the player's next decision: stop, raise the stake, keep it, or lower it. A win is weighted by $1/p$ and a loss by $1/(1-p)$, where $p$ is the win chance, so that winners and losers stand for the same mix of bets. The \emph{loss effect} on an outcome is its weighted share after a loss minus its weighted share after a win, in percentage points. A positive loss effect on raising means that a loss makes a raise more likely. Every effect in this paper has this sign. Ranges are 95\% intervals from 500 bootstrap draws over players. The design gives two checks. The weighted win rate should equal the mean win chance, and it does (61.93\% against 61.81\% in real money, 45.50\% against 46.04\% in the lab). The same estimator run on the previous decision, which the result cannot affect, should give zero. Inside each player and bet type it gives $-0.08$.
+
+Each bet counts once in the \emph{per-bet average}, so heavy players weigh more. In the \emph{per-player average} each player counts once.
+
+\paragraph{The flip test.} To see whether an agent reacts as people do, we take a real trial bet from a held-out player and show the agent everything that player had seen, twice. In one version the bet is marked won, in the other lost, with the payout, balance, running result and streak updated to match. The agent's loss effect is its predicted share after the loss minus its predicted share after the win. The agent never sees what the player did next.
+
+Players were split once, by a hash of their id, into 70\% for fitting and 30\% held out. The agents are a constant guess (A0); a logistic model of the last result, stake, odds, running result and number of bets so far (A1); a small recurrent network that reads the session in order (A2); Claude Haiku asked for the four chances with no examples (L1) and with 20 examples from fitting players (L2); Haiku asked for a single pick (H1); and Claude Sonnet asked for the four chances (L3). No prompt describes how gamblers behave. The language models see 400 held-out bets in each data set, and Sonnet sees 100. We also report fit: the log loss on the real next action (how surprised the agent is by what the player did) minus that of the constant guess. A negative number means the agent predicts better than the guess.
+
+\paragraph{Fine-tuned copies.} The last part needs a way to say whether a simulated session looks like a PGSI 8+ player's. On the lab data we fit a logistic model that separates PGSI 8+ players from PGSI 0 players with eight features of their play, among them the mean win chance chosen, the stake as a share of the balance, and whether the player went bust. We fit it on the 70\% split and froze it, and we call its output the \emph{risk score}. It is a weak instrument. The chance that it ranks a random held-out PGSI 8+ player above a random held-out PGSI 0 player (the AUC) is 0.609 \ci{0.531}{0.675}, where 0.5 is a coin flip.
+
+We then trained small adapters \citep[LoRA,][]{hu2022} on Qwen3-4B-Base, an open model with 4 billion parameters. Each training text is one real session, written as a line of rules and one line per spin. No text names a group. We call each trained adapter a \emph{copy}. Copy H learned from the sessions of PGSI 8+ fitting players (281 players, 1,867 spins), and copy L from PGSI 0 fitting players cut to the same number of spins. We later added two copies trained on random halves of the PGSI 0 players (P1 and P2), one whose PGSI 0 players match H's mix of studies (M), and two repeats of H that differ only in the training seed (H2 and H3). Each copy plays 300 sessions of the lab game against an engine that checks each bet and draws each result. We score sessions of 5 or more spins with the frozen risk score.
+
+\paragraph{Process.} Each analysis plan was committed, with written expectations, before its numbers existed. A separate review then tried to break each claim, and we say where our first readings did not survive.
+
+\section{What a loss does to people}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_human.pdf}
+\caption{Loss effects in people: the share after a loss minus the share after a win, in percentage points, with 95\% ranges. The two stop rows at the bottom split bets by whether a win would have brought the player back to the starting balance. Real-money rows for those two use middle odds only.}
+\label{fig:human}
+\end{figure}
+
+A loss makes the next stake larger (Figure~\ref{fig:human}). After a loss, 41.4\% of real-money bets are followed by a larger stake, against 18.4\% after a win. In the lab the shares are 29.8\% and 13.7\%. The loss effects are \pts{+23.0} \ci{+18.3}{+27.9} in real money and \pts{+16.1} \ci{+12.9}{+18.9} in the lab. Much of it looks like a doubling system. Of the raises that follow a loss, 44\% double the stake exactly in real money, and 64\% do in the lab. The effect stays when we drop the 24 players who double five or more times in a row (\pts{+18.8}), drop the top 1\% of players by number of bets (\pts{+20.8}), or match on odds (\pts{+22.9}). It fades within about five bets. \citet{meng2020} saw stakes rise after losses in the same dice data. Our design adds a known chance for each result, and the lab data show the same reaction with gift money.
+
+Stopping first looked like a difference between the settings. In the lab a loss lowers the stop rate by 3.7 points, and in real money it has no clear effect (\pts{+0.8} \ci{-0.5}{+1.9}). Our review traced this to the odds people choose. At matched even-money odds the two settings agree, at \pts{-3.6} and \pts{-3.0}. One rule fits both: players cash out on a win that brings them back to their starting balance. If a win would have done that, a loss lowers the stop rate (\pts{-5.6} in the lab, \pts{-4.5} in real money at middle odds). If a win would still leave the player below it, a loss raises the stop rate (\pts{+3.1} and \pts{+5.9}).
+
+The first bet matters in real money. Losing it lowers the chance of a new session within 30 days by 19.0 points (loss effect \pts{-19.0} \ci{-24.2}{-13.1}). We cannot tell how much of this is the experience of winning and how much is the money left in the wallet. The effect grows with the first stake, and the data hold no balances.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_who_reacts.pdf}
+\caption{Who reacts. Loss effect on raising the stake, real-money data, with 95\% ranges. (A) People, split by the habit in the player's own last 30 bets (median split), by odds band, and by weighting. (B) The flip test: people and agents on the per-bet average, the per-player average, and the half of bets whose shown history has the stronger habit.}
+\label{fig:who}
+\end{figure}
+
+These averages hide where the effect sits (Figure~\ref{fig:who}A). For each bet we measure the player's habit from their own last 30 bets: their raise rate after a loss minus their raise rate after a win. In the half of bets with the stronger habit, a loss raises the chance of a raise by 45.0 points \ci{39.5}{49.4}. In the other half it raises it by 3.2 \ci{0.2}{6.1}. The lab shows the same split, at 40.8 and 0.4. Across odds, the effect is near zero on long shots (\pts{+2.2}) and largest at middle odds (\pts{+35.8}). Because heavy players drive the per-bet number, the per-player average is only \pts{+6.0} \ci{+4.1}{+7.6}, about a quarter of \pts{+23.0}. A simulator that matches \pts{+23.0} by giving everyone the same reaction would be wrong for most players.
+
+\section{Agents in the flip test}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Loss effect on raising the stake in the flip test (percentage points), and fit. Fit is log loss on the real next action minus that of the constant guess, real-money data; negative is better. The people row uses all trial bets. Each agent was scored against people on the bets it saw: the language models against $+24.0$ per bet and $+6.1$ per player, the fitted models against $+5.1$ per player for held-out players.}
+\label{tab:agents}
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Real money} & Lab & Fit \\
+\cmidrule(lr){2-4}
+ & per bet & per player & strong habit & per bet & \\
+\midrule
+People & $+23.0$ & $+6.0$ & $+45.0$ & $+16.1$ & \\
+A1 logistic model & $+29.8$ & $+27.5$ & $+31.2$ & $+13.2$ & $-0.085$ \\
+A2 recurrent network & $+26.8$ & $+18.8$ & $+37.2$ & $+15.9$ & $-0.226$ \\
+L1 Haiku, four chances & $+1.1$ & $+0.0$ & $+3.4$ & $-2.5$ & $-0.015$ \\
+L2 Haiku, 20 examples & $+2.1$ & $+1.8$ & $+4.3$ & $-1.5$ & $-0.036$ \\
+H1 Haiku, one pick & $+18.5$ & $+18.1$ & $+39.2$ & $+5.5$ & \\
+L3 Sonnet, four chances & $+5.5$ & $+5.6$ & $+9.5$ & $+2.5$ & $-0.321$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:agents} and Figure~\ref{fig:who}B give the main numbers. The fitted models get the per-bet average about right (A1 \pts{+29.8}, A2 \pts{+26.8}, against \pts{+23.0}) and predict better than the constant guess. Almost everything else about them is wrong. On the per-player average they give \pts{+27.5} and \pts{+18.8}, against \pts{+5.1} for the held-out players they were scored on. Across odds bands the logistic model is flat at about \pts{+29}, while people go from \pts{+2.1} on long shots to \pts{+32.8} at middle odds and \pts{+5.9} on safe bets (Figure~\ref{fig:odds}). The recurrent network bends the right way but overshoots on long shots and safe bets (\pts{+21.2} and \pts{+19.1}). The logistic model ignores the player's history, with \pts{+31.2} in both halves of the habit split. The network reads it (\pts{+37.2} against \pts{+20.0}), but far less than people do (\pts{+45.0} against \pts{+3.2}).
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig3_odds.pdf}
+\caption{Loss effect on raising the stake by odds band, real-money data, held-out players. People react mainly at middle odds; the logistic model (A1) reacts the same everywhere.}
+\label{fig:odds}
+\end{figure}
+
+Haiku asked for four chances barely reacts in real money (\pts{+1.1}). In the lab it moves the wrong way (\pts{-2.5}), so it raises more after a win. Its fit is no better than the constant guess (\pts{-0.015} \ci{-0.064}{+0.032}). Part of the flat answer comes from the format. Asked for one pick, Haiku shows \pts{+18.5} in real money, close to people, but only \pts{+5.5} in the lab, and it never picks stop. Sonnet fits clearly better than the guess (\pts{-0.321} \ci{-0.456}{-0.197}). Its loss effect, \pts{+5.5} per bet and \pts{+5.6} per player, sits near the per-player human number. In the lab it is \pts{+2.5}, with a range that includes zero.
+
+No agent finds the players who react. The language models do read the habit a little. Across bets, the strength of the habit in the shown history correlates with the agent's own loss effect, at 0.28 for Haiku, 0.47 for Sonnet and 0.55 for the recurrent network. In the stronger-habit half, though, Sonnet reacts by \pts{+9.5} and Haiku by \pts{+3.4}, against \pts{+45.0} for people. One-pick Haiku comes closest in real money (\pts{+39.2}) and falls short in the lab (\pts{+12.5} against \pts{+40.8}).
+
+An open model, Qwen3-4B in its instruction and base versions, fit worse than the constant guess in every set-up we tried, so we do not read its reactions as evidence. Before any human estimate existed, seven fresh model instances (three Opus, two Sonnet and two Haiku) forecast the human effects. All seven expected lab players to raise after a win, and they put the real-money raise effect at \pts{+2} against an actual \pts{+23}. When we drew all 3,574 language-model answers again, the pattern above held but six smaller results changed, so we do not interpret single cells built on 50 to 400 bets.
+
+\section{Copies trained on PGSI 8+ players}
+
+People in the two PGSI groups differ, though not in the way a simple chasing story would predict. Held-out PGSI 8+ players pick a lower mean win chance than PGSI 0 players (0.487 against 0.530), go bust more often (35.6\% of sessions against 19.2\%) and stake a larger share of their balance (0.253 against 0.215). They do not react more to a loss. The loss effect on raising is \pts{+13.1} for PGSI 8+ players and \pts{+15.6} for PGSI 0 players, a difference of \pts{-2.5} \ci{-10.5}{+5.4}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_copies.pdf}
+\caption{Fine-tuned copies. (A) Mean risk score of each copy's sessions, with the held-out PGSI 8+ and PGSI 0 means as vertical lines. H, H2 and H3 learned from PGSI 8+ sessions; the other four learned from PGSI 0 sessions. (B) Three features of play for copies H and L and for held-out people.}
+\label{fig:copies}
+\end{figure}
+
+Figure~\ref{fig:copies}A ranks the seven copies by mean risk score. The three copies trained on PGSI 8+ sessions take the top three places: H at \pts{+0.223}, H3 at \pts{+0.127} and H2 at \pts{+0.098}. The four PGSI 0 copies follow, from P1 at \pts{-0.061} down to M at \pts{-0.197}. If the training group did not matter, the chance that the three PGSI 8+ copies take exactly the top three places would be 1 in 35. Each of the twelve gaps between a PGSI 8+ copy and a PGSI 0 copy has a range that excludes zero. The smallest is H2 minus P1, at \pts{+0.158} \ci{+0.008}{+0.316}. The study-matched copy rules out one confound we worried about, since H's training players came more often from one study: H minus M is \pts{+0.420} \ci{+0.248}{+0.578}. The copies also move in the human direction on each feature (Figure~\ref{fig:copies}B). H picks a mean win chance of 0.447 against 0.517 for L, goes bust in 20.0\% of sessions against 7.8\%, and stakes 28.9\% of its balance against 17.8\%.
+
+How large is the difference? Averaged over copies, the PGSI 8+ copies score 0.285 above the PGSI 0 copies. Held-out people differ by 0.177 \ci{0.026}{0.317}. The same score applied to the sessions the copies learned from gives 0.260 \ci{0.123}{0.399}. So the copies reproduce about the difference they were shown. Our first pair, H minus L at \pts{+0.379}, overstated it, because H turned out to be the highest of the three PGSI 8+ copies.
+
+The copies also match people where people show no difference. All seven raise more after a loss than after a win, by less than people do (\pts{+2.2} to \pts{+12.3}, against \pts{+16.1}), and the PGSI 8+ copies (\pts{+5.4} to \pts{+7.3}) sit inside the range of the PGSI 0 copies. We had first reported H minus L, \pts{+4.4}, as a group difference. The later copies showed that L was the low outlier, and we dropped the claim.
+
+The copies are imperfect players. They stop early, with median sessions of 3 and 2 spins for H and L against 6 and 4 for held-out people. About a fifth of their sessions open with the same five spins as some training session, against 15\% for held-out people. The untrained base model cannot play at all and breaks the format in 169 of 300 sessions. The ranking holds at sampling temperatures of 0.5, 0.7 and 1.0; at 1.3 and above the copies break the format too often to score.
+
+\section{Discussion}
+
+A stake cap only binds for players who would raise after a loss. On our numbers those players are a minority, and their own history shows the habit. A simulator tuned to the per-bet average, like our fitted models, gives that reaction to everyone, so a cap tested on it would look far more effective for the typical player than it is. Haiku asked for four chances would make the same cap look useless. Neither kind of agent separates a targeted rule's target from everyone else. We ran no policy simulation; this paragraph is an argument from the numbers above.
+
+Fine-tuning on labelled sessions was the one route that moved an agent's play toward a group of people, and it moved it as far as the training sessions did. A pilot for our next study points the same way. We gave Claude Haiku the lab rules and asked for its next action, with no persona and no goal. It chose to stop before the first spin in 20 of 20 sessions. When we required one bet, it stopped right after that bet in 400 of 400 sessions. The game loses money on average, and the model acted on that, which leaves no gambling to measure.
+
+\paragraph{Limits.} The real-money data come from one dice site in 2017, with slow rounds and a 1\% house edge. The lab money was a gift. The flip test looks one decision ahead, so it cannot show whether an agent's own play drifts over a session. The language-model samples are small, and only one vendor's models passed the fit check. The risk score is weak, and its weights were fit on the same players the copies learned from. The seven copies share players and seeds, so they are not independent draws. Everything about the copies comes from one lab game with anonymous players, and it says nothing about any person. The test that would settle how far these reactions carry is the same estimator on a licensed casino's bet-level log, with agents scored on who reacts as well as on the average.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1pt}
+\small
+
+\bibitem[Banerjee et~al.(2023)]{banerjee2023}
+Banerjee, N., Chen, Z., Clark, L., and No\"el, X. (2023).
+\newblock Behavioural expressions of loss-chasing in gambling: A systematic scoping review.
+\newblock \emph{Neuroscience and Biobehavioral Reviews}, 153, 105377.
+
+\bibitem[Banerjee et~al.(2026)]{banerjee2026}
+Banerjee, N., No\"el, X., Zhu, J., and Chen, Z. (2026).
+\newblock Between-session chasing via time of return in online eCasino gambling.
+\newblock \emph{Journal of Behavioral Addictions}, advance online publication.
+
+\bibitem[Hansen et~al.(2026)]{hansen2026}
+Hansen, A.~L., Horton, J.~J., Kazinnik, S., Puzzello, D., and Zarifhonarvar, A. (2026).
+\newblock Simulating the Survey of Professional Forecasters.
+\newblock Working paper, SSRN 5066286.
+
+\bibitem[Henning et~al.(2025)]{henning2025}
+Henning, T., Ojha, S.~M., Spoon, R., Han, J., and Camerer, C.~F. (2025).
+\newblock LLM agents do not replicate human market traders: Evidence from experimental finance.
+\newblock arXiv:2502.15800.
+
+\bibitem[Hu et~al.(2022)]{hu2022}
+Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W. (2022).
+\newblock LoRA: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[Meng and Fu(2020)]{meng2020}
+Meng, J. and Fu, F. (2020).
+\newblock Understanding gambling behaviour and risk attitudes using cryptocurrency-based casino blockchain data.
+\newblock \emph{Royal Society Open Science}, 7, 201446.
+
+\bibitem[Newall et~al.(2022)]{newall2022}
+Newall, P.~W.~S., Weiss-Cohen, L., Singmann, H., Boyce, W.~P., Walasek, L., and Rockloff, M.~J. (2022).
+\newblock A speed-of-play limit reduces gambling expenditure in an online roulette game.
+\newblock \emph{Addictive Behaviors}, 127, 107229.
+
+\bibitem[Newall et~al.(2023)]{newall2023}
+Newall, P.~W.~S., Hayes, T., Singmann, H., Weiss-Cohen, L., Ludvig, E.~A., and Walasek, L. (2023).
+\newblock Evaluation of the ``take time to think'' safer gambling message.
+\newblock \emph{Behavioural Public Policy}, 9(4), 762-779.
+
+\bibitem[Zhang et~al.(2024a)]{zhang2024within}
+Zhang, K., Rights, J.~D., Deng, X., Lesch, T., and Clark, L. (2024a).
+\newblock Within-session chasing of losses and wins in an online eCasino.
+\newblock \emph{Scientific Reports}, 14, 20353.
+
+\bibitem[Zhang et~al.(2024b)]{zhang2024between}
+Zhang, K., Rights, J.~D., Deng, X., Lesch, T., and Clark, L. (2024b).
+\newblock Between-session chasing of losses and wins in an online eCasino.
+\newblock \emph{Journal of Behavioral Addictions}, 13(2), 665-675.
+
+\end{thebibliography}
+
+\end{document}
