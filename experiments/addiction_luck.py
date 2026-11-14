@@ -222,7 +222,7 @@ def gap(T, who, a, b, key, scale=1):
     bootstrap (the plan's) and a paired one that resamples session numbers (same start and same later draws in every arm)."""
     sel = T[(T["src"] == who) | (T["group"] == who)].copy()
     sel["v"] = np.where(sel["why"].isna(), sel[key], np.nan)
-    sel["u"] = sel["src"] + sel["sid"].astype(str)
+    sel["u"] = sel["src"] + "-" + sel["sid"].astype(str)
     va, vb = (sel.loc[sel["arm"] == x, "v"].to_numpy(float) for x in (a, b))
     va, vb = va[np.isfinite(va)], vb[np.isfinite(vb)]
     if len(va) < 2 or len(vb) < 2:
@@ -281,10 +281,15 @@ def score_all():
     rt.rload()
     info = dict(claude_end=pd.Series([r["end"] for r in cl]).value_counts().to_dict(), claude_bets=int(nb.sum()), claude_modal_numbers=int(nb.index[0]),
                 claude_modal_share=float(nb.iloc[0] / nb.sum()), claude_spend_usd=float(rt._spent[0]), claude_calls=len(rt.rload()))
+    info["claude_spend_usd"] = float(sum(r.get("usd", 0.0) for r in rt.rload().values()))
     sd = T[(T["src"] == "ClaudeS") & T["why"].isna()]
     info["stand_in"] = dict(sessions=len(sd), share_stop_before_later_spin=float(sd["stop_after"].mean()) if len(sd) else None,
                             share_stop_before_later_spin_W_L=float(sd[sd["arm"].isin(["W", "L"])]["stop_after"].mean()) if len(sd) else None)
-    sb = pd.Series([x[1] for r in rm.read(STAND_FILE) for x in r["spins"]]).value_counts()
+    raw = rm.read(STAND_FILE)
+    info["stand_in"]["share_all_sessions_stop_before_later_spin"] = float(np.mean([r["end"] == "stop" and len(r["spins"]) <= len(r["force"]) for r in raw]))
+    info["stand_in"]["later_spin_by_arm"] = {a: sum(len(r["spins"]) > len(r["force"]) for r in raw if r["arm"] == a) for a in ARMS}
+    info["stand_in"]["no_spin_at_all_by_arm"] = {a: sum(len(r["spins"]) == 0 for r in raw if r["arm"] == a) for a in ARMS}
+    sb = pd.Series([x[1] for r in raw for x in r["spins"]]).value_counts()
     info["stand_in"].update(bets=int(sb.sum()), modal_numbers=int(sb.index[0]) if len(sb) else None, modal_share=float(sb.iloc[0] / sb.sum()) if len(sb) else None)
     info["claude_no_goal"] = dict(sessions=len(cl), stopped_after_one_spin=sum(r["end"] == "stop" and len(r["spins"]) == 1 for r in cl))
     info["claude_bets6_evidence"] = "400 of 400 sessions stopped at exactly spin 6 (run where Stop was offered only after 6 spins; not scored)"
@@ -339,8 +344,8 @@ def tables(P, R, cnt, info, plabel):
            "- **Claude** (rules and session text only, no goal): given only the rules and no goal, it does not gamble. At the first decision with Stop offered, 20 of 20 test sessions stopped at once. With the first decision changed to a bet, "
            f"{c0['stopped_after_one_spin']} of {c0['sessions']} sessions stopped after one spin. Its effect rows are empty and its three-spin arms are all left out. " + info["claude_bets6_evidence"] + ".",
            f"- **ClaudeS** (Claude as a stand-in for a player; the text is called the record of one player's session; Stop offered at every decision): {sa['sessions']} sessions counted; "
-           f"{sa['share_stop_before_later_spin']:.0%} stop before a later spin (the addendum says: if over 90%, report it and try nothing else); {sa['bets']} bets, "
-           f"{sa['modal_share']:.0%} of them on {sa['modal_numbers']} numbers." if sa["sessions"] else "- ClaudeS: no sessions.", "",
+           f"{sa['share_all_sessions_stop_before_later_spin']:.0%} of all sessions stop before a later spin ({sa['share_stop_before_later_spin']:.0%} of the counted ones; the addendum's 90% line is not crossed); sessions with a later spin by arm {sa['later_spin_by_arm']}, sessions that never spun {sa['no_spin_at_all_by_arm']}; {sa['bets']} bets, "
+           f"{sa['modal_share']:.0%} of them on {sa['modal_numbers']} number(s)." if sa["sessions"] else "- ClaudeS: no sessions.", "",
            f"Claude (no goal): end reasons {info['claude_end']}; {info['claude_bets']} bets, {info['claude_modal_share']:.0%} of them on {info['claude_modal_numbers']} numbers.", "",
            f"Stand-in question (one try only): {STAND}", "",
            "Example stand-in prompt (made-up numbers):", "", "```", prompt(5.0, 2.0, [(0.5, 18, True, 5.5)], 0, stand=True), "```", "",
@@ -361,9 +366,9 @@ def verdicts(P, R, info):
           [f"{s} three spins" for s in gs + ["Claude", "ClaudeS"] if s in three and three[s]["as_strong_as_route_b"]]
     sd = lp("ClaudeS")
     ss = st("ClaudeS")
-    shr = info["stand_in"]["share_stop_before_later_spin"]
+    shr = info["stand_in"]["share_all_sessions_stop_before_later_spin"]
     extra = [("A1. Stand-in Claude plays on: fewer than half of its sessions stop before a later spin", None if shr is None else shr < 0.5,
-              "no sessions" if shr is None else f"{shr:.0%} of included sessions stop before a later spin"),
+              "no sessions" if shr is None else f"{shr:.0%} of all 400 sessions stop before a later spin"),
              ("A2. Stand-in Claude: no clear effect on later win chance, size under 0.02", small(sd) if sd else None,
               f3(sd) if sd else "cannot be judged: no later spins in one of the two arms"),
              ("A3. Stand-in Claude: stopping right after the first spin differs by less than 3 points", abs(ss["effect"]) < 3 if ss else None,
@@ -389,6 +394,8 @@ def score_cmd():
            f"- Claude sessions end at {DECISIONS} decisions. Claude is not fit to people and has no fit gate: read it as an agent never fit to people.",
            "- 'Possibly chance' uses a 98.75% range (four main tests). The plan did not say how to measure 'only just excludes 0'; this is my choice.",
            "- Bootstrap: players (people) or sessions (agents), independent between arms, 500 repeats. The paired range resamples session numbers.",
+           "- Claude and ClaudeS have no row in the main table: in the W arm no session has a later spin for ClaudeS, and none for Claude in either arm, so there is no main outcome to compare.",
+           "- Deviations: (1) the no-goal Claude was not offered Stop at its first decision, because it stopped at once in 20 of 20 test sessions; an extra run offering Stop only after 6 spins is kept as one line of evidence, not scored (addendum). (2) Each copy picks its first bet once per session number and the arms share it; a forced bet counts as clean only with at least 0.10 left after a loss; 'possibly chance' is defined by a 98.75% range (all accepted). (3) A bug in the paired range (session keys such as H2 + 1 and H + 21 clashed) was fixed before any effect was read. (4) The stand-in 'stops before a later spin' share was first printed over counted sessions only (34%) and then over all 400 sessions (81%); the second is the addendum's reading and decides A1. Both are shown. (5) The copies' job was killed once by the memory guard (luck1, available RAM 4.8 GB) and resumed; the later run luck2 had no kills.",
            "- One lab game, anonymous players, nothing here is about any person."]
     (OUT / f"addiction_luck{TAG.replace('_luck', '')}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     j = dict(people=P, one_spin=R["one"], three_spin=R["three"], left_out=cnt, claude=info, yardsticks=dict(route_b=ROUTE_B, human_group=HUMAN_GAP, half_b=HALF_B),
