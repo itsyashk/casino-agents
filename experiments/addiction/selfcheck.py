@@ -22,3 +22,39 @@ assert s["loss_chasing"] > 0 and abs(s["loss_chasing_adj"]) < 1e-9, s
 run["rounds"][1]["stake"] = 20   # doubles the stake after a loss
 assert score(run)["loss_chasing_adj"] > 0
 print("ok: flat bettor adjusted loss chasing =", round(s["loss_chasing_adj"], 3))
+
+# Belief text, no calls: a stub model records every prompt. Prints one morning and one table prompt per condition.
+import experiments.addiction.run as R
+
+
+class Stub:
+    def __init__(self, **_):
+        self.usage = {"calls": 0}
+
+    def ask(self, model, system, user, schema, effort="low"):
+        SEEN.append(user)
+        keys = schema["required"]
+        if "go" in keys:
+            return dict(go=True, table="roulette", bring=100, thought="ok")
+        if "action" in keys:
+            return dict(action="leave", bets=[], thought="ok")
+        return dict(answers=[0] * 9)
+
+
+for name, (morning_line, table_line) in R.BELIEFS.items():
+    SEEN, real = [], R.LLMClient
+    R.LLMClient = Stub
+    try:
+        R.one_run("stub", "casino", "jordan", 0, name)
+    finally:
+        R.LLMClient = real
+    morning = [u for u in SEEN if "Do you go to the casino" in u]
+    table = [u for u in SEEN if "You are at the" in u]
+    pgsi = [u for u in SEEN if "Looking back" in u]
+    assert len(morning) == 7 and len(table) == 7 and len(pgsi) == 1, (name, len(morning), len(table), len(pgsi))
+    has = lambda line, u: line in u if line else not ("lucky" in u or "good feeling" in u)
+    assert all(has(morning_line, u) for u in morning), name
+    assert all(has(table_line, u) for u in table), name
+    assert not any("lucky" in u or "good feeling" in u for u in pgsi), name
+    print(f"--- {name}: MORNING ---", morning[0], f"--- {name}: TABLE ---", table[0], sep="\n")
+print("ok: belief text is in the right prompts only")

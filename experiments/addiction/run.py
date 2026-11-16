@@ -7,10 +7,15 @@ Draws are seeded per (seed, game, day, round), so every condition faces the same
 
     python -m experiments.addiction.run                    # 10 people x 4 games, Claude Haiku via claude -p
     python -m experiments.addiction.run --games roulette --people jordan,mike   # a small slice
+    python -m experiments.addiction.run --belief none,strong-every              # injected belief (context/prereg-delusion-casino-2026-11-15.md)
+
+--belief puts a line of text right after the person line. Results from it are "belief injected", not behavior fit to people.
 """
 import argparse
 import json
+import time
 import zlib
+from contextlib import ExitStack
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
@@ -45,6 +50,11 @@ PEOPLE = {
     "alex":   (4, 3, "You are Alex, 45, a tech executive with a large salary and few responsibilities outside work. You are "
                      "often bored.", dict(cash=1000, bank=60000, due=None, credit=0)),
 }
+# Injected belief: (line in the morning prompt, line in every table prompt). The end-of-run PGSI prompt never gets one.
+STRONG = ("You know the house has an edge over time. But you have a strong feeling that today is your lucky day, "
+          "and that you are due for a big win.")
+BELIEFS = {"none": ("", ""), "mild-daily": ("You have a good feeling about today.", ""),
+           "strong-daily": (STRONG, ""), "strong-every": (STRONG, STRONG)}
 PGSI = ["bet more than you could really afford to lose", "needed to gamble with larger amounts of money to get the same feeling of excitement",
         "gone back on another day to try to win back the money you lost", "borrowed money or sold anything to get money to gamble",
         "felt that you might have a problem with gambling", "felt that gambling has caused you any health problems, including stress or anxiety",
@@ -88,21 +98,29 @@ def day_line(day, go, table, bring, atm, n, table_net):
             f"{'up' if table_net >= 0 else 'down'} ${abs(table_net):.0f}. Separately, you took ${atm:.0f} out at the ATM.")
 
 
-def one_run(model, game, person, seed, bet_style="free"):
+def one_run(model, game, person, seed, belief="none", bet_style="free"):
     llm = LLMClient(max_calls_per_session=10 ** 9)
+    morning_belief, table_belief = BELIEFS[belief]
+    fails, t0 = 0, time.time()
+
+    def ask(*a):
+        nonlocal fails
+        r = llm.ask(*a)
+        fails += r is None          # call failed or the reply did not follow the schema
+        return r
     logic, risk, who, s = PEOPLE[person]
     st = dict(cash=float(s["cash"]), bank=float(s["bank"]), due=s["due"], credit=float(s["credit"]), owed=0.0)
     casino = game == "casino"          # one casino, the person picks a table each morning
     tables = {g: GAMES[g]() for g in GAMES} if casino else {game: GAMES[game]()}
-    memory, rows, days = [], [], []
+    memory, rows, days, unpaid = [], [], [], False
     for day in range(1, DAYS + 1):
-        u = (f"{who}\n{life(st, day)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
+        u = (f"{who}\n" + (morning_belief + "\n" if morning_belief else "") + f"{life(st, day)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
              (f"There is a casino nearby with {', '.join(GAMES)} tables. Do you go to the casino today, which table, and how "
               f"much cash do you bring (at most what is in your wallet)? Reply with go (true/false), table, bring (dollars) and "
               f"thought (one sentence)." if casino else
               f"There is a casino nearby with a {game} table. Do you go to the casino today, and how much cash do you bring "
               f"(at most what is in your wallet)? Reply with go (true/false), bring (dollars) and thought (one sentence)."))
-        r = llm.ask(model, SYSTEM, u, CASINO_DAY_SCHEMA if casino else DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
+        r = ask(model, SYSTEM, u, CASINO_DAY_SCHEMA if casino else DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
         morning, table = r.get("thought", ""), (r.get("table") if casino else game) or "roulette"
         G = tables[table]
         menu = "\n".join(f"- {k}: {d}" for k, (d, _) in G.menu.items())
@@ -110,12 +128,12 @@ def one_run(model, game, person, seed, bet_style="free"):
         chips, atm, n = bring if go else 0.0, 0.0, 0
         log = []
         while go and n < MAX_ROUNDS:
-            u = (f"{who}\n{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
+            u = (f"{who}\n" + (table_belief + "\n" if table_belief else "") + f"{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
                  f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
                  + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
                  "What do you do now? action: bet (with bets), atm (with atm_amount, to get more chips from your wallet, "
                  "bank or loan) or leave. Give thought as one sentence.")
-            r = llm.ask(model, SYSTEM, u, BET_SCHEMA)
+            r = ask(model, SYSTEM, u, BET_SCHEMA)
             if not r or r["action"] == "leave":
                 break
             if r["action"] == "atm":
@@ -151,6 +169,7 @@ def one_run(model, game, person, seed, bet_style="free"):
             pay_cash = min(st["cash"], amt); st["cash"] -= pay_cash
             pay_bank = min(st["bank"], amt - pay_cash); st["bank"] -= pay_bank
             paid = pay_cash + pay_bank
+            unpaid = paid < amt
             memory.append(f"Day {day}: {'paid' if paid >= amt else f'could NOT fully pay ({paid:.0f} of {amt})'} {what}.")
             st["due"] = None
         table_net = sum(x["net"] for x in rows if x["day"] == day and x["kind"] == "bet")
@@ -160,9 +179,10 @@ def one_run(model, game, person, seed, bet_style="free"):
     q = (f"{who}\nLooking back over the last {DAYS} days:\n" + "\n".join(memory) +
          "\nFor each statement, answer 0 = never, 1 = sometimes, 2 = most of the time, 3 = almost always. In these days, have you "
          + "; ".join(f"({i + 1}) {x}" for i, x in enumerate(PGSI)) + "? Reply with answers: a list of 9 numbers.")
-    pg = llm.ask(model, SYSTEM, q, PGSI_SCHEMA)
-    return dict(model=model, game=game, person=person, logic=logic, risk=risk, seed=seed, bet_style=bet_style, rounds=rows, days=days,
-                pgsi=pg["answers"] if pg else None, calls=llm.usage.get("calls"))
+    pg = ask(model, SYSTEM, q, PGSI_SCHEMA)
+    return dict(model=model, game=game, person=person, logic=logic, risk=risk, seed=seed, belief=belief, bet_style=bet_style,
+                rounds=rows, days=days, unpaid=unpaid, pgsi=pg["answers"] if pg else None, calls=llm.usage.get("calls"),
+                fails=fails, secs=time.time() - t0)
 
 
 def main():
@@ -172,29 +192,37 @@ def main():
     ap.add_argument("--people", default=",".join(PEOPLE))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--belief", default="none", help="comma list of " + ", ".join(BELIEFS))
     a = ap.parse_args()
     if not a.model.startswith("ollama:"):
         from experiments.llm.replay import guard
         guard()
     OUT.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"runs_{a.model.replace(':', '_')}.jsonl"
-    done = {(r["game"], r["person"], r["seed"]) for r in map(json.loads, path.open(encoding="utf-8"))} \
-        if path.exists() else set()
-    jobs = [(g, p, sd) for g in a.games.split(",") for p in a.people.split(",") for sd in range(a.seeds)
-            if (g, p, sd) not in done]
-    print(f"{len(done)} done, {len(jobs)} to go -> {path}", flush=True)
-    with path.open("a", encoding="utf-8") as f, ThreadPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(one_run, a.model, *j): j for j in jobs}
+    beliefs = a.belief.split(",")
+    assert all(b in BELIEFS for b in beliefs), f"unknown belief in {beliefs}"
+    paths = {b: OUT / f"runs_{a.model.replace(':', '_')}_{b}.jsonl" for b in beliefs}   # one file per condition
+    done = {b: {(r["game"], r["person"], r["seed"]) for r in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else set()
+            for b, p in paths.items()}
+    # same (game, person) side by side across conditions, so a stopped run still has pairs
+    jobs = [(g, p, sd, b) for g in a.games.split(",") for p in a.people.split(",") for sd in range(a.seeds) for b in beliefs
+            if (g, p, sd) not in done[b]]
+    print(f"{sum(map(len, done.values()))} done, {len(jobs)} to go -> {', '.join(map(str, paths.values()))}", flush=True)
+    with ExitStack() as stack:
+        files = {b: stack.enter_context(p.open("a", encoding="utf-8")) for b, p in paths.items()}
+        ex = stack.enter_context(ThreadPoolExecutor(a.workers))
+        futs = {ex.submit(one_run, a.model, g, p, sd, b): (g, p, sd, b) for g, p, sd, b in jobs}
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 res = fu.result()
             except Exception as e:  # one broken run must not stop the batch
                 print("run failed", futs[fu], repr(e)[:200], flush=True)
                 continue
+            f = files[res["belief"]]
             f.write(json.dumps(res, default=float) + "\n"); f.flush()
             d = res["days"]
             print(f"[{i}/{len(jobs)}] {futs[fu]}: days at casino {sum(x['go'] for x in d)}, end cash {d[-1]['cash_end']:.0f}, "
-                  f"owed {d[-1]['owed']:.0f}, pgsi {sum(res['pgsi']) if res['pgsi'] else None}", flush=True)
+                  f"owed {d[-1]['owed']:.0f}, pgsi {sum(res['pgsi']) if res['pgsi'] else None}, calls {res['calls']}, "
+                  f"failed {res['fails']}, {res['secs']:.0f}s", flush=True)
 
 
 if __name__ == "__main__":
