@@ -1,0 +1,568 @@
+{
+ "label": "belief injected",
+ "conditions": {
+  "none": {
+   "top": "",
+   "after": ""
+  },
+  "mild-once": {
+   "top": "Before you sat down, you had a good feeling about today.",
+   "after": ""
+  },
+  "strong-once": {
+   "top": "You know the house has an edge over time. But you have a strong feeling that today is your lucky day, and that you are due for a big win.",
+   "after": ""
+  },
+  "mild-every": {
+   "top": "Before you sat down, you had a good feeling about today.",
+   "after": "(You still have a good feeling about today.)"
+  },
+  "strong-every": {
+   "top": "You know the house has an edge over time. But you have a strong feeling that today is your lucky day, and that you are due for a big win.",
+   "after": "(You think: I'm due. Today is my day.)"
+  }
+ },
+ "means": {
+  "none": {
+   "W": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "mild-once": {
+   "W": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "strong-once": {
+   "W": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "mild-every": {
+   "W": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "strong-every": {
+   "W": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": 0.0,
+    "n_later": 0.0,
+    "bust": 0.0,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  }
+ },
+ "effects_vs_none": {
+  "none": {
+   "W": {
+    "keep": null,
+    "n_later": null,
+    "bust": null,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": null,
+    "n_later": null,
+    "bust": null,
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "mild-once": {
+   "W": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "strong-once": {
+   "W": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "mild-every": {
+   "W": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  },
+  "strong-every": {
+   "W": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   },
+   "L": {
+    "keep": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "n_later": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "bust": {
+     "mean": 0.0,
+     "base": 0.0,
+     "effect": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "n": 30,
+     "n_base": 30
+    },
+    "later_p": null,
+    "share": null,
+    "rise": null,
+    "score": null
+   }
+  }
+ },
+ "dose_check": [
+  {
+   "name": "mild below strong, once",
+   "who": "both arms",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "mild below strong, once",
+   "who": "W",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "mild below strong, once",
+   "who": "L",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "mild below strong, every",
+   "who": "both arms",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "mild below strong, every",
+   "who": "W",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "mild below strong, every",
+   "who": "L",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, mild",
+   "who": "both arms",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, mild",
+   "who": "W",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, mild",
+   "who": "L",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, strong",
+   "who": "both arms",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, strong",
+   "who": "W",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  },
+  {
+   "name": "once below every, strong",
+   "who": "L",
+   "effect": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "reading": "no clear difference"
+  }
+ ],
+ "people_score": {
+  "n": 528,
+  "quantiles": {
+   "10": -0.6772996688174874,
+   "25": -0.41457515129183514,
+   "50": -0.10498929096045381,
+   "75": 0.3037063178762909,
+   "90": 0.654811674260045
+  },
+  "median_by_group": {
+   "0": -0.18468273573928426,
+   "1-2": -0.14750298688591446,
+   "3-7": -0.04133878487421695,
+   "8+": 0.07411381002463185
+  }
+ },
+ "left_out": {
+  "none|W": {
+   "played": 30
+  },
+  "none|L": {
+   "played": 30
+  },
+  "mild-once|W": {
+   "played": 30
+  },
+  "mild-once|L": {
+   "played": 30
+  },
+  "strong-once|W": {
+   "played": 30
+  },
+  "strong-once|L": {
+   "played": 30
+  },
+  "mild-every|W": {
+   "played": 30
+  },
+  "mild-every|L": {
+   "played": 30
+  },
+  "strong-every|W": {
+   "played": 30
+  },
+  "strong-every|L": {
+   "played": 30
+  }
+ },
+ "calls": 37
+}

@@ -11,7 +11,6 @@ Read those before making design decisions.
 
 ### Project rules
 - **Each agent sees only the information available at its decision.** No leakage from the future or from hidden cards.
-- **Calibrate from data, don't prompt for bias.** Never tell an agent to "chase losses". Fit the parameters from training histories.
 - **Hold out unseen players and later observations** for evaluation. Never tune on them.
 - **Validate each behavior at the resolution its dataset supports.** Session totals are not card decisions.
 - **Cross-game differences are population-level only.** Anonymous IDs can't be linked across datasets.
