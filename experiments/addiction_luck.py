@@ -77,13 +77,13 @@ def as_check(o, s):
     return rm.check_bet(f"Spin {len(s['spins']) + 1}: stake {stake:.2f} on {n} numbers, win chance {round(100 * n / 37)}%,", s["bal"], s["mx"])
 
 
-def play_claude(rc, starts, sid, arm, bets=1):
+def play_claude(rc, starts, sid, arm, bets=1, wrap=lambda p: p):
     """bets=0 is the stand-in agent: Stop offered at every decision, question about one player's record."""
     start, mx = rm.draw_start(starts, sid)
     s = rm.new_session(sid, start, mx, arm, DECISIONS)
     s["arm"] = arm
     while not s["end"]:
-        o = rt.rcall(rc, MODEL, SYSTEM, prompt(start, mx, s["spins"], max(bets, 1) if bets else 0, stand=bets == 0), schema(s["spins"], bets), EFFORT,
+        o = rt.rcall(rc, MODEL, SYSTEM, wrap(prompt(start, mx, s["spins"], max(bets, 1) if bets else 0, stand=bets == 0)), schema(s["spins"], bets), EFFORT,
                      lambda o, s=s: o if as_check(o, s)[0] != "break" else None)     # an invalid answer is retried (3 tries)
         if o is None:
             if rt._stop[0]:
