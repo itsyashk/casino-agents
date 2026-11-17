@@ -64,18 +64,20 @@ Notes: Payout, balance, running result and streak all update to match each endin
 # Fitted models copy the average onto everyone. Language models barely react.
 - Logistic model: +29.8 per bet, close to people's +23.0. Per player it gives +27.5, against +5.1 for held-out players.
 - Haiku reacts by +1.1 and Sonnet by +5.5. Sonnet sits near the typical player and fits clearly better than a constant guess.
-- On strong-habit bets, people react by +45.0, Sonnet by +9.5 and Haiku by +3.4. No agent finds the players who react.
+- On strong-habit bets, people react by +45.0, Sonnet by +9.5 and Haiku by +3.4.
+- Only when we hand a logistic model each player's habit (A3) does it find who reacts: +51.3 and +4.0 in the two halves (people +45.0 and +3.2). It still overstates the per-player average: +21.9 against +5.1.
 Figure: fig2_who_reacts, panel B. Keep fig3_odds as a backup slide.
 Notes: The answer format matters: Haiku asked for one pick instead of four chances shows +18.5. The logistic model reacts by about +29 at every odds band, while people go from +2.1 on long shots to +32.8 at middle odds (fig3_odds). An open 4-billion-parameter model fit worse than a constant guess in every set-up, so we do not count its reactions.
 
 ---
 
-# An open model fine-tuned on problem gamblers' sessions plays more like them.
+# An open model fine-tuned on problem gamblers' sessions plays more like them, but so does a small network.
 - Seven copies of Qwen3-4B, each trained on real lab sessions with small add-on weights (LoRA). No training text names a group.
 - The three copies trained on PGSI 8+ players take the top three of seven places on our risk score. By chance alone: 1 in 35.
 - Copy H picks longer odds than copy L (win chance 0.447 against 0.517) and goes bust more (20.0% against 7.8%).
+- A small recurrent network trained on the same sessions gives about the same gap (0.82 of the copy gap). On a risk score refit on held-out players, the gap falls to +0.145 and the ranking fails.
 Figure: fig4_copies
-Notes: The risk score is frozen and separates PGSI 8+ from PGSI 0 people only weakly (AUC 0.609, where 0.5 is a coin flip). The copies reproduce about the gap they were shown: 0.285 between the copy groups, 0.260 in their training sessions and 0.177 in held-out people. People in the two groups do not differ in loss chasing (-2.5 points, range -10.5 to +5.4), and the copies do not either.
+Notes: The risk score is frozen and separates PGSI 8+ from PGSI 0 people only weakly (AUC 0.609, where 0.5 is a coin flip). The copies reproduce about the gap they were shown: 0.285 between the copy groups, 0.260 in their training sessions and 0.177 in held-out people. People in the two groups do not differ in loss chasing (-2.5 points, range -10.5 to +5.4), and the copies do not either. The copies do read the player's history: +12.1 to +32.2 points in the stronger-habit half and about zero in the other half (people +40.8 and +0.4). The PGSI 8+ copies are not larger than the PGSI 0 copies.
 
 ---
 
@@ -98,8 +100,8 @@ Notes: The game loses money on average, and Claude as itself acts on that, so th
 ---
 
 # We know the human reaction well, the copies less well, the casino floor not at all.
-- Know: a random loss raises the next stake, mostly in a minority with the habit. No agent we tested finds that minority.
-- Think: fine-tuning on labelled sessions moves play toward a group, about as far as the training sessions differ.
+- Know: a random loss raises the next stake, mostly in a minority with the habit. Only a model handed each player's habit finds that minority.
+- Think: fine-tuning on labelled sessions moves play toward a group, but a small recurrent network trained on the same sessions does about as well.
 - Do not know: whether this holds in a licensed casino, in other companies' models, or over a whole session.
 Figure: none. Three boxes: green for know, yellow for think, gray for do not know.
 Notes: The "know" results have ranges that exclude zero and survived a separate review that tried to break them. The "think" results rest on a weak risk score (AUC 0.609) and seven copies that share players and seeds. Our real-money data are one dice site from 2017, the lab money was a gift, the flip test looks one decision ahead, and we cannot tell whether the 19.0-point drop in returning after losing a first real-money bet comes from the experience or from the money left.
@@ -108,7 +110,7 @@ Notes: The "know" results have ranges that exclude zero and survived a separate 
 
 # We wrote predictions down first, and dropped what did not survive.
 - Retracted: an early poker "tilt" headline. It mixed the result of a hand with the chip stack.
-- Dropped: "PGSI 8+ copies chase losses more" (+4.4 points). More copies showed that copy L was the low outlier.
+- Dropped: "PGSI 8+ copies chase losses more" (+4.4 points). More copies showed that copy L was the low outlier. We also dropped "no agent finds who reacts": a model handed the habit does.
 - Missed: 3 of 5 copy-study predictions and 4 of 8 early-luck predictions. We expected stand-in Claude to bet on 18 numbers. It bet on 1.
 Figure: none. Optional: a small scorecard of right, wrong and cannot-judge predictions.
 Notes: Each analysis plan, with written expectations, was committed before its numbers existed, and a separate review then tried to break each claim. Our first copy gap (+0.379, about twice the human gap) shrank to +0.285 once we trained more copies. When we drew all 3,574 language-model answers again, the main pattern held but six smaller results changed, so we do not read single small cells.
@@ -119,6 +121,6 @@ Notes: Each analysis plan, with written expectations, was committed before its n
 - A stake cap tested on the logistic model would look far more effective for the typical player than it is (+27.5 against +5.1).
 - Tested on Haiku, the same cap would look useless (+1.1).
 - Next: run the same method on a licensed casino's bet-level log, and score agents on who reacts as well as on the average.
-Callback: Back to the hands on the board: which of you would raise? None of our agents could tell.
-Figure: simple bar chart of the per-player raise effect: people +6.0, logistic model +27.5, recurrent network +18.8, Sonnet +5.6, Haiku +0.0.
-Notes: We ran no policy simulation, so this is an argument from the numbers. Data requests to casinos are drafted and not yet sent. Look back at the hands on the board: a useful simulator has to know which of you would raise, and none of ours could.
+Callback: Back to the hands on the board: which of you would raise? Only one of our agents could tell, once we told it each player's habit.
+Figure: simple bar chart of the per-player raise effect: people +6.0, logistic model +27.5, logistic + habit (A3) +21.9, recurrent network +18.8, Sonnet +5.6, Haiku +0.0.
+Notes: We ran no policy simulation, so this is an argument from the numbers. Data requests to casinos are drafted and not yet sent. Look back at the hands on the board: a useful simulator has to know which of you would raise, and only one of ours could, once we told it each player's habit.
