@@ -1,6 +1,6 @@
 # Can AI agents reproduce how different gamblers respond to losses?
 CasinoAgents. Ec104 AI and Social Science, Fall 2026
-Stephen, Yash and Camilla
+Yash Kakade, Stephen Lo, Camilla Fezzi
 Figure: none (title card).
 Notes: We ask whether AI agents react to a gambling loss the way real people do, and whether the right people are the ones reacting. We use 185,841 real-money dice bets and 29,875 lab roulette spins, and we test fitted models, Claude Haiku, Claude Sonnet and fine-tuned open models.
 

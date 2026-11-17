@@ -1,6 +1,6 @@
 # CasinoAgents: Can AI Agents Gamble Like Humans?
 
-**Team:** Stephen, Yash, Camilla · **Draft** for review (ticket #24). Target: 3 pages, 10 references.
+**Team:** Yash Kakade, Stephen Lo, Camilla Fezzi · **Draft** for review (ticket #24). Target: 3 pages, 10 references.
 Items marked **[TBD]** need a team decision before submission.
 
 ## 1. Motivation

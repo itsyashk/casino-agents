@@ -107,7 +107,7 @@ LLM brains (Lou, Delia) need `ANTHROPIC_API_KEY` in a root `.env`; without it th
 
 ## Team
 
-Stephen · Yash · Camilla
+Yash Kakade · Stephen Lo · Camilla Fezzi
 
 ## Working with Claude Code
 
