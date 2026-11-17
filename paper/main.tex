@@ -15,7 +15,7 @@
 \newcommand{\ci}[2]{[$#1$, $#2$]}
 \newcommand{\pts}[1]{$#1$}
 \setlength{\parskip}{0pt}
-\linespread{1.0}
+\linespread{1.03}
 
 \title{Can AI agents reproduce how different gamblers\\respond to losses?}
 \author{Stephen, Yash and Camilla}
@@ -70,7 +70,7 @@ We then trained small adapters \citep[LoRA,][]{hu2022} on Qwen3-4B-Base. Each tr
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\textwidth]{figures/fig1_human.pdf}
+\includegraphics[width=\textwidth]{figures/fig1_human.pdf}
 \caption{Loss effects in people: the share after a loss minus the share after a win, in percentage points, with 95\% ranges. The two stop rows at the bottom split bets by whether a win would have brought the player back to the starting balance. Real-money rows for those two use middle odds only.}
 \label{fig:human}
 \end{figure}
@@ -85,7 +85,7 @@ Losing the first real-money bet lowers the chance of a new session within 30 day
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{figures/fig2_who_reacts.pdf}
+\includegraphics[width=\textwidth]{figures/fig2_who_reacts.pdf}
 \caption{Who reacts. Loss effect on raising the stake, real-money data, with 95\% ranges. (A) People, split by the habit in the player's own last 30 bets (median split), by odds band, and by weighting. (B) The flip test: people and agents on the per-bet average, the per-player average, and the half of bets whose shown history has the stronger habit.}
 \label{fig:who}
 \end{figure}
@@ -121,7 +121,7 @@ Table~\ref{tab:agents} and Figure~\ref{fig:who}B give the main numbers. The fitt
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.65\textwidth]{figures/fig3_odds.pdf}
+\includegraphics{figures/fig3_odds.pdf}
 \caption{Loss effect on raising the stake by odds band, real-money data, held-out players. People react mainly at middle odds; the logistic model (A1) reacts the same everywhere.}
 \label{fig:odds}
 \end{figure}
@@ -138,7 +138,7 @@ The two PGSI groups differ in how they bet. Held-out PGSI 8+ players pick a lowe
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.7\textwidth]{figures/fig4_copies.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig4_copies.pdf}
 \caption{Fine-tuned copies. (A) Mean risk score of each copy's sessions, with the held-out PGSI 8+ and PGSI 0 means as vertical lines. H, H2 and H3 learned from PGSI 8+ sessions; the other four learned from PGSI 0 sessions. (B) Three features of play for copies H and L and for held-out people.}
 \label{fig:copies}
 \end{figure}
