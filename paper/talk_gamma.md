@@ -37,6 +37,7 @@ Notes: The weights make winners and losers stand for the same mix of bets, so an
 - The loss effect on raising is +23.0 points in real money (95% range +18.3 to +27.9) and +16.1 in the lab.
 - Much of it is a doubling system. 44% of raises after a loss double the stake exactly, and 64% do in the lab.
 - People also cash out on a win that brings them back to their starting balance.
+Callback: Compare with the hands on the board.
 Figure: fig1_human
 Notes: Compare this with the hands on the board. Before we had any human number, seven fresh AI models (three Opus, two Sonnet, two Haiku) forecast this effect at +2 points, and all seven expected lab players to raise after a win. The effect holds when we drop the 24 players who double five or more times in a row (+18.8) and when we match on odds (+22.9).
 
@@ -118,5 +119,6 @@ Notes: Each analysis plan, with written expectations, was committed before its n
 - A stake cap tested on the logistic model would look far more effective for the typical player than it is (+27.5 against +5.1).
 - Tested on Haiku, the same cap would look useless (+1.1).
 - Next: run the same method on a licensed casino's bet-level log, and score agents on who reacts as well as on the average.
+Callback: Back to the hands on the board: which of you would raise? None of our agents could tell.
 Figure: simple bar chart of the per-player raise effect: people +6.0, logistic model +27.5, recurrent network +18.8, Sonnet +5.6, Haiku +0.0.
 Notes: We ran no policy simulation, so this is an argument from the numbers. Data requests to casinos are drafted and not yet sent. Look back at the hands on the board: a useful simulator has to know which of you would raise, and none of ours could.
