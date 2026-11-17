@@ -1,0 +1,747 @@
+{
+ "weights": {
+  "frozen": {
+   "raise_after_loss": 0.134,
+   "raise_after_win": 0.1339,
+   "stake_share": 0.3286,
+   "stake_cv": -0.0702,
+   "n_spins": -0.118,
+   "mean_win_chance": -0.2827,
+   "bust": 0.0767,
+   "stake_trend": -0.0101
+  },
+  "refit": {
+   "raise_after_loss": 0.0121,
+   "raise_after_win": -0.0087,
+   "stake_share": 0.1615,
+   "stake_cv": -0.0342,
+   "n_spins": 0.2483,
+   "mean_win_chance": -0.372,
+   "bust": 0.2609,
+   "stake_trend": 0.4463
+  }
+ },
+ "refit_penalty": "none",
+ "frozen_rebuild_max_abs_diff": 0.0,
+ "n_fit_refit": 266,
+ "n_fit_frozen": 553,
+ "pos_fit_refit": 73,
+ "people_sd": {
+  "frozen": 0.511,
+  "refit": 0.7115
+ },
+ "people": {
+  "frozen": {
+   "held-out": {
+    "mean_8plus": 0.0743,
+    "mean_0": -0.1027,
+    "n_8plus": 73,
+    "n_0": 193,
+    "gap": {
+     "effect": 0.177,
+     "rng": [
+      0.035,
+      0.3144
+     ]
+    },
+    "auc": 0.6093
+   },
+   "train": {
+    "mean_8plus": 0.2207,
+    "mean_0": -0.0671,
+    "n_8plus": 129,
+    "n_0": 424,
+    "gap": {
+     "effect": 0.2879,
+     "rng": [
+      0.1777,
+      0.3994
+     ]
+    },
+    "auc": 0.6377
+   }
+  },
+  "refit": {
+   "held-out": {
+    "mean_8plus": 0.337,
+    "mean_0": -0.1275,
+    "n_8plus": 73,
+    "n_0": 193,
+    "gap": {
+     "effect": 0.4644,
+     "rng": [
+      0.2832,
+      0.6303
+     ]
+    },
+    "auc": 0.6917
+   },
+   "train": {
+    "mean_8plus": 0.2311,
+    "mean_0": 0.0125,
+    "n_8plus": 129,
+    "n_0": 424,
+    "gap": {
+     "effect": 0.2186,
+     "rng": [
+      0.0613,
+      0.374
+     ]
+    },
+    "auc": 0.5888
+   }
+  }
+ },
+ "copies": {
+  "frozen": {
+   "mean": {
+    "H": 0.2226,
+    "H2": 0.0978,
+    "H3": 0.1275,
+    "L": -0.1567,
+    "P1": -0.0606,
+    "P2": -0.1277,
+    "M": -0.1972,
+    "A0": 0.2623,
+    "A1": 0.2354,
+    "A2": 0.1129,
+    "B0": -0.0254,
+    "B1": -0.0188,
+    "B2": -0.026
+   },
+   "order": [
+    "H",
+    "H3",
+    "H2",
+    "P1",
+    "P2",
+    "L",
+    "M"
+   ],
+   "h_above_all": true,
+   "lowest_h": "H2",
+   "highest_pc": "P1"
+  },
+  "refit": {
+   "mean": {
+    "H": 0.1035,
+    "H2": -0.0359,
+    "H3": -0.0899,
+    "L": -0.3371,
+    "P1": -0.1052,
+    "P2": -0.0032,
+    "M": -0.1654,
+    "A0": 0.0334,
+    "A1": 0.174,
+    "A2": -0.2135,
+    "B0": -0.1843,
+    "B1": -0.0535,
+    "B2": -0.1565
+   },
+   "order": [
+    "H",
+    "P2",
+    "H2",
+    "H3",
+    "P1",
+    "M",
+    "L"
+   ],
+   "h_above_all": false,
+   "lowest_h": "H3",
+   "highest_pc": "P2"
+  }
+ },
+ "gaps": {
+  "frozen": {
+   "pairs": {
+    "H-L": {
+     "effect": 0.3792,
+     "rng": [
+      0.2104,
+      0.5621
+     ],
+     "in_sd": 0.7421
+    },
+    "H-P1": {
+     "effect": 0.2831,
+     "rng": [
+      0.1408,
+      0.4399
+     ],
+     "in_sd": 0.5541
+    },
+    "H-P2": {
+     "effect": 0.3502,
+     "rng": [
+      0.1657,
+      0.5292
+     ],
+     "in_sd": 0.6854
+    },
+    "H-M": {
+     "effect": 0.4198,
+     "rng": [
+      0.2572,
+      0.5863
+     ],
+     "in_sd": 0.8215
+    },
+    "H2-L": {
+     "effect": 0.2545,
+     "rng": [
+      0.0781,
+      0.4478
+     ],
+     "in_sd": 0.498
+    },
+    "H2-P1": {
+     "effect": 0.1584,
+     "rng": [
+      0.0077,
+      0.3158
+     ],
+     "in_sd": 0.31
+    },
+    "H2-P2": {
+     "effect": 0.2255,
+     "rng": [
+      0.038,
+      0.4231
+     ],
+     "in_sd": 0.4412
+    },
+    "H2-M": {
+     "effect": 0.295,
+     "rng": [
+      0.1055,
+      0.4815
+     ],
+     "in_sd": 0.5773
+    },
+    "H3-L": {
+     "effect": 0.2842,
+     "rng": [
+      0.1086,
+      0.4623
+     ],
+     "in_sd": 0.5561
+    },
+    "H3-P1": {
+     "effect": 0.1881,
+     "rng": [
+      0.0433,
+      0.3329
+     ],
+     "in_sd": 0.368
+    },
+    "H3-P2": {
+     "effect": 0.2552,
+     "rng": [
+      0.0669,
+      0.4391
+     ],
+     "in_sd": 0.4993
+    },
+    "H3-M": {
+     "effect": 0.3247,
+     "rng": [
+      0.156,
+      0.5059
+     ],
+     "in_sd": 0.6354
+    }
+   },
+   "average": 0.2848,
+   "average_in_sd": 0.5574,
+   "n_pairs_positive": 12,
+   "n_pairs_range_above_0": 12
+  },
+  "refit": {
+   "pairs": {
+    "H-L": {
+     "effect": 0.4406,
+     "rng": [
+      0.1898,
+      0.6484
+     ],
+     "in_sd": 0.6192
+    },
+    "H-P1": {
+     "effect": 0.2087,
+     "rng": [
+      -0.0293,
+      0.4241
+     ],
+     "in_sd": 0.2933
+    },
+    "H-P2": {
+     "effect": 0.1067,
+     "rng": [
+      -0.1005,
+      0.334
+     ],
+     "in_sd": 0.15
+    },
+    "H-M": {
+     "effect": 0.269,
+     "rng": [
+      0.0489,
+      0.4881
+     ],
+     "in_sd": 0.378
+    },
+    "H2-L": {
+     "effect": 0.3012,
+     "rng": [
+      0.0594,
+      0.5947
+     ],
+     "in_sd": 0.4233
+    },
+    "H2-P1": {
+     "effect": 0.0693,
+     "rng": [
+      -0.2165,
+      0.3433
+     ],
+     "in_sd": 0.0975
+    },
+    "H2-P2": {
+     "effect": -0.0326,
+     "rng": [
+      -0.2954,
+      0.2261
+     ],
+     "in_sd": -0.0459
+    },
+    "H2-M": {
+     "effect": 0.1296,
+     "rng": [
+      -0.116,
+      0.3863
+     ],
+     "in_sd": 0.1821
+    },
+    "H3-L": {
+     "effect": 0.2472,
+     "rng": [
+      -0.019,
+      0.5318
+     ],
+     "in_sd": 0.3474
+    },
+    "H3-P1": {
+     "effect": 0.0153,
+     "rng": [
+      -0.2632,
+      0.2536
+     ],
+     "in_sd": 0.0215
+    },
+    "H3-P2": {
+     "effect": -0.0867,
+     "rng": [
+      -0.3566,
+      0.1778
+     ],
+     "in_sd": -0.1218
+    },
+    "H3-M": {
+     "effect": 0.0756,
+     "rng": [
+      -0.189,
+      0.3015
+     ],
+     "in_sd": 0.1062
+    }
+   },
+   "average": 0.1453,
+   "average_in_sd": 0.2042,
+   "n_pairs_positive": 10,
+   "n_pairs_range_above_0": 3
+  }
+ },
+ "gru": {
+  "frozen": {
+   "mean": {
+    "A0": 0.2623,
+    "A1": 0.2354,
+    "A2": 0.1129,
+    "B0": -0.0254,
+    "B1": -0.0188,
+    "B2": -0.026
+   },
+   "pooled_gap": {
+    "effect": 0.2327,
+    "rng": [
+     0.1668,
+     0.2951
+    ],
+    "in_sd": 0.4553
+   },
+   "pair_gaps": {
+    "A0-B0": 0.2877,
+    "A0-B1": 0.2812,
+    "A0-B2": 0.2884,
+    "A1-B0": 0.2607,
+    "A1-B1": 0.2542,
+    "A1-B2": 0.2614,
+    "A2-B0": 0.1383,
+    "A2-B1": 0.1317,
+    "A2-B2": 0.1389
+   },
+   "seed0_gap": 0.2877,
+   "ratio_to_copy_gap": 0.8168
+  },
+  "refit": {
+   "mean": {
+    "A0": 0.0334,
+    "A1": 0.174,
+    "A2": -0.2135,
+    "B0": -0.1843,
+    "B1": -0.0535,
+    "B2": -0.1565
+   },
+   "pooled_gap": {
+    "effect": 0.1458,
+    "rng": [
+     0.0705,
+     0.2221
+    ],
+    "in_sd": 0.2049
+   },
+   "pair_gaps": {
+    "A0-B0": 0.2177,
+    "A0-B1": 0.0869,
+    "A0-B2": 0.1899,
+    "A1-B0": 0.3583,
+    "A1-B1": 0.2274,
+    "A1-B2": 0.3304,
+    "A2-B0": -0.0292,
+    "A2-B1": -0.16,
+    "A2-B2": -0.057
+   },
+   "seed0_gap": 0.2177,
+   "ratio_to_copy_gap": 1.0031
+  }
+ },
+ "info": {
+  "H": {
+   "n": 300,
+   "n_break": 40,
+   "n_scored": 90,
+   "mean_spins": 4.9733,
+   "mean_win_chance": 0.447,
+   "bust": 0.2,
+   "stake_share": 0.2895
+  },
+  "H2": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 61,
+   "mean_spins": 3.6133,
+   "mean_win_chance": 0.4644,
+   "bust": 0.1311,
+   "stake_share": 0.2413
+  },
+  "H3": {
+   "n": 300,
+   "n_break": 17,
+   "n_scored": 53,
+   "mean_spins": 3.3767,
+   "mean_win_chance": 0.4396,
+   "bust": 0.1509,
+   "stake_share": 0.2541
+  },
+  "L": {
+   "n": 300,
+   "n_break": 34,
+   "n_scored": 64,
+   "mean_spins": 4.35,
+   "mean_win_chance": 0.5167,
+   "bust": 0.0781,
+   "stake_share": 0.1776
+  },
+  "P1": {
+   "n": 300,
+   "n_break": 30,
+   "n_scored": 74,
+   "mean_spins": 4.06,
+   "mean_win_chance": 0.4816,
+   "bust": 0.0676,
+   "stake_share": 0.189
+  },
+  "P2": {
+   "n": 300,
+   "n_break": 26,
+   "n_scored": 57,
+   "mean_spins": 4.0767,
+   "mean_win_chance": 0.4788,
+   "bust": 0.0877,
+   "stake_share": 0.1692
+  },
+  "M": {
+   "n": 300,
+   "n_break": 24,
+   "n_scored": 42,
+   "mean_spins": 3.5967,
+   "mean_win_chance": 0.5085,
+   "bust": 0.0952,
+   "stake_share": 0.1718
+  },
+  "A0": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 154,
+   "mean_spins": 7.54,
+   "mean_win_chance": 0.4749,
+   "bust": 0.2727,
+   "stake_share": 0.2916
+  },
+  "A1": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 162,
+   "mean_spins": 8.3833,
+   "mean_win_chance": 0.4697,
+   "bust": 0.2901,
+   "stake_share": 0.2691
+  },
+  "A2": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 129,
+   "mean_spins": 6.31,
+   "mean_win_chance": 0.4875,
+   "bust": 0.1473,
+   "stake_share": 0.2344
+  },
+  "B0": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 145,
+   "mean_spins": 8.5633,
+   "mean_win_chance": 0.5345,
+   "bust": 0.1172,
+   "stake_share": 0.2071
+  },
+  "B1": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 136,
+   "mean_spins": 8.0033,
+   "mean_win_chance": 0.5237,
+   "bust": 0.1324,
+   "stake_share": 0.2053
+  },
+  "B2": {
+   "n": 300,
+   "n_break": 0,
+   "n_scored": 140,
+   "mean_spins": 7.8667,
+   "mean_win_chance": 0.5141,
+   "bust": 0.1,
+   "stake_share": 0.2032
+  }
+ },
+ "habit": {
+  "cut": 8.3333,
+  "n_pairs": 400,
+  "n_defined": 287,
+  "n_stronger": 140,
+  "n_other": 147,
+  "copies": {
+   "H": {
+    "stronger": {
+     "effect": 18.4055,
+     "rng": [
+      11.7512,
+      25.2225
+     ]
+    },
+    "other": {
+     "effect": 1.3962,
+     "rng": [
+      -0.2699,
+      3.1305
+     ]
+    },
+    "diff": {
+     "effect": 17.0093,
+     "rng": [
+      10.4347,
+      24.1227
+     ]
+    },
+    "all": {
+     "effect": 6.6425
+    }
+   },
+   "H2": {
+    "stronger": {
+     "effect": 18.0907,
+     "rng": [
+      11.7543,
+      24.945
+     ]
+    },
+    "other": {
+     "effect": 1.5923,
+     "rng": [
+      0.0248,
+      3.3259
+     ]
+    },
+    "diff": {
+     "effect": 16.4984,
+     "rng": [
+      10.1509,
+      23.1708
+     ]
+    },
+    "all": {
+     "effect": 7.2758
+    }
+   },
+   "H3": {
+    "stronger": {
+     "effect": 14.8807,
+     "rng": [
+      8.3504,
+      21.6159
+     ]
+    },
+    "other": {
+     "effect": 0.0209,
+     "rng": [
+      -1.4631,
+      1.4134
+     ]
+    },
+    "diff": {
+     "effect": 14.8599,
+     "rng": [
+      8.5005,
+      21.8375
+     ]
+    },
+    "all": {
+     "effect": 5.3662
+    }
+   },
+   "L": {
+    "stronger": {
+     "effect": 12.1394,
+     "rng": [
+      5.4691,
+      19.4359
+     ]
+    },
+    "other": {
+     "effect": -2.3204,
+     "rng": [
+      -3.761,
+      -1.1488
+     ]
+    },
+    "diff": {
+     "effect": 14.4597,
+     "rng": [
+      7.7943,
+      21.6306
+     ]
+    },
+    "all": {
+     "effect": 2.2135
+    }
+   },
+   "P1": {
+    "stronger": {
+     "effect": 26.6509,
+     "rng": [
+      17.883,
+      35.6782
+     ]
+    },
+    "other": {
+     "effect": 1.0728,
+     "rng": [
+      -0.3598,
+      2.4889
+     ]
+    },
+    "diff": {
+     "effect": 25.5781,
+     "rng": [
+      16.8962,
+      34.8068
+     ]
+    },
+    "all": {
+     "effect": 9.713
+    }
+   },
+   "P2": {
+    "stronger": {
+     "effect": 24.4769,
+     "rng": [
+      15.2434,
+      34.0219
+     ]
+    },
+    "other": {
+     "effect": -0.2446,
+     "rng": [
+      -1.691,
+      1.1276
+     ]
+    },
+    "diff": {
+     "effect": 24.7214,
+     "rng": [
+      15.581,
+      34.445
+     ]
+    },
+    "all": {
+     "effect": 8.4297
+    }
+   },
+   "M": {
+    "stronger": {
+     "effect": 32.1714,
+     "rng": [
+      22.5818,
+      41.6641
+     ]
+    },
+    "other": {
+     "effect": 2.2722,
+     "rng": [
+      0.548,
+      4.0764
+     ]
+    },
+    "diff": {
+     "effect": 29.8991,
+     "rng": [
+      20.2373,
+      39.6155
+     ]
+    },
+    "all": {
+     "effect": 12.3314
+    }
+   }
+  }
+ },
+ "frozen_check": {
+  "expected_average_gap": 0.285
+ },
+ "expectations": {
+  "e1": false,
+  "e2": true,
+  "e3": false
+ }
+}
