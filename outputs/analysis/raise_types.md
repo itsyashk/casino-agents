@@ -105,3 +105,32 @@ Split by the balance **before** the spin (fixed before the result). Loss effect 
 | 4 | fast bets carry under 30% of the E effect | -0.2 [-0.5, +0.1]% | right |
 | 5 | lab effect larger below the start than above | below minus above -21.6 [-27.1, -16.0] | wrong (point below 0; 95% range excludes 0) |
 
+## 6. Post hoc (not pre-registered): is the lab gap who the players are?
+
+Asked after review: players who double after every loss may sit above the start balance more, so the gap between below and above could be about who plays, not where they stand. Same weights and player bootstrap. Loss effect on raising, loss minus win, points. 'Above minus below' = minus the 'below minus above' column.
+
+**1. Same players only** (players with trial spins both below and above the start): 836 players, 10,916 spins.
+
+| sample | below start | above start | below minus above | players | spins |
+|---|---|---|---|---|---|
+| same players, all raises | +8.7 [+5.0, +12.7] | +30.1 [+23.1, +36.3] | -21.4 [-27.7, -14.8] | 836 | 10,916 |
+| same players, without exact doubles | +3.4 [+0.9, +5.8] | +4.8 [+1.7, +8.1] | | | |
+
+**2. Split by the player's own doubling habit** (chance = a lost spin with a next spin; habit = share of those answered with an exact double; 'prior' uses only decisions before this spin, 'whole-session' uses all of them and can mix in the outcome).
+
+| habit group | below start | above start | below minus above | players | spins |
+|---|---|---|---|---|---|
+| prior habit: high (rate >= 0.5, 2+ earlier chances) | +36.6 [+25.5, +46.8] | +80.5 [+74.6, +84.3] | -43.9 [-56.1, -32.5] | 389 | 3,011 |
+| prior habit: low (rate < 0.5, 2+ earlier chances) | +3.7 [+1.2, +6.2] | +7.6 [+1.1, +15.3] | -3.9 [-11.2, +3.2] | 1,303 | 10,013 |
+| prior habit: unknown (under 2 earlier chances) | +5.5 [+1.2, +9.6] | +13.5 [+10.6, +16.8] | -8.0 [-13.0, -3.2] | 2,502 | 4,515 |
+| whole-session habit: high (rate >= 0.5) | +52.2 [+41.6, +63.2] | +84.7 [+81.1, +87.4] | -32.5 [-43.8, -21.6] | 323 | 3,327 |
+| whole-session habit: low (rate < 0.5) | +2.6 [+0.4, +4.8] | +5.9 [+1.2, +11.1] | -3.2 [-8.3, +1.3] | 2,328 | 14,212 |
+
+**3. Player fixed effects** (weighted linear probability model of raised on loss, above-start and loss x above-start, spins below or above start only; coefficients x 100; 95% range from the player bootstrap).
+
+| coefficient | estimate | players | spins |
+|---|---|---|---|
+| loss effect below start (loss coefficient) | +7.9 [+5.1, +10.6] | 2,651 | 17,539 |
+| above minus below (spin above start) | -7.6 [-11.4, -3.8] | 2,651 | 17,539 |
+| loss x above: above minus below loss effect | +23.7 [+17.7, +29.5] | 2,651 | 17,539 |
+

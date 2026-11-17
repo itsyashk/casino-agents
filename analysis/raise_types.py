@@ -197,11 +197,117 @@ def effect_table(R, title):
     return md + [""]
 
 
+def add_habit(f, kw):
+    """Player's doubling rate after a loss: over earlier decisions only (prior) and over the whole session (whole)."""
+    pid = f["pid"].to_numpy()
+    opp = kw["lost"] & f["go"].to_numpy(bool)
+    dbl = opp & (np.abs(kw["sn"] - 2 * kw["s"]) < 1e-9)
+    g = lambda a: pd.Series(a.astype(float)).groupby(pid)
+    po, pd_ = g(opp).cumsum().to_numpy() - opp, g(dbl).cumsum().to_numpy() - dbl      # through the previous spin
+    f = f.copy()
+    f["prior_opps"], f["prior_rate"] = po, np.where(po > 0, pd_ / np.maximum(po, 1), np.nan)
+    f["whole_rate"] = g(dbl).transform("sum").to_numpy() / np.maximum(g(opp).transform("sum").to_numpy(), 1)
+    f["whole_opps"] = g(opp).transform("sum").to_numpy()
+    return f
+
+
+def fe_lpm(est, y, x_loss, above, m):
+    """Weighted player-fixed-effects linear probability model of y on loss, above, loss x above. Points.
+    Returns the loss x above coefficient (above minus below loss effect) and the loss coefficient (below start)."""
+    y, L, A = (np.asarray(v, float) for v in (y, x_loss, above))
+    X = np.stack([L, A, L * A], 1)
+    c = est.c
+    idx = np.flatnonzero(m)
+    y, X, c, w0 = y[idx], X[idx], c[idx], est.ipw[idx]
+    u, c = np.unique(c, return_inverse=True)
+    def fit(cnt):
+        w = w0 * cnt[c]
+        sw = np.bincount(c, w)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            ym = np.bincount(c, w * y) / sw
+            Xm = np.stack([np.bincount(c, w * X[:, j]) / sw for j in range(3)], 1)
+        yd, Xd = y - ym[c], X - Xm[c]
+        keep = w > 0
+        Xw = Xd[keep] * w[keep, None]
+        return 100 * np.linalg.lstsq(Xw.T @ Xd[keep], Xw.T @ yd[keep], rcond=None)[0]
+    pt = fit(np.ones(len(u)))
+    return pt, fit, u
+
+
+def within(N, f, grp):
+    """Post-hoc checks that the below/above gap in the lab is not just who the players are."""
+    r = f["raise"].to_numpy(float)
+    c = N.c
+    below, above = grp == "below", grp == "above"
+    out = {}
+    # 1. players with trial spins both below and above
+    nb, na = np.bincount(c[below], minlength=N.P), np.bincount(c[above], minlength=N.P)
+    both = ((nb > 0) & (na > 0))[c]
+    ms = (below | above) & both
+    out["both_sides"] = dict(players=int(((nb > 0) & (na > 0)).sum()), spins=int(ms.sum()))
+    def pair(m):
+        a = {g: Lv(N, r, m & (grp == g)).effect() for g in ("below", "above")}
+        d = res(a["below"]["effect"] - a["above"]["effect"], a["below"]["boot"] - a["above"]["boot"])
+        a["below_minus_above"] = d
+        a["players"] = int(len(np.unique(c[m & (below | above)])))
+        a["spins"] = int((m & (below | above)).sum())
+        return a
+    out["1_same_players"] = pair(both)
+    out["1_same_players_without_A1"] = {g: Lv(N, r * (1 - f["A1"].to_numpy(float)), both & (grp == g)).effect()
+                                        for g in ("below", "above")}
+    # 2. habit
+    pr, wr, po = f["prior_rate"].to_numpy(), f["whole_rate"].to_numpy(), f["prior_opps"].to_numpy()
+    habit = {"prior habit: high (rate >= 0.5, 2+ earlier chances)": (po >= 2) & (pr >= 0.5),
+             "prior habit: low (rate < 0.5, 2+ earlier chances)": (po >= 2) & (pr < 0.5),
+             "prior habit: unknown (under 2 earlier chances)": po < 2,
+             "whole-session habit: high (rate >= 0.5)": wr >= 0.5, "whole-session habit: low (rate < 0.5)": wr < 0.5}
+    out["2_habit"] = {k: pair(m) for k, m in habit.items()}
+    # 3. fixed effects
+    m = below | above
+    pt, fit, u = fe_lpm(N, r, (~N.win).astype(float), above.astype(float), m)
+    cm = N.c[m]
+    ucode = np.unique(cm)
+    pos = np.searchsorted(ucode, cm)
+    boots = []
+    for rep in range(N.B.shape[0]):
+        boots.append(fit(N.B[rep, ucode]))
+    boots = np.array(boots)
+    names = ["loss effect below start (loss coefficient)", "above minus below (spin above start)", "loss x above: above minus below loss effect"]
+    out["3_fixed_effects"] = {n: res(pt[j], boots[:, j], players=int(len(ucode)), spins=int(m.sum())) for j, n in enumerate(names)}
+    return out
+
+
+def within_md(W):
+    md = ["## 6. Post hoc (not pre-registered): is the lab gap who the players are?\n",
+          "Asked after review: players who double after every loss may sit above the start balance more, so the gap "
+          "between below and above could be about who plays, not where they stand. Same weights and player bootstrap. "
+          "Loss effect on raising, loss minus win, points. 'Above minus below' = minus the 'below minus above' column.\n",
+          f"**1. Same players only** (players with trial spins both below and above the start): "
+          f"{W['both_sides']['players']:,} players, {W['both_sides']['spins']:,} spins.\n",
+          "| sample | below start | above start | below minus above | players | spins |", "|---|---|---|---|---|---|"]
+    a = W["1_same_players"]
+    md.append(f"| same players, all raises | {fmt(a['below'], 1)} | {fmt(a['above'], 1)} | {fmt(a['below_minus_above'], 1)} | {a['players']:,} | {a['spins']:,} |")
+    b = W["1_same_players_without_A1"]
+    md.append(f"| same players, without exact doubles | {fmt(b['below'], 1)} | {fmt(b['above'], 1)} | | | |")
+    md += ["", "**2. Split by the player's own doubling habit** (chance = a lost spin with a next spin; habit = share of "
+           "those answered with an exact double; 'prior' uses only decisions before this spin, 'whole-session' uses all "
+           "of them and can mix in the outcome).\n",
+           "| habit group | below start | above start | below minus above | players | spins |", "|---|---|---|---|---|---|"]
+    for k, a in W["2_habit"].items():
+        md.append(f"| {k} | {fmt(a['below'], 1)} | {fmt(a['above'], 1)} | {fmt(a['below_minus_above'], 1)} | {a['players']:,} | {a['spins']:,} |")
+    md += ["", "**3. Player fixed effects** (weighted linear probability model of raised on loss, above-start and loss x "
+           "above-start, spins below or above start only; coefficients x 100; 95% range from the player bootstrap).\n",
+           "| coefficient | estimate | players | spins |", "|---|---|---|---|"]
+    for k, a in W["3_fixed_effects"].items():
+        md.append(f"| {k} | {fmt(a, 1)} | {a['players']:,} | {a['spins']:,} |")
+    return md + [""]
+
+
 def main():
     fe, kwe, info_e = e_frame()
     fn_full, fg, kwn, grp, info_n = n_frame()
     te = add_types(fe, kwe)
-    tn = add_types(fn_full, kwn)
+    tn = add_habit(add_types(fn_full, kwn), kwn)
     te["fast"] = (te["gap"].to_numpy() < 30)
     te, tn_ = te[te["trial"]].reset_index(drop=True), tn[tn["trial"]]
     grp = grp[tn["trial"].to_numpy()]
@@ -221,6 +327,7 @@ def main():
     afford = (tn_["before"].to_numpy() >= 3 * tn_["stake"].to_numpy() - 1e-9)    # post hoc: a double is affordable after a loss
     BA_aff = below_above(N, tn_, np.where(afford, grp, "skip"))
 
+    WI = within(N, tn_, grp)
     # E check: payout rule (win pays stake x 0.99 / p) is built in; nothing to read from Paid_ETH here
     fastE = RE["all"]["share"]["share_of_effect_carried_by_fast"]
     ex = {
@@ -244,7 +351,7 @@ def main():
         "5_firm": ex["5"]["lo"] > 0,
     }
     out = dict(prereg="context/prereg-raise-types-2026-11-16.md", units="percent of raises after a loss (shares); points (effects, LOSS minus WIN)",
-               tolerance=TOL, checks=chk, E=RE, N=RN, sensitivity=dict(E=SE, N=SN), lab_below_above=BA, lab_below_above_posthoc_affordable=BA_aff,
+               tolerance=TOL, checks=chk, E=RE, N=RN, sensitivity=dict(E=SE, N=SN), lab_below_above=BA, lab_below_above_posthoc_affordable=BA_aff, posthoc_within_players=WI,
                expectation_numbers=ex, verdicts=verdict,
                data=dict(E_trial=len(te), N_trial=len(tn_), E_info=info_e, N_info=info_n))
     with open(OUTPUTS / "analysis/raise_types.json", "w") as fh:
@@ -297,7 +404,7 @@ def main():
            f"| 3 | without A1 the effect stays above +5 in both | E {fmt(RE['all']['effect']['without A1'], 1)}; N {fmt(RN['all']['effect']['without A1'], 1)} | {'right' if verdict['3'] else 'wrong'} (E point above +5: {ex['3']['E']['effect'] > 5}, N: {ex['3']['N']['effect'] > 5}; lower ends above +5: E {ex['3']['E']['lo'] > 5}, N {ex['3']['N']['lo'] > 5}) |",
            f"| 4 | fast bets carry under 30% of the E effect | {fmt(fastE, 1)}% | {'right' if verdict['4'] else 'wrong'} |",
            f"| 5 | lab effect larger below the start than above | below minus above {fmt(d['raise_'], 1)} | {'right' if verdict['5'] else 'wrong'} (point {'above' if verdict['5'] else 'below'} 0; 95% range {'excludes' if (ex['5']['lo'] > 0 or d['raise_']['ci_hi'] < 0) else 'includes'} 0) |",
-           ""]
+           "", *within_md(WI)]
     with open(OUTPUTS / "analysis/raise_types.md", "w", encoding="utf-8") as fh:
         fh.write("\n".join(md) + "\n")
     print("\n".join(md))
