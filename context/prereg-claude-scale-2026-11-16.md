@@ -82,3 +82,10 @@ Laptop only, through the cached `claude -p` caller (`rcall` in `agent_reactions_
 ## What would change this plan
 
 Any change after the first scored call goes in the report's Deviations section with the reason.
+
+## Addendum (2026-11-16, after the Job A pilot, before the rest of Job A was scored)
+
+Sonnet in the stand-in framings never stops, so every session runs the full 40 decisions (about 0.25 USD per session). The 6 USD stop was reached after 90 sessions. Changes:
+- Job A cap raised to 11 USD; Job B cap lowered to 33 USD, so together they cannot pass 44 USD (hard limit 45).
+- Sonnet in the three stand-in framings uses session numbers 0 to 4 per arm (10 sessions per cell) instead of 0 to 49. Sonnet "as itself" (stops at once, 1 call per session) and all Haiku cells keep 0 to 49.
+- Expectations are unchanged. A3 is judged on whatever sessions exist, and the report shows the n.
