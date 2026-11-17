@@ -1,0 +1,1575 @@
+{
+ "prereg": "context/prereg-raise-types-2026-11-16.md",
+ "units": "percent of raises after a loss (shares); points (effects, LOSS minus WIN)",
+ "tolerance": 0.02,
+ "checks": {
+  "E raise loss effect (should be +23.0)": {
+   "effect": 22.9699,
+   "ci_lo": 18.253,
+   "ci_hi": 27.9027,
+   "n_win": 101854,
+   "n_loss": 62600,
+   "loss_level": 41.4032,
+   "win_level": 18.4334
+  },
+  "N raise loss effect (should be +16.1)": {
+   "effect": 16.0777,
+   "ci_lo": 12.8943,
+   "ci_hi": 18.8967,
+   "n_win": 9824,
+   "n_loss": 11767,
+   "loss_level": 29.7583,
+   "win_level": 13.6806
+  }
+ },
+ "E": {
+  "all": {
+   "share": {
+    "n_raises_after_loss": 27676,
+    "n_loss_bets": 62600,
+    "raw_share_A1": 37.0827,
+    "raw_share_A1_A2_B_C": {
+     "A1": 37.0827,
+     "A2": 1.1707,
+     "B": 0.4842,
+     "C": 61.2625
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 33.0151,
+      "ci_lo": 25.8784,
+      "ci_hi": 39.871
+     },
+     "A2": {
+      "effect": 1.666,
+      "ci_lo": 1.2013,
+      "ci_hi": 2.1645
+     },
+     "B": {
+      "effect": 0.5345,
+      "ci_lo": 0.3967,
+      "ci_hi": 0.7159
+     },
+     "C": {
+      "effect": 64.7844,
+      "ci_lo": 58.0353,
+      "ci_hi": 72.0319
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 0.7238,
+     "ci_lo": 0.5562,
+     "ci_hi": 0.9197
+    },
+    "weighted_share_fast": {
+     "effect": 0.727,
+     "ci_lo": 0.306,
+     "ci_hi": 1.4796
+    },
+    "raw_share_fast": 1.3261,
+    "share_of_effect_carried_by_fast": {
+     "effect": -0.2144,
+     "ci_lo": -0.5108,
+     "ci_hi": 0.083
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 22.9699,
+     "ci_lo": 18.253,
+     "ci_hi": 27.9027,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 41.4032,
+     "win_level": 18.4334
+    },
+    "part carried by A1 exact double": {
+     "effect": 10.04,
+     "ci_lo": 7.0611,
+     "ci_hi": 13.711,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 13.6693,
+     "win_level": 3.6293
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.6898,
+     "ci_lo": 0.5157,
+     "ci_hi": 0.8996,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 0.6898,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.1955,
+     "ci_lo": 0.1372,
+     "ci_hi": 0.2654,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 0.2213,
+     "win_level": 0.0258
+    },
+    "part carried by C other": {
+     "effect": 12.0446,
+     "ci_lo": 8.7319,
+     "ci_hi": 15.7391,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 26.8228,
+     "win_level": 14.7783
+    },
+    "without A1": {
+     "effect": 12.9298,
+     "ci_lo": 9.6179,
+     "ci_hi": 16.6356,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 27.7339,
+     "win_level": 14.8041
+    },
+    "without A1, A2": {
+     "effect": 12.2401,
+     "ci_lo": 8.8997,
+     "ci_hi": 15.9619,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 27.0441,
+     "win_level": 14.8041
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 12.0446,
+     "ci_lo": 8.7319,
+     "ci_hi": 15.7391,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 26.8228,
+     "win_level": 14.7783
+    },
+    "without fast bets": {
+     "effect": 23.0191,
+     "ci_lo": 18.281,
+     "ci_hi": 27.975,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 41.1022,
+     "win_level": 18.0831
+    },
+    "part carried by fast bets": {
+     "effect": -0.0493,
+     "ci_lo": -0.112,
+     "ci_hi": 0.0195,
+     "n_win": 101854,
+     "n_loss": 62600,
+     "loss_level": 0.301,
+     "win_level": 0.3503
+    }
+   }
+  },
+  "long shot p < 0.3": {
+   "share": {
+    "n_raises_after_loss": 3551,
+    "n_loss_bets": 11867,
+    "raw_share_A1": 20.3323,
+    "raw_share_A1_A2_B_C": {
+     "A1": 20.3323,
+     "A2": 0.6759,
+     "B": 0.5351,
+     "C": 78.4568
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 20.3068,
+      "ci_lo": 17.0803,
+      "ci_hi": 23.0298
+     },
+     "A2": {
+      "effect": 0.6899,
+      "ci_lo": 0.3681,
+      "ci_hi": 0.9537
+     },
+     "B": {
+      "effect": 0.5339,
+      "ci_lo": 0.3246,
+      "ci_hi": 0.8379
+     },
+     "C": {
+      "effect": 78.4694,
+      "ci_lo": 75.6293,
+      "ci_hi": 81.6865
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 0.5651,
+     "ci_lo": 0.3406,
+     "ci_hi": 0.8847
+    },
+    "weighted_share_fast": {
+     "effect": 8.1406,
+     "ci_lo": 3.0284,
+     "ci_hi": 13.395
+    },
+    "raw_share_fast": 8.3075,
+    "share_of_effect_carried_by_fast": {
+     "effect": -23.475,
+     "ci_lo": -248.8771,
+     "ci_hi": 220.1188
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 2.2466,
+     "ci_lo": -0.7148,
+     "ci_hi": 5.5905,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 29.6427,
+     "win_level": 27.3961
+    },
+    "part carried by A1 exact double": {
+     "effect": 0.4981,
+     "ci_lo": -0.851,
+     "ci_hi": 1.8657,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 6.0195,
+     "win_level": 5.5214
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.2045,
+     "ci_lo": 0.0957,
+     "ci_hi": 0.3149,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 0.2045,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.1583,
+     "ci_lo": 0.0924,
+     "ci_hi": 0.2336,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 0.1583,
+     "win_level": 0.0
+    },
+    "part carried by C other": {
+     "effect": 1.3857,
+     "ci_lo": -1.7688,
+     "ci_hi": 5.0012,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 23.2604,
+     "win_level": 21.8747
+    },
+    "without A1": {
+     "effect": 1.7485,
+     "ci_lo": -1.5047,
+     "ci_hi": 5.4138,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 23.6232,
+     "win_level": 21.8747
+    },
+    "without A1, A2": {
+     "effect": 1.544,
+     "ci_lo": -1.6299,
+     "ci_hi": 5.1437,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 23.4187,
+     "win_level": 21.8747
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 1.3857,
+     "ci_lo": -1.7688,
+     "ci_hi": 5.0012,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 23.2604,
+     "win_level": 21.8747
+    },
+    "without fast bets": {
+     "effect": 2.774,
+     "ci_lo": -0.263,
+     "ci_hi": 5.9105,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 27.2296,
+     "win_level": 24.4556
+    },
+    "part carried by fast bets": {
+     "effect": -0.5274,
+     "ci_lo": -1.1257,
+     "ci_hi": 0.1227,
+     "n_win": 2045,
+     "n_loss": 11867,
+     "loss_level": 2.4131,
+     "win_level": 2.9405
+    }
+   }
+  },
+  "middle 0.3-0.7": {
+   "share": {
+    "n_raises_after_loss": 20245,
+    "n_loss_bets": 38995,
+    "raw_share_A1": 44.0257,
+    "raw_share_A1_A2_B_C": {
+     "A1": 44.0257,
+     "A2": 0.8348,
+     "B": 0.4396,
+     "C": 54.6999
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 44.2601,
+      "ci_lo": 32.2125,
+      "ci_hi": 53.7985
+     },
+     "A2": {
+      "effect": 0.8909,
+      "ci_lo": 0.6062,
+      "ci_hi": 1.1988
+     },
+     "B": {
+      "effect": 0.4404,
+      "ci_lo": 0.3292,
+      "ci_hi": 0.5608
+     },
+     "C": {
+      "effect": 54.4086,
+      "ci_lo": 44.9653,
+      "ci_hi": 66.4222
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 0.5442,
+     "ci_lo": 0.4074,
+     "ci_hi": 0.709
+    },
+    "weighted_share_fast": {
+     "effect": 0.31,
+     "ci_lo": 0.1665,
+     "ci_hi": 0.5151
+    },
+    "raw_share_fast": 0.326,
+    "share_of_effect_carried_by_fast": {
+     "effect": 0.023,
+     "ci_lo": -0.1533,
+     "ci_hi": 0.2118
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 36.1601,
+     "ci_lo": 29.4555,
+     "ci_hi": 42.8715,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 51.3355,
+     "win_level": 15.1754
+    },
+    "part carried by A1 exact double": {
+     "effect": 19.1293,
+     "ci_lo": 13.6119,
+     "ci_hi": 25.4447,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 22.7211,
+     "win_level": 3.5918
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.4574,
+     "ci_lo": 0.3359,
+     "ci_hi": 0.5829,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 0.4574,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.1954,
+     "ci_lo": 0.1361,
+     "ci_hi": 0.2522,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 0.2261,
+     "win_level": 0.0306
+    },
+    "part carried by C other": {
+     "effect": 16.378,
+     "ci_lo": 11.0251,
+     "ci_hi": 23.498,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 27.9309,
+     "win_level": 11.553
+    },
+    "without A1": {
+     "effect": 17.0308,
+     "ci_lo": 11.7352,
+     "ci_hi": 24.1809,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 28.6144,
+     "win_level": 11.5836
+    },
+    "without A1, A2": {
+     "effect": 16.5734,
+     "ci_lo": 11.2328,
+     "ci_hi": 23.7037,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 28.157,
+     "win_level": 11.5836
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 16.378,
+     "ci_lo": 11.0251,
+     "ci_hi": 23.498,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 27.9309,
+     "win_level": 11.553
+    },
+    "without fast bets": {
+     "effect": 36.1517,
+     "ci_lo": 29.4315,
+     "ci_hi": 42.9084,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 51.1763,
+     "win_level": 15.0246
+    },
+    "part carried by fast bets": {
+     "effect": 0.0083,
+     "ci_lo": -0.0539,
+     "ci_hi": 0.0773,
+     "n_win": 40924,
+     "n_loss": 38995,
+     "loss_level": 0.1591,
+     "win_level": 0.1508
+    }
+   }
+  },
+  "safe p > 0.7": {
+   "share": {
+    "n_raises_after_loss": 3880,
+    "n_loss_bets": 11738,
+    "raw_share_A1": 16.1856,
+    "raw_share_A1_A2_B_C": {
+     "A1": 16.1856,
+     "A2": 3.3763,
+     "B": 0.6701,
+     "C": 79.768
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 15.324,
+      "ci_lo": 12.3298,
+      "ci_hi": 18.2594
+     },
+     "A2": {
+      "effect": 3.2159,
+      "ci_lo": 2.1526,
+      "ci_hi": 4.4399
+     },
+     "B": {
+      "effect": 0.7016,
+      "ci_lo": 0.4028,
+      "ci_hi": 1.123
+     },
+     "C": {
+      "effect": 80.7585,
+      "ci_lo": 77.1333,
+      "ci_hi": 84.2465
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 1.0709,
+     "ci_lo": 0.7272,
+     "ci_hi": 1.5195
+    },
+    "weighted_share_fast": {
+     "effect": 0.144,
+     "ci_lo": 0.0452,
+     "ci_hi": 0.2857
+    },
+    "raw_share_fast": 0.1546,
+    "share_of_effect_carried_by_fast": {
+     "effect": -0.1144,
+     "ci_lo": -0.6498,
+     "ci_hi": 0.3624
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 12.1811,
+     "ci_lo": 7.8643,
+     "ci_hi": 17.005,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 32.5343,
+     "win_level": 20.3532
+    },
+    "part carried by A1 exact double": {
+     "effect": 1.6908,
+     "ci_lo": 0.9308,
+     "ci_hi": 2.4745,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 4.9856,
+     "win_level": 3.2947
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 1.0463,
+     "ci_lo": 0.7051,
+     "ci_hi": 1.4534,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 1.0463,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.2028,
+     "ci_lo": 0.1087,
+     "ci_hi": 0.3343,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 0.2283,
+     "win_level": 0.0255
+    },
+    "part carried by C other": {
+     "effect": 9.2412,
+     "ci_lo": 5.6312,
+     "ci_hi": 13.8814,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 26.2742,
+     "win_level": 17.033
+    },
+    "without A1": {
+     "effect": 10.4903,
+     "ci_lo": 6.7978,
+     "ci_hi": 15.2464,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 27.5488,
+     "win_level": 17.0584
+    },
+    "without A1, A2": {
+     "effect": 9.444,
+     "ci_lo": 5.7922,
+     "ci_hi": 14.0574,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 26.5025,
+     "win_level": 17.0584
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 9.2412,
+     "ci_lo": 5.6312,
+     "ci_hi": 13.8814,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 26.2742,
+     "win_level": 17.033
+    },
+    "without fast bets": {
+     "effect": 12.1951,
+     "ci_lo": 7.893,
+     "ci_hi": 17.0232,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 32.4875,
+     "win_level": 20.2924
+    },
+    "part carried by fast bets": {
+     "effect": -0.0139,
+     "ci_lo": -0.0724,
+     "ci_hi": 0.041,
+     "n_win": 58885,
+     "n_loss": 11738,
+     "loss_level": 0.0469,
+     "win_level": 0.0608
+    }
+   }
+  }
+ },
+ "N": {
+  "all": {
+   "share": {
+    "n_raises_after_loss": 3474,
+    "n_loss_bets": 11767,
+    "raw_share_A1": 64.3638,
+    "raw_share_A1_A2_B_C": {
+     "A1": 64.3638,
+     "A2": 0.5469,
+     "B": 2.5043,
+     "C": 32.5849
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 66.1212,
+      "ci_lo": 62.5354,
+      "ci_hi": 69.2696
+     },
+     "A2": {
+      "effect": 0.4574,
+      "ci_lo": 0.2445,
+      "ci_hi": 0.694
+     },
+     "B": {
+      "effect": 2.4693,
+      "ci_lo": 1.984,
+      "ci_hi": 3.043
+     },
+     "C": {
+      "effect": 30.9521,
+      "ci_lo": 28.0081,
+      "ci_hi": 34.5028
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 2.6038,
+     "ci_lo": 2.0923,
+     "ci_hi": 3.2428
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 16.0777,
+     "ci_lo": 12.8943,
+     "ci_hi": 18.8967,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 29.7583,
+     "win_level": 13.6806
+    },
+    "part carried by A1 exact double": {
+     "effect": 13.1459,
+     "ci_lo": 10.5373,
+     "ci_hi": 15.4581,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 19.6765,
+     "win_level": 6.5306
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.1361,
+     "ci_lo": 0.0733,
+     "ci_hi": 0.2045,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 0.1361,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.6273,
+     "ci_lo": 0.4744,
+     "ci_hi": 0.8265,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 0.7348,
+     "win_level": 0.1075
+    },
+    "part carried by C other": {
+     "effect": 2.1684,
+     "ci_lo": 0.7398,
+     "ci_hi": 3.4519,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 9.2108,
+     "win_level": 7.0424
+    },
+    "without A1": {
+     "effect": 2.9318,
+     "ci_lo": 1.5475,
+     "ci_hi": 4.2104,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 10.0818,
+     "win_level": 7.15
+    },
+    "without A1, A2": {
+     "effect": 2.7957,
+     "ci_lo": 1.3997,
+     "ci_hi": 4.065,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 9.9456,
+     "win_level": 7.15
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 2.1684,
+     "ci_lo": 0.7398,
+     "ci_hi": 3.4519,
+     "n_win": 9824,
+     "n_loss": 11767,
+     "loss_level": 9.2108,
+     "win_level": 7.0424
+    }
+   }
+  },
+  "long shot p < 0.3": {
+   "share": {
+    "n_raises_after_loss": 280,
+    "n_loss_bets": 1437,
+    "raw_share_A1": 30.3571,
+    "raw_share_A1_A2_B_C": {
+     "A1": 30.3571,
+     "A2": 2.1429,
+     "B": 3.2143,
+     "C": 64.2857
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 30.3001,
+      "ci_lo": 24.782,
+      "ci_hi": 35.4161
+     },
+     "A2": {
+      "effect": 2.2019,
+      "ci_lo": 0.3997,
+      "ci_hi": 4.408
+     },
+     "B": {
+      "effect": 3.3008,
+      "ci_lo": 1.3856,
+      "ci_hi": 5.8045
+     },
+     "C": {
+      "effect": 64.1972,
+      "ci_lo": 58.2633,
+      "ci_hi": 69.4444
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 4.0502,
+     "ci_lo": 1.9879,
+     "ci_hi": 6.7536
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": -2.0479,
+     "ci_lo": -11.8173,
+     "ci_hi": 7.2069,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 19.2533,
+     "win_level": 21.3012
+    },
+    "part carried by A1 exact double": {
+     "effect": 0.6371,
+     "ci_lo": -5.3151,
+     "ci_hi": 4.8753,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 5.8338,
+     "win_level": 5.1966
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.4239,
+     "ci_lo": 0.077,
+     "ci_hi": 0.8372,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 0.4239,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.6355,
+     "ci_lo": 0.248,
+     "ci_hi": 1.1441,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 0.6355,
+     "win_level": 0.0
+    },
+    "part carried by C other": {
+     "effect": -3.7445,
+     "ci_lo": -12.0941,
+     "ci_hi": 3.9341,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 12.3601,
+     "win_level": 16.1045
+    },
+    "without A1": {
+     "effect": -2.685,
+     "ci_lo": -11.1713,
+     "ci_hi": 4.9712,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 13.4196,
+     "win_level": 16.1045
+    },
+    "without A1, A2": {
+     "effect": -3.1089,
+     "ci_lo": -11.6099,
+     "ci_hi": 4.6017,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 12.9956,
+     "win_level": 16.1045
+    },
+    "without A1, A2, B (C only)": {
+     "effect": -3.7445,
+     "ci_lo": -12.0941,
+     "ci_hi": 3.9341,
+     "n_win": 160,
+     "n_loss": 1437,
+     "loss_level": 12.3601,
+     "win_level": 16.1045
+    }
+   }
+  },
+  "middle 0.3-0.7": {
+   "share": {
+    "n_raises_after_loss": 3191,
+    "n_loss_bets": 10315,
+    "raw_share_A1": 67.3457,
+    "raw_share_A1_A2_B_C": {
+     "A1": 67.3457,
+     "A2": 0.4074,
+     "B": 2.4444,
+     "C": 29.8026
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 67.5783,
+      "ci_lo": 64.119,
+      "ci_hi": 70.8143
+     },
+     "A2": {
+      "effect": 0.3751,
+      "ci_lo": 0.1865,
+      "ci_hi": 0.6029
+     },
+     "B": {
+      "effect": 2.4594,
+      "ci_lo": 1.9477,
+      "ci_hi": 3.0699
+     },
+     "C": {
+      "effect": 29.5872,
+      "ci_lo": 26.5707,
+      "ci_hi": 33.0745
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 2.5646,
+     "ci_lo": 2.0364,
+     "ci_hi": 3.2363
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": 18.0649,
+     "ci_lo": 14.8697,
+     "ci_hi": 21.1006,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 30.9041,
+     "win_level": 12.8392
+    },
+    "part carried by A1 exact double": {
+     "effect": 14.1433,
+     "ci_lo": 11.4111,
+     "ci_hi": 16.6835,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 20.8844,
+     "win_level": 6.7412
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.1159,
+     "ci_lo": 0.0579,
+     "ci_hi": 0.1831,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 0.1159,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": 0.6449,
+     "ci_lo": 0.4717,
+     "ci_hi": 0.8549,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 0.7601,
+     "win_level": 0.1152
+    },
+    "part carried by C other": {
+     "effect": 3.1608,
+     "ci_lo": 1.9635,
+     "ci_hi": 4.361,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 9.1436,
+     "win_level": 5.9828
+    },
+    "without A1": {
+     "effect": 3.9216,
+     "ci_lo": 2.7423,
+     "ci_hi": 5.0873,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 10.0196,
+     "win_level": 6.098
+    },
+    "without A1, A2": {
+     "effect": 3.8057,
+     "ci_lo": 2.6186,
+     "ci_hi": 4.942,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 9.9037,
+     "win_level": 6.098
+    },
+    "without A1, A2, B (C only)": {
+     "effect": 3.1608,
+     "ci_lo": 1.9635,
+     "ci_hi": 4.361,
+     "n_win": 9089,
+     "n_loss": 10315,
+     "loss_level": 9.1436,
+     "win_level": 5.9828
+    }
+   }
+  },
+  "safe p > 0.7": {
+   "share": {
+    "n_raises_after_loss": 3,
+    "n_loss_bets": 15,
+    "raw_share_A1": 66.6667,
+    "raw_share_A1_A2_B_C": {
+     "A1": 66.6667,
+     "A2": 0.0,
+     "B": 0.0,
+     "C": 33.3333
+    },
+    "weighted_share": {
+     "A1": {
+      "effect": 93.3333,
+      "ci_lo": 0.0,
+      "ci_hi": 100.0
+     },
+     "A2": {
+      "effect": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0
+     },
+     "B": {
+      "effect": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0
+     },
+     "C": {
+      "effect": 6.6667,
+      "ci_lo": 0.0,
+      "ci_hi": 100.0
+     }
+    },
+    "weighted_share_B_incl_A2_overlap": {
+     "effect": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0
+    }
+   },
+   "effect": {
+    "all raises": {
+     "effect": -1.51,
+     "ci_lo": -19.5244,
+     "ci_hi": 22.5904,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 17.2414,
+     "win_level": 18.7514
+    },
+    "part carried by A1 exact double": {
+     "effect": 12.4793,
+     "ci_lo": -4.435,
+     "ci_hi": 36.292,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 16.092,
+     "win_level": 3.6126
+    },
+    "part carried by A2 recover last loss": {
+     "effect": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 0.0,
+     "win_level": 0.0
+    },
+    "part carried by B break-even sizing": {
+     "effect": -0.172,
+     "ci_lo": -0.6519,
+     "ci_hi": 0.0,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 0.0,
+     "win_level": 0.172
+    },
+    "part carried by C other": {
+     "effect": -13.8173,
+     "ci_lo": -17.2829,
+     "ci_hi": -8.8702,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 1.1494,
+     "win_level": 14.9667
+    },
+    "without A1": {
+     "effect": -13.9893,
+     "ci_lo": -17.3747,
+     "ci_hi": -8.9466,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 1.1494,
+     "win_level": 15.1387
+    },
+    "without A1, A2": {
+     "effect": -13.9893,
+     "ci_lo": -17.3747,
+     "ci_hi": -8.9466,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 1.1494,
+     "win_level": 15.1387
+    },
+    "without A1, A2, B (C only)": {
+     "effect": -13.8173,
+     "ci_lo": -17.2829,
+     "ci_hi": -8.8702,
+     "n_win": 575,
+     "n_loss": 15,
+     "loss_level": 1.1494,
+     "win_level": 14.9667
+    }
+   }
+  }
+ },
+ "sensitivity": {
+  "E": {
+   "1%": {
+    "A1": {
+     "effect": 33.0151,
+     "ci_lo": 25.8784,
+     "ci_hi": 39.871
+    },
+    "A2": {
+     "effect": 1.0516,
+     "ci_lo": 0.7654,
+     "ci_hi": 1.3625
+    },
+    "B": {
+     "effect": 0.3192,
+     "ci_lo": 0.228,
+     "ci_hi": 0.4285
+    },
+    "C": {
+     "effect": 65.6141,
+     "ci_lo": 58.9038,
+     "ci_hi": 72.7973
+    }
+   },
+   "2%": {
+    "A1": {
+     "effect": 33.0151,
+     "ci_lo": 25.8784,
+     "ci_hi": 39.871
+    },
+    "A2": {
+     "effect": 1.666,
+     "ci_lo": 1.2013,
+     "ci_hi": 2.1645
+    },
+    "B": {
+     "effect": 0.5345,
+     "ci_lo": 0.3967,
+     "ci_hi": 0.7159
+    },
+    "C": {
+     "effect": 64.7844,
+     "ci_lo": 58.0353,
+     "ci_hi": 72.0319
+    }
+   },
+   "4%": {
+    "A1": {
+     "effect": 33.0151,
+     "ci_lo": 25.8784,
+     "ci_hi": 39.871
+    },
+    "A2": {
+     "effect": 2.5016,
+     "ci_lo": 1.9133,
+     "ci_hi": 3.1153
+    },
+    "B": {
+     "effect": 0.9392,
+     "ci_lo": 0.7422,
+     "ci_hi": 1.1712
+    },
+    "C": {
+     "effect": 63.5441,
+     "ci_lo": 56.708,
+     "ci_hi": 70.8355
+    }
+   }
+  },
+  "N": {
+   "1%": {
+    "A1": {
+     "effect": 66.1212,
+     "ci_lo": 62.5354,
+     "ci_hi": 69.2696
+    },
+    "A2": {
+     "effect": 0.4574,
+     "ci_lo": 0.2445,
+     "ci_hi": 0.694
+    },
+    "B": {
+     "effect": 2.4693,
+     "ci_lo": 1.984,
+     "ci_hi": 3.043
+    },
+    "C": {
+     "effect": 30.9521,
+     "ci_lo": 28.0081,
+     "ci_hi": 34.5028
+    }
+   },
+   "2%": {
+    "A1": {
+     "effect": 66.1212,
+     "ci_lo": 62.5354,
+     "ci_hi": 69.2696
+    },
+    "A2": {
+     "effect": 0.4574,
+     "ci_lo": 0.2445,
+     "ci_hi": 0.694
+    },
+    "B": {
+     "effect": 2.4693,
+     "ci_lo": 1.984,
+     "ci_hi": 3.043
+    },
+    "C": {
+     "effect": 30.9521,
+     "ci_lo": 28.0081,
+     "ci_hi": 34.5028
+    }
+   },
+   "4%": {
+    "A1": {
+     "effect": 66.1212,
+     "ci_lo": 62.5354,
+     "ci_hi": 69.2696
+    },
+    "A2": {
+     "effect": 0.4574,
+     "ci_lo": 0.2445,
+     "ci_hi": 0.694
+    },
+    "B": {
+     "effect": 2.4693,
+     "ci_lo": 1.984,
+     "ci_hi": 3.043
+    },
+    "C": {
+     "effect": 30.9521,
+     "ci_lo": 28.0081,
+     "ci_hi": 34.5028
+    }
+   }
+  }
+ },
+ "lab_below_above": {
+  "below": {
+   "raise_": {
+    "effect": 6.6296,
+    "ci_lo": 4.2742,
+    "ci_hi": 8.8945,
+    "n_win": 3897,
+    "n_loss": 4920,
+    "loss_level": 21.9284,
+    "win_level": 15.2988
+   },
+   "no_A1": {
+    "effect": 2.5223,
+    "ci_lo": 0.8584,
+    "ci_hi": 4.0903,
+    "n_win": 3897,
+    "n_loss": 4920,
+    "loss_level": 10.2654,
+    "win_level": 7.7431
+   },
+   "A1": {
+    "effect": 4.1073,
+    "ci_lo": 2.5346,
+    "ci_hi": 5.8734,
+    "n_win": 3897,
+    "n_loss": 4920,
+    "loss_level": 11.663,
+    "win_level": 7.5557
+   },
+   "B_or_A2": {
+    "effect": 1.7132,
+    "ci_lo": 1.3293,
+    "ci_hi": 2.2083,
+    "n_win": 3897,
+    "n_loss": 4920,
+    "loss_level": 1.98,
+    "win_level": 0.2669
+   },
+   "n_bets": 8817
+  },
+  "at": {
+   "raise_": {
+    "effect": 10.97,
+    "ci_lo": 7.5499,
+    "ci_hi": 14.4465,
+    "n_win": 1856,
+    "n_loss": 2196,
+    "loss_level": 23.9393,
+    "win_level": 12.9693
+   },
+   "no_A1": {
+    "effect": 0.7796,
+    "ci_lo": -1.1913,
+    "ci_hi": 2.4771,
+    "n_win": 1856,
+    "n_loss": 2196,
+    "loss_level": 7.829,
+    "win_level": 7.0494
+   },
+   "A1": {
+    "effect": 10.1904,
+    "ci_lo": 7.3975,
+    "ci_hi": 13.2286,
+    "n_win": 1856,
+    "n_loss": 2196,
+    "loss_level": 16.1103,
+    "win_level": 5.9198
+   },
+   "B_or_A2": {
+    "effect": 0.0833,
+    "ci_lo": 0.0,
+    "ci_hi": 0.2119,
+    "n_win": 1856,
+    "n_loss": 2196,
+    "loss_level": 0.0833,
+    "win_level": 0.0
+   },
+   "n_bets": 4052
+  },
+  "above": {
+   "raise_": {
+    "effect": 28.1808,
+    "ci_lo": 22.5922,
+    "ci_hi": 33.83,
+    "n_win": 4071,
+    "n_loss": 4651,
+    "loss_level": 40.6003,
+    "win_level": 12.4195
+   },
+   "no_A1": {
+    "effect": 4.3448,
+    "ci_lo": 1.6915,
+    "ci_hi": 6.9741,
+    "n_win": 4071,
+    "n_loss": 4651,
+    "loss_level": 10.9616,
+    "win_level": 6.6167
+   },
+   "A1": {
+    "effect": 23.8359,
+    "ci_lo": 19.3497,
+    "ci_hi": 28.4067,
+    "n_win": 4071,
+    "n_loss": 4651,
+    "loss_level": 29.6387,
+    "win_level": 5.8028
+   },
+   "B_or_A2": {
+    "effect": 0.1003,
+    "ci_lo": 0.0217,
+    "ci_hi": 0.209,
+    "n_win": 4071,
+    "n_loss": 4651,
+    "loss_level": 0.1003,
+    "win_level": 0.0
+   },
+   "n_bets": 8722
+  },
+  "below_minus_above": {
+   "raise_": {
+    "effect": -21.5512,
+    "ci_lo": -27.0883,
+    "ci_hi": -16.0108
+   },
+   "no_A1": {
+    "effect": -1.8226,
+    "ci_lo": -4.9609,
+    "ci_hi": 1.1622
+   },
+   "A1": {
+    "effect": -19.7286,
+    "ci_lo": -24.4503,
+    "ci_hi": -15.2936
+   },
+   "B_or_A2": {
+    "effect": 1.6129,
+    "ci_lo": 1.2027,
+    "ci_hi": 2.1187
+   }
+  }
+ },
+ "lab_below_above_posthoc_affordable": {
+  "below": {
+   "raise_": {
+    "effect": 8.6009,
+    "ci_lo": 5.5663,
+    "ci_hi": 11.4188,
+    "n_win": 2965,
+    "n_loss": 3912,
+    "loss_level": 26.6625,
+    "win_level": 18.0616
+   },
+   "no_A1": {
+    "effect": 2.8583,
+    "ci_lo": 0.7962,
+    "ci_hi": 4.8521,
+    "n_win": 2965,
+    "n_loss": 3912,
+    "loss_level": 11.8541,
+    "win_level": 8.9958
+   },
+   "A1": {
+    "effect": 5.7427,
+    "ci_lo": 3.7638,
+    "ci_hi": 7.944,
+    "n_win": 2965,
+    "n_loss": 3912,
+    "loss_level": 14.8084,
+    "win_level": 9.0657
+   },
+   "B_or_A2": {
+    "effect": 1.5393,
+    "ci_lo": 1.1233,
+    "ci_hi": 2.0076,
+    "n_win": 2965,
+    "n_loss": 3912,
+    "loss_level": 1.8129,
+    "win_level": 0.2736
+   },
+   "n_bets": 6877
+  },
+  "at": {
+   "raise_": {
+    "effect": 11.6215,
+    "ci_lo": 7.9353,
+    "ci_hi": 15.3852,
+    "n_win": 1639,
+    "n_loss": 2000,
+    "loss_level": 26.1645,
+    "win_level": 14.543
+   },
+   "no_A1": {
+    "effect": 0.582,
+    "ci_lo": -1.5338,
+    "ci_hi": 2.4086,
+    "n_win": 1639,
+    "n_loss": 2000,
+    "loss_level": 8.4869,
+    "win_level": 7.9049
+   },
+   "A1": {
+    "effect": 11.0395,
+    "ci_lo": 7.9804,
+    "ci_hi": 14.3835,
+    "n_win": 1639,
+    "n_loss": 2000,
+    "loss_level": 17.6777,
+    "win_level": 6.6382
+   },
+   "B_or_A2": {
+    "effect": 0.0914,
+    "ci_lo": 0.0,
+    "ci_hi": 0.2324,
+    "n_win": 1639,
+    "n_loss": 2000,
+    "loss_level": 0.0914,
+    "win_level": 0.0
+   },
+   "n_bets": 3639
+  },
+  "above": {
+   "raise_": {
+    "effect": 28.4936,
+    "ci_lo": 22.8217,
+    "ci_hi": 34.1213,
+    "n_win": 4022,
+    "n_loss": 4606,
+    "loss_level": 41.042,
+    "win_level": 12.5483
+   },
+   "no_A1": {
+    "effect": 4.3789,
+    "ci_lo": 1.71,
+    "ci_hi": 7.0528,
+    "n_win": 4022,
+    "n_loss": 4606,
+    "loss_level": 11.0642,
+    "win_level": 6.6854
+   },
+   "A1": {
+    "effect": 24.1148,
+    "ci_lo": 19.5451,
+    "ci_hi": 28.6776,
+    "n_win": 4022,
+    "n_loss": 4606,
+    "loss_level": 29.9777,
+    "win_level": 5.863
+   },
+   "B_or_A2": {
+    "effect": 0.1014,
+    "ci_lo": 0.0219,
+    "ci_hi": 0.2109,
+    "n_win": 4022,
+    "n_loss": 4606,
+    "loss_level": 0.1014,
+    "win_level": 0.0
+   },
+   "n_bets": 8628
+  },
+  "below_minus_above": {
+   "raise_": {
+    "effect": -19.8927,
+    "ci_lo": -25.741,
+    "ci_hi": -14.0248
+   },
+   "no_A1": {
+    "effect": -1.5206,
+    "ci_lo": -4.7215,
+    "ci_hi": 1.6673
+   },
+   "A1": {
+    "effect": -18.3721,
+    "ci_lo": -23.0298,
+    "ci_hi": -13.8321
+   },
+   "B_or_A2": {
+    "effect": 1.4379,
+    "ci_lo": 0.9972,
+    "ci_hi": 1.8989
+   }
+  }
+ },
+ "expectation_numbers": {
+  "1": {
+   "E": {
+    "A1": 33.0151,
+    "A2": 1.666,
+    "B": 0.5345,
+    "C": 64.7844
+   },
+   "N": {
+    "A1": 66.1212,
+    "A2": 0.4574,
+    "B": 2.4693,
+    "C": 30.9521
+   }
+  },
+  "2": {
+   "E": {
+    "B": 0.5345,
+    "B_incl_A2_overlap": 0.7238
+   },
+   "N": {
+    "B": 2.4693,
+    "B_incl_A2_overlap": 2.6038
+   }
+  },
+  "3": {
+   "E": {
+    "effect": 12.9298,
+    "lo": 9.6179
+   },
+   "N": {
+    "effect": 2.9318,
+    "lo": 1.5475
+   }
+  },
+  "4": {
+   "point": -0.2144,
+   "lo": -0.5108,
+   "hi": 0.083
+  },
+  "5": {
+   "point": -21.5512,
+   "lo": -27.0883
+  }
+ },
+ "verdicts": {
+  "1": false,
+  "2": true,
+  "2_with_overlap": true,
+  "3": false,
+  "3_firm": false,
+  "4": true,
+  "5": false,
+  "5_firm": false
+ },
+ "data": {
+  "E_trial": 164454,
+  "N_trial": 21591,
+  "E_info": {
+   "rows": 185841,
+   "players": 2652,
+   "resolved": 183980,
+   "zero_bet_days": [
+    "2017-04-25",
+    "2017-04-26",
+    "2017-04-27",
+    "2017-04-28",
+    "2017-05-19",
+    "2017-05-20",
+    "2017-05-21",
+    "2017-05-22",
+    "2017-05-31"
+   ],
+   "data_end": "2017-12-12 04:16:00",
+   "dropped_window": 19,
+   "script_players": 24,
+   "top1_players": 27
+  },
+  "N_info": {
+   "spins": 29875,
+   "players": 3802,
+   "spins_by_study": {
+    "fun stops 2022": 11597,
+    "speed 2022": 4688,
+    "think 2023": 13590
+   },
+   "simple_rule_2023": {
+    "both": 10027,
+    "payoff_only": 8,
+    "odds_only": 4,
+    "neither": 3551,
+    "n_mismatch_on_simple": 7,
+    "payoff_array_matches_return": 1.0
+   },
+   "simple_share": 0.7495,
+   "kept_after_loss_share_of_simple": 0.9642
+  }
+ }
+}
