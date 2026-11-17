@@ -41,3 +41,8 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out

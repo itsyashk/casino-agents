@@ -94,10 +94,10 @@ def letter(ax, s):
 
 
 # ---------- Figure 1: people ----------
-# Matched even-money stop (win minus loss): E +3.6 [+2.1, +5.3], N +3.0 [+2.0, +4.1].
-# Not in any outputs/analysis file. Source: context/report-bet-trials-2026-11-09.md line 44
-# (also context/paper-draft-2026-11.md Table 1). Hardcoded.
-MATCHED_WIN_MINUS_LOSS = {"E": (3.6, 2.1, 5.3), "N": (3.0, 2.0, 4.1)}
+# Stop at even-money odds (win chance 0.45 to 0.55), from paper_checks.json "c" (stored loss minus
+# win, so flip() turns it into the win-minus-loss form the other rows use).
+pc = load("paper_checks")
+MATCHED_WIN_MINUS_LOSS = {g: flip(pc["c"][g]) for g in ("E", "N")}
 
 tg = bt["targets"]
 hu = ar["human"]
@@ -105,7 +105,7 @@ rows1 = [  # label, E (win-minus-loss), N (win-minus-loss)
     ("Raise the stake", tg["F3"], tg["F4"]),
     ("Lower the stake", tg["F5"], tg["F6"]),
     ("Stop, all bets", tg["F1"], tg["F2"]),
-    ("Stop, matched even odds", MATCHED_WIN_MINUS_LOSS["E"], MATCHED_WIN_MINUS_LOSS["N"]),
+    ("Stop, even-money odds", MATCHED_WIN_MINUS_LOSS["E"], MATCHED_WIN_MINUS_LOSS["N"]),
     ("Stop: a win would restore\nthe start balance$^{\\dagger}$", hu["E|all|ahead_mid|stop"], hu["N|all|ahead|stop"]),
     ("Stop: a win would leave the\nplayer below it$^{\\dagger}$", hu["E|all|behind_mid|stop"], hu["N|all|behind|stop"]),
 ]
@@ -335,7 +335,7 @@ def write_numbers():
         "bet_trials.json targets.F3 (E), F4 (N)",
         "bet_trials.json targets.F5 (E), F6 (N)",
         "bet_trials.json targets.F1 (E), F2 (N)",
-        "HARDCODED: context/report-bet-trials-2026-11-09.md line 44 (not in any outputs/analysis file); stored there as win minus loss: E +3.6 [+2.1, +5.3], N +3.0 [+2.0, +4.1]",
+        "paper_checks.json c.E, c.N (win chance 0.45 to 0.55; stored loss minus win, flipped twice)",
         "agent_reactions.json human['E|all|ahead_mid|stop'] (E, middle odds), human['N|all|ahead|stop'] (N)",
         "agent_reactions.json human['E|all|behind_mid|stop'] (E, middle odds), human['N|all|behind|stop'] (N)",
     ]
