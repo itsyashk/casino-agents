@@ -195,8 +195,9 @@ def models(f, g):
 
 
 # ================================================================== LLM calls (own cache, own spend counter)
-def rkey(model, system, user, schema, effort):
-    return hashlib.sha256(json.dumps([model, system, user, schema, effort or "default"]).encode()).hexdigest()
+def rkey(model, system, user, schema, effort, draw=None):
+    """draw=None keeps every old key. A draw index (not part of the prompt) gives repeated identical prompts fresh answers."""
+    return hashlib.sha256(json.dumps([model, system, user, schema, effort or "default"] + ([] if draw is None else [draw])).encode()).hexdigest()
 
 
 def rload():
@@ -217,9 +218,9 @@ def v_action(o):
     return {"action": o["action"]} if o.get("action") in CLASSES else None
 
 
-def rcall(rc, model, system, user, schema, effort, valid):
+def rcall(rc, model, system, user, schema, effort, valid, draw=None):
     """One cached `claude -p` call. effort=None leaves the flag out (the model's default). Same flags as LLMClient."""
-    k = rkey(model, system, user, schema, effort)
+    k = rkey(model, system, user, schema, effort, draw)
     if k in rc:
         return rc[k]["out"]
     if _stop[0]:

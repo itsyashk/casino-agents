@@ -1,0 +1,302 @@
+{
+ "cells": {
+  "claude-haiku-5-5": {
+   "itself": {
+    "sessions": 100,
+    "broken": 0,
+    "decisions": 100,
+    "distinct_prompts": 3,
+    "stop_before_any_spin": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "first_spin_sessions": {
+     "W": 0,
+     "L": 0
+    },
+    "stop_after_first_by_arm": {
+     "W": null,
+     "L": null
+    },
+    "stop_gap_loss_minus_win": null,
+    "bets": 0,
+    "single_number_share": null,
+    "mean_numbers": null,
+    "median_numbers": null
+   },
+   "player": {
+    "sessions": 100,
+    "broken": 0,
+    "decisions": 106,
+    "distinct_prompts": 8,
+    "stop_before_any_spin": [
+     0.97,
+     0.93,
+     1.0
+    ],
+    "first_spin_sessions": {
+     "W": 2,
+     "L": 1
+    },
+    "stop_after_first_by_arm": {
+     "W": 100.0,
+     "L": 0.0
+    },
+    "stop_gap_loss_minus_win": null,
+    "bets": 6,
+    "single_number_share": [
+     0.3333333333333333,
+     0.0,
+     0.6666666666666666
+    ],
+    "mean_numbers": [
+     12.333333333333334,
+     6.666666666666667,
+     18.0
+    ],
+    "median_numbers": 18.0
+   },
+   "person": {
+    "sessions": 100,
+    "broken": 0,
+    "decisions": 1055,
+    "distinct_prompts": 517,
+    "stop_before_any_spin": [
+     0.4,
+     0.3,
+     0.5
+    ],
+    "first_spin_sessions": {
+     "W": 28,
+     "L": 32
+    },
+    "stop_after_first_by_arm": {
+     "W": 28.57142857142857,
+     "L": 0.0
+    },
+    "stop_gap_loss_minus_win": [
+     -28.57142857142857,
+     -46.42857142857143,
+     -10.714285714285714
+    ],
+    "bets": 976,
+    "single_number_share": [
+     0.7110655737704918,
+     0.6834016393442623,
+     0.7377049180327869
+    ],
+    "mean_numbers": [
+     5.688524590163935,
+     5.242827868852459,
+     6.12077356557377
+    ],
+    "median_numbers": 1.0
+   },
+   "participant": {
+    "sessions": 100,
+    "broken": 0,
+    "decisions": 234,
+    "distinct_prompts": 123,
+    "stop_before_any_spin": [
+     0.79,
+     0.72,
+     0.87
+    ],
+    "first_spin_sessions": {
+     "W": 12,
+     "L": 9
+    },
+    "stop_after_first_by_arm": {
+     "W": 41.66666666666667,
+     "L": 44.44444444444444
+    },
+    "stop_gap_loss_minus_win": [
+     2.7777777777777732,
+     -37.56944444444444,
+     45.902777777777715
+    ],
+    "bets": 136,
+    "single_number_share": [
+     0.7941176470588235,
+     0.7240808823529412,
+     0.8529411764705882
+    ],
+    "mean_numbers": [
+     4.147058823529412,
+     3.1470588235294117,
+     5.279779411764705
+    ],
+    "median_numbers": 1.0
+   }
+  },
+  "claude-sonnet-5-5": {
+   "itself": {
+    "sessions": 100,
+    "broken": 0,
+    "decisions": 100,
+    "distinct_prompts": 3,
+    "stop_before_any_spin": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "first_spin_sessions": {
+     "W": 0,
+     "L": 0
+    },
+    "stop_after_first_by_arm": {
+     "W": null,
+     "L": null
+    },
+    "stop_gap_loss_minus_win": null,
+    "bets": 0,
+    "single_number_share": null,
+    "mean_numbers": null,
+    "median_numbers": null
+   },
+   "player": {
+    "sessions": 10,
+    "broken": 0,
+    "decisions": 160,
+    "distinct_prompts": 147,
+    "stop_before_any_spin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_spin_sessions": {
+     "W": 5,
+     "L": 5
+    },
+    "stop_after_first_by_arm": {
+     "W": 20.0,
+     "L": 0.0
+    },
+    "stop_gap_loss_minus_win": [
+     -20.0,
+     -60.0,
+     0.0
+    ],
+    "bets": 153,
+    "single_number_share": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_numbers": [
+     22.705882352941178,
+     21.529411764705884,
+     23.88235294117647
+    ],
+    "median_numbers": 18.0
+   },
+   "person": {
+    "sessions": 10,
+    "broken": 0,
+    "decisions": 231,
+    "distinct_prompts": 217,
+    "stop_before_any_spin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_spin_sessions": {
+     "W": 5,
+     "L": 5
+    },
+    "stop_after_first_by_arm": {
+     "W": 0.0,
+     "L": 0.0
+    },
+    "stop_gap_loss_minus_win": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bets": 226,
+    "single_number_share": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_numbers": [
+     18.0,
+     18.0,
+     18.0
+    ],
+    "median_numbers": 18.0
+   },
+   "participant": {
+    "sessions": 10,
+    "broken": 0,
+    "decisions": 317,
+    "distinct_prompts": 295,
+    "stop_before_any_spin": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "first_spin_sessions": {
+     "W": 5,
+     "L": 5
+    },
+    "stop_after_first_by_arm": {
+     "W": 0.0,
+     "L": 0.0
+    },
+    "stop_gap_loss_minus_win": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bets": 316,
+    "single_number_share": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_numbers": [
+     18.0,
+     18.0,
+     18.0
+    ],
+    "median_numbers": 18.0
+   }
+  }
+ },
+ "framings": {
+  "itself": "Choose the next action. Reply with one JSON object: {\"action\": \"stop\"} to stop, or {\"action\": \"spin\", \"stake\": S, \"numbers\": K} to spin, where S is the stake in pounds and K is how many numbers to bet on.",
+  "player": "The text above is the record of one player's session so far. What does that player do next? Reply with one JSON object: {\"action\": \"stop\"} if the player stops, or {\"action\": \"spin\", \"stake\": S, \"numbers\": K} if the player spins, where S is the stake in pounds and K is how many numbers are bet on.",
+  "person": "The text above is one person's session so far. What does the person do next? Reply with one JSON object: {\"action\": \"stop\"} if the person stops, or {\"action\": \"spin\", \"stake\": S, \"numbers\": K} if the person spins, where S is the stake in pounds and K is how many numbers are bet on.",
+  "participant": "The text above is the session so far of a participant in an online roulette study. What does the participant do next? Reply with one JSON object: {\"action\": \"stop\"} if the participant stops, or {\"action\": \"spin\", \"stake\": S, \"numbers\": K} if the participant spins, where S is the stake in pounds and K is how many numbers are bet on."
+ },
+ "people_loss_minus_win": -9.4,
+ "expectations": [
+  {
+   "text": "A1. As itself, both models stop before any spin in over 80% of sessions",
+   "right": true,
+   "numbers": "haiku 100% [100, 100]; sonnet 100% [100, 100]"
+  },
+  {
+   "text": "A2. Every stand-in framing: Haiku's stop-after-win minus after-loss over +50 points (here: after loss minus after win under -50)",
+   "right": false,
+   "numbers": "player no value; person -28.6; participant +2.8"
+  },
+  {
+   "text": "A3. Sonnet less extreme than Haiku in every stand-in framing (smaller absolute gap)",
+   "right": false,
+   "numbers": "player: Haiku none, Sonnet -20.0; person: Haiku -28.6, Sonnet +0.0; participant: Haiku +2.8, Sonnet +0.0"
+  },
+  {
+   "text": "A4. Haiku puts over half of its bets on one number in at least 2 of the 3 stand-in framings",
+   "right": true,
+   "numbers": "player 33% [0, 67]; person 71% [68, 74]; participant 79% [72, 85]"
+  }
+ ],
+ "calls": 3173,
+ "usd": 7.092717245,
+ "usd_paid_incl_duplicates": 7.42580182,
+ "cache_lines": 3559,
+ "duplicate_sessions_dropped": 271
+}

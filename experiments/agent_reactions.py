@@ -418,9 +418,9 @@ def wait_for_ram(min_gb=4.0):
     """Pause LLM calls while the laptop has under 4 GB of free RAM (the call cache makes this safe)."""
     import subprocess
     while True:
-        r = subprocess.run(["powershell", "-Command", "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB"],
-                           capture_output=True, text=True).stdout.strip()
-        if not r or float(r) >= min_gb:
+        r = subprocess.run(["powershell", "-Command", "(Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory/1MB; "
+                            "(Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1MB"], capture_output=True, text=True).stdout.split()
+        if len(r) < 2 or (float(r[0]) >= min_gb and float(r[1]) >= 2000 / 1024):    # free RAM >= 4 GB and free commit memory >= 2000 MB
             return
         time.sleep(30)
 
