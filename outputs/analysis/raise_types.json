@@ -1474,6 +1474,219 @@
    }
   }
  },
+ "posthoc_within_players": {
+  "both_sides": {
+   "players": 836,
+   "spins": 10916
+  },
+  "1_same_players": {
+   "below": {
+    "effect": 8.7232,
+    "ci_lo": 4.9924,
+    "ci_hi": 12.6607,
+    "n_win": 2452,
+    "n_loss": 2371,
+    "loss_level": 24.0014,
+    "win_level": 15.2782
+   },
+   "above": {
+    "effect": 30.1369,
+    "ci_lo": 23.0791,
+    "ci_hi": 36.3054,
+    "n_win": 2663,
+    "n_loss": 3430,
+    "loss_level": 43.1726,
+    "win_level": 13.0357
+   },
+   "below_minus_above": {
+    "effect": -21.4137,
+    "ci_lo": -27.7375,
+    "ci_hi": -14.8412
+   },
+   "players": 836,
+   "spins": 10916
+  },
+  "1_same_players_without_A1": {
+   "below": {
+    "effect": 3.3912,
+    "ci_lo": 0.949,
+    "ci_hi": 5.839,
+    "n_win": 2452,
+    "n_loss": 2371,
+    "loss_level": 10.9937,
+    "win_level": 7.6024
+   },
+   "above": {
+    "effect": 4.8174,
+    "ci_lo": 1.6914,
+    "ci_hi": 8.0532,
+    "n_win": 2663,
+    "n_loss": 3430,
+    "loss_level": 11.6092,
+    "win_level": 6.7918
+   }
+  },
+  "2_habit": {
+   "prior habit: high (rate >= 0.5, 2+ earlier chances)": {
+    "below": {
+     "effect": 36.6107,
+     "ci_lo": 25.4596,
+     "ci_hi": 46.7812,
+     "n_win": 358,
+     "n_loss": 347,
+     "loss_level": 46.6589,
+     "win_level": 10.0482
+    },
+    "above": {
+     "effect": 80.5349,
+     "ci_lo": 74.5553,
+     "ci_hi": 84.3377,
+     "n_win": 1152,
+     "n_loss": 1154,
+     "loss_level": 85.5695,
+     "win_level": 5.0346
+    },
+    "below_minus_above": {
+     "effect": -43.9242,
+     "ci_lo": -56.079,
+     "ci_hi": -32.4871
+    },
+    "players": 389,
+    "spins": 3011
+   },
+   "prior habit: low (rate < 0.5, 2+ earlier chances)": {
+    "below": {
+     "effect": 3.6919,
+     "ci_lo": 1.2362,
+     "ci_hi": 6.1808,
+     "n_win": 2724,
+     "n_loss": 3567,
+     "loss_level": 19.2439,
+     "win_level": 15.552
+    },
+    "above": {
+     "effect": 7.6397,
+     "ci_lo": 1.0931,
+     "ci_hi": 15.3052,
+     "n_win": 1644,
+     "n_loss": 2078,
+     "loss_level": 24.7338,
+     "win_level": 17.094
+    },
+    "below_minus_above": {
+     "effect": -3.9479,
+     "ci_lo": -11.1549,
+     "ci_hi": 3.1568
+    },
+    "players": 1303,
+    "spins": 10013
+   },
+   "prior habit: unknown (under 2 earlier chances)": {
+    "below": {
+     "effect": 5.4985,
+     "ci_lo": 1.1877,
+     "ci_hi": 9.5648,
+     "n_win": 815,
+     "n_loss": 1006,
+     "loss_level": 22.1765,
+     "win_level": 16.678
+    },
+    "above": {
+     "effect": 13.5055,
+     "ci_lo": 10.6303,
+     "ci_hi": 16.8249,
+     "n_win": 1275,
+     "n_loss": 1419,
+     "loss_level": 25.8757,
+     "win_level": 12.3702
+    },
+    "below_minus_above": {
+     "effect": -8.007,
+     "ci_lo": -12.9847,
+     "ci_hi": -3.1976
+    },
+    "players": 2502,
+    "spins": 4515
+   },
+   "whole-session habit: high (rate >= 0.5)": {
+    "below": {
+     "effect": 52.1949,
+     "ci_lo": 41.619,
+     "ci_hi": 63.1736,
+     "n_win": 429,
+     "n_loss": 345,
+     "loss_level": 60.6985,
+     "win_level": 8.5036
+    },
+    "above": {
+     "effect": 84.6898,
+     "ci_lo": 81.0559,
+     "ci_hi": 87.3856,
+     "n_win": 1291,
+     "n_loss": 1262,
+     "loss_level": 88.97,
+     "win_level": 4.2803
+    },
+    "below_minus_above": {
+     "effect": -32.4948,
+     "ci_lo": -43.7972,
+     "ci_hi": -21.5527
+    },
+    "players": 323,
+    "spins": 3327
+   },
+   "whole-session habit: low (rate < 0.5)": {
+    "below": {
+     "effect": 2.6259,
+     "ci_lo": 0.3886,
+     "ci_hi": 4.8251,
+     "n_win": 3468,
+     "n_loss": 4575,
+     "loss_level": 18.7081,
+     "win_level": 16.0821
+    },
+    "above": {
+     "effect": 5.8671,
+     "ci_lo": 1.1619,
+     "ci_hi": 11.1353,
+     "n_win": 2780,
+     "n_loss": 3389,
+     "loss_level": 21.7685,
+     "win_level": 15.9014
+    },
+    "below_minus_above": {
+     "effect": -3.2412,
+     "ci_lo": -8.3005,
+     "ci_hi": 1.2704
+    },
+    "players": 2328,
+    "spins": 14212
+   }
+  },
+  "3_fixed_effects": {
+   "loss effect below start (loss coefficient)": {
+    "effect": 7.9341,
+    "ci_lo": 5.1369,
+    "ci_hi": 10.6003,
+    "players": 2651,
+    "spins": 17539
+   },
+   "above minus below (spin above start)": {
+    "effect": -7.5529,
+    "ci_lo": -11.3561,
+    "ci_hi": -3.7693,
+    "players": 2651,
+    "spins": 17539
+   },
+   "loss x above: above minus below loss effect": {
+    "effect": 23.7009,
+    "ci_lo": 17.7336,
+    "ci_hi": 29.4653,
+    "players": 2651,
+    "spins": 17539
+   }
+  }
+ },
  "expectation_numbers": {
   "1": {
    "E": {
