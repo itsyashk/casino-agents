@@ -1,7 +1,7 @@
 # CasinoAgents: Project Overview
 
 > Simulating human behavior across casino games.
-> Team: Stephen, Yash, Camilla. Final project, 8-week timeline.
+> Team: Yash Kakade, Stephen Lo, Camilla Fezzi. Final project, 8-week timeline.
 > Source: `Final Project Proposal - Stephen_Yash_Camilia.pdf` (proposal + Camilla's notes + Stephen's questions)
 
 ## TL;DR
