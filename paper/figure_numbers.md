@@ -12,8 +12,8 @@ Sign rule: every effect is after a loss minus after a win, in points. 'Flipped' 
 | Lower the stake | N lab | -6.7 [-8.6, -4.7] | yes | same |
 | Stop, all bets | E real money | +0.8 [-0.5, +1.9] | yes | bet_trials.json targets.F1 (E), F2 (N) |
 | Stop, all bets | N lab | -3.7 [-5.2, -2.2] | yes | same |
-| Stop, matched even odds | E real money | -3.6 [-5.3, -2.1] | yes | HARDCODED: context/report-bet-trials-2026-11-09.md line 44 (not in any outputs/analysis file); stored there as win minus loss: E +3.6 [+2.1, +5.3], N +3.0 [+2.0, +4.1] |
-| Stop, matched even odds | N lab | -3.0 [-4.1, -2.0] | yes | same |
+| Stop, even-money odds | E real money | -3.5 [-5.1, -1.8] | yes | paper_checks.json c.E, c.N (win chance 0.45 to 0.55; stored loss minus win, flipped twice) |
+| Stop, even-money odds | N lab | -3.0 [-3.9, -2.0] | yes | same |
 | Stop: a win would restore the start balance (dagger) | E real money | -4.5 [-6.2, -2.8] | yes | agent_reactions.json human['E|all|ahead_mid|stop'] (E, middle odds), human['N|all|ahead|stop'] (N) |
 | Stop: a win would restore the start balance (dagger) | N lab | -5.6 [-7.3, -3.9] | yes | same |
 | Stop: a win would leave the player below it (dagger) | E real money | +5.9 [+4.5, +7.5] | yes | agent_reactions.json human['E|all|behind_mid|stop'] (E, middle odds), human['N|all|behind|stop'] (N) |

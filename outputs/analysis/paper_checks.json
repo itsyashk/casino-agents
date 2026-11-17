@@ -1,0 +1,116 @@
+{
+ "checks": {
+  "pooled E raise": {
+   "effect": 22.9699,
+   "ci_lo": 18.253,
+   "ci_hi": 27.9027
+  },
+  "pooled E placebo raise": {
+   "effect": 0.7095,
+   "ci_lo": 0.1927,
+   "ci_hi": 1.3172
+  }
+ },
+ "a": {
+  "E raise": {
+   "effect": 0.0796,
+   "ci_lo": -0.4622,
+   "ci_hi": 0.6824,
+   "strata": 7217
+  },
+  "E lower": {
+   "effect": -0.2051,
+   "ci_lo": -0.6743,
+   "ci_hi": 0.2742,
+   "strata": 7217
+  },
+  "E longer": {
+   "effect": -0.6239,
+   "ci_lo": -1.0923,
+   "ci_hi": -0.105,
+   "strata": 7217
+  },
+  "E safer": {
+   "effect": -0.3362,
+   "ci_lo": -0.8316,
+   "ci_hi": 0.1156,
+   "strata": 7217
+  },
+  "N raise": {
+   "effect": -0.6555,
+   "ci_lo": -1.977,
+   "ci_hi": 0.5592,
+   "strata": 1603
+  },
+  "N lower": {
+   "effect": -0.0365,
+   "ci_lo": -1.258,
+   "ci_hi": 1.304,
+   "strata": 1603
+  },
+  "N longer": {
+   "effect": -0.6928,
+   "ci_lo": -1.7353,
+   "ci_hi": 0.3294,
+   "strata": 1603
+  },
+  "N safer": {
+   "effect": -0.0809,
+   "ci_lo": -0.6837,
+   "ci_hi": 0.5072,
+   "strata": 1603
+  }
+ },
+ "b": {
+  "E": {
+   "effect": 22.9134,
+   "ci_lo": 18.1853,
+   "ci_hi": 27.8808,
+   "strata": 97
+  },
+  "N": {
+   "effect": 15.9676,
+   "ci_lo": 12.8656,
+   "ci_hi": 18.931,
+   "strata": 19
+  }
+ },
+ "c": {
+  "E": {
+   "effect": -3.4543,
+   "ci_lo": -5.0932,
+   "ci_hi": -1.8202,
+   "n_bets": 53051
+  },
+  "N": {
+   "effect": -2.9637,
+   "ci_lo": -3.9364,
+   "ci_hi": -2.0125,
+   "n_bets": 15713
+  }
+ },
+ "c_strata": {
+  "E": {
+   "effect": -3.437,
+   "ci_lo": -5.0561,
+   "ci_hi": -1.8147,
+   "strata": 11
+  },
+  "N": {
+   "effect": -2.9633,
+   "ci_lo": -3.9391,
+   "ci_hi": -2.0126,
+   "strata": 2
+  }
+ },
+ "d": {
+  "E": {
+   "share_pct": 42.1759,
+   "n_trial_bets": 164454
+  },
+  "N": {
+   "share_pct": 2.7326,
+   "n_trial_bets": 21591
+  }
+ }
+}

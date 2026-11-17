@@ -35,11 +35,11 @@ Notes: The weights make winners and losers stand for the same mix of bets, so an
 
 # A loss makes people raise: 41.4% raise after a loss, 18.4% after a win.
 - The loss effect on raising is +23.0 points in real money (95% range +18.3 to +27.9) and +16.1 in the lab.
-- Much of it is a doubling system. 44% of raises after a loss double the stake exactly, and 64% do in the lab.
+- Much of it is a doubling system. 37% of raises after a loss double the stake exactly (44% at middle odds), and 64% do in the lab.
 - People also cash out on a win that brings them back to their starting balance.
 Callback: Compare with the hands on the board.
 Figure: fig1_human
-Notes: Compare this with the hands on the board. Before we had any human number, seven fresh AI models (three Opus, two Sonnet, two Haiku) forecast this effect at +2 points, and all seven expected lab players to raise after a win. The effect holds when we drop the 24 players who double five or more times in a row (+18.8) and when we match on odds (+22.9).
+Notes: Compare this with the hands on the board. Before we had any human number, seven fresh AI models (three Opus, two Sonnet, two Haiku) gave a median forecast of +2 points for this effect, and all seven expected lab players to raise after a win. The effect holds when we drop the 24 players who double five or more times in a row (+18.8) and when we match on odds (+22.9).
 
 ---
 
