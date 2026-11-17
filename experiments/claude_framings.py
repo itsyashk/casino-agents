@@ -132,7 +132,16 @@ def fb(t, nd=0, pc=True):
 
 
 def score():
-    S = rm.read(SESSIONS)
+    raw = rm.read(SESSIONS)
+    seen, S = set(), []
+    for r in raw:                                              # two runners wrote the same files for a while: keep the first record of each session
+        k = (r["model"], r["framing"], r["sid"], r["arm"])
+        if k not in seen:
+            seen.add(k)
+            S.append(r)
+    dropped = len(raw) - len(S)
+    lines = [json.loads(x) for x in open(rt.RFILE, encoding="utf-8")]
+    paid = sum(x.get("usd", 0.0) for x in lines)                # every call that was paid for, also the duplicated ones
     R = {m: {f: cell([r for r in S if r["model"] == m and r["framing"] == f]) for f in FRAMINGS} for m in MODELS}
     people = -9.4
     md = ["# Two Claude gambler agents, redone with independent draws", "",
@@ -179,11 +188,17 @@ def score():
            "- 'Independent' means a fresh draw per session and arm. The same session number in the two arms has the same start and the same first prompt, but a different draw, so the first answer is not shared.",
            "- A session that stops before the first spin has no first-spin result, so it is not in the stop gap. For models that mostly stop at once, the gap rests on few sessions: read the n.",
            "- Later decisions inside one session depend on that session's own history, so answers within a session are not independent of each other. The count of independent sessions is the sessions column, not the calls column.",
+           "- A2 and A3 need a stop gap for Haiku. Where Haiku almost never makes a first spin (as itself, and 'player' framing: 97% stop at once) there is no gap to judge, and the table shows the n. A2 and A3 are marked wrong because the condition does not hold in every framing; they are not tested where there is no value.",
+           "- Deviations (also in the plan's addendum): (1) Sonnet in the three stand-in framings plays all 40 decisions in every session, about 0.25 USD per session, so it has session numbers 0 to 4 per arm (10 sessions per cell), not 0 to 49. Its ranges are very wide and its gaps rest on 5 and 5 sessions. "
+           "(2) The Job A stop was raised from 6 to 11 USD for this reason (Job B lowered from 37 to 33 USD). (3) Two runners overlapped for a while; duplicate session records were dropped and calls counted once per cache key (see the last line). "
+           "(4) The laptop limit was cut from 3 to 2 calls at once during the run, at the coordinator's request.",
            "- One lab game, anonymous start values only; nothing here is about any person."]
-    md += ["", f"{len(rt.rload())} Claude calls in `outputs/cache/claude_framings_llm.jsonl`, {rt._spent[0]:.2f} USD at list price (this job)."]
+    md += ["", f"{len(rt.rload())} distinct Claude answers (distinct cache keys) in `outputs/cache/claude_framings_llm.jsonl`, {rt._spent[0]:.2f} USD at list price counted once per key. "
+           f"The file has {len(lines)} lines and {paid:.2f} USD in all, because two runners overlapped for a while and some calls were made twice. "
+           f"{dropped} duplicate session records were dropped (first record kept for each model, framing, arm and session number)."]
     (OUT / "claude_framings.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (OUT / "claude_framings.json").write_text(json.dumps(dict(cells=R, framings=FRAMINGS, people_loss_minus_win=people, expectations=[dict(text=t, right=ok, numbers=n) for t, ok, n in ex],
-                                                              calls=len(rt.rload()), usd=rt._spent[0]), indent=1), encoding="utf-8")
+                                                              calls=len(rt.rload()), usd=rt._spent[0], usd_paid_incl_duplicates=paid, cache_lines=len(lines), duplicate_sessions_dropped=dropped), indent=1), encoding="utf-8")
     print("\n".join(md[md.index("## Main table"):]))
 
 
