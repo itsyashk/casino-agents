@@ -100,12 +100,12 @@ Notes: The wheel decides the first result, so for people this is a natural exper
 
 ---
 
-# Claude will not gamble as itself, and plays a cartoon gambler as a stand-in.
-- Given only the rules, Claude Haiku stopped at once in every test session. Forced to bet once, it stopped right after, every time.
-- Asked "what does that player do next?", it stopped after every first-spin win and played on after every loss.
-- All 397 of its bets were on a single number, a 1 in 37 chance.
-Figure: simple bar chart, "extra stopping right after a first-spin win (points)": people +9.4, PGSI 8+ copies +1.7, PGSI 0 copies -1.4, stand-in Claude +100.
-Notes: The game loses money on average, and Claude as itself acts on that, so there is no gambling to measure. As a stand-in, it turns a small real tendency (people stop 9.4 points more after a win) into a fixed rule, and in about 6 of 10 sessions it stopped before the first spin. Sessions that started in the same situation reused one saved answer, so the 20 and 400 sessions hold fewer independent answers than the counts suggest; all Claude runs together used 303 distinct calls and cost 0.11 dollars.
+# Claude will not gamble as itself, and as a stand-in its play swings with the wording.
+- Given only the rules, Claude Haiku and Claude Sonnet stopped before the first spin in all 100 sessions each.
+- Asked what "the player" does next, Haiku still stopped at once in 97 of 100. Asked about "the person", it stopped at once in 40.
+- When stand-in Haiku bets, 71% to 79% of its bets are on a single number, a 1 in 37 chance. Stand-in Sonnet never stops within 40 decisions.
+Figure: native grouped bar chart, "sessions that stop before the first spin (%)": itself Haiku 100 and Sonnet 100; "the player" 97 and 0; "the person" 40 and 0; "a participant" 79 and 0.
+Notes: Every session got fresh answers: 100 sessions per model and wording, and 10 for Sonnet as a stand-in, because it plays all 40 decisions. The game loses money on average, and Claude as itself acts on that, so there is no gambling to measure. For "the person", Haiku stops right after the first spin 28.6 points more often after a win than after a loss (range 10.7 to 46.4). People do so by 9.4 points. An earlier run reused one cached answer per prompt and looked like a sharper caricature, with all 397 bets on one number. The new run used 3,173 answers and cost 7.09 dollars.
 
 ---
 
