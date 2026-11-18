@@ -188,4 +188,5 @@ Old numbers are from `agent_reactions.md` / `agent_reactions_redteam.md` (400 be
 - LLM flips are one pair (won / lost) per bet. Many players have only a few bets in the sample; per-player rows weight each player once.
 - Human ranges and agent ranges come from separate bootstraps, so a share's range is wider than a paired one would be.
 - The Sonnet set is smaller than the Haiku set; ranges are wider. Anything that compares Sonnet to another agent uses the 1000 set.
+- Deviations: (1) The Job B stop was lowered from 37 to 33 USD (Job A needed more than planned, see the plan's addendum); it was not reached. (2) At most 2 calls at once instead of 3, and a wait while free commit memory was under 2000 MB, at the coordinator's request. (3) B2 is judged on all of A0, A2, L1, H1 and L3 as the plan says; it fails only because of A2 (about +20 at long odds), the other four are within 5 points of the human value.
 - Nothing here uses the player ids or raw rows; aggregates only.
