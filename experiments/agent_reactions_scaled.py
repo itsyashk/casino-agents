@@ -17,13 +17,14 @@ import numpy as np
 
 from agents.llm.client import DEEP, QUICK
 from experiments import agent_reactions_redteam as rt
+from experiments import memory_baseline as mb
 
 OUT, CACHE, CLASSES, G = ar.OUT, ar.CACHE, ar.CLASSES, ("E", "N")
 rt.RFILE, rt.CAP = CACHE / "agent_reactions_scaled_llm.jsonl", 33.0     # own call cache, 33 USD list-price stop
 PER_BAND, N_N, N_SONNET = 667, 2000, 1000
 BANDS = ("long", "mid", "safe")
 LLM = ["L1", "H1", "L3"]
-DESC = {"A0": "A0 constant", "A1": "A1 logistic", "A2": "A2 GRU", "L1": "L1 Haiku, four chances", "H1": "H1 Haiku, one pick", "L3": "L3 Sonnet, four chances"}
+DESC = {"A0": "A0 constant", "A1": "A1 logistic", "A2": "A2 GRU", "A3": "A3 logistic + habit", "L1": "L1 Haiku, four chances", "H1": "H1 Haiku, one pick", "L3": "L3 Sonnet, four chances"}
 
 
 # ------------------------------------------------------------------ bets and calls
@@ -150,8 +151,9 @@ def main_report():
     for g in G:
         f = F[g]
         f["strength"] = rt.strength(f)
+        P3w, P3l = mb.fit_lin(f, mb.habit_cols(f, ar.three_inputs(f), "A3"))     # A3 as in memory_baseline.py
         O[g], M[g], HA[g] = order(f, g), rt.models(f, g), rt.Hum(f, g, False)
-        ag = {"A0": (M[g]["P0w"], M[g]["P0l"]), "A1": (M[g]["P1w"], M[g]["P1l"]), "A2": (M[g]["P2w"], M[g]["P2l"])}
+        ag = {"A0": (M[g]["P0w"], M[g]["P0l"]), "A1": (M[g]["P1w"], M[g]["P1l"]), "A2": (M[g]["P2w"], M[g]["P2l"]), "A3": (P3w, P3l)}
         done = {}
         for a in LLM:
             Pw, Pl, d = arrays(f, g, a, O[g][:N_SONNET] if a == "L3" else O[g], rc)
@@ -162,7 +164,7 @@ def main_report():
         A[g] = ag
     BA = {"E": BANDS, "N": None}
     EV = {(g, k): rt.Ev(F[g], g, S[g][k]) for g in G for k in ("2000", "1000")}
-    names = {"2000": ["A0", "A1", "A2", "L1", "H1"], "1000": ["A0", "A1", "A2", "L1", "H1", "L3"]}
+    names = {"2000": ["A0", "A1", "A2", "A3", "L1", "H1"], "1000": ["A0", "A1", "A2", "A3", "L1", "H1", "L3"]}
     spend = rt._spent[0]
     md = ["# The flip test at about 5 times the scale", "",
           "Plan: `context/prereg-claude-scale-2026-11-16.md` (Job B). Code: `experiments/agent_reactions_scaled.py`; prompts, flip, splits and A0 to A2 are the old code. "
@@ -355,6 +357,7 @@ def main_report():
            "- The Sonnet set is smaller than the Haiku set; ranges are wider. Anything that compares Sonnet to another agent uses the 1000 set.",
            "- Deviations: (1) The Job B stop was lowered from 37 to 33 USD (Job A needed more than planned, see the plan's addendum); it was not reached. (2) At most 2 calls at once instead of 3, and a wait while free commit memory was under 2000 MB, at the coordinator's request. "
            "(3) B2 is judged on all of A0, A2, L1, H1 and L3 as the plan says; it fails only because of A2 (about +20 at long odds), the other four are within 5 points of the human value.",
+           "(4) A3 (A1 plus the player's habit and habit times result, from memory_baseline.py, fit on training players) was added after the run and was not in the plan. It is a fitted model, so it needs no Claude calls.",
            "- Nothing here uses the player ids or raw rows; aggregates only."]
     (OUT / "agent_reactions_scaled.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     (OUT / "agent_reactions_scaled.json").write_text(json.dumps(J, indent=1, default=float), encoding="utf-8")
