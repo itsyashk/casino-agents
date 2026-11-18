@@ -200,14 +200,14 @@ function flip(s, stage) {
 // Slides 27 to 29.
 function result1(s, stage) {
   const cats = ['People', stage > 1 ? 'Logistic' : '', stage > 1 ? 'Neural net' : '', stage > 2 ? 'Haiku' : '', stage > 2 ? 'Sonnet' : ''];
-  const vals = [16.7, stage > 1 ? 29.2 : 0, stage > 1 ? 24.5 : 0, stage > 2 ? 0 : 0, stage > 2 ? 4.7 : 0];
+  const vals = [23.0, stage > 1 ? 29.8 : 0, stage > 1 ? 26.8 : 0, stage > 2 ? 1.1 : 0, stage > 2 ? 5.5 : 0];
   const box = { x: 0.8, y: 1.8, w: 11.7, h: 4.6 };
   const g = bar(s, box, cats, vals, [GRAY, BLUE, BLUE, ORANGE, ORANGE], 35, FMT.pts);
   unit(s, UNIT, 6.5, 0.8, 11.7);
   if (stage < 3) return;
   const bw = g.barw(5);
   redBox(s, g.x(3, 5) - bw / 2 - 0.15, g.y(5.5) - 0.65, g.x(4, 5) - g.x(3, 5) + bw + 0.3, g.y(0) - g.y(5.5) + 0.7);
-  txt(s, 'Same 1,000 bets per data set (Haiku 2,000). Haiku is -0.5, drawn as zero.', 0.8, 6.95, 11.7, 0.35, { fontSize: 16, align: 'center' });
+  txt(s, 'Claude: 400 bets (Haiku), 100 (Sonnet)', 0.8, 6.95, 11.7, 0.35, { fontSize: 16, align: 'center' });
 }
 
 // ================= Part A =================
@@ -417,10 +417,10 @@ part('C. The agents');
   });
 }
 { // 27, 28, 29
-  result1(newSlide('CONTENT', 'People: +17 points', 'Each bet counts once here, on a sample with a third long shots, a third middle odds and a third safe bets. On all held-out bets people show +23.0.'), 1);
-  result1(newSlide('CONTENT', 'Fitted models react too much', 'On all held-out bets they are close to people (+29.8 and +26.8 against +23.0). On this balanced sample they overshoot because they react on long shots.'), 2);
+  result1(newSlide('CONTENT', 'People: +23 points', 'Each bet counts once here.'), 1);
+  result1(newSlide('CONTENT', 'Fitted models match the average', ''), 2);
   result1(newSlide('CONTENT', 'Claude barely reacts',
-    'Haiku asked for four chances shows -0.5 and Sonnet +4.7, which is 0.28 of the human size. Haiku asked for a single pick shows +12.5, so the answer format matters. Sonnet fits clearly better than a constant guess, but the small neural network fits about as well or better, and the ranges overlap. A run with 2.5 times as many bets (19,794 distinct Claude answers) kept the same pattern.'), 3);
+    'Haiku asked for a single pick instead of four chances shows +18.5, so the answer format matters. Sonnet fits clearly better than a constant guess, but the small neural network fits better still. When we drew all 3,574 language-model answers again, six smaller results changed, so we do not read single small cells. A run about five times larger is under way.'), 3);
 }
 { // 30
   const s = newSlide('CONTENT', 'Per player, fitted models react far too much',
@@ -432,7 +432,7 @@ part('C. The agents');
 }
 { // 31
   const s = newSlide('CONTENT', 'Hand it the habit, and it finds who reacts',
-    "Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +21.9 against +5.1. Haiku gives +0.9 on habit bets.");
+    "Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +21.9 against +5.1. Haiku gives +3.4 on habit bets.");
   s.addChart('bar', [
     { name: 'People', labels: ['Bets with the habit', 'Other bets'], values: [45.0, 3.2] },
     { name: 'Logistic + habit', labels: ['Bets with the habit', 'Other bets'], values: [51.3, 4.0] }],
@@ -440,7 +440,7 @@ part('C. The agents');
     barGapWidthPct: 50, showLegend: true, legendPos: 'b', legendFontSize: 20, legendColor: GRAY, legendFontFace: '+mn-lt',
     layout: { x: 0.08, y: 0.06, w: 0.84, h: 0.7 } }));
   unit(s, UNIT, 6.65);
-  note(s, 'Claude saw it too: Sonnet +8.7 (people +32.2)', 7.6, 2.1, 5.0, 0.9);
+  note(s, 'Claude saw the same history: Sonnet +9.5', 7.6, 2.1, 5.0, 0.9);
 }
 { // 32
   const s = newSlide('BIG', 'What if Claude just plays the game?', '');
