@@ -1,3 +1,5 @@
+> SUPERSEDED: this outline uses first-run numbers. The current talk is paper/talk/build_deck.js and paper/talk/storyboard.md (1,000-bet set).
+
 # Can AI agents reproduce how different gamblers respond to losses?
 CasinoAgents. Ec104 AI and Social Science, Fall 2026
 Yash Kakade, Stephen Lo, Camilla Fezzi
