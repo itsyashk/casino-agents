@@ -4,6 +4,7 @@ Run from anywhere: python paper/make_figures.py
 Sign rule: every effect is "after a loss minus after a win", in points.
 Report files store people / flip-test numbers as win minus loss, so flip()
 negates them and swaps the range ends. addiction_ft numbers are not flipped.
+Figure 2B reads agent_reactions_scaled.json (already loss minus win, 1000-bet set; no flip).
 Reads only outputs/analysis/*.json. No raw data. Nothing is recomputed.
 """
 import json
@@ -26,6 +27,7 @@ def load(name):
 bt = load("bet_trials")
 ar = load("agent_reactions")
 rt = load("agent_reactions_redteam")
+sc = load("agent_reactions_scaled")  # already after a loss minus after a win: no flip
 ft = load("addiction_ft")
 hrep = load("addiction_ft_hrep")
 red = load("addiction_ft_redteam")
@@ -145,22 +147,17 @@ odds = {k: flip(hu[f"E|all|{k}|raise"]) for k in ("long", "mid", "safe")}
 per_bet_h = flip(tg["F3"])
 typ_h = flip(rt["check4"]["E|raise"]["human_equal_all"])
 typ_test = flip(rt["check4"]["E|raise"]["human_equal_test"])
-per_bet_mix = flip(rt["check1"]["E|raise"]["human"])
-typ_mix = flip(rt["check4"]["E|raise"]["human_equal_mix_all"])
-
-AG = ["A1", "A2", "L1", "H1", "L3"]
-perbet = {  # A1, A2, L1, L3 from agent_reactions.json; H1 from redteam check1 'single'
-    k: flip(ar["agents"][k]["E"]["eff"]["all"]["raise"]) for k in ("A1", "A2", "L1", "L3")
-}
-perbet["H1"] = flip(rt["check1"]["E|raise"]["single"])
-typical = {k: flip(rt["check4"]["E|raise"][k]) for k in AG}
-habit = {k: flip(c2["top half"][k]) for k in AG}
+S1 = "1000"  # the set where every agent, Sonnet included, answered the same bets
+AG = ["A1", "A2", "A3", "L1", "H1", "L3"]
+perbet = {k: est(sc["per_bet"][S1][k]["E|raise"]) for k in ["human"] + AG}
+typical = {k: est(sc["per_player"][S1][k]["E|raise"]) for k in ["human"] + AG}
+habit = {k: est(sc["habit"][S1][k]["E"]["stronger"]) for k in ["human"] + AG}
 
 SER = {  # name: (color, marker, filled, label)
-    "people": (GRAY, "o", True, "people"),
-    "mix": (GRAY, "D", False, "people, language-model bets"),
+    "human": (GRAY, "o", True, "people"),
     "A1": (BLUE, "s", True, "A1 logistic"),
     "A2": (BLUE, "^", True, "A2 recurrent net"),
+    "A3": (BLUE, "P", True, "A3 logistic + habit"),
     "L1": (ORANGE, "v", True, "L1 Haiku, 4 chances"),
     "H1": (ORANGE, "D", True, "H1 Haiku, 1 pick"),
     "L3": (ORANGE, "o", True, "L3 Sonnet"),
@@ -168,7 +165,7 @@ SER = {  # name: (color, marker, filled, label)
 
 
 def fig_who():
-    fig = plt.figure(figsize=(W, 3.3))
+    fig = plt.figure(figsize=(W, 3.1))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.2, 1.35], wspace=0.26,
                           left=0.085, right=0.995, top=0.80, bottom=0.25)
     a = fig.add_subplot(gs[0])
@@ -189,14 +186,10 @@ def fig_who():
     letter(a, "A")
 
     b = fig.add_subplot(gs[1])
-    order = ["people", "mix", "A1", "A2", "L1", "H1", "L3"]
+    order = ["human", "A1", "A2", "A3", "L1", "H1", "L3"]
     step = 0.118
     off = {k: (i - 3) * step for i, k in enumerate(order)}
-    groups = [
-        {"people": per_bet_h, "mix": per_bet_mix, **perbet},
-        {"people": typ_h, "mix": typ_mix, **typical},
-        {"people": hab_top, **habit},
-    ]
+    groups = [perbet, typical, habit]
     for g, d in enumerate(groups):
         for k, t in d.items():
             c, m, f, _ = SER[k]
@@ -346,7 +339,7 @@ def write_numbers():
     L.append("\nDagger rows: the real-money value is for middle odds only (the caption must say so).\n")
 
     L.append("## Figure 2 (fig2_who_reacts.pdf)\n")
-    L.append("Panel A, real-money raise effect, people only.\n")
+    L.append("Panel A, real-money raise effect, people only, all bets (not the 1000-bet set).\n")
     L.append("| label | plotted [95% range] | flipped | source |\n|---|---|---|---|")
     for lab, t, s in [
         ("strong habit", hab_top, "agent_reactions_redteam.json check2.E.groups['top half'].human"),
@@ -358,23 +351,15 @@ def write_numbers():
         ("each player equal", typ_h, "agent_reactions_redteam.json check4['E|raise'].human_equal_all"),
     ]:
         L.append(f"| {lab} | {pm(t)} | yes | {s} |")
-    L.append("\nPanel B, real-money raise effect, flip test. Hollow gray diamond = the people value the report pairs with the language models (the 'LLM mix' of middle-odds and safe bets).\n")
+    L.append("\nPanel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set.\n")
     L.append("| group | series | plotted [95% range] | flipped | source |\n|---|---|---|---|---|")
-    L.append(f"| per bet | people (all players) | {pm(per_bet_h)} | yes | bet_trials.json targets.F3 (report pairs A1, A2 with this) |")
-    L.append(f"| per bet | people, LLM mix (hollow) | {pm(per_bet_mix)} | yes | agent_reactions_redteam.json check1['E|raise'].human (report pairs L1, H1, L3 with this) |")
-    for k in AG:
-        s = ("agent_reactions_redteam.json check1['E|raise'].single" if k == "H1"
-             else f"agent_reactions.json agents.{k}.E.eff.all.raise")
-        L.append(f"| per bet | {k} | {pm(perbet[k])} | yes | {s} |")
-    L.append(f"| each player equal | people (all players) | {pm(typ_h)} | yes | agent_reactions_redteam.json check4['E|raise'].human_equal_all |")
-    L.append(f"| each player equal | people, LLM mix (hollow) | {pm(typ_mix)} | yes | check4['E|raise'].human_equal_mix_all (report pairs L1, H1, L3 with this) |")
-    L.append(f"| each player equal | (not plotted) people, test players only | {pm(typ_test)} | yes | check4['E|raise'].human_equal_test (report pairs A1, A2 with this) |")
-    for k in AG:
-        L.append(f"| each player equal | {k} | {pm(typical[k])} | yes | agent_reactions_redteam.json check4['E|raise'].{k}.eff |")
-    L.append(f"| strong habit | people | {pm(hab_top)} | yes | check2.E.groups['top half'].human (all players; the report uses this one human value for every agent here) |")
-    for k in AG:
-        L.append(f"| strong habit | {k} | {pm(habit[k])} | yes | check2.E.groups['top half'].{k} |")
-    L.append("\nSample sizes (not plotted): L1 400 bets, L3 100 bets (39 in the habit half), so their ranges are wide.\n")
+    for grp, d, key in [("per bet", perbet, "per_bet['1000'][WHO]['E|raise']"),
+                        ("each player equal", typical, "per_player['1000'][WHO]['E|raise']"),
+                        ("strong habit", habit, "habit['1000'][WHO]['E']['stronger']")]:
+        for k in ["human"] + AG:
+            nm = "people" if k == "human" else k
+            L.append(f"| {grp} | {nm} | {pm(d[k])} | no | agent_reactions_scaled.json {key.replace('WHO', k)} |")
+    L.append("\nSample: 1,000 real-money bets from 210 players (334 long, 333 middle, 333 safe). The language-model ranges are wide because the bets are few.\n")
 
     L.append("## Figure 3 (fig3_odds.pdf)\n")
     L.append("Real-money raise effect by odds band. People = test players only. All from agent_reactions_redteam.json check3.\n")
