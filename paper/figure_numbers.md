@@ -23,7 +23,7 @@ Dagger rows: the real-money value is for middle odds only (the caption must say 
 
 ## Figure 2 (fig2_who_reacts.pdf)
 
-Panel A, real-money raise effect, people only.
+Panel A, real-money raise effect, people only, all bets (not the 1000-bet set).
 
 | label | plotted [95% range] | flipped | source |
 |---|---|---|---|
@@ -35,33 +35,33 @@ Panel A, real-money raise effect, people only.
 | per bet | +23.0 [+18.3, +27.9] | yes | bet_trials.json targets.F3 |
 | each player equal | +6.0 [+4.1, +7.6] | yes | agent_reactions_redteam.json check4['E|raise'].human_equal_all |
 
-Panel B, real-money raise effect, flip test. Hollow gray diamond = the people value the report pairs with the language models (the 'LLM mix' of middle-odds and safe bets).
+Panel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set.
 
 | group | series | plotted [95% range] | flipped | source |
 |---|---|---|---|---|
-| per bet | people (all players) | +23.0 [+18.3, +27.9] | yes | bet_trials.json targets.F3 (report pairs A1, A2 with this) |
-| per bet | people, LLM mix (hollow) | +24.0 [+19.8, +27.9] | yes | agent_reactions_redteam.json check1['E|raise'].human (report pairs L1, H1, L3 with this) |
-| per bet | A1 | +29.8 [+29.3, +30.2] | yes | agent_reactions.json agents.A1.E.eff.all.raise |
-| per bet | A2 | +26.8 [+23.4, +30.9] | yes | agent_reactions.json agents.A2.E.eff.all.raise |
-| per bet | L1 | +1.1 [-0.1, +2.5] | yes | agent_reactions.json agents.L1.E.eff.all.raise |
-| per bet | H1 | +18.5 [+13.5, +23.9] | yes | agent_reactions_redteam.json check1['E|raise'].single |
-| per bet | L3 | +5.5 [+2.4, +8.7] | yes | agent_reactions.json agents.L3.E.eff.all.raise |
-| each player equal | people (all players) | +6.0 [+4.1, +7.6] | yes | agent_reactions_redteam.json check4['E|raise'].human_equal_all |
-| each player equal | people, LLM mix (hollow) | +6.1 [+4.3, +7.9] | yes | check4['E|raise'].human_equal_mix_all (report pairs L1, H1, L3 with this) |
-| each player equal | (not plotted) people, test players only | +5.1 [+1.8, +8.2] | yes | check4['E|raise'].human_equal_test (report pairs A1, A2 with this) |
-| each player equal | A1 | +27.5 [+27.3, +27.6] | yes | agent_reactions_redteam.json check4['E|raise'].A1.eff |
-| each player equal | A2 | +18.8 [+18.1, +19.5] | yes | agent_reactions_redteam.json check4['E|raise'].A2.eff |
-| each player equal | L1 | +0.0 [-1.1, +1.3] | yes | agent_reactions_redteam.json check4['E|raise'].L1.eff |
-| each player equal | H1 | +18.1 [+11.4, +24.6] | yes | agent_reactions_redteam.json check4['E|raise'].H1.eff |
-| each player equal | L3 | +5.6 [+2.7, +8.4] | yes | agent_reactions_redteam.json check4['E|raise'].L3.eff |
-| strong habit | people | +45.0 [+39.5, +49.4] | yes | check2.E.groups['top half'].human (all players; the report uses this one human value for every agent here) |
-| strong habit | A1 | +31.2 [+30.9, +31.5] | yes | check2.E.groups['top half'].A1 |
-| strong habit | A2 | +37.2 [+33.9, +41.8] | yes | check2.E.groups['top half'].A2 |
-| strong habit | L1 | +3.4 [+0.6, +5.8] | yes | check2.E.groups['top half'].L1 |
-| strong habit | H1 | +39.2 [+29.8, +49.3] | yes | check2.E.groups['top half'].H1 |
-| strong habit | L3 | +9.5 [+4.8, +14.3] | yes | check2.E.groups['top half'].L3 |
+| per bet | people | +16.7 [+13.6, +19.7] | no | agent_reactions_scaled.json per_bet['1000'][human]['E|raise'] |
+| per bet | A1 | +29.2 [+28.8, +29.5] | no | agent_reactions_scaled.json per_bet['1000'][A1]['E|raise'] |
+| per bet | A2 | +24.5 [+21.3, +27.3] | no | agent_reactions_scaled.json per_bet['1000'][A2]['E|raise'] |
+| per bet | A3 | +24.2 [+20.9, +27.5] | no | agent_reactions_scaled.json per_bet['1000'][A3]['E|raise'] |
+| per bet | L1 | -0.5 [-1.2, +0.2] | no | agent_reactions_scaled.json per_bet['1000'][L1]['E|raise'] |
+| per bet | H1 | +12.5 [+9.8, +15.5] | no | agent_reactions_scaled.json per_bet['1000'][H1]['E|raise'] |
+| per bet | L3 | +4.7 [+3.4, +6.5] | no | agent_reactions_scaled.json per_bet['1000'][L3]['E|raise'] |
+| each player equal | people | +3.9 [+1.2, +6.4] | no | agent_reactions_scaled.json per_player['1000'][human]['E|raise'] |
+| each player equal | A1 | +28.4 [+28.1, +28.6] | no | agent_reactions_scaled.json per_player['1000'][A1]['E|raise'] |
+| each player equal | A2 | +23.3 [+21.3, +25.3] | no | agent_reactions_scaled.json per_player['1000'][A2]['E|raise'] |
+| each player equal | A3 | +23.2 [+21.0, +25.5] | no | agent_reactions_scaled.json per_player['1000'][A3]['E|raise'] |
+| each player equal | L1 | -0.5 [-1.3, +0.3] | no | agent_reactions_scaled.json per_player['1000'][L1]['E|raise'] |
+| each player equal | H1 | +11.4 [+7.7, +15.0] | no | agent_reactions_scaled.json per_player['1000'][H1]['E|raise'] |
+| each player equal | L3 | +4.2 [+3.2, +5.3] | no | agent_reactions_scaled.json per_player['1000'][L3]['E|raise'] |
+| strong habit | people | +32.2 [+28.0, +36.0] | no | agent_reactions_scaled.json habit['1000'][human]['E']['stronger'] |
+| strong habit | A1 | +30.1 [+29.8, +30.5] | no | agent_reactions_scaled.json habit['1000'][A1]['E']['stronger'] |
+| strong habit | A2 | +33.5 [+29.6, +36.6] | no | agent_reactions_scaled.json habit['1000'][A2]['E']['stronger'] |
+| strong habit | A3 | +46.0 [+43.9, +49.6] | no | agent_reactions_scaled.json habit['1000'][A3]['E']['stronger'] |
+| strong habit | L1 | +0.9 [-1.1, +2.2] | no | agent_reactions_scaled.json habit['1000'][L1]['E']['stronger'] |
+| strong habit | H1 | +25.9 [+20.5, +33.4] | no | agent_reactions_scaled.json habit['1000'][H1]['E']['stronger'] |
+| strong habit | L3 | +8.7 [+6.0, +11.6] | no | agent_reactions_scaled.json habit['1000'][L3]['E']['stronger'] |
 
-Sample sizes (not plotted): L1 400 bets, L3 100 bets (39 in the habit half), so their ranges are wide.
+Sample: 1,000 real-money bets from 210 players (334 long, 333 middle, 333 safe). The language-model ranges are wide because the bets are few.
 
 ## Figure 3 (fig3_odds.pdf)
 
