@@ -159,17 +159,18 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
 - Notes: The two fitted models learn from 70% of players. The language models give the chance of each next action from the history alone. No prompt describes gamblers. An open 4-billion-parameter model fit worse than a constant guess, so we leave it out.
 
 ### 27. Result 1 (build 1 of 3)
-- Title: "People: +23 points"
-- Chart: one gray bar "People" 23.0, with room for four more bars (axis 0 to 35).
-- Notes: Each bet counts once here.
+- Title: "People: +17 points"
+- Chart: one gray bar "People" 16.7, with room for four more bars (axis 0 to 35).
+- Notes: Each bet counts once here, on a sample with a third long shots, a third middle odds and a third safe bets. On all held-out bets people show +23.0.
 
 ### 28. Result 1 (build 2 of 3)
-- Builds on 27: title "Fitted models match the average"; adds blue bars "Logistic" 29.8 and "Neural net" 26.8.
+- Builds on 27: title "Fitted models react too much"; adds blue bars "Logistic" 29.2 and "Neural net" 24.5.
+- Notes: On all held-out bets they are close to people (+29.8 and +26.8 against +23.0). On this balanced sample they overshoot because they react on long shots.
 
 ### 29. Result 1 (build 3 of 3)
-- Builds on 28: title "Claude barely reacts"; adds orange bars "Haiku" 1.1 and "Sonnet" 5.5, with a red box around the two orange bars.
-- Small gray caption: "Claude: 400 bets (Haiku), 100 (Sonnet)"
-- Notes: Haiku asked for a single pick instead of four chances shows +18.5, so the answer format matters. Sonnet fits clearly better than a constant guess, but the small neural network fits better still. When we drew all 3,574 language-model answers again, six smaller results changed, so we do not read single small cells. A run about five times larger is under way.
+- Builds on 28: title "Claude barely reacts"; adds orange bars "Haiku" -0.5 (drawn as zero) and "Sonnet" 4.7, with a red box around the two orange bars.
+- Small gray caption: "Same 1,000 bets per data set (Haiku 2,000). Haiku is -0.5, drawn as zero."
+- Notes: Haiku asked for four chances shows -0.5 and Sonnet +4.7, which is 0.28 of the human size. Haiku asked for a single pick shows +12.5, so the answer format matters. Sonnet fits clearly better than a constant guess, but the small neural network fits about as well or better, and the ranges overlap. A run with 2.5 times as many bets (19,794 distinct Claude answers) kept the same pattern.
 
 ### 30. Result 2
 - Title: "Per player, fitted models react far too much"
@@ -180,8 +181,8 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
 ### 31. Result 3
 - Title: "Hand it the habit, and it finds who reacts"
 - Chart: grouped bars, two groups "Bets with the habit" and "Other bets"; two series: People (gray) 45.0 and 3.2, Logistic + habit (blue) 51.3 and 4.0.
-- Red note with an arrow to the habit group: "Claude saw the same history: Sonnet +9.5"
-- Notes: Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +21.9 against +5.1. Haiku gives +3.4 on habit bets.
+- Red note with an arrow to the habit group: "Claude saw it too: Sonnet +8.7 (people +32.2)"
+- Notes: Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +21.9 against +5.1. Haiku gives +0.9 on habit bets.
 
 ### 32. Transition
 - Transition slide: "What if Claude just plays the game?" with a robot icon.
