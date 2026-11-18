@@ -176,14 +176,16 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
 ### 30. Result 2
 - Title: "Per player, fitted models react far too much"
 - Chart: bars, each player counts once: People 3.9 (gray), Logistic 28.4 (blue), Neural net 23.3 (blue).
+- Small gray caption: "Same 1,000 bets for every agent. People re-measured on that mix."
 - Red note on Logistic: "7 times too big"
-- Notes: Same 1,000 bets. People go from +2.2 on long shots to +35.8 at middle odds and +12.2 on safe bets. The logistic model reacts by +27 to +31 everywhere. The neural net does read the history: +33.5 with the habit against +18.9 without, where people show +32.2 against +2.0.
+- Notes: The bars count each player once. The numbers below count each bet. Same 1,000 bets. People go from +2.2 on long shots to +35.8 at middle odds and +12.2 on safe bets. The logistic model reacts by +27 to +31 everywhere. The neural net does read the history: +33.5 with the habit against +18.9 without, where people show +32.2 against +2.0.
 
 ### 31. Result 3
 - Title: "Hand it the habit, and it finds who reacts"
 - Chart: grouped bars, two groups "Bets with the habit" and "Other bets"; two series: People (gray) 32.2 and 2.0, Logistic + habit (blue) 46.0 and 5.0.
+- Small gray caption: "Same 1,000 bets for every agent. People re-measured on that mix."
 - Red note with an arrow to the habit group: "Claude saw the same history: Sonnet +8.7"
-- Notes: Same 1,000 bets. Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +23.2 against +3.9. One-pick Haiku gets part of the split in real money (+25.9 and +6.1) but not in the lab (+16.4 against +41.0). Four-chance Haiku gives +0.9 on habit bets.
+- Notes: Same 1,000 bets. Every agent saw the player's last 30 bets. Only the logistic model handed the habit gets both halves close to people; the neural net reads the history but reacts too much on the other bets (+18.9 against +2.0). Even then its per-player average is +23.2 against +3.9. One-pick Haiku gets part of the split in real money (+25.9 and +6.1) but not in the lab (+16.4 against +41.0). Four-chance Haiku gives +0.9 on habit bets. People are +32.2 and +2.0 here, not +45.0 and +3.2, because this is the 1,000-bet mix.
 
 ### 32. Transition
 - Transition slide: "What if Claude just plays the game?" with a robot icon.
@@ -215,10 +217,11 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
 
 ### 37. The policy test
 - Title: "A stake cap tested on these agents could mislead"
-- Chart: three bars, each player counts once, all on the same bets: People 3.9 (gray), Logistic 28.4 (blue), Haiku -0.5 (orange).
+- Chart: three bars, each player counts once, all on the same bets: People 3.9 (gray), Logistic 28.4 (blue), Haiku, four chances, -0.5 (orange, labelled "Haiku (four chances)").
 - Red notes: on Logistic "cap looks too strong"; on Haiku "cap looks too weak".
+- Small gray caption: "Same 1,000 bets for every agent. People re-measured on that mix."
 - Small gray text: "Argument from the numbers. No policy simulation was run."
-- Notes: Each player counts once, all on the same 1,000 bets.
+- Notes: Each player counts once, all on the same 1,000 bets. Haiku here is the four-chance prompt. Sonnet, +4.2, matches people (+3.9) and one-pick Haiku, +11.4, overshoots, so whether a cap looks too weak or too strong depends on the model and the prompt.
 
 ### 38. What we know
 - Title: "What we know, think, and do not know"
@@ -226,7 +229,7 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
   - Green "Know": "Losses raise stakes, mostly where a habit shows"
   - Yellow "Think": "A doubling rule, used more when ahead"
   - Gray "Do not know": "Real casinos. Other AI models."
-- Notes: The know results have ranges that exclude zero and survived a separate review that tried to break them. Only a model handed the habit finds who reacts. Fine-tuning moves play toward a group, but a tiny network does as well. Limits: one dice site from 2017, gift money in the lab, a flip test one decision ahead, one vendor's language models.
+- Notes: The know results have ranges that exclude zero and survived a separate review that tried to break them. Only the logistic model handed the habit gets the split in both data sets. The neural net and one-pick Haiku get part of it in real money, and Claude with four chances or Sonnet barely reacts. Fine-tuning moves play toward a group, but a tiny network does as well. Limits: one dice site from 2017, gift money in the lab, a flip test one decision ahead, one vendor's language models.
 
 ### 39. Predictions written first
 - Title: "We wrote predictions down first"
@@ -240,7 +243,7 @@ Revision 2 (after a presentation-coach and an economics-professor review): claim
 
 ### 40. Back to the room
 - Title: "Which of you would raise?"
-- Picture: the person icon from slide 2 with the three options; red note "Only one agent could tell, once we told it your habit".
+- Picture: the person icon from slide 2 with the three options; red note "Only one agent matched who reacts, once we told it your habit".
 - Small: "Thank you. Questions?"
 - Notes: A useful simulator has to know which of you would raise, not only how many.
 

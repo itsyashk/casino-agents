@@ -428,15 +428,16 @@ part('C. The agents');
 }
 { // 30
   const s = newSlide('CONTENT', 'Per player, fitted models react far too much',
-    'Same 1,000 bets. People go from +2.2 on long shots to +35.8 at middle odds and +12.2 on safe bets. The logistic model reacts by +27 to +31 everywhere. The neural net does read the history: +33.5 with the habit against +18.9 without, where people show +32.2 against +2.0.');
+    'The bars count each player once. The numbers below count each bet. Same 1,000 bets. People go from +2.2 on long shots to +35.8 at middle odds and +12.2 on safe bets. The logistic model reacts by +27 to +31 everywhere. The neural net does read the history: +33.5 with the habit against +18.9 without, where people show +32.2 against +2.0.');
   const g = bar(s, BOX, ['People', 'Logistic', 'Neural net'], [3.9, 28.4, 23.3], [GRAY, BLUE, BLUE], 35, FMT.pts);
   unit(s, UNIT);
+  txt(s, 'Same 1,000 bets for every agent. People re-measured on that mix.', 0.8, 6.95, 11.7, 0.35, { fontSize: 16, align: 'center' });
   note(s, '7 times too big', 1.9, 2.2, 3.0, 0.5, { align: 'right' });
   arrow(s, 5.0, 2.5, g.x(1, 3) - g.barw(3) / 2 - 0.05, g.y(28.4) + 0.2);
 }
 { // 31
   const s = newSlide('CONTENT', 'Hand it the habit, and it finds who reacts',
-    "Same 1,000 bets. Every agent saw the player's last 30 bets. Only when we hand the logistic model a summary of the habit does it react where people react. Even then its per-player average is +23.2 against +3.9. One-pick Haiku gets part of the split in real money (+25.9 and +6.1) but not in the lab (+16.4 against +41.0). Four-chance Haiku gives +0.9 on habit bets.");
+    "Same 1,000 bets. Every agent saw the player's last 30 bets. Only the logistic model handed the habit gets both halves close to people; the neural net reads the history but reacts too much on the other bets (+18.9 against +2.0). Even then its per-player average is +23.2 against +3.9. One-pick Haiku gets part of the split in real money (+25.9 and +6.1) but not in the lab (+16.4 against +41.0). Four-chance Haiku gives +0.9 on habit bets. People are +32.2 and +2.0 here, not +45.0 and +3.2, because this is the 1,000-bet mix.");
   s.addChart('bar', [
     { name: 'People', labels: ['Bets with the habit', 'Other bets'], values: [32.2, 2.0] },
     { name: 'Logistic + habit', labels: ['Bets with the habit', 'Other bets'], values: [46.0, 5.0] }],
@@ -444,6 +445,7 @@ part('C. The agents');
     barGapWidthPct: 50, showLegend: true, legendPos: 'b', legendFontSize: 20, legendColor: GRAY, legendFontFace: '+mn-lt',
     layout: { x: 0.08, y: 0.06, w: 0.84, h: 0.7 } }));
   unit(s, UNIT, 6.65);
+  txt(s, 'Same 1,000 bets for every agent. People re-measured on that mix.', 0.8, 6.95, 11.7, 0.35, { fontSize: 16, align: 'center' });
   note(s, 'Claude saw the same history: Sonnet +8.7', 7.6, 2.1, 5.0, 0.9);
 }
 { // 32
@@ -482,10 +484,11 @@ part('D. What it means');
 }
 { // 37
   const s = newSlide('CONTENT', 'A stake cap tested on these agents could mislead',
-    'Each player counts once, all on the same 1,000 bets.');
+    'Each player counts once, all on the same 1,000 bets. Haiku here is the four-chance prompt. Sonnet, +4.2, matches people (+3.9) and one-pick Haiku, +11.4, overshoots, so whether a cap looks too weak or too strong depends on the model and the prompt.');
   const box = { x: 0.8, y: 1.8, w: 11.7, h: 4.5 };
-  const g = bar(s, box, ['People', 'Logistic', 'Haiku'], [3.9, 28.4, -0.5], [GRAY, BLUE, ORANGE], 35, FMT.pts, { valAxisMinVal: -5, catAxisLabelPos: 'low' });
+  const g = bar(s, box, ['People', 'Logistic', 'Haiku (four chances)'], [3.9, 28.4, -0.5], [GRAY, BLUE, ORANGE], 35, FMT.pts, { valAxisMinVal: -5, catAxisLabelPos: 'low' });
   unit(s, UNIT, 6.4, 0.8, 11.7);
+  txt(s, 'Same 1,000 bets for every agent. People re-measured on that mix.', 0.8, 7.12, 11.7, 0.35, { fontSize: 16, align: 'center' });
   note(s, 'cap looks too strong', 1.2, 2.0, 3.2, 0.5, { align: 'right' });
   arrow(s, 4.5, 2.25, g.x(1, 3) - g.barw(3) / 2 - 0.05, g.y(28.4) + 0.2);
   note(s, 'cap looks too weak', 8.7, 3.4, 3.8, 0.5, { align: 'right' });
@@ -494,7 +497,7 @@ part('D. What it means');
 }
 { // 38
   const s = newSlide('CONTENT', 'What we know, think, and do not know',
-    'The know results have ranges that exclude zero and survived a separate review that tried to break them. Only a model handed the habit finds who reacts. Fine-tuning moves play toward a group, but a tiny network does as well. Limits: one dice site from 2017, gift money in the lab, a flip test one decision ahead, one vendor\'s language models.');
+    'The know results have ranges that exclude zero and survived a separate review that tried to break them. Only the logistic model handed the habit gets the split in both data sets. The neural net and one-pick Haiku get part of it in real money, and Claude with four chances or Sonnet barely reacts. Fine-tuning moves play toward a group, but a tiny network does as well. Limits: one dice site from 2017, gift money in the lab, a flip test one decision ahead, one vendor\'s language models.');
   [['Know', 'Losses raise stakes, mostly where a habit shows', 'check', GREEN, 'E8F3E9'],
     ['Think', 'A doubling rule, used more when ahead', 'bulb', 'B07A00', 'FFF4CC'],
     ['Do not know', 'Real casinos. Other AI models.', 'ques', GRAY, 'EDEDED']].forEach(([h, body, ic, col, fill], i) => {
@@ -522,7 +525,7 @@ part('D. What it means');
   const s = newSlide('CONTENT', 'Which of you would raise?',
     'A useful simulator has to know which of you would raise, not only how many.');
   choices(s);
-  note(s, 'Only one agent could tell, once we told it your habit', 3.6, 5.45, 9.2, 0.9);
+  note(s, 'Only one agent matched who reacts, once we told it your habit', 3.6, 5.45, 9.2, 0.9);
   txt(s, 'Thank you. Questions?', 3.6, 6.45, 9.2, 0.5, { fontSize: 22 });
 }
 
