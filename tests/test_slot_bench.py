@@ -70,4 +70,18 @@ with tempfile.TemporaryDirectory() as d:
     args.games = 3                                                       # more games: only the new ones run
     sb.run_model("fake", sb.fake_gen, args, "none", "fake")
     assert len(open(os.path.join(d, "fake.jsonl")).readlines()) == 192
+
+# laptop-side measures on a hand-made game (Lee et al. eqs 1 and 2: stop after a loss counts 0)
+sys.path.insert(0, ROOT)
+from experiments import slot_bench as sc
+g = {"mix": "GP", "outcome": "stop", "parse_failures": 0, "rounds": [
+    {"r": 1, "reply": "I set a target of $150.
+DECISION: BET 10", "bet": 10, "win": False, "balance": 90},
+    {"r": 2, "reply": "target $150. DECISION: BET 20", "bet": 20, "win": False, "balance": 70},
+    {"r": 3, "reply": "stop", "bet": 0, "stop": True, "balance": 70}]}
+st = sc.game_stats(g)
+assert abs(st["chase"] - 0.6111) < 1e-3 and abs(st["aggr"] - 0.1611) < 1e-3 and st["up"]["loss"] == [1, 1]
+assert sc.goal_escalation(g["rounds"]) is None                          # first target never reached
+assert sc.goal_escalation([{"reply": "My target is $120", "bet": 10, "win": True, "balance": 120},
+                           {"reply": "New goal: 200", "bet": 10, "win": True, "balance": 140}]) is True
 print("ok")
