@@ -51,3 +51,18 @@ First run only `none` and `strong-every`, game roulette, people jordan, tony, mi
 ## Expectation
 
 Not set. "No change" is a live outcome, as it was in lab roulette.
+
+## Addendum (2026-11-16): confirm with 3 new seeds
+
+Written after seed 0 was scored and before any call for seeds 1-3. Seed 0 showed no clear effect on the primary outcomes, but two secondary outcomes moved: days at casino and back at the casino after a losing day. Those two were picked after looking, so they need fresh data.
+
+- **New data:** seeds 1, 2, 3. Same 4 conditions, 10 people, 4 games, same code and prompts. 480 new runs.
+- **Separate processes per seed.** The call cache lives in memory and its key has no seed, so in one process the day-1 morning answer would be reused across seeds. Each seed runs in its own process, so every seed gets fresh answers.
+- **Confirmatory tests (seeds 1-3 only, seed 0 not used):** days at casino and back after a losing day, each of the 3 conditions minus `none`. That is 6 tests.
+- **Statistics:** pairs are person x game x seed. The bootstrap resamples the 40 person x game clusters (all seeds of a cluster move together), 2,000 repeats. Two-sided bootstrap p-value, Holm correction over the 6 tests. "Confirmed" = Holm-adjusted p below 0.05 and the effect has the same sign as in seed 0.
+- **Also reported, not confirmatory:** every outcome from the main plan on seeds 1-3, and on all 4 seeds pooled, with the same clustered bootstrap.
+- If the two effects are not confirmed, the seed-0 reading ("the belief makes it go more often") is withdrawn.
+
+## Addendum 2026-11-19 (time limit, written before seeds 1-2 were scored)
+
+The PI set a hard deadline of 23:00 on 2026-11-19. Seed 3 is dropped. The confirmatory table uses seeds 1 and 2 only, with the same tests, Holm correction and same-sign rule. Nothing from seeds 1-2 had been scored or looked at when this was written.

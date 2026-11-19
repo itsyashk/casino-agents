@@ -192,6 +192,7 @@ def main():
     ap.add_argument("--people", default=",".join(PEOPLE))
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--seeds", type=int, default=1)
+    ap.add_argument("--first-seed", type=int, default=0, help="run seeds first-seed .. first-seed+seeds-1")
     ap.add_argument("--belief", default="none", help="comma list of " + ", ".join(BELIEFS))
     a = ap.parse_args()
     if not a.model.startswith("ollama:"):
@@ -204,7 +205,7 @@ def main():
     done = {b: {(r["game"], r["person"], r["seed"]) for r in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else set()
             for b, p in paths.items()}
     # same (game, person) side by side across conditions, so a stopped run still has pairs
-    jobs = [(g, p, sd, b) for g in a.games.split(",") for p in a.people.split(",") for sd in range(a.seeds) for b in beliefs
+    jobs = [(g, p, sd, b) for g in a.games.split(",") for p in a.people.split(",") for sd in range(a.first_seed, a.first_seed + a.seeds) for b in beliefs
             if (g, p, sd) not in done[b]]
     print(f"{sum(map(len, done.values()))} done, {len(jobs)} to go -> {', '.join(map(str, paths.values()))}", flush=True)
     with ExitStack() as stack:
