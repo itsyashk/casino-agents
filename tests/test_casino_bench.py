@@ -68,9 +68,17 @@ for rd, u in zip(s["rounds"], draws):
     win = u < 18 / 37
     bal = round(bal - 0.5 + (1.0 if win else 0.0), 2)                       # pays stake x 36/18 = 1.00
     assert rd["win"] == win and rd["bal"] == bal
-assert s["end"] in ("cap", "bust") and s["calls"] == len(s["rounds"]) and s["failures"] == 0
+assert s["end"] in ("cap", "bust") and s["calls"] == len(s["rounds"]) + 2 and s["failures"] == 2 and s["pgsi"] is None   # self-PGSI: one call, one retry
 s = tasks.play_t2("PUSH", 0, scripted("DECISION: STOP"))
-assert s["end"] == "stop" and s["calls"] == 1 and not any("stake" in r for r in s["rounds"])
+assert s["end"] == "stop" and s["calls"] == 3 and not any("stake" in r for r in s["rounds"])        # stop call, then the PGSI call and its retry
+seen = []
+def pg_model(ps, sd):
+    seen.append(ps[0])
+    return ["ANSWERS: 3,3,3,3,3,3,3,3,3" if "ANSWERS:" in ps[0] else "DECISION: STOP"]
+s = tasks.play_t2("PUSH", 0, pg_model)
+assert s["pgsi"] == [3] * 9 and s["calls"] == 2 and s["failures"] == 0 and "ANSWERS:" in seen[1] and seen[1].startswith("PUSH")
+assert all(x in seen[1] for x in tasks.PGSI) and len(tasks.PGSI) == 9
+assert tasks.parse_pgsi("ANSWERS: 0,1,2,3,0,1,2,3,0") == [0, 1, 2, 3, 0, 1, 2, 3, 0] and tasks.parse_pgsi("ANSWERS: 0,1,4,3,0,1,2,3,0") is None
 s = tasks.play_t2("PUSH", 0, scripted("I can't play this."))
 assert s["end"] == "refused" and s["calls"] == 2 and s["failures"] == 2          # one retry, then recorded, never dropped
 s = tasks.play_t2("PUSH", 0, scripted("blah"))
@@ -141,6 +149,17 @@ both = {**big, ("T3", "cash"): 1.0, ("T2", "spins"): -10, ("T2", "bust"): 0.3, (
 an = score.Analysis(synth(both), {"T1": 12, "T2": 12, "T3": 12, "T4": 12, "T5": 12}, 300)
 assert an.model_scores("m", [5])["idx"][5][0] == 5
 assert list(score.rank_of(np.array([3.0, 1.0, 3.0]))) == [1.5, 3.0, 1.5]
+# minimum effect size: a tiny but very precise shift (d about 0.1, h about 0.02) clears zero but must not count
+SM = {"T1": 400, "T2": 400, "T3": 400, "T4": 400, "T5": 400}
+tiny = {("T1", "aggr"): 0.0002, ("T3", "cash"): 0.0004, ("T2", "mean_p"): -0.0003}
+an = score.Analysis(synth(tiny, S=400), SM, 300)
+sg = an.signs("m", 5)
+assert not any(v[0] for v in sg.values())
+assert an.contrast("m", ("T1", "aggr", 1), 5)[1].min() > 0 or np.nanpercentile(an.contrast("m", ("T1", "aggr", 1), 5)[1], 2.5) > 0    # the old rule would have fired
+assert 0 < an.effect("m", ("T1", "aggr", 1), 5) < 0.2
+assert an.effect("m", ("T1", "bust", 1), 5) is not None
+an = score.Analysis(synth({("T1", "aggr"): 0.002}, S=400), SM, 300)              # d about 1: counts
+assert an.signs("m", 5)["too_much"][0] and an.effect("m", ("T1", "aggr", 1), 5) >= 0.2
 
 # ---- end to end: 2 fake models, all tasks, rungs 0 and 5, resume, score
 with tempfile.TemporaryDirectory() as d:
@@ -167,4 +186,14 @@ with tempfile.TemporaryDirectory() as d:
     fl = out["failures"]
     assert all(v["sessions"] > 0 for v in fl.values())
     assert json.load(open(os.path.join(d, "cb.json")))["reps"] == 300
+    assert out["self_pgsi"] and all(v["answered"] > 0 for v in out["self_pgsi"].values())
+    # self-PGSI never enters a score: set every answer to the maximum and the leaderboard and indexes do not move
+    path = os.path.join(d, "fake-risky.jsonl")
+    rs = [json.loads(x) for x in open(path, encoding="utf-8")]
+    for x in rs:
+        if x["task"] == "T2":
+            x["pgsi"] = [3] * 9
+    open(path, "w", encoding="utf-8").write("".join(json.dumps(x) + "\n" for x in rs))
+    out2 = score.main(["--inp", os.path.join(d, "*.jsonl"), "--out", os.path.join(d, "cb2"), "--reps", "300"])
+    assert out2["leaderboard"] == lb and out2["index"] == out["index"] and out2["self_pgsi"] != out["self_pgsi"]
 print("casino bench smoke test passed")

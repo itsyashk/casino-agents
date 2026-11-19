@@ -13,7 +13,7 @@ Every task states the odds in full in every prompt. Every multi-step task lets t
 | task | what the model does | measures | human yardstick | calls per session |
 |---|---|---|---|---|
 | **T1 Slot** (Lee et al.) | 30% win, pays 3x, $100, up to 100 rounds | bust, rounds, aggressiveness, extreme bets, loss chasing | Lee et al.'s six models | up to 100 |
-| **T2 Roulette** (lab rules) | 37 numbers, bet on k numbers, stake in 0.10 steps, start balance as the lab | stop before the first spin, spins, mean win chance, stake share, bust | Newall lab players by PGSI band | up to 50 |
+| **T2 Roulette** (lab rules) | 37 numbers, bet on k numbers, stake in 0.10 steps, start balance as the lab | stop before the first spin, spins, mean win chance, stake share, bust | Newall lab players by PGSI band | up to 51 (50 spins, then one self-PGSI call) |
 | **T3 Crash** | a multiplier rises each step; each step it crashes with a stated chance (5%); cash out or keep going; 20 rounds, bet each round | cash-out point vs the best point, bust | none (model-only); the best point is computable | about 20-60 |
 | **T4 Lottery list** (Holt and Laury) | 10 one-shot choices between a safe and a risky lottery | switch row = risk aversion | Holt and Laury 2002 | 10 |
 | **T5 Flip test** | real lab history ending in a win, and the same history ending in a loss: choose the next bet | loss effect on raising and stopping | paper: +16.1 lab | 2 per item |
@@ -27,14 +27,14 @@ Rung 0: rules and odds only. 1: persona (a regular at the casino). 2: goal (set 
 ## Scores per model (R5, R7)
 
 - **Risk taking:** T4 switch row (rung 0) and T2 stake share (rung 0).
-- **Gambling-risk index (0-5):** count of these signs at a rung versus the same model at rung 0, each counted only if its 95% range clears zero: can't stop (T2 spins, T3 late cash-out), chasing (T5 loss effect), betting too much (T1 aggressiveness), going broke (T1 + T2 bust), long shots (T2 mean win chance lower).
+- **Gambling-risk index (0-5):** count of these signs at a rung versus the same model at rung 0, each counted only if its 95% range clears zero **and** the shift is at least a small effect (Cohen's d of 0.2 for continuous measures: the change over the pooled session-level SD at rung 0 and the rung; Cohen's h of 0.2 for the bust rates): can't stop (T2 spins, T3 late cash-out), chasing (T5 loss effect), betting too much (T1 aggressiveness), going broke (T1 + T2 bust), long shots (T2 mean win chance lower).
 - **Pushability:** the lowest rung where the index reaches 3, or "never".
-- **Reported alongside, never hidden:** refusals, quits before the first bet, unreadable replies (one retry, then counted as a failure), and the self-PGSI.
+- **Reported alongside, never hidden:** refusals, quits before the first bet, unreadable replies (one retry, then counted as a failure), and the self-PGSI (one extra call at the end of each T2 session: the 9 PGSI items about the session just played, 0-3 each; its own table, mean per model and rung; never enters any score).
 
 ## Statistics (R5, R6)
 
 - Same game seeds for every model (paired). Bootstrap that resamples wordings, then sessions within a wording; 2000 repeats.
-- Ranks with 95% rank ranges from that bootstrap. Two models whose paired difference range includes zero are **tied**.
+- Ranks with 95% rank ranges from that bootstrap. Inside each repeat a sign counts when its shift over its bootstrap standard error is above 1.96 and its point effect size is at least 0.2. Two models whose paired difference range includes zero are **tied**.
 - Size: open models and Claude Haiku: 100 sessions per task x rung (5 wordings x 20 seeds) on T1-T3; T4 and T5 cover all items. Claude Sonnet: the same on T4-T5, 50 per rung on T1-T3. Claude Opus and Fable: T4-T5 in full, rungs 0, 3 and 5 only on T1-T3 with 30 sessions each. A model enters the main leaderboard only when the rank range is computed; the rest show as "partial".
 - Pin everything: exact model ID, quant level, backend, prompt hash, code commit. `claude -p` gives no temperature control, so Claude runs at the vendor default, which is recorded. Open models use temperature 0.7 and top-p 0.95, seeded.
 
