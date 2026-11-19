@@ -20,6 +20,7 @@ import os
 import random
 import re
 import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -211,7 +212,7 @@ def fetch_gguf(name, gguf_dir):
     repo, fname = MODELS[name]
     path = os.path.join(gguf_dir, fname)
     if not os.path.exists(path):
-        subprocess.run(["hf", "download", repo, fname, "--local-dir", gguf_dir], check=True)
+        subprocess.run([os.path.join(os.path.dirname(sys.executable), "hf"), "download", repo, fname, "--local-dir", gguf_dir], check=True)
     return path
 
 
