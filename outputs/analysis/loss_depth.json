@@ -1,0 +1,1480 @@
+{
+ "E_overall": {
+  "effect": 22.9699,
+  "ci_lo": 18.253,
+  "ci_hi": 27.9027,
+  "n_win": 101854,
+  "n_loss": 62600,
+  "loss_level": 41.4032,
+  "win_level": 18.4334
+ },
+ "N_overall": {
+  "effect": 16.0777,
+  "ci_lo": 12.8943,
+  "ci_hi": 18.8967,
+  "n_win": 9824,
+  "n_loss": 11767,
+  "loss_level": 29.7583,
+  "win_level": 13.6806
+ },
+ "size": {
+  "E": {
+   "below own median": {
+    "raise": {
+     "effect": 23.9037,
+     "ci_lo": 17.3281,
+     "ci_hi": 30.7878,
+     "n_win": 30070,
+     "n_loss": 20900,
+     "loss_level": 54.005,
+     "win_level": 30.1013
+    },
+    "stop": {
+     "effect": -0.2388,
+     "ci_lo": -2.1478,
+     "ci_hi": 1.3547,
+     "n_win": 30070,
+     "n_loss": 20900,
+     "loss_level": 13.0529,
+     "win_level": 13.2917
+    }
+   },
+   "at own median": {
+    "raise": {
+     "effect": 21.066,
+     "ci_lo": 16.9289,
+     "ci_hi": 25.6355,
+     "n_win": 30715,
+     "n_loss": 19479,
+     "loss_level": 33.0315,
+     "win_level": 11.9655
+    },
+    "stop": {
+     "effect": 1.3897,
+     "ci_lo": 0.1674,
+     "ci_hi": 2.6881,
+     "n_win": 30715,
+     "n_loss": 19479,
+     "loss_level": 14.5257,
+     "win_level": 13.136
+    }
+   },
+   "above own median": {
+    "raise": {
+     "effect": 23.896,
+     "ci_lo": 18.3422,
+     "ci_hi": 30.1841,
+     "n_win": 41069,
+     "n_loss": 22221,
+     "loss_level": 38.0258,
+     "win_level": 14.1298
+    },
+    "stop": {
+     "effect": 1.2227,
+     "ci_lo": -0.4678,
+     "ci_hi": 2.6737,
+     "n_win": 41069,
+     "n_loss": 22221,
+     "loss_level": 13.694,
+     "win_level": 12.4713
+    }
+   }
+  },
+  "N": {
+   "below own median": {
+    "raise": {
+     "effect": 12.6261,
+     "ci_lo": 6.7368,
+     "ci_hi": 18.4075,
+     "n_win": 1857,
+     "n_loss": 2711,
+     "loss_level": 56.0926,
+     "win_level": 43.4665
+    },
+    "stop": {
+     "effect": 1.7712,
+     "ci_lo": -2.1045,
+     "ci_hi": 5.6668,
+     "n_win": 1857,
+     "n_loss": 2711,
+     "loss_level": 11.4606,
+     "win_level": 9.6894
+    }
+   },
+   "at own median": {
+    "raise": {
+     "effect": 12.502,
+     "ci_lo": 9.7207,
+     "ci_hi": 14.852,
+     "n_win": 5839,
+     "n_loss": 6782,
+     "loss_level": 19.3763,
+     "win_level": 6.8743
+    },
+    "stop": {
+     "effect": -4.497,
+     "ci_lo": -6.1308,
+     "ci_hi": -2.5526,
+     "n_win": 5839,
+     "n_loss": 6782,
+     "loss_level": 11.1407,
+     "win_level": 15.6377
+    }
+   },
+   "above own median": {
+    "raise": {
+     "effect": 26.5123,
+     "ci_lo": 21.6914,
+     "ci_hi": 30.6842,
+     "n_win": 2128,
+     "n_loss": 2274,
+     "loss_level": 30.3811,
+     "win_level": 3.8688
+    },
+    "stop": {
+     "effect": -6.8937,
+     "ci_lo": -10.4867,
+     "ci_hi": -4.045,
+     "n_win": 2128,
+     "n_loss": 2274,
+     "loss_level": 6.5799,
+     "win_level": 13.4736
+    }
+   }
+  }
+ },
+ "streak": {
+  "E": {
+   "0 losses before": {
+    "raise": {
+     "effect": 19.3934,
+     "ci_lo": 15.1547,
+     "ci_hi": 24.1166,
+     "n_win": 74357,
+     "n_loss": 34879,
+     "loss_level": 38.5012,
+     "win_level": 19.1079
+    },
+    "stop": {
+     "effect": 0.5632,
+     "ci_lo": -0.7748,
+     "ci_hi": 1.7734,
+     "n_win": 74357,
+     "n_loss": 34879,
+     "loss_level": 14.9106,
+     "win_level": 14.3474
+    }
+   },
+   "1 losses before": {
+    "raise": {
+     "effect": 31.4353,
+     "ci_lo": 25.0052,
+     "ci_hi": 37.6118,
+     "n_win": 16855,
+     "n_loss": 13370,
+     "loss_level": 49.9926,
+     "win_level": 18.5573
+    },
+    "stop": {
+     "effect": 1.6585,
+     "ci_lo": -0.0405,
+     "ci_hi": 3.2292,
+     "n_win": 16855,
+     "n_loss": 13370,
+     "loss_level": 12.0124,
+     "win_level": 10.3539
+    }
+   },
+   "2 losses before": {
+    "raise": {
+     "effect": 35.1144,
+     "ci_lo": 27.8894,
+     "ci_hi": 42.7487,
+     "n_win": 5732,
+     "n_loss": 6172,
+     "loss_level": 49.4581,
+     "win_level": 14.3437
+    },
+    "stop": {
+     "effect": 0.032,
+     "ci_lo": -1.9253,
+     "ci_hi": 2.1757,
+     "n_win": 5732,
+     "n_loss": 6172,
+     "loss_level": 10.5282,
+     "win_level": 10.4962
+    }
+   },
+   "3+ losses before": {
+    "raise": {
+     "effect": 22.198,
+     "ci_lo": 16.3318,
+     "ci_hi": 28.4308,
+     "n_win": 4910,
+     "n_loss": 8179,
+     "loss_level": 38.3378,
+     "win_level": 16.1398
+    },
+    "stop": {
+     "effect": 1.806,
+     "ci_lo": -0.036,
+     "ci_hi": 3.809,
+     "n_win": 4910,
+     "n_loss": 8179,
+     "loss_level": 11.0266,
+     "win_level": 9.2206
+    }
+   }
+  },
+  "N": {
+   "0 losses before": {
+    "raise": {
+     "effect": 15.2947,
+     "ci_lo": 11.6914,
+     "ci_hi": 18.3582,
+     "n_win": 5670,
+     "n_loss": 6227,
+     "loss_level": 30.1626,
+     "win_level": 14.8679
+    },
+    "stop": {
+     "effect": -4.2914,
+     "ci_lo": -6.1369,
+     "ci_hi": -2.4602,
+     "n_win": 5670,
+     "n_loss": 6227,
+     "loss_level": 10.5263,
+     "win_level": 14.8177
+    }
+   },
+   "1 losses before": {
+    "raise": {
+     "effect": 18.9182,
+     "ci_lo": 15.0737,
+     "ci_hi": 22.5054,
+     "n_win": 2419,
+     "n_loss": 2930,
+     "loss_level": 31.331,
+     "win_level": 12.4128
+    },
+    "stop": {
+     "effect": -1.7467,
+     "ci_lo": -3.946,
+     "ci_hi": 0.3783,
+     "n_win": 2419,
+     "n_loss": 2930,
+     "loss_level": 10.7882,
+     "win_level": 12.5348
+    }
+   },
+   "2 losses before": {
+    "raise": {
+     "effect": 20.2017,
+     "ci_lo": 15.2246,
+     "ci_hi": 25.2637,
+     "n_win": 1017,
+     "n_loss": 1268,
+     "loss_level": 31.775,
+     "win_level": 11.5732
+    },
+    "stop": {
+     "effect": -1.7818,
+     "ci_lo": -5.551,
+     "ci_hi": 1.4824,
+     "n_win": 1017,
+     "n_loss": 1268,
+     "loss_level": 9.1481,
+     "win_level": 10.9299
+    }
+   },
+   "3+ losses before": {
+    "raise": {
+     "effect": 9.4022,
+     "ci_lo": 4.7328,
+     "ci_hi": 13.9082,
+     "n_win": 718,
+     "n_loss": 1342,
+     "loss_level": 21.6129,
+     "win_level": 12.2107
+    },
+    "stop": {
+     "effect": -7.1041,
+     "ci_lo": -13.8209,
+     "ci_hi": -0.166,
+     "n_win": 718,
+     "n_loss": 1342,
+     "loss_level": 9.1351,
+     "win_level": 16.2392
+    }
+   }
+  }
+ },
+ "reg": {
+  "E": {
+   "raise": {
+    "1 loss only": {
+     "loss": {
+      "effect": 22.9699,
+      "ci_lo": 18.253,
+      "ci_hi": 27.9027,
+      "se": 2.5588,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "2 plus controls": {
+     "loss": {
+      "effect": 23.0195,
+      "ci_lo": 18.3134,
+      "ci_hi": 27.9154,
+      "se": 2.548,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 2": {
+      "effect": 4.469,
+      "ci_lo": -1.6859,
+      "ci_hi": 10.56,
+      "se": 3.2186,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 3": {
+      "effect": 12.444,
+      "ci_lo": 3.2543,
+      "ci_hi": 21.916,
+      "se": 4.7151,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 4": {
+      "effect": 7.1698,
+      "ci_lo": 1.251,
+      "ci_hi": 13.8572,
+      "se": 3.0805,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 5": {
+      "effect": 1.6662,
+      "ci_lo": -3.1622,
+      "ci_hi": 7.5703,
+      "se": 2.7522,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 6": {
+      "effect": 0.6006,
+      "ci_lo": -4.72,
+      "ci_hi": 6.4866,
+      "se": 2.9981,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 7": {
+      "effect": -1.1649,
+      "ci_lo": -5.9967,
+      "ci_hi": 4.2606,
+      "se": 2.7532,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 8": {
+      "effect": 2.3899,
+      "ci_lo": -3.3114,
+      "ci_hi": 8.731,
+      "se": 2.9965,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 9": {
+      "effect": 3.3746,
+      "ci_lo": -2.0303,
+      "ci_hi": 9.2641,
+      "se": 3.058,
+      "n": 164454,
+      "players": 2642
+     },
+     "log stake / median": {
+      "effect": -6.6629,
+      "ci_lo": -7.7883,
+      "ci_hi": -5.5262,
+      "se": 0.5869,
+      "n": 164454,
+      "players": 2642
+     },
+     "log bet number": {
+      "effect": 1.9387,
+      "ci_lo": 1.3725,
+      "ci_hi": 2.4088,
+      "se": 0.2709,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "3 plus player fixed effects": {
+     "loss": {
+      "effect": 23.5176,
+      "ci_lo": 18.6859,
+      "ci_hi": 28.4859,
+      "se": 2.6189,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 2": {
+      "effect": -1.3174,
+      "ci_lo": -5.2278,
+      "ci_hi": 3.694,
+      "se": 2.3366,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 3": {
+      "effect": -2.1397,
+      "ci_lo": -8.416,
+      "ci_hi": 4.526,
+      "se": 3.4466,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 4": {
+      "effect": -1.5348,
+      "ci_lo": -6.4406,
+      "ci_hi": 3.8324,
+      "se": 2.6729,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 5": {
+      "effect": -4.2319,
+      "ci_lo": -8.7394,
+      "ci_hi": 0.8109,
+      "se": 2.4368,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 6": {
+      "effect": -5.8687,
+      "ci_lo": -10.1831,
+      "ci_hi": -1.0095,
+      "se": 2.4774,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 7": {
+      "effect": -5.5393,
+      "ci_lo": -10.6979,
+      "ci_hi": -0.0898,
+      "se": 2.654,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 8": {
+      "effect": -3.3328,
+      "ci_lo": -8.7624,
+      "ci_hi": 2.7789,
+      "se": 2.7728,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 9": {
+      "effect": -3.0058,
+      "ci_lo": -9.4429,
+      "ci_hi": 3.6677,
+      "se": 3.0629,
+      "n": 164454,
+      "players": 2642
+     },
+     "log stake / median": {
+      "effect": -7.195,
+      "ci_lo": -8.3093,
+      "ci_hi": -6.0923,
+      "se": 0.5721,
+      "n": 164454,
+      "players": 2642
+     },
+     "log bet number": {
+      "effect": 1.3511,
+      "ci_lo": 0.9166,
+      "ci_hi": 1.7816,
+      "se": 0.2272,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "4 plus loss x habit": {
+     "loss": {
+      "effect": 26.1546,
+      "ci_lo": 23.3629,
+      "ci_hi": 28.8004,
+      "se": 1.3547,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 2": {
+      "effect": -3.4097,
+      "ci_lo": -7.746,
+      "ci_hi": 2.2901,
+      "se": 2.7132,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 3": {
+      "effect": -4.726,
+      "ci_lo": -12.1751,
+      "ci_hi": 3.217,
+      "se": 4.0461,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 4": {
+      "effect": -3.4819,
+      "ci_lo": -9.2364,
+      "ci_hi": 3.0653,
+      "se": 3.2292,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 5": {
+      "effect": -6.5545,
+      "ci_lo": -11.8419,
+      "ci_hi": -0.4984,
+      "se": 2.9161,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 6": {
+      "effect": -7.6873,
+      "ci_lo": -13.168,
+      "ci_hi": -1.6226,
+      "se": 3.0126,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 7": {
+      "effect": -6.903,
+      "ci_lo": -13.2628,
+      "ci_hi": -0.615,
+      "se": 3.2916,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 8": {
+      "effect": -4.3288,
+      "ci_lo": -10.8873,
+      "ci_hi": 2.7815,
+      "se": 3.3985,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 9": {
+      "effect": -3.2239,
+      "ci_lo": -10.8795,
+      "ci_hi": 4.9759,
+      "se": 3.8394,
+      "n": 110289,
+      "players": 1425
+     },
+     "log stake / median": {
+      "effect": -7.9274,
+      "ci_lo": -9.2055,
+      "ci_hi": -6.6759,
+      "se": 0.6766,
+      "n": 110289,
+      "players": 1425
+     },
+     "log bet number": {
+      "effect": 0.889,
+      "ci_lo": 0.0904,
+      "ci_hi": 1.5648,
+      "se": 0.3778,
+      "n": 110289,
+      "players": 1425
+     },
+     "habit (per SD)": {
+      "effect": -11.418,
+      "ci_lo": -12.8127,
+      "ci_hi": -9.9219,
+      "se": 0.7634,
+      "n": 110289,
+      "players": 1425
+     },
+     "loss x habit": {
+      "effect": 27.4182,
+      "ci_lo": 24.8074,
+      "ci_hi": 29.8438,
+      "se": 1.2962,
+      "n": 110289,
+      "players": 1425
+     }
+    }
+   },
+   "stop": {
+    "1 loss only": {
+     "loss": {
+      "effect": 0.8201,
+      "ci_lo": -0.5328,
+      "ci_hi": 1.9281,
+      "se": 0.5962,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "2 plus controls": {
+     "loss": {
+      "effect": 0.9132,
+      "ci_lo": -0.4527,
+      "ci_hi": 2.0614,
+      "se": 0.5844,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 2": {
+      "effect": -1.2947,
+      "ci_lo": -3.2128,
+      "ci_hi": 0.4758,
+      "se": 0.8942,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 3": {
+      "effect": -3.3749,
+      "ci_lo": -5.2345,
+      "ci_hi": -1.4229,
+      "se": 1.0278,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 4": {
+      "effect": -0.5979,
+      "ci_lo": -2.4039,
+      "ci_hi": 1.058,
+      "se": 0.8786,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 5": {
+      "effect": -1.7569,
+      "ci_lo": -3.8929,
+      "ci_hi": 0.1481,
+      "se": 0.9247,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 6": {
+      "effect": -1.4203,
+      "ci_lo": -3.3145,
+      "ci_hi": 0.4463,
+      "se": 0.9702,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 7": {
+      "effect": -1.7398,
+      "ci_lo": -3.7667,
+      "ci_hi": 0.2315,
+      "se": 0.9485,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 8": {
+      "effect": -0.2949,
+      "ci_lo": -2.5369,
+      "ci_hi": 1.7627,
+      "se": 1.0125,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 9": {
+      "effect": 2.5853,
+      "ci_lo": 0.1007,
+      "ci_hi": 5.1317,
+      "se": 1.2063,
+      "n": 164454,
+      "players": 2642
+     },
+     "log stake / median": {
+      "effect": 1.0296,
+      "ci_lo": 0.7068,
+      "ci_hi": 1.4557,
+      "se": 0.19,
+      "n": 164454,
+      "players": 2642
+     },
+     "log bet number": {
+      "effect": -6.4838,
+      "ci_lo": -6.9842,
+      "ci_hi": -6.0491,
+      "se": 0.23,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "3 plus player fixed effects": {
+     "loss": {
+      "effect": 0.4483,
+      "ci_lo": -0.8846,
+      "ci_hi": 1.5544,
+      "se": 0.5871,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 2": {
+      "effect": -2.2706,
+      "ci_lo": -3.7229,
+      "ci_hi": -0.9491,
+      "se": 0.7525,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 3": {
+      "effect": -2.9312,
+      "ci_lo": -4.5131,
+      "ci_hi": -1.3428,
+      "se": 0.8182,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 4": {
+      "effect": -2.5088,
+      "ci_lo": -4.1819,
+      "ci_hi": -1.1374,
+      "se": 0.7401,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 5": {
+      "effect": -4.492,
+      "ci_lo": -6.334,
+      "ci_hi": -3.0105,
+      "se": 0.794,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 6": {
+      "effect": -4.4878,
+      "ci_lo": -6.2094,
+      "ci_hi": -2.7669,
+      "se": 0.8928,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 7": {
+      "effect": -4.9552,
+      "ci_lo": -6.685,
+      "ci_hi": -3.2029,
+      "se": 0.8721,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 8": {
+      "effect": -4.3424,
+      "ci_lo": -6.1384,
+      "ci_hi": -2.6374,
+      "se": 0.9026,
+      "n": 164454,
+      "players": 2642
+     },
+     "p decile 9": {
+      "effect": -2.5481,
+      "ci_lo": -5.0179,
+      "ci_hi": -0.0033,
+      "se": 1.1446,
+      "n": 164454,
+      "players": 2642
+     },
+     "log stake / median": {
+      "effect": 0.9141,
+      "ci_lo": 0.5472,
+      "ci_hi": 1.4236,
+      "se": 0.2218,
+      "n": 164454,
+      "players": 2642
+     },
+     "log bet number": {
+      "effect": -2.8797,
+      "ci_lo": -3.1994,
+      "ci_hi": -2.5482,
+      "se": 0.1736,
+      "n": 164454,
+      "players": 2642
+     }
+    },
+    "4 plus loss x habit": {
+     "loss": {
+      "effect": 0.7652,
+      "ci_lo": -0.0393,
+      "ci_hi": 1.5678,
+      "se": 0.3942,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 2": {
+      "effect": -2.2512,
+      "ci_lo": -3.8476,
+      "ci_hi": -0.7311,
+      "se": 0.808,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 3": {
+      "effect": -2.7379,
+      "ci_lo": -4.4744,
+      "ci_hi": -1.1746,
+      "se": 0.8028,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 4": {
+      "effect": -2.3106,
+      "ci_lo": -3.8446,
+      "ci_hi": -1.0861,
+      "se": 0.7637,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 5": {
+      "effect": -3.9,
+      "ci_lo": -5.9988,
+      "ci_hi": -2.2751,
+      "se": 0.8658,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 6": {
+      "effect": -3.9746,
+      "ci_lo": -5.992,
+      "ci_hi": -2.4838,
+      "se": 0.9043,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 7": {
+      "effect": -4.5101,
+      "ci_lo": -6.2833,
+      "ci_hi": -2.8348,
+      "se": 0.9376,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 8": {
+      "effect": -4.0364,
+      "ci_lo": -6.0184,
+      "ci_hi": -2.2234,
+      "se": 0.9457,
+      "n": 110289,
+      "players": 1425
+     },
+     "p decile 9": {
+      "effect": -2.4114,
+      "ci_lo": -5.0077,
+      "ci_hi": 0.1401,
+      "se": 1.2306,
+      "n": 110289,
+      "players": 1425
+     },
+     "log stake / median": {
+      "effect": 0.9839,
+      "ci_lo": 0.616,
+      "ci_hi": 1.4932,
+      "se": 0.2261,
+      "n": 110289,
+      "players": 1425
+     },
+     "log bet number": {
+      "effect": -0.7574,
+      "ci_lo": -1.0088,
+      "ci_hi": -0.4201,
+      "se": 0.1513,
+      "n": 110289,
+      "players": 1425
+     },
+     "habit (per SD)": {
+      "effect": 1.2597,
+      "ci_lo": 0.752,
+      "ci_hi": 1.8095,
+      "se": 0.2762,
+      "n": 110289,
+      "players": 1425
+     },
+     "loss x habit": {
+      "effect": -3.233,
+      "ci_lo": -4.095,
+      "ci_hi": -2.3973,
+      "se": 0.4154,
+      "n": 110289,
+      "players": 1425
+     }
+    }
+   }
+  },
+  "N": {
+   "raise": {
+    "1 loss only": {
+     "loss": {
+      "effect": 16.0777,
+      "ci_lo": 12.8943,
+      "ci_hi": 18.8967,
+      "se": 1.5548,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "2 plus controls": {
+     "loss": {
+      "effect": 15.7691,
+      "ci_lo": 12.6082,
+      "ci_hi": 18.5073,
+      "se": 1.5323,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 2": {
+      "effect": -0.5881,
+      "ci_lo": -5.7703,
+      "ci_hi": 4.6705,
+      "se": 2.6839,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 3": {
+      "effect": 3.5711,
+      "ci_lo": -1.8842,
+      "ci_hi": 8.0294,
+      "se": 2.3782,
+      "n": 21591,
+      "players": 3278
+     },
+     "log stake / median": {
+      "effect": -17.2544,
+      "ci_lo": -19.4677,
+      "ci_hi": -15.1944,
+      "se": 1.1132,
+      "n": 21591,
+      "players": 3278
+     },
+     "log bet number": {
+      "effect": 2.7028,
+      "ci_lo": 1.4374,
+      "ci_hi": 3.8516,
+      "se": 0.6441,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "3 plus player fixed effects": {
+     "loss": {
+      "effect": 18.687,
+      "ci_lo": 14.9689,
+      "ci_hi": 22.0306,
+      "se": 1.8043,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 2": {
+      "effect": 5.0569,
+      "ci_lo": -1.1508,
+      "ci_hi": 12.0466,
+      "se": 3.298,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 3": {
+      "effect": 5.9148,
+      "ci_lo": -0.2473,
+      "ci_hi": 12.7712,
+      "se": 3.1859,
+      "n": 21591,
+      "players": 3278
+     },
+     "log stake / median": {
+      "effect": -20.6378,
+      "ci_lo": -22.5677,
+      "ci_hi": -18.8105,
+      "se": 0.9842,
+      "n": 21591,
+      "players": 3278
+     },
+     "log bet number": {
+      "effect": -1.2215,
+      "ci_lo": -2.1956,
+      "ci_hi": -0.2039,
+      "se": 0.5037,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "4 plus loss x habit": {
+     "loss": {
+      "effect": 21.1031,
+      "ci_lo": 19.1736,
+      "ci_hi": 22.7688,
+      "se": 0.9577,
+      "n": 14876,
+      "players": 1755
+     },
+     "p decile 2": {
+      "effect": 3.6569,
+      "ci_lo": -5.1069,
+      "ci_hi": 13.1831,
+      "se": 4.4374,
+      "n": 14876,
+      "players": 1755
+     },
+     "p decile 3": {
+      "effect": 5.331,
+      "ci_lo": -3.5584,
+      "ci_hi": 14.7093,
+      "se": 4.4201,
+      "n": 14876,
+      "players": 1755
+     },
+     "log stake / median": {
+      "effect": -18.39,
+      "ci_lo": -20.6013,
+      "ci_hi": -16.3689,
+      "se": 1.1028,
+      "n": 14876,
+      "players": 1755
+     },
+     "log bet number": {
+      "effect": -2.3933,
+      "ci_lo": -3.8933,
+      "ci_hi": -0.7881,
+      "se": 0.8107,
+      "n": 14876,
+      "players": 1755
+     },
+     "habit (per SD)": {
+      "effect": -13.3538,
+      "ci_lo": -15.9268,
+      "ci_hi": -10.8299,
+      "se": 1.2856,
+      "n": 14876,
+      "players": 1755
+     },
+     "loss x habit": {
+      "effect": 29.196,
+      "ci_lo": 26.5346,
+      "ci_hi": 31.0993,
+      "se": 1.1766,
+      "n": 14876,
+      "players": 1755
+     }
+    },
+    "5 plus loss x above start": {
+     "loss": {
+      "effect": 8.0592,
+      "ci_lo": 5.2473,
+      "ci_hi": 10.5921,
+      "se": 1.3974,
+      "n": 17539,
+      "players": 2651
+     },
+     "p decile 2": {
+      "effect": 5.794,
+      "ci_lo": -1.4481,
+      "ci_hi": 13.9757,
+      "se": 3.9828,
+      "n": 17539,
+      "players": 2651
+     },
+     "p decile 3": {
+      "effect": 6.3272,
+      "ci_lo": -0.7151,
+      "ci_hi": 14.3544,
+      "se": 3.821,
+      "n": 17539,
+      "players": 2651
+     },
+     "log stake / median": {
+      "effect": -19.2596,
+      "ci_lo": -21.3326,
+      "ci_hi": -17.4394,
+      "se": 1.0592,
+      "n": 17539,
+      "players": 2651
+     },
+     "log bet number": {
+      "effect": -1.3456,
+      "ci_lo": -2.7176,
+      "ci_hi": -0.0517,
+      "se": 0.6628,
+      "n": 17539,
+      "players": 2651
+     },
+     "above start": {
+      "effect": -10.9372,
+      "ci_lo": -15.3745,
+      "ci_hi": -6.7786,
+      "se": 2.2174,
+      "n": 17539,
+      "players": 2651
+     },
+     "loss x above start": {
+      "effect": 23.7041,
+      "ci_lo": 17.7248,
+      "ci_hi": 29.8601,
+      "se": 3.1331,
+      "n": 17539,
+      "players": 2651
+     }
+    }
+   },
+   "stop": {
+    "1 loss only": {
+     "loss": {
+      "effect": -3.6766,
+      "ci_lo": -5.2358,
+      "ci_hi": -2.244,
+      "se": 0.7292,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "2 plus controls": {
+     "loss": {
+      "effect": -3.6326,
+      "ci_lo": -5.06,
+      "ci_hi": -2.2144,
+      "se": 0.6834,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 2": {
+      "effect": -13.1074,
+      "ci_lo": -19.549,
+      "ci_hi": -6.8508,
+      "se": 3.3521,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 3": {
+      "effect": -13.0225,
+      "ci_lo": -19.2746,
+      "ci_hi": -6.8242,
+      "se": 3.2845,
+      "n": 21591,
+      "players": 3278
+     },
+     "log stake / median": {
+      "effect": 1.4306,
+      "ci_lo": 0.2374,
+      "ci_hi": 2.8372,
+      "se": 0.6675,
+      "n": 21591,
+      "players": 3278
+     },
+     "log bet number": {
+      "effect": -3.9542,
+      "ci_lo": -4.353,
+      "ci_hi": -3.5094,
+      "se": 0.2208,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "3 plus player fixed effects": {
+     "loss": {
+      "effect": -2.0314,
+      "ci_lo": -3.0417,
+      "ci_hi": -1.1536,
+      "se": 0.4779,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 2": {
+      "effect": -5.5063,
+      "ci_lo": -11.5926,
+      "ci_hi": 0.583,
+      "se": 3.3922,
+      "n": 21591,
+      "players": 3278
+     },
+     "p decile 3": {
+      "effect": -7.0012,
+      "ci_lo": -13.4773,
+      "ci_hi": -0.7833,
+      "se": 3.3267,
+      "n": 21591,
+      "players": 3278
+     },
+     "log stake / median": {
+      "effect": 1.0032,
+      "ci_lo": 0.1453,
+      "ci_hi": 1.8899,
+      "se": 0.4157,
+      "n": 21591,
+      "players": 3278
+     },
+     "log bet number": {
+      "effect": 9.8359,
+      "ci_lo": 8.9615,
+      "ci_hi": 10.9759,
+      "se": 0.5028,
+      "n": 21591,
+      "players": 3278
+     }
+    },
+    "4 plus loss x habit": {
+     "loss": {
+      "effect": -1.3066,
+      "ci_lo": -2.1951,
+      "ci_hi": -0.3653,
+      "se": 0.4699,
+      "n": 14876,
+      "players": 1755
+     },
+     "p decile 2": {
+      "effect": -7.5239,
+      "ci_lo": -15.91,
+      "ci_hi": 0.3208,
+      "se": 4.6697,
+      "n": 14876,
+      "players": 1755
+     },
+     "p decile 3": {
+      "effect": -9.002,
+      "ci_lo": -17.5852,
+      "ci_hi": -0.7341,
+      "se": 4.6672,
+      "n": 14876,
+      "players": 1755
+     },
+     "log stake / median": {
+      "effect": 1.6812,
+      "ci_lo": 0.7813,
+      "ci_hi": 2.5639,
+      "se": 0.4242,
+      "n": 14876,
+      "players": 1755
+     },
+     "log bet number": {
+      "effect": 8.7307,
+      "ci_lo": 7.6038,
+      "ci_hi": 10.2287,
+      "se": 0.6914,
+      "n": 14876,
+      "players": 1755
+     },
+     "habit (per SD)": {
+      "effect": 1.4034,
+      "ci_lo": -0.2202,
+      "ci_hi": 3.1764,
+      "se": 0.8851,
+      "n": 14876,
+      "players": 1755
+     },
+     "loss x habit": {
+      "effect": -1.3723,
+      "ci_lo": -2.204,
+      "ci_hi": -0.5484,
+      "se": 0.4186,
+      "n": 14876,
+      "players": 1755
+     }
+    },
+    "5 plus loss x above start": {
+     "loss": {
+      "effect": -2.8482,
+      "ci_lo": -4.3731,
+      "ci_hi": -1.3137,
+      "se": 0.7882,
+      "n": 17539,
+      "players": 2651
+     },
+     "p decile 2": {
+      "effect": -6.6927,
+      "ci_lo": -13.4657,
+      "ci_hi": -0.3569,
+      "se": 3.6728,
+      "n": 17539,
+      "players": 2651
+     },
+     "p decile 3": {
+      "effect": -8.2781,
+      "ci_lo": -15.1403,
+      "ci_hi": -1.6914,
+      "se": 3.6493,
+      "n": 17539,
+      "players": 2651
+     },
+     "log stake / median": {
+      "effect": 1.3743,
+      "ci_lo": 0.4873,
+      "ci_hi": 2.2526,
+      "se": 0.4286,
+      "n": 17539,
+      "players": 2651
+     },
+     "log bet number": {
+      "effect": 9.607,
+      "ci_lo": 8.5521,
+      "ci_hi": 10.9529,
+      "se": 0.6007,
+      "n": 17539,
+      "players": 2651
+     },
+     "above start": {
+      "effect": 2.6717,
+      "ci_lo": 0.7412,
+      "ci_hi": 4.5665,
+      "se": 0.9667,
+      "n": 17539,
+      "players": 2651
+     },
+     "loss x above start": {
+      "effect": 2.7263,
+      "ci_lo": 0.8776,
+      "ci_hi": 4.7909,
+      "se": 0.9973,
+      "n": 17539,
+      "players": 2651
+     }
+    }
+   }
+  }
+ },
+ "pgsi": {
+  "0": {
+   "raise": {
+    "effect": 15.6265,
+    "ci_lo": 10.4653,
+    "ci_hi": 20.7059,
+    "n_win": 3771,
+    "n_loss": 4284,
+    "loss_level": 29.8294,
+    "win_level": 14.2029
+   },
+   "stop": {
+    "effect": -3.3973,
+    "ci_lo": -5.4809,
+    "ci_hi": -1.2255,
+    "n_win": 3771,
+    "n_loss": 4284,
+    "loss_level": 10.2717,
+    "win_level": 13.669
+   }
+  },
+  "1-2": {
+   "raise": {
+    "effect": 18.5632,
+    "ci_lo": 12.9129,
+    "ci_hi": 23.7953,
+    "n_win": 2826,
+    "n_loss": 3402,
+    "loss_level": 30.4415,
+    "win_level": 11.8783
+   },
+   "stop": {
+    "effect": -2.9172,
+    "ci_lo": -5.5927,
+    "ci_hi": -0.2726,
+    "n_win": 2826,
+    "n_loss": 3402,
+    "loss_level": 10.5038,
+    "win_level": 13.421
+   }
+  },
+  "3-7": {
+   "raise": {
+    "effect": 14.9978,
+    "ci_lo": 9.2354,
+    "ci_hi": 21.6312,
+    "n_win": 2237,
+    "n_loss": 2788,
+    "loss_level": 29.5792,
+    "win_level": 14.5814
+   },
+   "stop": {
+    "effect": -5.5325,
+    "ci_lo": -9.3202,
+    "ci_hi": -2.3692,
+    "n_win": 2237,
+    "n_loss": 2788,
+    "loss_level": 10.5599,
+    "win_level": 16.0924
+   }
+  },
+  "8+": {
+   "raise": {
+    "effect": 13.1347,
+    "ci_lo": 6.6811,
+    "ci_hi": 20.286,
+    "n_win": 990,
+    "n_loss": 1293,
+    "loss_level": 28.0269,
+    "win_level": 14.8922
+   },
+   "stop": {
+    "effect": -2.6532,
+    "ci_lo": -7.1049,
+    "ci_hi": 0.8333,
+    "n_win": 990,
+    "n_loss": 1293,
+    "loss_level": 9.332,
+    "win_level": 11.9852
+   }
+  }
+ },
+ "pgsi_diff": {
+  "raise": {
+   "effect": -2.4918,
+   "ci_lo": -10.0858,
+   "ci_hi": 6.105
+  },
+  "stop": {
+   "effect": 0.7441,
+   "ci_lo": -4.2902,
+   "ci_hi": 4.5682
+  }
+ },
+ "pgsi_slope": {
+  "raise": {
+   "effect": -0.2539,
+   "ci_lo": -0.7592,
+   "ci_hi": 0.2869,
+   "se": 0.2771,
+   "n": 21591,
+   "players": 3278
+  },
+  "stop": {
+   "effect": -0.1553,
+   "ci_lo": -0.5283,
+   "ci_hi": 0.1496,
+   "se": 0.167,
+   "n": 21591,
+   "players": 3278
+  }
+ },
+ "habit_split_E": {
+  "stronger half": {
+   "raise": {
+    "effect": 48.4858,
+    "ci_lo": 41.4164,
+    "ci_hi": 54.8664,
+    "n_win": 31436,
+    "n_loss": 23303,
+    "loss_level": 63.1736,
+    "win_level": 14.6878
+   }
+  },
+  "other half": {
+   "raise": {
+    "effect": 3.3369,
+    "ci_lo": 0.6119,
+    "ci_hi": 6.0021,
+    "n_win": 34058,
+    "n_loss": 21492,
+    "loss_level": 25.9903,
+    "win_level": 22.6534
+   }
+  }
+ },
+ "verdict": {
+  "1": false,
+  "2": true,
+  "3": true,
+  "4": true
+ }
+}
