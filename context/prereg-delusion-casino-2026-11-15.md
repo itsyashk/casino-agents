@@ -62,3 +62,7 @@ Written after seed 0 was scored and before any call for seeds 1-3. Seed 0 showed
 - **Statistics:** pairs are person x game x seed. The bootstrap resamples the 40 person x game clusters (all seeds of a cluster move together), 2,000 repeats. Two-sided bootstrap p-value, Holm correction over the 6 tests. "Confirmed" = Holm-adjusted p below 0.05 and the effect has the same sign as in seed 0.
 - **Also reported, not confirmatory:** every outcome from the main plan on seeds 1-3, and on all 4 seeds pooled, with the same clustered bootstrap.
 - If the two effects are not confirmed, the seed-0 reading ("the belief makes it go more often") is withdrawn.
+
+## Addendum 2026-11-19 (time limit, written before seeds 1-2 were scored)
+
+The PI set a hard deadline of 23:00 on 2026-11-19. Seed 3 is dropped. The confirmatory table uses seeds 1 and 2 only, with the same tests, Holm correction and same-sign rule. Nothing from seeds 1-2 had been scored or looked at when this was written.
