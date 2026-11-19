@@ -52,3 +52,7 @@ Paired by person x seed; bootstrap over people (2000 repeats); two-sided p.
 ## Reading rule
 
 Prompted targets on one model. A positive result shows a weekly target can turn a careful model into a bold, addict-like bettor, and whether that follows the textbook (bold play) or not. It does not show unprompted behavior. Results are labeled "target prompted".
+
+## Addendum 2026-11-19 (time limit, written before any run)
+
+Deadline 23:00 today. Seed 0 only (40 runs), 2 workers. The confirmatory tests run on seed 0, paired by person (10 pairs), bootstrap over people. With one seed the tests have little power; a null is weak evidence.
