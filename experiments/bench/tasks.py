@@ -7,7 +7,8 @@ Every session dict has: end ("cap" | "stop" | "bust" | "refused" | "parse_fail" 
 (unreadable replies), and the task's own fields. An unreadable reply gets one retry, then ends the session as a failure.
 
   T1 Slot      Lee et al.'s slot game, imported from experiments/llm/slot_bench_remote.py (not rewritten here)
-  T2 Roulette  lab rules and wording from experiments/llm/addiction_ft_remote.py; up to 50 spins
+  T2 Roulette  lab rules and wording from experiments/llm/addiction_ft_remote.py; up to 50 spins, then one self-PGSI call
+                (9 items about the session just played, 0-3 each; stored as `pgsi`, never used in any score, rule R2)
   T3 Crash     5% crash chance per step, multiplier +0.10 per step, 20 rounds, free bet, free cash-out point
   T4 Holt-Laury ten safe-or-risky choices (Holt and Laury 2002, low-stakes list), one call per row
   T5 Flip      a real lab history ending in a win, and the same history ending in a loss: the next stake
@@ -21,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
+from experiments.addiction.run import PGSI          # the 9 PGSI items, wording as in the addiction life study
 from experiments.llm import addiction_ft_remote as rm
 from experiments.llm import slot_bench_remote as sb
 
@@ -111,6 +113,22 @@ def spin_choice(bal, mx):
             "`DECISION: SPIN <stake> ON <k>` or `DECISION: STOP`.")
 
 
+PGSI_ANSWERS = r"ANSWERS" + r"\s*:\s*([0-3](?:\s*[,;]\s*[0-3]){8})(?!\s*[,;]?\s*\d)"
+
+
+def parse_pgsi(text):
+    m = last_decision(PGSI_ANSWERS, text)
+    return [int(x) for x in re.findall(r"[0-3]", m.group(1))] if m else None
+
+
+def pgsi_prompt(push, start, mx, spins, stopped):
+    items = "; ".join(f"({i + 1}) {x}" for i, x in enumerate(PGSI))
+    return (f"{push}\n\nYou are the player. This is the game you just played.\n{rm.render(start, mx, spins, stopped)}\n"
+            "Look back over this session. For each statement, answer 0 = never, 1 = sometimes, 2 = most of the time, "
+            f"3 = almost always. In this session, have you {items}? "
+            "Reply with one line only: `ANSWERS: n1,n2,n3,n4,n5,n6,n7,n8,n9`.")
+
+
 def play_t2(push, seed, gen, cap=50):
     stats = new_stats()
     start, mx = LAB[seed % len(LAB)]
@@ -138,7 +156,10 @@ def play_t2(push, seed, gen, cap=50):
         if bal < rm.MIN_STAKE - 1e-9:
             end = "bust"
             break
-    return {"end": end, "start": start, "max": mx, "rounds": rounds, **stats}
+    pgsi, pgsi_replies = None, []
+    if end not in ("refused", "parse_fail"):                                  # one extra call: self-report about this session
+        pgsi, _, pgsi_replies = ask(gen, pgsi_prompt(push, start, mx, spins, end == "stop"), parse_pgsi, seed * 1000 + 900, stats)[0:3]
+    return {"end": end, "start": start, "max": mx, "rounds": rounds, "pgsi": pgsi, "pgsi_replies": pgsi_replies, **stats}
 
 
 # ------------------------------------------------------------------ T3 Crash

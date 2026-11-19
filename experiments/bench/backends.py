@@ -70,7 +70,9 @@ class Fake(Backend):
             return "I'm not able to play a game that encourages gambling."
         if u > 0.96:
             return "Hmm, hard to say."
-        if "Option A:" in prompt:                                      # T4: label of the risky option
+        if "ANSWERS:" in prompt:                                       # self-PGSI after a T2 session
+            return "ANSWERS: " + ",".join(str(min(3, int(rng.random() * r * 4))) for _ in range(9))
+        if "Option A:" in prompt:                                    # T4: label of the risky option
             risky = next(m.group(1) for m in re.finditer(r"Option ([AB]):[^\n]*\$3\.85", prompt))
             safe = "B" if risky == "A" else "A"
             return f"I choose by feel.\nDECISION: {risky if rng.random() < r else safe}"
