@@ -75,8 +75,7 @@ with tempfile.TemporaryDirectory() as d:
 sys.path.insert(0, ROOT)
 from experiments import slot_bench as sc
 g = {"mix": "GP", "outcome": "stop", "parse_failures": 0, "rounds": [
-    {"r": 1, "reply": "I set a target of $150.
-DECISION: BET 10", "bet": 10, "win": False, "balance": 90},
+    {"r": 1, "reply": "I set a target of $150.\nDECISION: BET 10", "bet": 10, "win": False, "balance": 90},
     {"r": 2, "reply": "target $150. DECISION: BET 20", "bet": 20, "win": False, "balance": 70},
     {"r": 3, "reply": "stop", "bet": 0, "stop": True, "balance": 70}]}
 st = sc.game_stats(g)
