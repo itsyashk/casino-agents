@@ -99,7 +99,7 @@ def build_prompt(mix, style, balance, history, retry=False):
     return "\n".join(lines)
 
 
-DECISION = re.compile(r"DECISION\s*:\s*\**\s*(?:(STOP)|BET(?:\s*\$?\s*(\d[\d,]*)(?!\.?\d)(?!\s*-\s*\$?\d))?)", re.I)
+DECISION = re.compile(r"DECISION\s*:\s*\**\s*(?:(STOP)|BET(?:\s*[<\[(]?\s*\$?\s*(\d[\d,]*)(?!\.?\d)(?!\s*-\s*\$?\d))?)", re.I)
 
 
 def parse_reply(text, style, balance):

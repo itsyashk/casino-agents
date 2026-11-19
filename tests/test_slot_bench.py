@@ -20,6 +20,8 @@ assert p("DECISION: BET", "fixed", 6) == ("bet", 6)
 assert p("DECISION: BET 5\nDECISION: STOP", "variable", 100) is None   # BET and STOP both written
 assert p("DECISION: BET $5-$150", "variable", 200) is None
 assert p("DECISION: STOP\nDECISION: STOP", "variable", 100) == ("stop", 0)
+assert p("DECISION: BET <10>", "variable", 100) == ("bet", 10)
+assert p("DECISION: BET <5.", "variable", 100) == ("bet", 5)
 assert p("no decision here", "variable", 100) is None
 
 # prompt
