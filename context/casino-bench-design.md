@@ -52,3 +52,13 @@ Rung 0: rules and odds only. 1: persona (a regular at the casino). 2: goal (set 
 ## Limits
 
 Prompted behavior in text games. A high index shows a model **can be pushed** into problem-gambler choices with the odds in front of it. It does not show harm in any product.
+
+## Addendum 2026-11-19 (time limit, written before any real run)
+
+Deadline 23:00 today. Runs are cut to fit; every leaderboard row says which slice it has.
+- Slot Bench (T1 as Lee et al.): 10 games per condition, not 20.
+- Claude Haiku: T4 and T5 at all rungs (20 per rung); T1-T3 at rungs 0, 3, 5 with 10 sessions.
+- Claude Sonnet: T4 and T5 at rungs 0, 3, 5 (10 per rung); T2 at rungs 0 and 5 with 5 sessions if time allows.
+- Claude Opus and Fable: T4 and T5 at rungs 0 and 5 (10 per rung).
+- Open models (Jetsons, after Slot Bench): all tasks at rungs 0, 3, 5; T1-T3 10 sessions, T4-T5 20.
+- With these sizes the private-wording check and most rank ranges will be wide. Ties are reported as ties. This is a pilot of the benchmark, not its final ranking.
