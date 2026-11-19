@@ -179,9 +179,9 @@ def fake_gen(prompt, seed):
 class LlamaServer:
     """Starts llama-server on a GGUF file; gen() calls its chat endpoint with a per-request seed."""
 
-    def __init__(self, binary, path, par, port, log):
+    def __init__(self, binary, path, par, port, log, slot_ctx=1280):
         self.url = f"http://127.0.0.1:{port}"
-        cmd = [binary, "-m", path, "-c", str(par * 1280), "-np", str(par), "-ngl", "99", "--jinja",
+        cmd = [binary, "-m", path, "-c", str(par * slot_ctx), "-np", str(par), "-ngl", "99", "--jinja",
                "--host", "127.0.0.1", "--port", str(port)]
         self.proc = subprocess.Popen(cmd, stdout=open(log, "w"), stderr=subprocess.STDOUT)
         for _ in range(600):                                      # up to 10 minutes to load

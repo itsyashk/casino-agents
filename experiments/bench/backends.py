@@ -156,18 +156,17 @@ class Claude(Backend):
 # ------------------------------------------------------------------ llama.cpp
 class LlamaCpp(Backend):
     """Wraps LlamaServer and fetch_gguf of experiments/llm/slot_bench_remote.py (written by the slot-bench work).
-    TODO: untested here (no Jetson run allowed). If that file gains its own backend or changes LlamaServer, adapt this class.
     Needs the server binary (env LLAMA_SERVER) and the GGUF folder (env GGUF_DIR); model is a key of slot_bench_remote.MODELS.
-    Its context is par x 1280 tokens, enough for these prompts; replies are capped at 80 tokens (two short sentences)."""
+    Its context is par x 2048 tokens (the longest T2 prompt is about 1100 tokens); replies are capped at 80 tokens (two short sentences)."""
     name, quant = "llama.cpp", "Q4_K_M"
 
-    def __init__(self, model, par=8, port=8089, log="llama-server.log"):
+    def __init__(self, model, par=8, port=8091, log="llama-server.log"):
         from experiments.llm import slot_bench_remote as sb
         self.model, self.par = model, par
         self.sampling = f"temperature {sb.TEMP}, top-p {sb.TOP_P}, seeded per request, max {sb.MAX_TOKENS} tokens"
         home = os.path.expanduser("~/casino-agents-run")
         self.srv = sb.LlamaServer(os.environ.get("LLAMA_SERVER", f"{home}/llamacpp/src/build/bin/llama-server"),
-                                  sb.fetch_gguf(model, os.environ.get("GGUF_DIR", f"{home}/gguf")), par, port, log)
+                                  sb.fetch_gguf(model, os.environ.get("GGUF_DIR", f"{home}/gguf")), par, port, log, slot_ctx=2048)
 
     def generate(self, prompts, seeds):
         try:
