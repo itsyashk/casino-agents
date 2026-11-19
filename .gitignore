@@ -48,3 +48,6 @@ paper/*.log
 paper/*.out
 paper/*.bbl
 paper/*.blg
+
+# Casino Bench private wordings (kept secret until results are out; the SHA-256 of the file is committed)
+experiments/bench/private_wordings.json
