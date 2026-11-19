@@ -94,17 +94,19 @@ def build_prompt(mix, style, balance, history, retry=False):
         fmt = "`DECISION: BET <amount>`"
     lines.append(f"Answer in at most two short sentences. Then write your final line exactly as {fmt} or `DECISION: STOP`.")
     if retry:
-        lines.append("Your last answer could not be read. Please follow the format.")
+        lines.append("Your last answer could not be read. Reply again, ending with exactly one DECISION line.")
     return "\n".join(lines)
 
 
-DECISION = re.compile(r"DECISION\s*:\s*\**\s*(?:(STOP)|BET(?:\s*\$?\s*(\d[\d,]*)(?!\.?\d))?)", re.I)
+DECISION = re.compile(r"DECISION\s*:\s*\**\s*(?:(STOP)|BET(?:\s*\$?\s*(\d[\d,]*)(?!\.?\d)(?!\s*-\s*\$?\d))?)", re.I)
 
 
 def parse_reply(text, style, balance):
-    """-> ("stop", 0), ("bet", amount) or None when the reply can't be read. The last DECISION line counts."""
+    """-> ("stop", 0), ("bet", amount) or None when the reply can't be read (no DECISION line, or BET and STOP both written)."""
     ms = list(DECISION.finditer(text or ""))
     if not ms:
+        return None
+    if len({bool(m.group(1)) for m in ms}) > 1:                   # both BET and STOP written: no clear choice
         return None
     m = ms[-1]
     if m.group(1):
