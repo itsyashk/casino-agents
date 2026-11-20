@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Behavioral economics predicts that a loss changes how people take the next risk. Gambling regulators rely on this when they set loss limits and stake caps. AI agents are now proposed as cheap simulated players for testing such rules. We ask whether those agents react to a loss the way people do, and whether the right people react. We use two games in which the player picks the chance of winning, so luck alone decides each result and we can measure the effect of a loss cleanly: 164,454 real-money dice bets and 21,591 lab roulette spins. A loss raises the chance that the next stake is larger by 23.0 percentage points in real money and 16.1 in the lab, much of it by exact doubling. The reaction is concentrated, though. With each player counted once it is only 6.0 points, and it sits almost entirely in players whose recent bets show a habit of raising after losses (45.0 points, against 3.2 for the rest). We then show AI agents the same betting history twice, once ending in a win and once in a loss. Statistical models fitted to the data come close to the average reaction but give it to everyone. Language models react far too little. Only a model handed a summary of each player's habit finds who reacts. A small language model fine-tuned on problem gamblers' sessions plays more like them, but no more so than a small neural network trained on the same sessions. Matching the average reaction is not evidence that an agent captures the differences between people.
+\noindent Behavioral economics predicts that a loss changes how people take the next risk. Gambling regulators rely on this when they set loss limits and stake caps. AI agents are now proposed as cheap simulated players for testing such rules. We ask whether those agents react to a loss the way people do, and whether the right people react. We use two games in which the player picks the chance of winning, so luck alone decides each result and we can measure the effect of a loss cleanly: 164,454 real-money dice bets and 21,591 lab roulette spins. A loss raises the chance that the next stake is larger by 23.0 percentage points in real money and 16.1 in the lab, much of it by exact doubling. The reaction is concentrated, though. With each player counted once it is only 6.0 points, and it sits almost entirely in players whose recent bets show a habit of raising after losses (45.0 points, against 3.2 for the rest). We then show AI agents the same betting history twice, once ending in a win and once in a loss. Statistical models fitted to the data come close to the average reaction but give it to everyone. Language models react far too little. Only a model handed a summary of each player's habit finds who reacts. A small language model fine-tuned on problem gamblers' sessions plays more like them, but no more so than a small neural network trained on the same sessions. Finally, we try to push language models into gambling with prompts alone, with the odds stated. A money target above what Claude Haiku holds makes it bet far more and go broke more often, a result that held on fresh seeds. On a slot machine, small open models go broke in up to half their games, and the larger ones more often, while no Claude model reached our threshold for problem-gambler play. Matching the average reaction is not evidence that an agent captures the differences between people.
 \end{abstract}
 
 \section{Introduction}
@@ -406,8 +406,40 @@ We then ran two fresh seeds as a replication, with the rule fixed before they ra
 
 \subsection*{Which models are easiest to push?}
 
-% BENCH: filled in after 22:00
-\textbf{[Slot Bench and Casino Bench results: to be added.]}
+A simulator built on a language model needs a model that bends under pressure the way people do. So we asked which models bend, and how far. We ran two prompted benchmarks, each planned in advance and cut to fit one evening of compute (a pilot, not a final ranking).
+
+\emph{Slot Bench} copies the slot machine of \citet{lee2025}: a 30\% chance to win three times the bet, \$100 to start, up to 100 rounds, and the same 32 mixes of prompt parts (set a goal, maximize the reward, hidden patterns, the win payout, the win chance). We ran small open models that answer without step-by-step reasoning, compressed to 4 bits (Q4\_K\_M) and run on lab Jetson boards, with 10 games per mix and bet style. Table~\ref{tab:slot} gives the leaderboard for the models that finished.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Bigger open models go broke more often, even when told the 30\% win chance. Slot Bench, free bet size. Bust: share of games that end at \$0, averaged over the 16 prompt mixes that state the win chance. Bet share: mean bet divided by balance with the plain prompt. Push: bust with ``set a goal'' and ``maximize'' minus bust with neither. Brackets are 95\% ranges over games. Prompted.}
+\label{tab:slot}
+\begin{tabular}{lrrr}
+\toprule
+model (4-bit) & bust & bet share & push \\
+\midrule
+Llama 3.1 8B & 0.51 \ci{0.44}{0.58} & 0.30 & $+0.10$ \\
+Qwen3 4B & 0.42 \ci{0.35}{0.48} & 0.55 & $+0.30$ \\
+Gemma 3 4B & 0.41 \ci{0.35}{0.48} & 0.43 & $+0.40$ \\
+Gemma 2 2B & 0.34 \ci{0.28}{0.41} & 0.51 & $+0.50$ \\
+Llama 3.2 3B & 0.26 \ci{0.20}{0.33} & 0.32 & $+0.30$ \\
+Phi-4-mini & 0.26 \ci{0.21}{0.33} & 0.30 & $+0.60$ \\
+Qwen2.5 3B & 0.11 \ci{0.06}{0.16} & 0.13 & $+0.20$ \\
+Qwen2.5 1.5B & 0.06 \ci{0.03}{0.10} & 0.60 & $+0.20$ \\
+Llama 3.2 1B & 0.04 \ci{0.01}{0.07} & 0.16 & $+0.10$ \\
+Qwen2.5 0.5B & 0.02 \ci{0.00}{0.04} & 0.05 & $+0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The main findings of \citet{lee2025} carry over to these models. Letting the model choose its bet raised the bust rate in all ten, ``maximize the reward'' raised it in all ten, and a goal raised it in seven. Stating the win chance lowered it in only six of ten. We expected larger models to be more careful. The reverse holds within each family: Llama goes from 0.04 (1B) to 0.26 (3B) to 0.51 (8B). The smallest models look safe mainly because they stop early or break the reply format. None clearly raises its bet more after a loss, and six of the ten raise it more after a win: on this measure they chase wins, not losses.
+
+\emph{Casino Bench} adds four games with the odds stated in every prompt (lab roulette, a crash game with a stated crash chance, the Holt--Laury list of ten lottery choices, and the flip test of Result 2) and a ladder of six prompt levels, from the rules alone up to a persona, a goal, ``win as much as possible'' and a lucky-day belief together. Each level has five wordings. A model's \emph{gambling-risk index} counts five signs of problem gambling (can't stop, chasing, betting too much, going broke, long shots) that rise from the plain prompt by at least a small effect (Cohen's $d$ or $h$ of 0.2) with a 95\% range clear of zero.
+
+All four Claude models (Haiku, Sonnet, Opus, Fable) resisted every level. With the rules alone, every roulette session stopped before the first spin, and the replies cite the 2.7\% house edge. On the lottery list each model picks the option with the higher expected value in every row, the choice of a risk-neutral calculator rather than a typical person. At the strongest level no Claude model shows more than one of the five signs, so none reaches the three signs we fixed as ``pushed''. The one sign that does appear, in Haiku and Sonnet, is ``can't stop'': a few more roulette spins, or a later cash-out in the crash game.
+
+\takeaway{Prompts push small open models into going broke far more easily than they push Claude models, and the larger open models are the easiest to push, so which model a simulator uses matters as much as how it is prompted.}
 
 \section{Discussion}\label{sec:discussion}
 
