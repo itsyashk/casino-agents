@@ -1,0 +1,6 @@
+{
+  "name": "casino-agents-talk",
+  "private": true,
+  "description": "Builds talk/deck.pptx",
+  "dependencies": { "pptxgenjs": "3.12.0", "sharp": "0.33.5" }
+}
