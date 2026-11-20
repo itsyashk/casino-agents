@@ -29,6 +29,7 @@ PRICES = {
 
 SPEND = {"calls": 0, "cache_hits": 0, "usd": 0.0}  # process-wide, all brains
 _RESPONSES: dict[str, dict] = {}                  # process-wide response cache
+CACHE = True                                      # False: every call is a fresh sample (runs that need independent seeds)
 
 # Empty working folder for `claude -p`: no CLAUDE.md, project memory or project settings to leak in.
 CLI_DIR = Path(tempfile.gettempdir()) / "casino_agents_llm"
@@ -87,12 +88,14 @@ class LLMClient:
         """One JSON-schema-constrained call. Returns the parsed dict, or None (offline / cap / error)."""
         self.last_error = ""
         key = hashlib.sha256(json.dumps([model, system, user, schema, effort]).encode()).hexdigest()
-        if key in _RESPONSES:
+        if CACHE and key in _RESPONSES:
             self.usage["cache_hits"] += 1
             SPEND["cache_hits"] += 1
             return _RESPONSES[key]
         if model.startswith("ollama:"):
             return self._ask_ollama(key, model[7:], system, user, schema)
+        if model.startswith("llamacpp:"):
+            return self._ask_llamacpp(key, system, user, schema)
         if not self.online:
             self.last_error = "no API key"
             return None
@@ -173,6 +176,28 @@ class LLMClient:
             with urllib.request.urlopen(req, timeout=600) as r:
                 out = json.loads(json.loads(r.read())["message"]["content"])
         except Exception as e:  # server down, timeout, bad JSON
+            self.last_error = type(e).__name__
+            return None
+        if not isinstance(out, dict) or not set(schema.get("required", [])) <= out.keys():
+            self.last_error = "schema not followed"
+            return None
+        self.usage["calls"] += 1
+        _RESPONSES[key] = out
+        return out
+
+    def _ask_llamacpp(self, key: str, system: str, user: str, schema: dict) -> dict | None:
+        """Same call to a llama-server (llama.cpp, OpenAI-compatible) at LLAMA_URL, default http://127.0.0.1:8091. Free.
+        Reply is forced into the schema; temperature 0.7, top-p 0.95 (the slot-bench setting); no seed, so every call is a fresh sample."""
+        import urllib.request
+        body = {"messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "temperature": 0.7, "top_p": 0.95, "max_tokens": 400,
+                "response_format": {"type": "json_schema", "json_schema": {"name": "reply", "strict": True, "schema": schema}}}
+        req = urllib.request.Request((_setting("LLAMA_URL") or "http://127.0.0.1:8091") + "/v1/chat/completions",
+                                     json.dumps(body).encode(), {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                out = json.loads(json.loads(r.read())["choices"][0]["message"]["content"])
+        except Exception as e:  # server down, timeout, cut-off or bad JSON
             self.last_error = type(e).__name__
             return None
         if not isinstance(out, dict) or not set(schema.get("required", [])) <= out.keys():
