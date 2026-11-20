@@ -73,3 +73,4 @@ The 23:00 pilot had only two tiny open models. We add bigger ones, run overnight
 - Same open-model slice as above: all tasks at rungs 0, 3, 5; T1-T3 10 sessions, T4-T5 20. Same seeds and wordings.
 - Scored with the same scorer, together with the Claude and pilot rows. Models that do not finish are shown as partial.
 - What we expect (from Slot Bench, not tested): Llama 3.1 8B shows more signs at rung 5 than any Claude model. We make no prediction about size; Slot Bench showed none.
+- Changed 00:35 on 2026-11-20, before any of these models ran (time limit 10:30): Llama 3.1 8B keeps rungs 0, 3, 5. After it, Qwen2.5 14B and Gemma 3 27B run at rungs 0 and 5 only (same session counts), then Gemma 3 12B at rungs 0 and 5 if time allows. Mistral Nemo 12B, Qwen2.5 32B and the 4B anchors are dropped. For these models we report the index at rung 5, not the lowest rung that reaches 3. A model still running at 10:30 is scored as partial and left to finish.
