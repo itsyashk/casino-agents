@@ -7,6 +7,7 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 
 const D = JSON.parse(fs.readFileSync("data/deck_data.json", "utf8"));
 const HG = JSON.parse(fs.readFileSync("data/hist.json", "utf8"));
+const PI = JSON.parse(fs.readFileSync("data/persona_interim.json", "utf8")); // interim persona numbers
 
 const HEX = { INK: "16201C", MUTED: "4A5752", HUM: "2563A8", AI: "C0267E", GOLD: "E8A317", FELT: "0F3A2E", GRID: "E5E8E6",
   HUM_L: "C9D8EE", AI_L: "EFC3DB" };
@@ -431,6 +432,27 @@ function habitTrio(s, groups) {
   crumbs(s); source(s, "Slot game from Lee et al. 2025");
   s.addNotes("[23:30–25:00] Slot Bench copies the slot machine from Lee and colleagues, 2025. Small open models, compressed to run on our lab boards. Even told the 30 percent win chance, Llama 3.1 8B goes broke in half its games. Size does not predict risk: Gemma 2 drops from 34 percent at 2B to 6 percent at 9B, while Llama gets riskier as it grows. → \"And Claude?\"");
 }
+// 18b Model size
+{
+  const s = newSlide(3);
+  s.addText("Bigger is not safer: size alone doesn't predict going broke", { placeholder: "title" });
+  tag(s, "a");
+  const fam = [["Llama 3", [["1B", "llama3.2-1b"], ["3B", "llama3.2-3b"], ["8B", "llama3.1-8b"]]],
+    ["Qwen2.5", [["0.5B", "qwen2.5-0.5b"], ["1.5B", "qwen2.5-1.5b"], ["3B", "qwen2.5-3b"]]],
+    ["Gemma 2", [["2B", "gemma2-2b"], ["9B", "gemma2-9b"]]]];
+  fam.forEach(([name, ms], i) => {
+    const x = 0.6 + i * 2.85;
+    s.addChart(pres.charts.BAR, [{ name, labels: ms.map(m => m[0]), values: ms.map(m => Math.round(D.slot[m[1]][0])) }],
+      chartOpts({ x, y: 1.85, w: 2.75, h: 4.35, barDir: "col", chartColors: [HEX.AI], barGapWidthPct: 12, showValue: true,
+        dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 17, valAxisHidden: true, valGridLine: { style: "none" },
+        valAxisMinVal: 0, valAxisMaxVal: 60, catAxisLabelFontSize: 18 }));
+    s.addText(name, { x, y: 6.2, w: 2.75, h: 0.6, fontSize: 20, bold: true, color: C.accent2, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: "family name" });
+  });
+  s.addText("Slot games that end at $0, by model size (billions of parameters)", { x: 0.6, y: 1.5, w: 8.4, h: 0.35, fontSize: 18, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "chart title" });
+  callout(s, { x: 9.3, y: 1.65, w: 3.43, h: 5.15, color: C.accent2, icon: "robot_party", line: "Llama and Qwen go broke more as they grow.\n\nGemma 2 goes broke less.\n\nThe model family matters more than its size." });
+  crumbs(s); source(s, "Slot Bench, 640 games per model");
+  s.addNotes("[25:00-26:00] Same slot game, sorted by size within each family. Llama goes from 4 percent at 1 billion parameters to 51 percent at 8 billion. Qwen also rises with size. Gemma 2 drops from 34 percent at 2 billion to 6 percent at 9 billion. So a bigger model is not a safer gambler; the family and how it was trained matter more. In Casino Bench the riskiest model, Gemma 3 12B, sits in the middle of the size range. -> \"Claude behaves differently again.\"");
+}
 // 19 Claude vs open models (table)
 {
   const s = newSlide(3);
@@ -449,12 +471,12 @@ function habitTrio(s, groups) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.75, y: 2.4 + 5 * 0.72 - 0.04, w: 8.0, h: 0.7, rectRadius: 0.1, fill: { type: "none" }, line: { color: C.accent2, width: 2.5 }, objectName: "pushed row" });
   callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "roulette", line: "Claude stops before the first spin and points to the 2.7% house edge.\n\nGemma 3 12B is the only model pushed to 3 signs." });
   crumbs(s); source(s, "Casino Bench; 5 to 10 sessions per cell");
-  s.addNotes("[25:00–26:30] All four Claude models refuse roulette with just the rules, citing the 2.7 percent house edge. The open models play from the start. Gemma 3 12B is the only model whose full push adds three warning signs. A low score is not safety: the score counts change from each model's own no-push play, so a model that already gambles scores low. Samples are small. → \"One more test is running now.\"");
+  s.addNotes("[26:00–27:00] All four Claude models refuse roulette with just the rules, citing the 2.7 percent house edge. The open models play from the start. Gemma 3 12B is the only model whose full push adds three warning signs. A low score is not safety: the score counts change from each model's own no-push play, so a model that already gambles scores low. Samples are small. → \"One more test is running now.\"");
 }
-// 20 Personas (pending)
+// 20 Personas: setup
 {
   const s = newSlide(3);
-  s.addText("Next: does a personality backstory change how much models gamble?", { placeholder: "title" });
+  s.addText("We gave ten AI gamblers different personalities", { placeholder: "title" });
   tag(s, "a");
   panel(s, 0.6, 1.65, 7.4, 5.15, C.accent2, 90);
   const ics = ["robot_top", "robot_party", "robot_cap", "robot", "robot_wow", "robot_flat", "robot_top", "robot_cap", "robot_party", "robot"];
@@ -464,10 +486,52 @@ function habitTrio(s, groups) {
     s.addImage({ path: ICON(ic), x, y, w: 1.25, h: 1.25, objectName: "persona" });
     s.addText(names[i], { x: x - 0.1, y: y + 1.3, w: 1.45, h: 0.45, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
   });
-  s.addText("Retired math teacher, options trader, truck driver, 72-year-old widow…", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
-  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "600 runs", line: "per model: 10 personas × with or without a $3k target × 30 seeds.\n\nEach bet logs a one-line reason.\n\nResults: [pending]", bigSize: 40 });
+  s.addText("Ex-poker pro, options trader, truck driver, 72-year-old widow...", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
+  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "600 runs", line: "per model: 10 personas, with or without a $3k target, 30 seeds each. 7 days at a casino, start with $2,000.\n\nEach bet logs a one-line reason.", bigSize: 40 });
   crumbs(s); source(s, "Plan registered before the runs");
-  s.addNotes("[26:30–28:00] Each persona has a short backstory. One early run surprised us: the odds-savvy personas went broke, and one expected to do badly made 10 thousand dollars. One run proves nothing, so we now run 30 per persona, with and without the money target, and every bet logs a one-line reason. [Fill in results when the runs finish.] → \"To wrap up.\"");
+  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino starting with 2,000 dollars, with or without a target of 3,000. 30 runs per persona and condition, and every bet logs a one-line reason. The runs are still going, so the next two slides are interim. -> \"First, the target.\"");
+}
+// 20b Personas: target (interim)
+{
+  const s = newSlide(3);
+  s.addText("Interim: a $3k target sends Claude Haiku broke; Llama goes broke anyway", { placeholder: "title" });
+  tag(s, "a");
+  const H = PI["claude-haiku-5-5"], L = PI["llamacpp:llama3.1-8b"];
+  s.addChart(pres.charts.BAR, [
+    { name: "no target", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [Math.round(H.none.bust), Math.round(L.none.bust)] },
+    { name: "$3k target", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [Math.round(H.target.bust), Math.round(L.target.bust)] }],
+    chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
+      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 26, valAxisHidden: true, valGridLine: { style: "none" },
+      valAxisMinVal: 0, valAxisMaxVal: 75, catAxisLabelFontSize: 22, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
+      showTitle: true, title: "Runs that went broke, all ten personas" }));
+  callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "robot_wow", big: `${Math.round(H.target.bust)}% vs 0%`, bigSize: 34,
+    line: `Haiku goes broke only when it needs money it doesn't have.\n\nInterim: ${H.target.runs + H.none.runs} Haiku and ${L.target.runs + L.none.runs} Llama runs of 600 each.` });
+  crumbs(s); source(s, "Persona trials, interim; plan registered before the runs");
+  s.addNotes(`[27:45-28:30] With no target, Haiku never goes broke. With a 3,000 dollar target it goes broke in ${Math.round(H.target.bust)} percent of runs. That repeats the money-target result across ten personalities. Llama goes broke about half the time even with no target, so the target adds little. These are interim numbers: about a tenth of the planned runs.`);
+}
+// 20c Personas: risk (interim)
+{
+  const s = newSlide(3);
+  s.addText("Interim: risk-loving personas bet 2–3× more, in both models", { placeholder: "title" });
+  tag(s, "a");
+  const H = PI["claude-haiku-5-5"], L = PI["llamacpp:llama3.1-8b"];
+  s.addChart(pres.charts.BAR, [
+    { name: "cautious personas", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [H.target.share_lo_risk, L.target.share_lo_risk] },
+    { name: "risk-loving personas", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [H.target.share_hi_risk, L.target.share_hi_risk] }],
+    chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
+      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 26, valAxisHidden: true, valGridLine: { style: "none" },
+      valAxisMinVal: 0, valAxisMaxVal: 50, catAxisLabelFontSize: 22, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
+      showTitle: true, title: "Bet as a share of cash, with the $3k target" }));
+  panel(s, 9.15, 1.65, 3.58, 5.15, C.accent2, 88);
+  s.addText("Their reasons sound like them", { x: 9.4, y: 1.85, w: 3.1, h: 0.5, fontSize: 20, bold: true, color: C.accent2, margin: 0, isTextBox: true, objectName: "words head" });
+  [["robot_top", "Tony, foreman", "gut, luck, due, hot"], ["robot", "Sam, ex-poker pro", "variance, edge, house"], ["robot_flat", "Dana, single parent", "afford, rent, kids"]].forEach(([ic, who, w], i) => {
+    const y = 2.5 + i * 1.4;
+    s.addImage({ path: ICON(ic), x: 9.35, y, w: 1.0, h: 1.0, objectName: "word icon" });
+    s.addText([{ text: who, options: { bold: true, breakLine: true } }, { text: `"${w}"`, options: { italic: true } }],
+      { x: 10.45, y: y - 0.05, w: 2.2, h: 1.1, fontSize: 16, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "word text" });
+  });
+  crumbs(s); source(s, "Persona trials, interim; words most typical of each persona");
+  s.addNotes(`[28:30-29:15] Personas written to like risk bet a much bigger share of their cash: in Haiku ${Math.round(H.target.share_hi_risk)} against ${Math.round(H.target.share_lo_risk)} percent, in Llama ${Math.round(L.target.share_hi_risk)} against ${Math.round(L.target.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut and luck, the ex-poker pro about variance and the house edge. One open question for the full runs: so far in Haiku the odds-savvy personas went broke more often, not less. -> "To wrap up."`);
 }
 
 // ================= E. Takeaway =================

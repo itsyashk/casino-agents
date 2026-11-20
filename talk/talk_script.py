@@ -1,7 +1,8 @@
 """Write TALK_SCRIPT.md from the deck's speaker notes, plus prepared Q&A (paper-slides, phase 8)."""
 from pptx import Presentation
-p = Presentation("deck.pptx")
-L = ["# Talk script: Can AI gamble like us?", "", "30 minutes, 21 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).", ""]
+import sys
+p = Presentation(sys.argv[1] if len(sys.argv) > 1 else "deck.pptx")
+L = ["# Talk script: Can AI gamble like us?", "", "30 minutes, 24 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).", ""]
 for i, s in enumerate(p.slides, 1):
     t = next((sh.text_frame.text for sh in s.shapes if sh.is_placeholder and sh.placeholder_format.type in (1, 3)), "")
     n = s.notes_slide.notes_text_frame.text if s.has_notes_slide else ""
