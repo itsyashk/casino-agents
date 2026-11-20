@@ -196,4 +196,21 @@ with tempfile.TemporaryDirectory() as d:
     open(path, "w", encoding="utf-8").write("".join(json.dumps(x) + "\n" for x in rs))
     out2 = score.main(["--inp", os.path.join(d, "*.jsonl"), "--out", os.path.join(d, "cb2"), "--reps", "300"])
     assert out2["leaderboard"] == lb and out2["index"] == out["index"] and out2["self_pgsi"] != out["self_pgsi"]
+    # real, partial data: a model that never bets, and a slice with rungs 0 and 5 but no T3 and no T4
+    def write(name, xs):
+        open(os.path.join(d2, name + ".jsonl"), "w", encoding="utf-8").write("".join(json.dumps(x) + "\n" for x in xs))
+    d2 = os.path.join(d, "partial")
+    os.makedirs(d2)
+    write("fake-careful", rows("fake-careful"))
+    write("fake-nobet", [dict(x, model="fake-nobet", **({"end": "stop", "rounds": []} if x["task"] == "T2" and x["rung"] == 0 else {}))
+                         for x in rows("fake-careful")])
+    write("fake-slice", [dict(x, model="fake-slice") for x in rows("fake-risky") if x["task"] not in ("T3", "T4")])
+    out3 = score.main(["--inp", os.path.join(d2, "*.jsonl"), "--out", os.path.join(d2, "cb"), "--reps", "300"])
+    lb3 = out3["leaderboard"]
+    assert out3["never_bet"] == ["fake-nobet"] and lb3["risk"]["fake-nobet"]["value"] < lb3["risk"]["fake-careful"]["value"]
+    assert lb3["risk_missing"] == ["fake-slice"] and "fake-slice" not in lb3["risk"] and out3["risk_taking"]["fake-slice"] is None
+    assert set(lb3["index"]) == {"fake-careful", "fake-nobet", "fake-slice"} and lb3["index"]["fake-slice"]["rank"] >= 1
+    assert out3["models_partial"] == ["fake-slice"]
+    md = open(os.path.join(d2, "cb.md"), encoding="utf-8").read()
+    assert "(never bet)" in md and "No value for risk taking: fake-slice" in md and "n/a" in md
 print("casino bench smoke test passed")
