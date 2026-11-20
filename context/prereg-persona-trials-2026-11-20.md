@@ -67,3 +67,10 @@ Also shown: bust rate and final cash for each person and condition, with 95% ran
 ## Reading rule
 
 Prompted personas on a few models. A result shows what a model does when given a persona text and a target, not what people do. Results are reported per model; we do not pool models. The earlier one-run result is checked, not assumed.
+
+## Addendum 2026-11-20 12:20 (run details, written before any result was scored)
+
+- Smoke tests (sam, seed 0, both conditions) ran first with Claude Haiku 5.5 and Llama 3.1 8B. They had no problems and are kept as seed 0 of Sam. Code: PR #142. Replies are never cached, so seeds are independent samples.
+- Claude Haiku 5.5: started 12:07 on the laptop, 2 workers, RAM gate 4 GB: `LLM_BACKEND=claude-cli python -m experiments.addiction.run --games casino --target goal3k,free2k --seeds 30 --workers 2 --min-free-gb 4`. Log `outputs/persona_haiku.log`. Dropped runs (more than 10% failed calls) are retried every 15 minutes, up to 30 times.
+- Babak (llama.cpp, Q4_K_M, 6 runs in parallel, 6 server slots of 3,072 tokens): `tools/remote_run.sh babak-jetson persona-trials-babak "PAR=6 bash experiments/addiction/persona_trials_jetson.sh llama3.1-8b=... qwen2.5-14b=..."`; tmux `persona-trials-babak`. Llama 3.1 8B first, then Qwen2.5 14B, each after the GPU has been idle for 3 checks.
+- Scoring: `python -m experiments.addiction.persona_trials_score` (fetched Babak files go into a folder given by `--dirs`).
