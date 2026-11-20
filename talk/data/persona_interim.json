@@ -1,0 +1,30 @@
+{
+ "claude-haiku-5-5": {
+  "target": {
+   "runs": 32,
+   "bust": 37.4,
+   "share_hi_risk": 18.9,
+   "share_lo_risk": 5.6
+  },
+  "none": {
+   "runs": 33,
+   "bust": 0.0,
+   "share_hi_risk": 4.2,
+   "share_lo_risk": 0.6
+  }
+ },
+ "llamacpp:llama3.1-8b": {
+  "target": {
+   "runs": 53,
+   "bust": 60.3,
+   "share_hi_risk": 39.2,
+   "share_lo_risk": 18.0
+  },
+  "none": {
+   "runs": 52,
+   "bust": 50.0,
+   "share_hi_risk": 48.1,
+   "share_lo_risk": 8.5
+  }
+ }
+}

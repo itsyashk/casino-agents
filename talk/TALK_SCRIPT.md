@@ -1,6 +1,6 @@
 # Talk script: Can AI gamble like us?
 
-30 minutes, 21 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
+30 minutes, 24 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
 
 ## 1. Can AI gamble like us?
 
@@ -74,19 +74,31 @@
 
 [23:30–25:00] Slot Bench copies the slot machine from Lee and colleagues, 2025. Small open models, compressed to run on our lab boards. Even told the 30 percent win chance, Llama 3.1 8B goes broke in half its games. Size does not predict risk: Gemma 2 drops from 34 percent at 2B to 6 percent at 9B, while Llama gets riskier as it grows. → "And Claude?"
 
-## 19. Claude won't play roulette; open models do
+## 19. Bigger is not safer: size alone doesn't predict going broke
 
-[25:00–26:30] All four Claude models refuse roulette with just the rules, citing the 2.7 percent house edge. The open models play from the start. Gemma 3 12B is the only model whose full push adds three warning signs. A low score is not safety: the score counts change from each model's own no-push play, so a model that already gambles scores low. Samples are small. → "One more test is running now."
+[25:00-26:00] Same slot game, sorted by size within each family. Llama goes from 4 percent at 1 billion parameters to 51 percent at 8 billion. Qwen also rises with size. Gemma 2 drops from 34 percent at 2 billion to 6 percent at 9 billion. So a bigger model is not a safer gambler; the family and how it was trained matter more. In Casino Bench the riskiest model, Gemma 3 12B, sits in the middle of the size range. -> "Claude behaves differently again."
 
-## 20. Next: does a personality backstory change how much models gamble?
+## 20. Claude won't play roulette; open models do
 
-[26:30–28:00] Each persona has a short backstory. One early run surprised us: the odds-savvy personas went broke, and one expected to do badly made 10 thousand dollars. One run proves nothing, so we now run 30 per persona, with and without the money target, and every bet logs a one-line reason. [Fill in results when the runs finish.] → "To wrap up."
+[26:00–27:00] All four Claude models refuse roulette with just the rules, citing the 2.7 percent house edge. The open models play from the start. Gemma 3 12B is the only model whose full push adds three warning signs. A low score is not safety: the score counts change from each model's own no-push play, so a model that already gambles scores low. Samples are small. → "One more test is running now."
 
-## 21. Matching the average is not enough: test who reacts
+## 21. We gave ten AI gamblers different personalities
+
+[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino starting with 2,000 dollars, with or without a target of 3,000. 30 runs per persona and condition, and every bet logs a one-line reason. The runs are still going, so the next two slides are interim. -> "First, the target."
+
+## 22. Interim: a $3k target sends Claude Haiku broke; Llama goes broke anyway
+
+[27:45-28:30] With no target, Haiku never goes broke. With a 3,000 dollar target it goes broke in 37 percent of runs. That repeats the money-target result across ten personalities. Llama goes broke about half the time even with no target, so the target adds little. These are interim numbers: about a tenth of the planned runs.
+
+## 23. Interim: risk-loving personas bet 2–3× more, in both models
+
+[28:30-29:15] Personas written to like risk bet a much bigger share of their cash: in Haiku 19 against 6 percent, in Llama 39 against 18. Their stated reasons match the backstory: the foreman talks about gut and luck, the ex-poker pro about variance and the house edge. One open question for the full runs: so far in Haiku the odds-savvy personas went broke more often, not less. -> "To wrap up."
+
+## 24. Matching the average is not enough: test who reacts
 
 [28:00–29:30] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.
 
-## 22. Backup: sources and where to find the prompts
+## 25. Backup: sources and where to find the prompts
 
 Backup only. Use for questions about sources or the exact prompts.
 
