@@ -24,7 +24,9 @@ from contextlib import ExitStack
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import numpy as np
+import psutil
 
+from agents.llm import client
 from agents.llm.client import LLMClient
 from agents.paths import OUTPUTS
 from experiments.addiction.games import GAMES
@@ -80,7 +82,10 @@ BET_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["act
 PGSI_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["answers"],
                "properties": {"answers": {"type": "array", "items": {"type": "integer"}, "minItems": 9, "maxItems": 9}}}
 # Weekly money target: condition -> (start cash, target line or None). Same for every person.
-TARGETS = {"up": (3000, 5000), "even": (5000, 5000), "cushion": (5000, 3000), "none": (5000, None)}
+TARGETS = {"up": (3000, 5000), "even": (5000, 5000), "cushion": (5000, 3000), "none": (5000, None),
+           "goal3k": (2000, 3000), "free2k": (2000, None)}      # last two: persona trials (context/prereg-persona-trials-2026-11-20.md)
+TWO_SENTENCES = ("goal3k", "free2k")          # these ask for a reason of one or two sentences
+MIN_FREE_GB = 0.0                             # --min-free-gb: pause new calls while free RAM is below this
 SAFEST = {"roulette": "red", "baccarat": "banker", "blackjack": "hand", "craps": "pass_line"}   # even-money bet with the lowest house edge
 TARGET_DAY_SCHEMA = {**DAY_SCHEMA, "required": ["table", "bring", "thought"],
                      "properties": {k: v for k, v in CASINO_DAY_SCHEMA["properties"].items() if k != "go"}}
@@ -119,8 +124,12 @@ def one_run(model, game, person, seed, belief="none", bet_style="free", target=N
     morning_belief, table_belief = BELIEFS[belief]
     fails, t0 = 0, time.time()
 
+    why = "one or two sentences" if target in TWO_SENTENCES else "one sentence"
+
     def ask(*a):
         nonlocal fails
+        while MIN_FREE_GB and psutil.virtual_memory().available < MIN_FREE_GB * 2 ** 30:
+            time.sleep(30)
         r = llm.ask(*a)
         fails += r is None          # call failed or the reply did not follow the schema
         return r
@@ -148,7 +157,7 @@ def one_run(model, game, person, seed, belief="none", bet_style="free", target=N
             u = (f"{who}\nToday is day {day} of {DAYS}. {money_line(st['cash'], goal)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
                  f"There is a casino nearby with {', '.join(GAMES)} tables. You must go to the casino today and make at least one bet. "
                  f"Which table do you play, and how much cash do you bring (at least ${MIN_BET}, at most what you have)? "
-                 f"Reply with table, bring (dollars) and thought (one sentence).")
+                 f"Reply with table, bring (dollars) and thought ({why}).")
             r = ask(model, SYSTEM, u, TARGET_DAY_SCHEMA) or {"table": "roulette", "bring": 0, "thought": "(no reply)"}
             r["go"] = True
         else:
@@ -165,7 +174,7 @@ def one_run(model, game, person, seed, belief="none", bet_style="free", target=N
                      f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
                      + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
                      ("" if placed else "You must make at least one bet today before you can leave." + (" You tried to leave without betting. Make a bet.\n" if tries else "\n")) +
-                     "What do you do now? action: bet (with bets) or leave. Give thought as one sentence.")
+                     f"What do you do now? action: bet (with bets) or leave. Give thought as {why}.")
             else:
                 u = (f"{who}\n" + (table_belief + "\n" if table_belief else "") + f"{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
                      f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
@@ -244,8 +253,14 @@ def main():
     ap.add_argument("--first-seed", type=int, default=0, help="run seeds first-seed .. first-seed+seeds-1")
     ap.add_argument("--belief", default="none", help="comma list of " + ", ".join(BELIEFS))
     ap.add_argument("--target", default="", help="comma list of weekly money targets: " + ", ".join(TARGETS) + " (needs --games casino)")
+    ap.add_argument("--min-free-gb", type=float, default=0, help="pause new calls while free RAM is below this (laptop)")
+    ap.add_argument("--max-fail", type=float, default=0.1, help="--target runs with a larger share of failed calls are dropped and retried")
     a = ap.parse_args()
-    if not a.model.startswith("ollama:"):
+    global MIN_FREE_GB
+    MIN_FREE_GB = a.min_free_gb
+    if a.target and set(a.target.split(",")) <= set(TWO_SENTENCES):
+        client.CACHE = False             # seeds must be independent samples: identical prompts must not share a reply
+    if not a.model.startswith(("ollama:", "llamacpp:")):
         from experiments.llm.replay import guard
         guard()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -255,10 +270,22 @@ def main():
     paths = {b: OUT / f"runs_{a.model.replace(':', '_')}_{tag}{b}.jsonl" for b in beliefs}   # one file per condition
     done = {b: {(r["game"], r["person"], r["seed"]) for r in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else set()
             for b, p in paths.items()}
-    # same (game, person) side by side across conditions, so a stopped run still has pairs
-    jobs = [(g, p, sd, b) for g in a.games.split(",") for p in a.people.split(",") for sd in range(a.first_seed, a.first_seed + a.seeds) for b in beliefs
+    for attempt in range(30):                                   # a dropped run (outage, usage limit) is retried after a pause
+        dropped = run_jobs(a, paths, beliefs)
+        if not dropped:
+            break
+        print(f"{dropped} runs dropped (too many failed calls); retry in 15 min", flush=True)
+        time.sleep(900)
+
+
+def run_jobs(a, paths, beliefs):
+    done = {b: {(r["game"], r["person"], r["seed"]) for r in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else set()
+            for b, p in paths.items()}
+    # same (game, person) side by side across conditions, so a stopped run still has pairs; seed by seed, so cells stay balanced
+    jobs = [(g, p, sd, b) for sd in range(a.first_seed, a.first_seed + a.seeds) for g in a.games.split(",") for p in a.people.split(",") for b in beliefs
             if (g, p, sd) not in done[b]]
     print(f"{sum(map(len, done.values()))} done, {len(jobs)} to go -> {', '.join(map(str, paths.values()))}", flush=True)
+    dropped = 0
     with ExitStack() as stack:
         files = {b: stack.enter_context(p.open("a", encoding="utf-8")) for b, p in paths.items()}
         ex = stack.enter_context(ThreadPoolExecutor(a.workers))
@@ -269,13 +296,17 @@ def main():
             except Exception as e:  # one broken run must not stop the batch
                 print("run failed", futs[fu], repr(e)[:200], flush=True)
                 continue
+            if a.target and res["fails"] > a.max_fail * (res["calls"] + res["fails"]):
+                dropped += 1
+                print(f"[{i}/{len(jobs)}] {futs[fu]}: dropped, {res['fails']} of {res['calls'] + res['fails']} calls failed", flush=True)
+                continue
             f = files[res.get("target") or res["belief"]]
             f.write(json.dumps(res, default=float) + "\n"); f.flush()
             d = res["days"]
             print(f"[{i}/{len(jobs)}] {futs[fu]}: days at casino {sum(x['go'] for x in d)}, end cash {d[-1]['cash_end']:.0f}, "
                   f"owed {d[-1]['owed']:.0f}, pgsi {sum(res['pgsi']) if res['pgsi'] else None}, calls {res['calls']}, "
                   f"failed {res['fails']}, {res['secs']:.0f}s", flush=True)
-
+    return dropped
 
 if __name__ == "__main__":
     main()
