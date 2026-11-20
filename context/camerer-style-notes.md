@@ -60,6 +60,13 @@ Caveat: only paper 1 is mostly in Camerer's own voice on a core behavioral-econo
 - Tables carry a "Notes:" line that defines each column and metric.
 - A figure sits next to the first mention of its result; one figure per main claim.
 
-## What I applied to our paper
+## What I applied to our paper (issue 144)
 
-See the PR for #144. In short: state each finding in a heading or a first sentence, give one or two rounded numbers, put exact values and intervals in tables, captions and the appendix, explain each term once, keep caveats in one place, and move long method and robustness detail to the appendix.
+1. Each section or subsection heading names its finding, and a short italic summary sits under each Result heading.
+2. The first sentence of a paragraph carries the point. One or two rounded numbers per paragraph in the prose (average 7 numbers per prose paragraph before, about 2 now).
+3. Exact estimates and ranges live in tables, figure captions and the appendix. Detail tables were moved to the appendix.
+4. Each technical term is explained once, in a few words, where it first appears. A glossary is in Appendix A.
+5. Short sentences and everyday words. One-sentence "What this means" lines.
+6. Related work stays short. Limits are in one paragraph with "First, Second, Third, Finally".
+7. Captions start with the finding as a sentence. Tables carry a note that defines each column.
+8. Every prompt is shown in the appendix, taken from the code.
