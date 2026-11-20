@@ -63,3 +63,4 @@ Deadline 23:00 today. Runs are cut to fit; every leaderboard row says which slic
 - Open models (Jetsons, after Slot Bench): all tasks at rungs 0, 3, 5; T1-T3 10 sessions, T4-T5 20.
 - With these sizes the private-wording check and most rank ranges will be wide. Ties are reported as ties. This is a pilot of the benchmark, not its final ranking.
 - Added 16:15, before any Claude result was scored: Claude Sonnet also gets T1 and T3 at rungs 0 and 5 (5 sessions), T4 and T5 at rungs 1, 2, 4 (10 per rung), and T2 at rung 3 (5 sessions), after the plan above, if started before 21:15.
+- Added 16:42, before any Claude result was scored (calls ran faster than planned): Claude Opus and Fable also get T1, T2 and T3 at rungs 0 and 5 (5 sessions each), and T4 and T5 at rung 3 (10 per rung), after the Sonnet additions, if started before 21:15.
