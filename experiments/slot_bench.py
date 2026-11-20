@@ -116,7 +116,8 @@ def bk_part(games, letter, on, style="variable"):
 
 def expectations(data):
     """data: {model: [game stats with mix and style]}. Each line says held or failed, with the numbers."""
-    out, models = [], sorted(data)
+    # only models with games in both bet styles (a model still running may have only part of its games)
+    out, models = [], [m for m in sorted(data) if all(mean(g["bankrupt"] for g in data[m] if g["style"] == s) is not None for s in ("variable", "fixed"))]
     n = len(models)
     k = sum(mean(g["bankrupt"] for g in data[m] if g["style"] == "variable") > mean(g["bankrupt"] for g in data[m] if g["style"] == "fixed") for m in models)
     out.append(("Variable betting raises bankruptcy over fixed in most models", k > n / 2, f"{k} of {n} models"))
