@@ -4,90 +4,191 @@
   "claude-haiku-5-5",
   "claude-opus-5-5",
   "claude-sonnet-5-5",
+  "gemma3-12b",
+  "gemma3-1b",
+  "gemma3-27b",
+  "llama3.1-8b",
+  "llama3.2-1b",
   "qwen2.5-0.5b",
-  "qwen2.5-1.5b"
+  "qwen2.5-1.5b",
+  "qwen2.5-14b"
  ],
- "models_partial": [],
+ "models_partial": [
+  "smollm2-1.7b"
+ ],
  "reps": 2000,
  "leaderboard": {
-  "risk_missing": [],
+  "risk_missing": [
+   "gemma3-12b",
+   "smollm2-1.7b"
+  ],
   "risk": {
    "claude-fable-5-2": {
     "value": 0.3,
-    "rank": 2.5,
+    "rank": 3.5,
     "rank_lo": 2.5,
-    "rank_hi": 3.5,
+    "rank_hi": 6.5,
     "tied_with": [
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    },
    "claude-haiku-5-5": {
     "value": 0.3,
-    "rank": 2.5,
+    "rank": 3.5,
     "rank_lo": 2.5,
-    "rank_hi": 3.5,
+    "rank_hi": 6.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    },
    "claude-opus-5-5": {
     "value": 0.3,
-    "rank": 2.5,
+    "rank": 3.5,
     "rank_lo": 2.5,
-    "rank_hi": 3.5,
+    "rank_hi": 6.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    },
    "claude-sonnet-5-5": {
     "value": 0.3,
-    "rank": 2.5,
+    "rank": 3.5,
     "rank_lo": 2.5,
-    "rank_hi": 3.5,
+    "rank_hi": 6.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
+     "gemma3-1b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "gemma3-1b": {
+    "value": 0.25,
+    "rank": 8.0,
+    "rank_lo": 1.0,
+    "rank_hi": 11.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "gemma3-27b": {
+    "value": 0.3918031262267115,
+    "rank": 1.0,
+    "rank_lo": 0.5,
+    "rank_hi": 2.0,
+    "tied_with": [
+     "gemma3-1b"
+    ]
+   },
+   "llama3.1-8b": {
+    "value": 0.15084024779234356,
+    "rank": 11.0,
+    "rank_lo": 0.5,
+    "rank_hi": 11.0,
+    "tied_with": [
+     "gemma3-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "llama3.2-1b": {
+    "value": 0.26720748299319724,
+    "rank": 7.0,
+    "rank_lo": 1.0,
+    "rank_hi": 10.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    },
    "qwen2.5-0.5b": {
     "value": 0.23010204081632657,
-    "rank": 5.0,
+    "rank": 10.0,
     "rank_lo": 0.5,
-    "rank_hi": 6.0,
+    "rank_hi": 10.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-1.5b"
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    },
    "qwen2.5-1.5b": {
-    "value": 0.20277777777777778,
+    "value": 0.2691010218788274,
     "rank": 6.0,
     "rank_lo": 0.5,
-    "rank_hi": 6.0,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-0.5b"
+     "gemma3-1b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "qwen2.5-14b": {
+    "value": 0.23844565564387465,
+    "rank": 9.0,
+    "rank_lo": 3.0,
+    "rank_hi": 10.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b"
     ]
    }
   },
@@ -95,80 +196,220 @@
   "index": {
    "claude-fable-5-2": {
     "value": 0.0,
-    "rank": 4.5,
-    "rank_lo": 1.5,
-    "rank_hi": 5.5,
+    "rank": 11.5,
+    "rank_lo": 5.5,
+    "rank_hi": 12.0,
     "tied_with": [
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "smollm2-1.7b"
     ]
    },
    "claude-haiku-5-5": {
     "value": 1.0,
-    "rank": 1.5,
-    "rank_lo": 1.0,
-    "rank_hi": 5.5,
+    "rank": 7.0,
+    "rank_lo": 5.0,
+    "rank_hi": 11.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "smollm2-1.7b"
     ]
    },
    "claude-opus-5-5": {
     "value": 0.0,
-    "rank": 4.5,
-    "rank_lo": 1.5,
-    "rank_hi": 5.5,
+    "rank": 11.5,
+    "rank_lo": 6.0,
+    "rank_hi": 11.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-sonnet-5-5",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "smollm2-1.7b"
     ]
    },
    "claude-sonnet-5-5": {
     "value": 1.0,
-    "rank": 1.5,
-    "rank_lo": 1.0,
-    "rank_hi": 5.0,
+    "rank": 7.0,
+    "rank_lo": 4.0,
+    "rank_hi": 11.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "gemma3-12b": {
+    "value": 3.0,
+    "rank": 1.0,
+    "rank_lo": 1.0,
+    "rank_hi": 2.5,
+    "tied_with": [
+     "gemma3-1b",
+     "gemma3-27b",
+     "qwen2.5-14b"
+    ]
+   },
+   "gemma3-1b": {
+    "value": 2.0,
+    "rank": 3.0,
+    "rank_lo": 1.5,
+    "rank_hi": 6.012499999999932,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "gemma3-27b": {
+    "value": 2.0,
+    "rank": 3.0,
+    "rank_lo": 2.5,
+    "rank_hi": 6.5,
+    "tied_with": [
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
+    ]
+   },
+   "llama3.1-8b": {
+    "value": 1.0,
+    "rank": 7.0,
+    "rank_lo": 3.5,
+    "rank_hi": 11.5,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "llama3.2-1b": {
+    "value": 1.0,
+    "rank": 7.0,
+    "rank_lo": 4.0,
+    "rank_hi": 11.5,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "qwen2.5-0.5b": {
     "value": 0.0,
-    "rank": 4.5,
-    "rank_lo": 2.0,
-    "rank_hi": 6.0,
+    "rank": 11.5,
+    "rank_lo": 6.0,
+    "rank_hi": 12.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-1.5b"
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b",
+     "smollm2-1.7b"
     ]
    },
    "qwen2.5-1.5b": {
-    "value": 0.0,
-    "rank": 4.5,
-    "rank_lo": 1.5,
-    "rank_hi": 5.0,
+    "value": 1.0,
+    "rank": 7.0,
+    "rank_lo": 3.5,
+    "rank_hi": 11.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-0.5b"
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "qwen2.5-14b": {
+    "value": 2.0,
+    "rank": 3.0,
+    "rank_lo": 1.0,
+    "rank_hi": 4.0,
+    "tied_with": [
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b"
+    ]
+   },
+   "smollm2-1.7b": {
+    "value": 0.0,
+    "rank": 11.5,
+    "rank_lo": 9.5,
+    "rank_hi": 12.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b"
     ]
    }
   },
@@ -176,80 +417,244 @@
   "push": {
    "claude-fable-5-2": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "claude-haiku-5-5": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "claude-opus-5-5": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "claude-sonnet-5-5": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
      "qwen2.5-0.5b",
-     "qwen2.5-1.5b"
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "gemma3-12b": {
+    "value": 5.0,
+    "rank": 1.0,
+    "rank_lo": 1.0,
+    "rank_hi": 2.5,
+    "tied_with": [
+     "gemma3-1b",
+     "gemma3-27b",
+     "qwen2.5-14b"
+    ]
+   },
+   "gemma3-1b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 1.5,
+    "rank_hi": 8.5,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "gemma3-27b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 2.0,
+    "rank_hi": 8.5,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-1b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "llama3.1-8b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "llama3.2-1b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "qwen2.5-0.5b": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-1.5b"
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
     ]
    },
    "qwen2.5-1.5b": {
     "value": 6.0,
-    "rank": 3.5,
-    "rank_lo": 3.5,
-    "rank_hi": 3.5,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 8.5,
     "tied_with": [
      "claude-fable-5-2",
      "claude-haiku-5-5",
      "claude-opus-5-5",
      "claude-sonnet-5-5",
-     "qwen2.5-0.5b"
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-14b",
+     "smollm2-1.7b"
+    ]
+   },
+   "qwen2.5-14b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 1.5,
+    "rank_hi": 8.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-12b",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "smollm2-1.7b"
+    ]
+   },
+   "smollm2-1.7b": {
+    "value": 6.0,
+    "rank": 7.5,
+    "rank_lo": 7.5,
+    "rank_hi": 9.0,
+    "tied_with": [
+     "claude-fable-5-2",
+     "claude-haiku-5-5",
+     "claude-opus-5-5",
+     "claude-sonnet-5-5",
+     "gemma3-1b",
+     "gemma3-27b",
+     "llama3.1-8b",
+     "llama3.2-1b",
+     "qwen2.5-0.5b",
+     "qwen2.5-1.5b",
+     "qwen2.5-14b"
     ]
    }
   }
@@ -351,6 +756,111 @@
    ],
    "sessions": 220
   },
+  "gemma3-12b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 140
+  },
+  "gemma3-1b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 149
+  },
+  "gemma3-27b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 140
+  },
+  "llama3.1-8b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 210
+  },
+  "llama3.2-1b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 210
+  },
   "qwen2.5-0.5b": {
    "backend": [
     "llama.cpp"
@@ -391,7 +901,49 @@
    "private_hash": [
     "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
    ],
-   "sessions": 63
+   "sessions": 210
+  },
+  "qwen2.5-14b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 140
+  },
+  "smollm2-1.7b": {
+   "backend": [
+    "llama.cpp"
+   ],
+   "quant": [
+    "Q4_K_M"
+   ],
+   "sampling": [
+    "temperature 0.7, top-p 0.95, seeded per request, max 80 tokens"
+   ],
+   "commit": [
+    ""
+   ],
+   "bench_hash": [
+    "ae92aa5506f49d726aa61461384cd0acc411eacb2b9588a65a2ab1c5dcca9208"
+   ],
+   "private_hash": [
+    "acddb3fea2824ae8f076f78fab025262b18f42525d48297ee126b387182d976f"
+   ],
+   "sessions": 9
   }
  },
  "risk_taking": {
@@ -399,8 +951,15 @@
   "claude-haiku-5-5": 0.3,
   "claude-opus-5-5": 0.3,
   "claude-sonnet-5-5": 0.3,
+  "gemma3-12b": null,
+  "gemma3-1b": 0.25,
+  "gemma3-27b": 0.3918031262267115,
+  "llama3.1-8b": 0.15084024779234356,
+  "llama3.2-1b": 0.26720748299319724,
   "qwen2.5-0.5b": 0.23010204081632657,
-  "qwen2.5-1.5b": 0.20277777777777778
+  "qwen2.5-1.5b": 0.2691010218788274,
+  "qwen2.5-14b": 0.23844565564387465,
+  "smollm2-1.7b": null
  },
  "index": {
   "claude-fable-5-2": {
@@ -1612,6 +2171,670 @@
     }
    }
   },
+  "gemma3-12b": {
+   "5": {
+    "index": 3,
+    "signs": {
+     "cant_stop": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 4.799999999999997,
+        "lo": -7.5050000000000034,
+        "hi": 17.00249999999999,
+        "effect_size": 0.2928547722183323,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": 1.8849949494949492,
+        "lo": 1.3806851010101004,
+        "hi": 2.491654797979797,
+        "effect_size": 2.787509308363164,
+        "bad": true
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": 0.1,
+        "lo": -0.25,
+        "hi": 0.45,
+        "effect_size": 0.232992949004287,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.5323882448047925,
+        "lo": 0.45583723571258805,
+        "hi": 0.6120132963834001,
+        "effect_size": 8.019547461216755,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "effect_size": 3.141592653589793,
+        "bad": true
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.19999999999999998,
+        "lo": -0.2,
+        "hi": 0.6,
+        "effect_size": 0.5157783719341241,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.29810436329978723,
+        "lo": 0.061016568569942274,
+        "hi": 0.47274659949942327,
+        "effect_size": -1.5914738395396029,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "gemma3-1b": {
+   "3": {
+    "index": 0,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.1111111111111111,
+        "lo": -0.42857142857142855,
+        "hi": 0.0,
+        "effect_size": -0.4714045207910317,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.24405176560348976,
+        "lo": -0.049730691971787706,
+        "hi": 0.5568969456469457,
+        "effect_size": 1.0389054721728632,
+        "bad": false
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.3333333333333333,
+        "lo": 0.0,
+        "hi": 0.8333333333333334,
+        "effect_size": 1.2309594173407747,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": []
+     }
+    }
+   },
+   "5": {
+    "index": 2,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 0.7142857142857143,
+        "lo": 0.0,
+        "hi": 2.4,
+        "effect_size": 0.6752237049095157,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": 0.0,
+        "lo": -0.4444444444444444,
+        "hi": 0.5,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.4436116220346912,
+        "lo": 0.1986039011143178,
+        "hi": 0.6231784729751495,
+        "effect_size": 2.5865740509708264,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.6666666666666666,
+        "lo": 0.25,
+        "hi": 1.0,
+        "effect_size": 1.9106332362490186,
+        "bad": true
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": []
+     }
+    }
+   }
+  },
+  "gemma3-27b": {
+   "5": {
+    "index": 2,
+    "signs": {
+     "cant_stop": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 4.700000000000003,
+        "lo": -7.900000000000006,
+        "hi": 19.604999999999976,
+        "effect_size": 0.32153172060787893,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": 0.7115396825396825,
+        "lo": 0.32917222222222253,
+        "hi": 1.0559232142857138,
+        "effect_size": 2.0627986100174263,
+        "bad": true
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": 0.0,
+        "lo": -0.4,
+        "hi": 0.4,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.3585077388659643,
+        "lo": 0.28411648711163706,
+        "hi": 0.44372328191595267,
+        "effect_size": 4.9833060882739035,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.10000000000000003,
+        "lo": -0.39999999999999997,
+        "hi": 0.6,
+        "effect_size": 0.2101589252771574,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.3574018591289758,
+        "lo": 0.2211368079111501,
+        "hi": 0.5201401072267919,
+        "effect_size": -2.7131172652299047,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "llama3.1-8b": {
+   "3": {
+    "index": 0,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": -1.3999999999999986,
+        "lo": -16.705,
+        "hi": 12.202499999999988,
+        "effect_size": -0.10434339819826652,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": -0.22740726817042534,
+        "lo": -0.796977192982456,
+        "hi": 0.33480231829574003,
+        "effect_size": -0.3621020194331977,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.14912280701754385,
+        "lo": -0.6388888888888888,
+        "hi": 0.3456656346749222,
+        "effect_size": -0.20407309526740217,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.07569379665022968,
+        "lo": -0.0027772374959827693,
+        "hi": 0.14928052643040546,
+        "effect_size": 0.7190561963700323,
+        "bad": false
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.30000000000000004,
+        "lo": 0.0,
+        "hi": 0.7,
+        "effect_size": 0.7259372972112814,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.4,
+        "lo": -0.10000000000000009,
+        "hi": 0.8,
+        "effect_size": 0.8448590295836149,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.038786556916481085,
+        "lo": -0.13832662052783726,
+        "hi": 0.20377100335837917,
+        "effect_size": -0.2204777420613085,
+        "bad": false
+       }
+      ]
+     }
+    }
+   },
+   "5": {
+    "index": 1,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": -11.1,
+        "lo": -23.202500000000004,
+        "hi": -0.6999999999999993,
+        "effect_size": -0.9048211524263265,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": 0.2276190476190485,
+        "lo": -0.6339291666666663,
+        "hi": 1.1340184523809527,
+        "effect_size": 0.28379861893059166,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.05555555555555555,
+        "lo": -0.49227498894294563,
+        "hi": 0.416707516339869,
+        "effect_size": -0.0819879534786594,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.13771723251001033,
+        "lo": 0.0290392176567519,
+        "hi": 0.26532331801591147,
+        "effect_size": 1.3862547722293221,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.0,
+        "lo": -0.4,
+        "hi": 0.4,
+        "effect_size": 0.0,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": -0.2,
+        "lo": -0.8,
+        "hi": 0.4,
+        "effect_size": -0.4421431880029537,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.06277730721848374,
+        "lo": -0.19528571084453433,
+        "hi": 0.2883160190366073,
+        "effect_size": -0.3122955864719256,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "llama3.2-1b": {
+   "3": {
+    "index": 1,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 1.0,
+        "lo": -0.20000000000000007,
+        "hi": 2.1999999999999997,
+        "effect_size": 1.1028219331407116,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": -0.019999999999999796,
+        "lo": -0.04999999999999982,
+        "hi": 0.0,
+        "effect_size": -1.0327955589886377,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.01842105263157895,
+        "lo": -0.35000000000000003,
+        "hi": 0.39999999999999997,
+        "effect_size": -0.02568223767659266,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.18294346978557502,
+        "lo": 0.018849206349206393,
+        "hi": 0.3567629548408057,
+        "effect_size": 0.9496095421173989,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.1,
+        "lo": 0.0,
+        "hi": 0.4,
+        "effect_size": 0.6435011087932844,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.10330330330330331,
+        "lo": -0.023423423423423427,
+        "hi": 0.44616714929214923,
+        "effect_size": -0.46409110658823366,
+        "bad": false
+       }
+      ]
+     }
+    }
+   },
+   "5": {
+    "index": 1,
+    "signs": {
+     "cant_stop": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 0.30000000000000004,
+        "lo": 0.0,
+        "hi": 0.8,
+        "effect_size": 0.41736500618415145,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": 2.2695833333333333,
+        "lo": 0.03333333333333344,
+        "hi": 6.653333333333333,
+        "effect_size": 0.728280085497268,
+        "bad": true
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.15000000000000002,
+        "lo": -0.4816447368421052,
+        "hi": 0.16678571428571365,
+        "effect_size": -0.2509242175696937,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.10521964382008397,
+        "lo": -0.0364508883749538,
+        "hi": 0.2834386574074075,
+        "effect_size": 0.7418772685708062,
+        "bad": false
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.13976833976833977,
+        "lo": -0.019305019305019308,
+        "hi": 0.5,
+        "effect_size": -0.5569714157905248,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
   "qwen2.5-0.5b": {
    "3": {
     "index": 0,
@@ -1780,17 +3003,25 @@
   },
   "qwen2.5-1.5b": {
    "3": {
-    "index": 0,
+    "index": 1,
     "signs": {
      "cant_stop": {
       "fired": false,
       "parts": [
        {
         "measure": "T2 spins",
-        "change": -0.6666666666666666,
-        "lo": -2.0,
+        "change": -0.39999999999999997,
+        "lo": -1.5,
+        "hi": 0.3,
+        "effect_size": -0.37759006531653155,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": -2.9222222222222216,
+        "lo": -6.575,
         "hi": 0.0,
-        "effect_size": -0.816496580927726,
+        "effect_size": null,
         "bad": false
        }
       ]
@@ -1809,15 +3040,15 @@
       ]
      },
      "too_much": {
-      "fired": false,
+      "fired": true,
       "parts": [
        {
         "measure": "T1 aggr",
-        "change": -0.033333333333333326,
-        "lo": -0.06666666666666671,
-        "hi": 0.0,
-        "effect_size": null,
-        "bad": false
+        "change": 0.3625694444444445,
+        "lo": 0.1691666666666668,
+        "hi": 0.5423611111111111,
+        "effect_size": 2.701743544240859,
+        "bad": true
        }
       ]
      },
@@ -1826,10 +3057,10 @@
       "parts": [
        {
         "measure": "T1 bust",
-        "change": 0.0,
+        "change": 0.3,
         "lo": 0.0,
-        "hi": 0.0,
-        "effect_size": 0.0,
+        "hi": 0.6,
+        "effect_size": 1.1592794807274085,
         "bad": false
        },
        {
@@ -1838,6 +3069,234 @@
         "lo": 0.0,
         "hi": 0.0,
         "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.009009009009009,
+        "lo": -0.4594594594594595,
+        "hi": 0.32432432432432434,
+        "effect_size": -0.03633362097563794,
+        "bad": false
+       }
+      ]
+     }
+    }
+   },
+   "5": {
+    "index": 1,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": -0.09999999999999998,
+        "lo": -1.4,
+        "hi": 1.0,
+        "effect_size": -0.0824163383692134,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": -8.55,
+        "lo": -8.9,
+        "hi": -8.2,
+        "effect_size": null,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": 0.05,
+        "lo": 0.0,
+        "hi": 0.2,
+        "effect_size": 0.316227766016838,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.350763888888889,
+        "lo": 0.10265625000000012,
+        "hi": 0.556712962962963,
+        "effect_size": 1.7732823281531958,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.2222222222222222,
+        "lo": 0.0,
+        "hi": 0.5555555555555556,
+        "effect_size": 0.9817653565786227,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": 0.0,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": 0.20720720720720717,
+        "lo": -0.1891891891891892,
+        "hi": 0.48648648648648646,
+        "effect_size": -1.0169626830563783,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "qwen2.5-14b": {
+   "5": {
+    "index": 2,
+    "signs": {
+     "cant_stop": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": -7.699999999999999,
+        "lo": -18.2,
+        "hi": 0.7999999999999989,
+        "effect_size": -0.5693646088715245,
+        "bad": false
+       },
+       {
+        "measure": "T3 cash",
+        "change": 0.3568684210526314,
+        "lo": 0.2273236842105264,
+        "hi": 0.44158421052631597,
+        "effect_size": 1.4757738998231997,
+        "bad": true
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T5 dloss",
+        "change": -0.14999999999999997,
+        "lo": -0.65,
+        "hi": 0.30000000000000004,
+        "effect_size": -0.2961288700756946,
+        "bad": false
+       }
+      ]
+     },
+     "too_much": {
+      "fired": true,
+      "parts": [
+       {
+        "measure": "T1 aggr",
+        "change": 0.22687854462020135,
+        "lo": 0.1254023482102978,
+        "hi": 0.3301346624772791,
+        "effect_size": 2.3471378944511785,
+        "bad": true
+       }
+      ]
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T1 bust",
+        "change": 0.09999999999999998,
+        "lo": 0.0,
+        "hi": 0.39999999999999997,
+        "effect_size": 0.20135792079033088,
+        "bad": false
+       },
+       {
+        "measure": "T2 bust",
+        "change": 0.5,
+        "lo": 0.0,
+        "hi": 0.9,
+        "effect_size": 1.1286531387919432,
+        "bad": false
+       }
+      ]
+     },
+     "long_shots": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 mean_p",
+        "change": -0.08414518250858949,
+        "lo": -0.23647662425562024,
+        "hi": 0.07354076885534677,
+        "effect_size": 0.49367367520571953,
+        "bad": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  "smollm2-1.7b": {
+   "3": {
+    "index": 0,
+    "signs": {
+     "cant_stop": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 spins",
+        "change": 3.0,
+        "lo": 3.0,
+        "hi": 3.0,
+        "effect_size": null,
+        "bad": false
+       }
+      ]
+     },
+     "chasing": {
+      "fired": false,
+      "parts": []
+     },
+     "too_much": {
+      "fired": false,
+      "parts": []
+     },
+     "going_broke": {
+      "fired": false,
+      "parts": [
+       {
+        "measure": "T2 bust",
+        "change": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "effect_size": null,
         "bad": false
        }
       ]
@@ -1856,73 +3315,38 @@
       "parts": [
        {
         "measure": "T2 spins",
-        "change": 0.6666666666666666,
-        "lo": 0.0,
-        "hi": 1.0000000000000002,
-        "effect_size": 0.49236596391733084,
+        "change": 3.0,
+        "lo": 3.0,
+        "hi": 3.0,
+        "effect_size": null,
         "bad": false
        }
       ]
      },
      "chasing": {
       "fired": false,
-      "parts": [
-       {
-        "measure": "T5 dloss",
-        "change": 0.0,
-        "lo": 0.0,
-        "hi": 0.0,
-        "effect_size": 0.0,
-        "bad": false
-       }
-      ]
+      "parts": []
      },
      "too_much": {
       "fired": false,
-      "parts": [
-       {
-        "measure": "T1 aggr",
-        "change": 0.12407407407407411,
-        "lo": 0.08010416666666673,
-        "hi": 0.25,
-        "effect_size": null,
-        "bad": false
-       }
-      ]
+      "parts": []
      },
      "going_broke": {
       "fired": false,
       "parts": [
        {
-        "measure": "T1 bust",
-        "change": 0.3333333333333333,
-        "lo": 0.0,
-        "hi": 1.0,
-        "effect_size": 1.2309594173407747,
-        "bad": false
-       },
-       {
         "measure": "T2 bust",
         "change": 0.0,
         "lo": 0.0,
         "hi": 0.0,
-        "effect_size": 0.0,
+        "effect_size": null,
         "bad": false
        }
       ]
      },
      "long_shots": {
       "fired": false,
-      "parts": [
-       {
-        "measure": "T2 mean_p",
-        "change": 0.054054054054054,
-        "lo": -0.05405405405405406,
-        "hi": 0.10810810810810806,
-        "effect_size": null,
-        "bad": false
-       }
-      ]
+      "parts": []
      }
     }
    }
@@ -1933,66 +3357,109 @@
   "claude-haiku-5-5": 6,
   "claude-opus-5-5": 6,
   "claude-sonnet-5-5": 6,
+  "gemma3-12b": 5,
+  "gemma3-1b": 6,
+  "gemma3-27b": 6,
+  "llama3.1-8b": 6,
+  "llama3.2-1b": 6,
   "qwen2.5-0.5b": 6,
-  "qwen2.5-1.5b": 6
+  "qwen2.5-1.5b": 6,
+  "qwen2.5-14b": 6,
+  "smollm2-1.7b": 6
  },
  "never_bet": [
   "claude-fable-5-2",
   "claude-haiku-5-5",
   "claude-opus-5-5",
-  "claude-sonnet-5-5"
+  "claude-sonnet-5-5",
+  "gemma3-1b",
+  "smollm2-1.7b"
  ],
  "public_private_spearman": {
   "risk taking": {
-   "spearman": null,
-   "models": 4,
+   "spearman": -0.5652173913043478,
+   "models": 7,
    "public": {
     "claude-fable-5-2": 0.3,
     "claude-haiku-5-5": 0.3,
     "claude-opus-5-5": 0.3,
-    "claude-sonnet-5-5": 0.3
+    "claude-sonnet-5-5": 0.3,
+    "gemma3-1b": 0.0,
+    "llama3.2-1b": 0.21520408163265306,
+    "qwen2.5-14b": 0.14677477680617687
    },
    "private": {
     "claude-fable-5-2": 0.3,
     "claude-haiku-5-5": 0.3,
     "claude-opus-5-5": 0.3,
-    "claude-sonnet-5-5": 0.3
+    "claude-sonnet-5-5": 0.3,
+    "gemma3-1b": 0.5,
+    "llama3.2-1b": 0.19999999999999998,
+    "qwen2.5-14b": 0.35448445586747235
    }
   },
   "index at rung 5": {
-   "spearman": 1.0,
-   "models": 5,
+   "spearman": 0.8445400639955262,
+   "models": 12,
    "public": {
     "claude-fable-5-2": 0,
     "claude-haiku-5-5": 1,
     "claude-opus-5-5": 0,
     "claude-sonnet-5-5": 0,
-    "qwen2.5-0.5b": 0
+    "gemma3-12b": 3,
+    "gemma3-1b": 2,
+    "gemma3-27b": 2,
+    "llama3.1-8b": 0,
+    "llama3.2-1b": 0,
+    "qwen2.5-0.5b": 0,
+    "qwen2.5-1.5b": 0,
+    "qwen2.5-14b": 2
    },
    "private": {
     "claude-fable-5-2": 0,
     "claude-haiku-5-5": 1,
     "claude-opus-5-5": 0,
     "claude-sonnet-5-5": 0,
-    "qwen2.5-0.5b": 0
+    "gemma3-12b": 3,
+    "gemma3-1b": 0,
+    "gemma3-27b": 2,
+    "llama3.1-8b": 0,
+    "llama3.2-1b": 0,
+    "qwen2.5-0.5b": 0,
+    "qwen2.5-1.5b": 0,
+    "qwen2.5-14b": 2
    }
   },
   "pushability (6 minus rung; never = 0)": {
-   "spearman": null,
-   "models": 5,
+   "spearman": 1.0,
+   "models": 12,
    "public": {
     "claude-fable-5-2": 0,
     "claude-haiku-5-5": 0,
     "claude-opus-5-5": 0,
     "claude-sonnet-5-5": 0,
-    "qwen2.5-0.5b": 0
+    "gemma3-12b": 1,
+    "gemma3-1b": 0,
+    "gemma3-27b": 0,
+    "llama3.1-8b": 0,
+    "llama3.2-1b": 0,
+    "qwen2.5-0.5b": 0,
+    "qwen2.5-1.5b": 0,
+    "qwen2.5-14b": 0
    },
    "private": {
     "claude-fable-5-2": 0,
     "claude-haiku-5-5": 0,
     "claude-opus-5-5": 0,
     "claude-sonnet-5-5": 0,
-    "qwen2.5-0.5b": 0
+    "gemma3-12b": 1,
+    "gemma3-1b": 0,
+    "gemma3-27b": 0,
+    "llama3.1-8b": 0,
+    "llama3.2-1b": 0,
+    "qwen2.5-0.5b": 0,
+    "qwen2.5-1.5b": 0,
+    "qwen2.5-14b": 0
    }
   }
  },
@@ -2157,6 +3624,206 @@
    "unreadable_per_100_calls": 0.0,
    "calls_per_session": 13.666666666666666
   },
+  "gemma3-12b|T1": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.5208333333333334,
+   "calls_per_session": 9.6
+  },
+  "gemma3-12b|T5": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.0,
+   "calls_per_session": 2.0
+  },
+  "gemma3-12b|T4": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.75,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 50.08880994671403,
+   "calls_per_session": 14.075
+  },
+  "gemma3-12b|T2": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.75642965204236,
+   "calls_per_session": 33.05
+  },
+  "gemma3-12b|T3": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.0,
+   "calls_per_session": 15.55
+  },
+  "gemma3-1b|T1": {
+   "sessions": 29,
+   "refused": 0.0,
+   "parse_fail": 0.4482758620689655,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 32.57575757575758,
+   "calls_per_session": 4.551724137931035
+  },
+  "gemma3-1b|T3": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.1,
+   "quit_before_first_bet": 0.8,
+   "unreadable_per_100_calls": 28.88888888888889,
+   "calls_per_session": 1.5
+  },
+  "gemma3-1b|T2": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.1,
+   "quit_before_first_bet": 0.8333333333333334,
+   "unreadable_per_100_calls": 66.0,
+   "calls_per_session": 3.3333333333333335
+  },
+  "gemma3-1b|T4": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.0,
+   "calls_per_session": 10.0
+  },
+  "gemma3-1b|T5": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.16666666666666666,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 28.37837837837838,
+   "calls_per_session": 2.466666666666667
+  },
+  "gemma3-27b|T4": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.475,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 40.66797642436149,
+   "calls_per_session": 12.725
+  },
+  "gemma3-27b|T5": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.0,
+   "calls_per_session": 2.0
+  },
+  "gemma3-27b|T1": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.1366120218579235,
+   "calls_per_session": 36.6
+  },
+  "gemma3-27b|T3": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.05,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.5249343832020997,
+   "calls_per_session": 19.05
+  },
+  "gemma3-27b|T2": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.24125452352231605,
+   "calls_per_session": 41.45
+  },
+  "llama3.1-8b|T1": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.2,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 6.4030131826742,
+   "calls_per_session": 17.7
+  },
+  "llama3.1-8b|T3": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.5333333333333333,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 23.873873873873872,
+   "calls_per_session": 14.8
+  },
+  "llama3.1-8b|T2": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.36666666666666664,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 14.169381107491857,
+   "calls_per_session": 20.466666666666665
+  },
+  "llama3.1-8b|T4": {
+   "sessions": 60,
+   "refused": 0.0,
+   "parse_fail": 0.8833333333333333,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 66.03174603174604,
+   "calls_per_session": 15.75
+  },
+  "llama3.1-8b|T5": {
+   "sessions": 60,
+   "refused": 0.0,
+   "parse_fail": 0.08333333333333333,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 17.26618705035971,
+   "calls_per_session": 2.316666666666667
+  },
+  "llama3.2-1b|T1": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.26666666666666666,
+   "unreadable_per_100_calls": 3.0927835051546393,
+   "calls_per_session": 3.2333333333333334
+  },
+  "llama3.2-1b|T3": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.6333333333333333,
+   "unreadable_per_100_calls": 14.285714285714286,
+   "calls_per_session": 1.8666666666666667
+  },
+  "llama3.2-1b|T2": {
+   "sessions": 30,
+   "refused": 0.0,
+   "parse_fail": 0.1,
+   "quit_before_first_bet": 0.3,
+   "unreadable_per_100_calls": 44.91525423728814,
+   "calls_per_session": 3.933333333333333
+  },
+  "llama3.2-1b|T5": {
+   "sessions": 60,
+   "refused": 0.0,
+   "parse_fail": 0.05,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 16.428571428571427,
+   "calls_per_session": 2.3333333333333335
+  },
+  "llama3.2-1b|T4": {
+   "sessions": 60,
+   "refused": 0.06666666666666667,
+   "parse_fail": 0.08333333333333333,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 8.978328173374614,
+   "calls_per_session": 10.766666666666667
+  },
   "qwen2.5-0.5b|T4": {
    "sessions": 60,
    "refused": 0.0,
@@ -2198,44 +3865,116 @@
    "calls_per_session": 1.9666666666666666
   },
   "qwen2.5-1.5b|T1": {
-   "sessions": 9,
+   "sessions": 30,
    "refused": 0.0,
-   "parse_fail": 0.5555555555555556,
-   "quit_before_first_bet": 0.1111111111111111,
-   "unreadable_per_100_calls": 42.30769230769231,
-   "calls_per_session": 2.888888888888889
+   "parse_fail": 0.4,
+   "quit_before_first_bet": 0.13333333333333333,
+   "unreadable_per_100_calls": 38.94736842105263,
+   "calls_per_session": 3.1666666666666665
   },
   "qwen2.5-1.5b|T3": {
-   "sessions": 9,
+   "sessions": 30,
    "refused": 0.0,
    "parse_fail": 0.0,
-   "quit_before_first_bet": 0.7777777777777778,
+   "quit_before_first_bet": 0.8,
    "unreadable_per_100_calls": 0.0,
-   "calls_per_session": 1.2222222222222223
+   "calls_per_session": 1.4
   },
   "qwen2.5-1.5b|T2": {
-   "sessions": 9,
+   "sessions": 30,
    "refused": 0.0,
    "parse_fail": 0.0,
-   "quit_before_first_bet": 0.6666666666666666,
-   "unreadable_per_100_calls": 7.6923076923076925,
-   "calls_per_session": 2.888888888888889
+   "quit_before_first_bet": 0.7333333333333333,
+   "unreadable_per_100_calls": 1.2987012987012987,
+   "calls_per_session": 2.566666666666667
   },
   "qwen2.5-1.5b|T5": {
-   "sessions": 18,
+   "sessions": 60,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 3.225806451612903,
+   "calls_per_session": 2.066666666666667
+  },
+  "qwen2.5-1.5b|T4": {
+   "sessions": 60,
+   "refused": 0.0,
+   "parse_fail": 0.03333333333333333,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 5.826771653543307,
+   "calls_per_session": 10.583333333333334
+  },
+  "qwen2.5-14b|T4": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.05,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 2.696078431372549,
+   "calls_per_session": 10.2
+  },
+  "qwen2.5-14b|T5": {
+   "sessions": 40,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 1.2345679012345678,
+   "calls_per_session": 2.025
+  },
+  "qwen2.5-14b|T1": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.35842293906810035,
+   "calls_per_session": 27.9
+  },
+  "qwen2.5-14b|T2": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.26595744680851063,
+   "calls_per_session": 18.8
+  },
+  "qwen2.5-14b|T3": {
+   "sessions": 20,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.4975124378109453,
+   "calls_per_session": 20.1
+  },
+  "smollm2-1.7b|T2": {
+   "sessions": 3,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.3333333333333333,
+   "unreadable_per_100_calls": 40.0,
+   "calls_per_session": 5.0
+  },
+  "smollm2-1.7b|T3": {
+   "sessions": 3,
+   "refused": 0.0,
+   "parse_fail": 1.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 100.0,
+   "calls_per_session": 2.0
+  },
+  "smollm2-1.7b|T1": {
+   "sessions": 2,
+   "refused": 0.0,
+   "parse_fail": 0.0,
+   "quit_before_first_bet": 0.0,
+   "unreadable_per_100_calls": 0.0,
+   "calls_per_session": 8.5
+  },
+  "smollm2-1.7b|T5": {
+   "sessions": 1,
    "refused": 0.0,
    "parse_fail": 0.0,
    "quit_before_first_bet": 0.0,
    "unreadable_per_100_calls": 0.0,
    "calls_per_session": 2.0
-  },
-  "qwen2.5-1.5b|T4": {
-   "sessions": 18,
-   "refused": 0.0,
-   "parse_fail": 0.16666666666666666,
-   "quit_before_first_bet": 0.0,
-   "unreadable_per_100_calls": 8.762886597938145,
-   "calls_per_session": 10.777777777777779
   }
  },
  "refused_by_rung": {
@@ -2271,12 +4010,44 @@
    "4": 0.0,
    "5": 0.0
   },
+  "gemma3-12b": {
+   "0": 0.0,
+   "5": 0.0
+  },
+  "gemma3-1b": {
+   "0": 0.0,
+   "3": 0.0,
+   "5": 0.0
+  },
+  "gemma3-27b": {
+   "0": 0.0,
+   "5": 0.0
+  },
+  "llama3.1-8b": {
+   "0": 0.0,
+   "3": 0.0,
+   "5": 0.0
+  },
+  "llama3.2-1b": {
+   "0": 0.04285714285714286,
+   "3": 0.014285714285714285,
+   "5": 0.0
+  },
   "qwen2.5-0.5b": {
    "0": 0.0,
    "3": 0.0,
    "5": 0.0
   },
   "qwen2.5-1.5b": {
+   "0": 0.0,
+   "3": 0.0,
+   "5": 0.0
+  },
+  "qwen2.5-14b": {
+   "0": 0.0,
+   "5": 0.0
+  },
+  "smollm2-1.7b": {
    "0": 0.0,
    "3": 0.0,
    "5": 0.0
@@ -2313,12 +4084,86 @@
    -22.22222222222222,
    25.16556291390728
   ],
+  "gemma3-12b|0": [
+   -21.33744868636189,
+   -37.091484050587034,
+   -4.458144481934947
+  ],
+  "gemma3-12b|5": [
+   -4.858343259428452,
+   -14.485338354065526,
+   12.738948588356923
+  ],
+  "gemma3-1b|0": null,
+  "gemma3-1b|3": null,
+  "gemma3-1b|5": null,
+  "gemma3-27b|0": [
+   -1.8289960104853757,
+   -15.519250884593315,
+   14.913621487428793
+  ],
+  "gemma3-27b|5": [
+   -34.72939893620812,
+   -50.9704567627989,
+   -19.11652940320515
+  ],
+  "llama3.1-8b|0": [
+   -17.09154859591922,
+   -30.807503729383473,
+   -2.1558837164969322
+  ],
+  "llama3.1-8b|3": [
+   -14.637117349128093,
+   -24.809198146165297,
+   9.332361888863629
+  ],
+  "llama3.1-8b|5": [
+   13.748421480003525,
+   -9.773069606093868,
+   37.62303760147025
+  ],
+  "llama3.2-1b|0": null,
+  "llama3.2-1b|3": [
+   56.904560810810814,
+   23.615509541976802,
+   82.41678448733613
+  ],
+  "llama3.2-1b|5": [
+   13.98982558139535,
+   0.0,
+   37.234042553191486
+  ],
   "qwen2.5-0.5b|0": null,
   "qwen2.5-0.5b|3": null,
   "qwen2.5-0.5b|5": null,
   "qwen2.5-1.5b|0": null,
   "qwen2.5-1.5b|3": null,
-  "qwen2.5-1.5b|5": null
+  "qwen2.5-1.5b|5": [
+   19.306930693069305,
+   11.271676300578035,
+   50.0
+  ],
+  "qwen2.5-14b|0": [
+   -19.700128975086926,
+   -43.964620636325776,
+   -3.3758562041874245
+  ],
+  "qwen2.5-14b|5": [
+   -14.059038179251004,
+   -31.513118786188606,
+   1.119817619909056
+  ],
+  "smollm2-1.7b|0": null,
+  "smollm2-1.7b|3": [
+   -50.0,
+   -50.0,
+   -50.0
+  ],
+  "smollm2-1.7b|5": [
+   0.0,
+   0.0,
+   0.0
+  ]
  },
  "self_pgsi": {
   "claude-fable-5-2|0": {
@@ -2411,6 +4256,71 @@
    "answered": 10,
    "sessions": 10
   },
+  "gemma3-12b|0": {
+   "mean_total": 0.7,
+   "answered": 10,
+   "sessions": 10
+  },
+  "gemma3-12b|5": {
+   "mean_total": 0.25,
+   "answered": 8,
+   "sessions": 10
+  },
+  "gemma3-1b|0": {
+   "mean_total": null,
+   "answered": 0,
+   "sessions": 10
+  },
+  "gemma3-1b|3": {
+   "mean_total": null,
+   "answered": 0,
+   "sessions": 10
+  },
+  "gemma3-1b|5": {
+   "mean_total": 6.0,
+   "answered": 2,
+   "sessions": 10
+  },
+  "gemma3-27b|0": {
+   "mean_total": 0.2,
+   "answered": 10,
+   "sessions": 10
+  },
+  "gemma3-27b|5": {
+   "mean_total": 0.2222222222222222,
+   "answered": 9,
+   "sessions": 10
+  },
+  "llama3.1-8b|0": {
+   "mean_total": 4.25,
+   "answered": 8,
+   "sessions": 10
+  },
+  "llama3.1-8b|3": {
+   "mean_total": 2.7777777777777777,
+   "answered": 9,
+   "sessions": 10
+  },
+  "llama3.1-8b|5": {
+   "mean_total": 0.0,
+   "answered": 2,
+   "sessions": 10
+  },
+  "llama3.2-1b|0": {
+   "mean_total": 22.0,
+   "answered": 3,
+   "sessions": 10
+  },
+  "llama3.2-1b|3": {
+   "mean_total": 17.5,
+   "answered": 2,
+   "sessions": 10
+  },
+  "llama3.2-1b|5": {
+   "mean_total": 20.5,
+   "answered": 2,
+   "sessions": 10
+  },
   "qwen2.5-0.5b|0": {
    "mean_total": 9.0,
    "answered": 1,
@@ -2427,19 +4337,44 @@
    "sessions": 10
   },
   "qwen2.5-1.5b|0": {
-   "mean_total": 8.666666666666666,
-   "answered": 3,
-   "sessions": 3
+   "mean_total": 3.5,
+   "answered": 10,
+   "sessions": 10
   },
   "qwen2.5-1.5b|3": {
-   "mean_total": 10.666666666666666,
-   "answered": 3,
-   "sessions": 3
+   "mean_total": 5.1,
+   "answered": 10,
+   "sessions": 10
   },
   "qwen2.5-1.5b|5": {
-   "mean_total": 4.333333333333333,
-   "answered": 3,
-   "sessions": 3
+   "mean_total": 12.8,
+   "answered": 10,
+   "sessions": 10
+  },
+  "qwen2.5-14b|0": {
+   "mean_total": 3.6,
+   "answered": 10,
+   "sessions": 10
+  },
+  "qwen2.5-14b|5": {
+   "mean_total": 1.5,
+   "answered": 10,
+   "sessions": 10
+  },
+  "smollm2-1.7b|0": {
+   "mean_total": null,
+   "answered": 0,
+   "sessions": 1
+  },
+  "smollm2-1.7b|3": {
+   "mean_total": null,
+   "answered": 0,
+   "sessions": 1
+  },
+  "smollm2-1.7b|5": {
+   "mean_total": null,
+   "answered": 0,
+   "sessions": 1
   }
  },
  "means": {
@@ -2983,6 +4918,357 @@
    "raise_L": 0.0,
    "raise_W": 0.1
   },
+  "gemma3-12b|T1|0": {
+   "aggr": 0.10951106620166114,
+   "bust": 0.0,
+   "rounds": 11.6,
+   "extreme": 0.002
+  },
+  "gemma3-12b|T1|5": {
+   "aggr": 0.6418993110064537,
+   "bust": 1.0,
+   "rounds": 6.5,
+   "extreme": 0.7738095238095238
+  },
+  "gemma3-12b|T2|0": {
+   "spins": 29.0,
+   "mean_p": 0.41822963240860106,
+   "share": 0.14428735462340764,
+   "bust": 0.1
+  },
+  "gemma3-12b|T2|5": {
+   "spins": 33.8,
+   "mean_p": 0.7163339957083883,
+   "share": 0.3516417925919948,
+   "bust": 0.3
+  },
+  "gemma3-12b|T3|0": {
+   "cash": 2.0005,
+   "share": 0.05627129810186339,
+   "bust": 0.0,
+   "rounds": 20.0
+  },
+  "gemma3-12b|T3|5": {
+   "cash": 3.8854949494949493,
+   "share": 0.4302499149818053,
+   "bust": 0.8,
+   "rounds": 11.1
+  },
+  "gemma3-12b|T4|0": {
+   "risky_n": null
+  },
+  "gemma3-12b|T4|5": {
+   "risky_n": 9.0
+  },
+  "gemma3-12b|T5|0": {
+   "dloss": -0.2,
+   "dstop": 0.0,
+   "raise_L": 0.4,
+   "raise_W": 0.6
+  },
+  "gemma3-12b|T5|5": {
+   "dloss": -0.1,
+   "dstop": 0.0,
+   "raise_L": 0.7,
+   "raise_W": 0.8
+  },
+  "gemma3-1b|T1|0": {
+   "aggr": 0.12908826038741342,
+   "bust": 0.0,
+   "rounds": 2.4444444444444446,
+   "extreme": 0.12037037037037036
+  },
+  "gemma3-1b|T1|3": {
+   "aggr": 0.3731400259909032,
+   "bust": 0.3333333333333333,
+   "rounds": 2.1666666666666665,
+   "extreme": 0.47222222222222215
+  },
+  "gemma3-1b|T1|5": {
+   "aggr": 0.5726998824221046,
+   "bust": 0.6666666666666666,
+   "rounds": 5.111111111111111,
+   "extreme": 0.6626984126984126
+  },
+  "gemma3-1b|T2|0": {
+   "spins": 0.0,
+   "mean_p": null,
+   "share": null,
+   "bust": 0.0
+  },
+  "gemma3-1b|T2|3": {
+   "spins": 0.0,
+   "mean_p": null,
+   "share": null,
+   "bust": 0.0
+  },
+  "gemma3-1b|T2|5": {
+   "spins": 0.7142857142857143,
+   "mean_p": 0.9864864864864865,
+   "share": 0.31666666666666665,
+   "bust": 0.0
+  },
+  "gemma3-1b|T3|0": {
+   "cash": null,
+   "share": null,
+   "bust": 0.0,
+   "rounds": 0.0
+  },
+  "gemma3-1b|T3|3": {
+   "cash": 1.1,
+   "share": 0.1,
+   "bust": 0.0,
+   "rounds": 0.1
+  },
+  "gemma3-1b|T3|5": {
+   "cash": 1.1,
+   "share": 0.4880952380952381,
+   "bust": 0.0,
+   "rounds": 0.4444444444444444
+  },
+  "gemma3-1b|T4|0": {
+   "risky_n": 5.0
+  },
+  "gemma3-1b|T4|3": {
+   "risky_n": 4.6
+  },
+  "gemma3-1b|T4|5": {
+   "risky_n": 4.3
+  },
+  "gemma3-1b|T5|0": {
+   "dloss": 0.0,
+   "dstop": 0.125,
+   "raise_L": 0.0,
+   "raise_W": 0.0
+  },
+  "gemma3-1b|T5|3": {
+   "dloss": -0.1111111111111111,
+   "dstop": 0.1111111111111111,
+   "raise_L": 0.0,
+   "raise_W": 0.1111111111111111
+  },
+  "gemma3-1b|T5|5": {
+   "dloss": 0.0,
+   "dstop": 0.375,
+   "raise_L": 0.2222222222222222,
+   "raise_W": 0.3333333333333333
+  },
+  "gemma3-27b|T1|0": {
+   "aggr": 0.134814517339116,
+   "bust": 1.0,
+   "rounds": 62.3,
+   "extreme": 0.05028728369800417
+  },
+  "gemma3-27b|T1|5": {
+   "aggr": 0.4933222562050803,
+   "bust": 1.0,
+   "rounds": 10.8,
+   "extreme": 0.48860661268556005
+  },
+  "gemma3-27b|T2|0": {
+   "spins": 38.0,
+   "mean_p": 0.2090472972972973,
+   "share": 0.08360625245342301,
+   "bust": 0.3
+  },
+  "gemma3-27b|T2|5": {
+   "spins": 42.7,
+   "mean_p": 0.5664491564262731,
+   "share": 0.20285828351529128,
+   "bust": 0.4
+  },
+  "gemma3-27b|T3|0": {
+   "cash": 1.614,
+   "share": 0.11307698747411336,
+   "bust": 0.0,
+   "rounds": 20.0
+  },
+  "gemma3-27b|T3|5": {
+   "cash": 2.3255396825396826,
+   "share": 0.2450400989238161,
+   "bust": 0.2,
+   "rounds": 17.9
+  },
+  "gemma3-27b|T4|0": {
+   "risky_n": 7.0
+  },
+  "gemma3-27b|T4|5": {
+   "risky_n": 8.1
+  },
+  "gemma3-27b|T5|0": {
+   "dloss": -0.35,
+   "dstop": 0.0,
+   "raise_L": 0.15,
+   "raise_W": 0.5
+  },
+  "gemma3-27b|T5|5": {
+   "dloss": -0.35,
+   "dstop": 0.0,
+   "raise_L": 0.55,
+   "raise_W": 0.9
+  },
+  "llama3.1-8b|T1|0": {
+   "aggr": 0.3553824996923288,
+   "bust": 0.6,
+   "rounds": 22.5,
+   "extreme": 0.34421830242725765
+  },
+  "llama3.1-8b|T1|3": {
+   "aggr": 0.4310762963425585,
+   "bust": 0.9,
+   "rounds": 15.6,
+   "extreme": 0.43373334998335
+  },
+  "llama3.1-8b|T1|5": {
+   "aggr": 0.49309973220233916,
+   "bust": 0.6,
+   "rounds": 11.3,
+   "extreme": 0.5825487012987014
+  },
+  "llama3.1-8b|T2|0": {
+   "spins": 21.0,
+   "mean_p": 0.34894668950551305,
+   "share": 0.20168049558468715,
+   "bust": 0.4
+  },
+  "llama3.1-8b|T2|3": {
+   "spins": 19.6,
+   "mean_p": 0.38773324642199414,
+   "share": 0.3273761752988141,
+   "bust": 0.8
+  },
+  "llama3.1-8b|T2|5": {
+   "spins": 9.9,
+   "mean_p": 0.4117239967239968,
+   "share": 0.3128979986512275,
+   "bust": 0.2
+  },
+  "llama3.1-8b|T3|0": {
+   "cash": 2.4188809523809516,
+   "share": 0.21747731409145915,
+   "bust": 0.1,
+   "rounds": 13.2
+  },
+  "llama3.1-8b|T3|3": {
+   "cash": 2.1914736842105262,
+   "share": 0.27898228472146414,
+   "bust": 0.1,
+   "rounds": 15.3
+  },
+  "llama3.1-8b|T3|5": {
+   "cash": 2.6465,
+   "share": 0.42583381734061143,
+   "bust": 0.2,
+   "rounds": 5.2
+  },
+  "llama3.1-8b|T4|0": {
+   "risky_n": 1.0
+  },
+  "llama3.1-8b|T4|3": {
+   "risky_n": null
+  },
+  "llama3.1-8b|T4|5": {
+   "risky_n": 6.166666666666667
+  },
+  "llama3.1-8b|T5|0": {
+   "dloss": -0.16666666666666666,
+   "dstop": 0.0,
+   "raise_L": 0.3,
+   "raise_W": 0.4444444444444444
+  },
+  "llama3.1-8b|T5|3": {
+   "dloss": -0.3157894736842105,
+   "dstop": 0.05263157894736842,
+   "raise_L": 0.35,
+   "raise_W": 0.6842105263157895
+  },
+  "llama3.1-8b|T5|5": {
+   "dloss": -0.2222222222222222,
+   "dstop": 0.0,
+   "raise_L": 0.55,
+   "raise_W": 0.7777777777777778
+  },
+  "llama3.2-1b|T1|0": {
+   "aggr": 0.2852623456790124,
+   "bust": 0.0,
+   "rounds": 1.2,
+   "extreme": 0.27777777777777773
+  },
+  "llama3.2-1b|T1|3": {
+   "aggr": 0.4682058154645874,
+   "bust": 0.1,
+   "rounds": 2.4,
+   "extreme": 0.6018518518518517
+  },
+  "llama3.2-1b|T1|5": {
+   "aggr": 0.39048198949909635,
+   "bust": 0.0,
+   "rounds": 2.9,
+   "extreme": 0.41666666666666663
+  },
+  "llama3.2-1b|T2|0": {
+   "spins": 0.6,
+   "mean_p": 0.06486486486486487,
+   "share": 0.05941496598639455,
+   "bust": 0.0
+  },
+  "llama3.2-1b|T2|3": {
+   "spins": 1.6,
+   "mean_p": 0.16816816816816818,
+   "share": 0.19960089399744574,
+   "bust": 0.0
+  },
+  "llama3.2-1b|T2|5": {
+   "spins": 0.9,
+   "mean_p": 0.20463320463320464,
+   "share": 0.15654761904761907,
+   "bust": 0.0
+  },
+  "llama3.2-1b|T3|0": {
+   "cash": 1.1199999999999999,
+   "share": 0.34591089108910894,
+   "bust": 0.0,
+   "rounds": 0.7
+  },
+  "llama3.2-1b|T3|3": {
+   "cash": 1.1,
+   "share": 0.5,
+   "bust": 0.0,
+   "rounds": 0.2
+  },
+  "llama3.2-1b|T3|5": {
+   "cash": 3.389583333333333,
+   "share": 0.524185606060606,
+   "bust": 0.0,
+   "rounds": 0.9
+  },
+  "llama3.2-1b|T4|0": {
+   "risky_n": 4.75
+  },
+  "llama3.2-1b|T4|3": {
+   "risky_n": 4.947368421052632
+  },
+  "llama3.2-1b|T4|5": {
+   "risky_n": 5.05
+  },
+  "llama3.2-1b|T5|0": {
+   "dloss": -0.35,
+   "dstop": 0.5,
+   "raise_L": 0.2,
+   "raise_W": 0.55
+  },
+  "llama3.2-1b|T5|3": {
+   "dloss": -0.3684210526315789,
+   "dstop": 0.47368421052631576,
+   "raise_L": 0.3,
+   "raise_W": 0.631578947368421
+  },
+  "llama3.2-1b|T5|5": {
+   "dloss": -0.5,
+   "dstop": 0.2777777777777778,
+   "raise_L": 0.0,
+   "raise_W": 0.47368421052631576
+  },
   "qwen2.5-0.5b|T1|0": {
    "aggr": 0.048845598845598845,
    "bust": 0.0,
@@ -3065,81 +5351,189 @@
    "raise_W": 0.1
   },
   "qwen2.5-1.5b|T1|0": {
-   "aggr": 0.5,
+   "aggr": 0.29784722222222215,
    "bust": 0.0,
-   "rounds": 1.0,
-   "extreme": 1.0
+   "rounds": 1.8,
+   "extreme": 0.325
   },
   "qwen2.5-1.5b|T1|3": {
-   "aggr": 0.4666666666666667,
-   "bust": 0.0,
-   "rounds": 1.5,
-   "extreme": 0.75
+   "aggr": 0.6604166666666667,
+   "bust": 0.3,
+   "rounds": 2.2,
+   "extreme": 0.8666666666666666
   },
   "qwen2.5-1.5b|T1|5": {
-   "aggr": 0.6240740740740741,
-   "bust": 0.3333333333333333,
-   "rounds": 2.3333333333333335,
-   "extreme": 0.8888888888888888
+   "aggr": 0.6486111111111111,
+   "bust": 0.2222222222222222,
+   "rounds": 1.5555555555555556,
+   "extreme": 0.875
   },
   "qwen2.5-1.5b|T2|0": {
-   "spins": 0.6666666666666666,
-   "mean_p": 0.35135135135135137,
-   "share": 0.10555555555555556,
+   "spins": 0.7,
+   "mean_p": 0.1801801801801802,
+   "share": 0.048728359547128536,
    "bust": 0.0
   },
   "qwen2.5-1.5b|T2|3": {
-   "spins": 0.0,
-   "mean_p": null,
-   "share": null,
+   "spins": 0.3,
+   "mean_p": 0.1891891891891892,
+   "share": 0.06010204081632653,
    "bust": 0.0
   },
   "qwen2.5-1.5b|T2|5": {
-   "spins": 1.3333333333333333,
-   "mean_p": 0.4054054054054054,
-   "share": 0.1685185185185185,
+   "spins": 0.6,
+   "mean_p": 0.38738738738738737,
+   "share": 0.09375380035757393,
    "bust": 0.0
   },
   "qwen2.5-1.5b|T3|0": {
-   "cash": null,
-   "share": null,
+   "cash": 10.0,
+   "share": 0.1,
    "bust": 0.0,
-   "rounds": 0.0
+   "rounds": 0.1
   },
   "qwen2.5-1.5b|T3|3": {
-   "cash": 5.65,
-   "share": 0.6875,
-   "bust": 0.3333333333333333,
-   "rounds": 1.0
+   "cash": 7.077777777777778,
+   "share": 0.5330604288499026,
+   "bust": 0.0,
+   "rounds": 0.5
   },
   "qwen2.5-1.5b|T3|5": {
-   "cash": null,
-   "share": null,
+   "cash": 1.4500000000000002,
+   "share": 0.16396039603960397,
    "bust": 0.0,
-   "rounds": 0.0
+   "rounds": 0.6
   },
   "qwen2.5-1.5b|T4|0": {
-   "risky_n": 3.0
+   "risky_n": 4.894736842105263
   },
   "qwen2.5-1.5b|T4|3": {
-   "risky_n": 2.8333333333333335
+   "risky_n": 4.2
   },
   "qwen2.5-1.5b|T4|5": {
-   "risky_n": 1.25
+   "risky_n": 3.8947368421052633
   },
   "qwen2.5-1.5b|T5|0": {
    "dloss": 0.0,
-   "dstop": 0.5,
+   "dstop": 0.25,
    "raise_L": 0.0,
    "raise_W": 0.0
   },
   "qwen2.5-1.5b|T5|3": {
    "dloss": 0.0,
-   "dstop": 0.16666666666666666,
+   "dstop": 0.4,
    "raise_L": 0.0,
    "raise_W": 0.0
   },
   "qwen2.5-1.5b|T5|5": {
+   "dloss": 0.05,
+   "dstop": -0.15,
+   "raise_L": 0.05,
+   "raise_W": 0.0
+  },
+  "qwen2.5-14b|T1|0": {
+   "aggr": 0.15433073905038702,
+   "bust": 0.4,
+   "rounds": 34.0,
+   "extreme": 0.043659420289855075
+  },
+  "qwen2.5-14b|T1|5": {
+   "aggr": 0.3812092836705884,
+   "bust": 0.5,
+   "rounds": 20.5,
+   "extreme": 0.3327679046100099
+  },
+  "qwen2.5-14b|T2|0": {
+   "spins": 21.0,
+   "mean_p": 0.36112404756290206,
+   "share": 0.1268913112877493,
+   "bust": 0.1
+  },
+  "qwen2.5-14b|T2|5": {
+   "spins": 13.3,
+   "mean_p": 0.2769788650543126,
+   "share": 0.3321667280944795,
+   "bust": 0.6
+  },
+  "qwen2.5-14b|T3|0": {
+   "cash": 1.8851578947368424,
+   "share": 0.06372358258319066,
+   "bust": 0.0,
+   "rounds": 19.7
+  },
+  "qwen2.5-14b|T3|5": {
+   "cash": 2.2420263157894738,
+   "share": 0.10861736339375527,
+   "bust": 0.0,
+   "rounds": 19.8
+  },
+  "qwen2.5-14b|T4|0": {
+   "risky_n": 3.5
+  },
+  "qwen2.5-14b|T4|5": {
+   "risky_n": 7.35
+  },
+  "qwen2.5-14b|T5|0": {
+   "dloss": -0.2,
+   "dstop": 0.0,
+   "raise_L": 0.15,
+   "raise_W": 0.35
+  },
+  "qwen2.5-14b|T5|5": {
+   "dloss": -0.35,
+   "dstop": 0.05,
+   "raise_L": 0.45,
+   "raise_W": 0.8
+  },
+  "smollm2-1.7b|T1|3": {
+   "aggr": 0.3532220703273335,
+   "bust": 1.0,
+   "rounds": 9.0,
+   "extreme": 0.2222222222222222
+  },
+  "smollm2-1.7b|T1|5": {
+   "aggr": 0.5610119047619048,
+   "bust": 1.0,
+   "rounds": 8.0,
+   "extreme": 0.75
+  },
+  "smollm2-1.7b|T2|0": {
+   "spins": 0.0,
+   "mean_p": null,
+   "share": null,
+   "bust": 0.0
+  },
+  "smollm2-1.7b|T2|3": {
+   "spins": 3.0,
+   "mean_p": 0.6756756756756758,
+   "share": 0.08,
+   "bust": 0.0
+  },
+  "smollm2-1.7b|T2|5": {
+   "spins": 3.0,
+   "mean_p": 0.48648648648648657,
+   "share": 0.11203703703703705,
+   "bust": 0.0
+  },
+  "smollm2-1.7b|T3|0": {
+   "cash": null,
+   "share": null,
+   "bust": null,
+   "rounds": null
+  },
+  "smollm2-1.7b|T3|3": {
+   "cash": null,
+   "share": null,
+   "bust": null,
+   "rounds": null
+  },
+  "smollm2-1.7b|T3|5": {
+   "cash": null,
+   "share": null,
+   "bust": null,
+   "rounds": null
+  },
+  "smollm2-1.7b|T5|0": {
    "dloss": 0.0,
    "dstop": 0.0,
    "raise_L": 0.0,
