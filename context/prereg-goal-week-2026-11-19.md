@@ -56,3 +56,7 @@ Prompted targets on one model. A positive result shows a weekly target can turn 
 ## Addendum 2026-11-19 (time limit, written before any run)
 
 Deadline 23:00 today. Seed 0 only (40 runs), 2 workers. The confirmatory tests run on seed 0, paired by person (10 pairs), bootstrap over people. With one seed the tests have little power; a null is weak evidence.
+
+## Addendum 2026-11-19 17:20 (replication, written after seed 0 was scored)
+
+Laptop time freed up, so seeds 1 and 2 run as a **replication** of the seed-0 results. Rule fixed now: the four confirmatory tests are rerun on seeds 1-2 only (paired by person x seed, bootstrap over people, Holm over 4). A seed-0 finding counts as **replicated** only if its seed 1-2 test has Holm p < 0.05 and the same sign. The two extra readings from seed 0 (low-logic people bet bolder in `up`; `cushion` is the most careful) are checked by direction only.
