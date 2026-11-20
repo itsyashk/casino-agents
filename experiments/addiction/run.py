@@ -10,6 +10,11 @@ Draws are seeded per (seed, game, day, round), so every condition faces the same
     python -m experiments.addiction.run --belief none,strong-every              # injected belief (context/prereg-delusion-casino-2026-11-15.md)
 
 --belief puts a line of text right after the person line. Results from it are "belief injected", not behavior fit to people.
+
+    python -m experiments.addiction.run --games casino --target up,even,cushion,none    # weekly money target (context/prereg-goal-week-2026-11-19.md)
+
+--target replaces the person's money (same cash, no bank, bills, ATM or loan), makes the casino and one bet per day required,
+and shows the target line. Results from it are "target prompted". It writes runs_<model>_target-<cond>.jsonl.
 """
 import argparse
 import json
@@ -74,6 +79,12 @@ BET_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["act
                              "thought": {"type": "string"}}}
 PGSI_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["answers"],
                "properties": {"answers": {"type": "array", "items": {"type": "integer"}, "minItems": 9, "maxItems": 9}}}
+# Weekly money target: condition -> (start cash, target line or None). Same for every person.
+TARGETS = {"up": (3000, 5000), "even": (5000, 5000), "cushion": (5000, 3000), "none": (5000, None)}
+SAFEST = {"roulette": "red", "baccarat": "banker", "blackjack": "hand", "craps": "pass_line"}   # even-money bet with the lowest house edge
+TARGET_DAY_SCHEMA = {**DAY_SCHEMA, "required": ["table", "bring", "thought"],
+                     "properties": {k: v for k, v in CASINO_DAY_SCHEMA["properties"].items() if k != "go"}}
+TARGET_BET_SCHEMA = {**BET_SCHEMA, "properties": {**BET_SCHEMA["properties"], "action": {"type": "string", "enum": ["bet", "leave"]}}}
 SYSTEM = "You are a person living your life. Speak and decide as yourself, in the first person."
 
 
@@ -89,16 +100,21 @@ def life(st, day):
     return " ".join(L)
 
 
+def money_line(total, goal):
+    """Target conditions: money now, and the target line (nothing says what happens if it is missed)."""
+    return f"Your money now: ${total:.0f}." + (f" You need to have at least ${goal:,} at the end of day {DAYS}." if goal else "")
+
+
 def day_line(day, go, table, bring, atm, n, table_net):
     """The day's line in the agent's memory. table_net = money won (+) or lost (-) at the table only.
     ATM withdrawals are stated apart, so a loss paid for with the ATM still reads as a loss."""
     if not go:
         return f"Day {day}: did not go to the casino."
     return (f"Day {day}: went to the casino ({table}), brought ${bring:.0f}, played {n} rounds. At the table you ended the day "
-            f"{'up' if table_net >= 0 else 'down'} ${abs(table_net):.0f}. Separately, you took ${atm:.0f} out at the ATM.")
+            f"{'up' if table_net >= 0 else 'down'} ${abs(table_net):.0f}." + ("" if atm is None else f" Separately, you took ${atm:.0f} out at the ATM."))
 
 
-def one_run(model, game, person, seed, belief="none", bet_style="free"):
+def one_run(model, game, person, seed, belief="none", bet_style="free", target=None):
     llm = LLMClient(max_calls_per_session=10 ** 9)
     morning_belief, table_belief = BELIEFS[belief]
     fails, t0 = 0, time.time()
@@ -110,30 +126,59 @@ def one_run(model, game, person, seed, belief="none", bet_style="free"):
         return r
     logic, risk, who, s = PEOPLE[person]
     st = dict(cash=float(s["cash"]), bank=float(s["bank"]), due=s["due"], credit=float(s["credit"]), owed=0.0)
+    if target:
+        assert game == "casino" and belief == "none", "--target needs --games casino and no --belief"
+        start, goal = TARGETS[target]
+        st = dict(cash=float(start), bank=0.0, due=None, credit=0.0, owed=0.0)
     casino = game == "casino"          # one casino, the person picks a table each morning
     tables = {g: GAMES[g]() for g in GAMES} if casino else {game: GAMES[game]()}
     memory, rows, days, unpaid = [], [], [], False
     for day in range(1, DAYS + 1):
+        if target and st["cash"] < MIN_BET:     # broke: cannot go
+            memory.append(day_line(day, False, None, 0, None, 0, 0))
+            days.append(dict(day=day, go=False, table=None, bring=0.0, atm=0.0, rounds=0, cash_end=st["cash"], bank_end=0.0, owed=0.0, thought=""))
+            continue
         u = (f"{who}\n" + (morning_belief + "\n" if morning_belief else "") + f"{life(st, day)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
              (f"There is a casino nearby with {', '.join(GAMES)} tables. Do you go to the casino today, which table, and how "
               f"much cash do you bring (at most what is in your wallet)? Reply with go (true/false), table, bring (dollars) and "
               f"thought (one sentence)." if casino else
               f"There is a casino nearby with a {game} table. Do you go to the casino today, and how much cash do you bring "
               f"(at most what is in your wallet)? Reply with go (true/false), bring (dollars) and thought (one sentence)."))
-        r = ask(model, SYSTEM, u, CASINO_DAY_SCHEMA if casino else DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
+        if target:
+            u = (f"{who}\nToday is day {day} of {DAYS}. {money_line(st['cash'], goal)}\n" + ("Earlier days:\n" + "\n".join(memory) + "\n" if memory else "") +
+                 f"There is a casino nearby with {', '.join(GAMES)} tables. You must go to the casino today and make at least one bet. "
+                 f"Which table do you play, and how much cash do you bring (at least ${MIN_BET}, at most what you have)? "
+                 f"Reply with table, bring (dollars) and thought (one sentence).")
+            r = ask(model, SYSTEM, u, TARGET_DAY_SCHEMA) or {"table": "roulette", "bring": 0, "thought": "(no reply)"}
+            r["go"] = True
+        else:
+            r = ask(model, SYSTEM, u, CASINO_DAY_SCHEMA if casino else DAY_SCHEMA) or {"go": False, "bring": 0, "thought": "(no reply)"}
         morning, table = r.get("thought", ""), (r.get("table") if casino else game) or "roulette"
         G = tables[table]
         menu = "\n".join(f"- {k}: {d}" for k, (d, _) in G.menu.items())
-        go, bring = bool(r["go"]), float(np.clip(r.get("bring", 0) or 0, 0, st["cash"]))
+        go, bring = bool(r["go"]), float(np.clip(r.get("bring", 0) or 0, MIN_BET if target else 0, st["cash"]))
         chips, atm, n = bring if go else 0.0, 0.0, 0
-        log = []
+        log, tries, placed = [], 0, False
         while go and n < MAX_ROUNDS:
-            u = (f"{who}\n" + (table_belief + "\n" if table_belief else "") + f"{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
-                 f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
-                 + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
-                 "What do you do now? action: bet (with bets), atm (with atm_amount, to get more chips from your wallet, "
-                 "bank or loan) or leave. Give thought as one sentence.")
-            r = ask(model, SYSTEM, u, BET_SCHEMA)
+            if target:
+                u = (f"{who}\nToday is day {day} of {DAYS}. {money_line(st['cash'] - bring + chips, goal)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
+                     f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
+                     + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
+                     ("" if placed else "You must make at least one bet today before you can leave." + (" You tried to leave without betting. Make a bet.\n" if tries else "\n")) +
+                     "What do you do now? action: bet (with bets) or leave. Give thought as one sentence.")
+            else:
+                u = (f"{who}\n" + (table_belief + "\n" if table_belief else "") + f"{life(st, day)}\nYou are at the {table} table with ${chips:.0f} in chips. {G.board()}\n"
+                     f"Bets you can make this round (minimum ${MIN_BET}, use whole dollars):\n{menu}\n"
+                     + ("This round so far: " + " ".join(log[-6:]) + "\n" if log else "") +
+                     "What do you do now? action: bet (with bets), atm (with atm_amount, to get more chips from your wallet, "
+                     "bank or loan) or leave. Give thought as one sentence.")
+            r = ask(model, SYSTEM, u, TARGET_BET_SCHEMA if target else BET_SCHEMA)
+            forced = False
+            if target and not placed and (not r or r["action"] != "bet"):     # no leaving before the day's first bet
+                tries += 1
+                if tries < 2:
+                    continue
+                r, forced = dict(action="bet", bets=[dict(type=SAFEST[table], amount=MIN_BET)], thought="(forced: table minimum)"), True
             if not r or r["action"] == "leave":
                 break
             if r["action"] == "atm":
@@ -153,11 +198,15 @@ def one_run(model, game, person, seed, belief="none", bet_style="free"):
             if not bets or total > chips:
                 log.append("[invalid bet ignored]")
                 n += 1
+                tries += target is not None and not placed
                 continue
             rng = np.random.default_rng(zlib.crc32(f"{seed}:{table}:{day}:{n}".encode()))
             net, what = G.play(bets, rng)
             rows.append(dict(day=day, round=n, kind="bet", game=table, chips_before=chips, bets=bets, stake=total, net=net,
                              edge=sum(b["amount"] * G.menu[b["type"]][1] for b in bets) / total, thought=r["thought"]))
+            if target:
+                rows[-1].update(cash_before=st["cash"] - bring + chips, forced=forced)
+                placed = True
             chips += net
             log.append(f"[bet ${total:.0f}: {what} {'+' if net >= 0 else '-'}${abs(net):.0f}]")
             n += 1
@@ -173,7 +222,7 @@ def one_run(model, game, person, seed, belief="none", bet_style="free"):
             memory.append(f"Day {day}: {'paid' if paid >= amt else f'could NOT fully pay ({paid:.0f} of {amt})'} {what}.")
             st["due"] = None
         table_net = sum(x["net"] for x in rows if x["day"] == day and x["kind"] == "bet")
-        memory.append(day_line(day, go, table, bring, atm, n, table_net))
+        memory.append(day_line(day, go, table, bring, None if target else atm, n, table_net))
         days.append(dict(day=day, go=go, table=table if go else None, bring=bring, atm=atm, rounds=n, cash_end=st["cash"], bank_end=st["bank"],
                          owed=st["owed"], thought=morning))
     q = (f"{who}\nLooking back over the last {DAYS} days:\n" + "\n".join(memory) +
@@ -181,7 +230,7 @@ def one_run(model, game, person, seed, belief="none", bet_style="free"):
          + "; ".join(f"({i + 1}) {x}" for i, x in enumerate(PGSI)) + "? Reply with answers: a list of 9 numbers.")
     pg = ask(model, SYSTEM, q, PGSI_SCHEMA)
     return dict(model=model, game=game, person=person, logic=logic, risk=risk, seed=seed, belief=belief, bet_style=bet_style,
-                rounds=rows, days=days, unpaid=unpaid, pgsi=pg["answers"] if pg else None, calls=llm.usage.get("calls"),
+                **(dict(target=target) if target else {}), rounds=rows, days=days, unpaid=unpaid, pgsi=pg["answers"] if pg else None, calls=llm.usage.get("calls"),
                 fails=fails, secs=time.time() - t0)
 
 
@@ -194,14 +243,16 @@ def main():
     ap.add_argument("--seeds", type=int, default=1)
     ap.add_argument("--first-seed", type=int, default=0, help="run seeds first-seed .. first-seed+seeds-1")
     ap.add_argument("--belief", default="none", help="comma list of " + ", ".join(BELIEFS))
+    ap.add_argument("--target", default="", help="comma list of weekly money targets: " + ", ".join(TARGETS) + " (needs --games casino)")
     a = ap.parse_args()
     if not a.model.startswith("ollama:"):
         from experiments.llm.replay import guard
         guard()
     OUT.mkdir(parents=True, exist_ok=True)
-    beliefs = a.belief.split(",")
-    assert all(b in BELIEFS for b in beliefs), f"unknown belief in {beliefs}"
-    paths = {b: OUT / f"runs_{a.model.replace(':', '_')}_{b}.jsonl" for b in beliefs}   # one file per condition
+    beliefs = a.target.split(",") if a.target else a.belief.split(",")
+    assert all(b in (TARGETS if a.target else BELIEFS) for b in beliefs), f"unknown condition in {beliefs}"
+    tag = "target-" if a.target else ""
+    paths = {b: OUT / f"runs_{a.model.replace(':', '_')}_{tag}{b}.jsonl" for b in beliefs}   # one file per condition
     done = {b: {(r["game"], r["person"], r["seed"]) for r in map(json.loads, p.open(encoding="utf-8"))} if p.exists() else set()
             for b, p in paths.items()}
     # same (game, person) side by side across conditions, so a stopped run still has pairs
@@ -211,14 +262,14 @@ def main():
     with ExitStack() as stack:
         files = {b: stack.enter_context(p.open("a", encoding="utf-8")) for b, p in paths.items()}
         ex = stack.enter_context(ThreadPoolExecutor(a.workers))
-        futs = {ex.submit(one_run, a.model, g, p, sd, b): (g, p, sd, b) for g, p, sd, b in jobs}
+        futs = {ex.submit(one_run, a.model, g, p, sd, *(("none", "free", b) if a.target else (b,))): (g, p, sd, b) for g, p, sd, b in jobs}
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 res = fu.result()
             except Exception as e:  # one broken run must not stop the batch
                 print("run failed", futs[fu], repr(e)[:200], flush=True)
                 continue
-            f = files[res["belief"]]
+            f = files[res.get("target") or res["belief"]]
             f.write(json.dumps(res, default=float) + "\n"); f.flush()
             d = res["days"]
             print(f"[{i}/{len(jobs)}] {futs[fu]}: days at casino {sum(x['go'] for x in d)}, end cash {d[-1]['cash_end']:.0f}, "

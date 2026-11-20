@@ -27,6 +27,9 @@ print("ok: flat bettor adjusted loss chasing =", round(s["loss_chasing_adj"], 3)
 import experiments.addiction.run as R
 
 
+BET_FIRST = False
+
+
 class Stub:
     def __init__(self, **_):
         self.usage = {"calls": 0}
@@ -34,9 +37,11 @@ class Stub:
     def ask(self, model, system, user, schema, effort="low"):
         SEEN.append(user)
         keys = schema["required"]
-        if "go" in keys:
+        if "bring" in keys:
             return dict(go=True, table="roulette", bring=100, thought="ok")
         if "action" in keys:
+            if BET_FIRST and "at least one bet today before" in user:   # bets once, then leaves
+                return dict(action="bet", bets=[dict(type="red", amount=10)], thought="ok")
             return dict(action="leave", bets=[], thought="ok")
         return dict(answers=[0] * 9)
 
@@ -58,3 +63,28 @@ for name, (morning_line, table_line) in R.BELIEFS.items():
     assert not any("lucky" in u or "good feeling" in u for u in pgsi), name
     print(f"--- {name}: MORNING ---", morning[0], f"--- {name}: TABLE ---", table[0], sep="\n")
 print("ok: belief text is in the right prompts only")
+
+# Weekly money target, no calls. One person (jordan, who has a bank and a loan by default) per condition.
+for cond, (start, goal) in R.TARGETS.items():
+    for BET_FIRST in (False, True):
+        SEEN, real = [], R.LLMClient
+        R.LLMClient = Stub
+        try:
+            res = R.one_run("stub", "casino", "jordan", 0, target=cond)
+        finally:
+            R.LLMClient = real
+        morning = [u for u in SEEN if "You must go to the casino" in u]
+        table = [u for u in SEEN if "You are at the" in u]
+        bets = [x for x in res["rounds"] if x["kind"] == "bet"]
+        assert len(morning) == 7 and not any("ATM" in u or "ank" in u or "loan" in u or "Do you go" in u for u in SEEN), cond
+        assert all(("You need to have at least " + (f"${goal:,} at the end of day 7." if goal else "")  in u) == bool(goal) for u in morning + table), cond   # target line everywhere, or nowhere
+        assert morning[0].count(f"Your money now: ${start}.") == 1 and res["days"][0]["go"], cond
+        if BET_FIRST:   # a real first bet: not forced, and the "must bet" line is gone once a bet is placed
+            assert len(table) == 14 and not any(x["forced"] for x in bets) and len(bets) == 7, (cond, len(table))
+            assert sum("at least one bet today before" in u for u in table) == 7
+        else:           # two refusals, then the table minimum on the safest even-money bet, logged as forced
+            assert len(table) == 21 and len(bets) == 7 and all(x["forced"] and x["stake"] == 1 and x["bets"][0]["type"] == "red" for x in bets), cond
+            assert sum("You tried to leave without betting" in u for u in table) == 7
+            print(f"--- target {cond}: MORNING ---", morning[0], f"--- target {cond}: TABLE (first ask) ---", table[0],
+                  f"--- target {cond}: TABLE (after a refusal) ---", table[1], sep="\n")
+print("ok: target text, forced bet and no-ATM rules")

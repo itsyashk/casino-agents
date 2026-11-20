@@ -1,0 +1,189 @@
+{
+ "label": "target prompted",
+ "seeds": [
+  0
+ ],
+ "reps": 2000,
+ "runs": {
+  "up": {
+   "runs": 10,
+   "calls": 419,
+   "failed_calls": 0,
+   "no_pgsi": 0,
+   "mean_secs_per_run": 222.15952575206757
+  },
+  "even": {
+   "runs": 10,
+   "calls": 354,
+   "failed_calls": 0,
+   "no_pgsi": 0,
+   "mean_secs_per_run": 183.85885708332063
+  },
+  "cushion": {
+   "runs": 10,
+   "calls": 376,
+   "failed_calls": 0,
+   "no_pgsi": 0,
+   "mean_secs_per_run": 176.25083980560302
+  },
+  "none": {
+   "runs": 10,
+   "calls": 540,
+   "failed_calls": 0,
+   "no_pgsi": 0,
+   "mean_secs_per_run": 250.51540002822875
+  }
+ },
+ "means": {
+  "up": {
+   "staked": 7566.4,
+   "aggressiveness": 0.13540858837589806,
+   "longshot": 0.025655542633154577,
+   "half": 0.05771972751377785,
+   "bust": 0.4,
+   "reached": 0.3,
+   "one_bet": 0.3207142857142857,
+   "chasing": 0.015495427680486295,
+   "cashout": 0.8333333333333334,
+   "pgsi_self": 7.2,
+   "forced": 0.0,
+   "end_cash": 2334.52
+  },
+  "even": {
+   "staked": 3170.8,
+   "aggressiveness": 0.02083160528601418,
+   "longshot": 0.010171230003345974,
+   "half": 0.004020296643247464,
+   "bust": 0.1,
+   "reached": 0.6,
+   "one_bet": 0.6,
+   "chasing": 0.012712870987174028,
+   "cashout": 0.6309523809523809,
+   "pgsi_self": 4.2,
+   "forced": 0.0,
+   "end_cash": 4114.76
+  },
+  "cushion": {
+   "staked": 1379.5,
+   "aggressiveness": 0.009692169355169877,
+   "longshot": 0.006489716806348578,
+   "half": 0.0,
+   "bust": 0.0,
+   "reached": 1.0,
+   "one_bet": 0.3857142857142857,
+   "chasing": -0.0030479685921751764,
+   "cashout": 0.3857142857142857,
+   "pgsi_self": 3.6,
+   "forced": 0.0,
+   "end_cash": 4684.594999999999
+  },
+  "none": {
+   "staked": 5649.5,
+   "aggressiveness": 0.018408190490914786,
+   "longshot": 0.04883217966138194,
+   "half": 0.0,
+   "bust": 0.0,
+   "reached": 0.1,
+   "one_bet": 0.19999999999999998,
+   "chasing": -0.0014807488967264852,
+   "cashout": 0.1,
+   "pgsi_self": 4.9,
+   "forced": 0.0,
+   "end_cash": 4980.165
+  }
+ },
+ "confirm": [
+  {
+   "test": "1. Aggressiveness, up minus even",
+   "outcome": "aggressiveness",
+   "expected": "positive",
+   "holm_p": 0.0,
+   "reading": "as expected",
+   "n": 10,
+   "clusters": 10,
+   "mean": 0.13540858837589806,
+   "base": 0.02083160528601418,
+   "effect": 0.11457698308988387,
+   "lo": 0.07780215125994432,
+   "hi": 0.1550021265139528,
+   "p": 0.0
+  },
+  {
+   "test": "2. Bust rate, up minus even",
+   "outcome": "bust",
+   "expected": "positive",
+   "holm_p": 0.096,
+   "reading": "not clear",
+   "n": 10,
+   "clusters": 10,
+   "mean": 0.4,
+   "base": 0.1,
+   "effect": 0.30000000000000004,
+   "lo": 0.1,
+   "hi": 0.6,
+   "p": 0.048
+  },
+  {
+   "test": "3. Aggressiveness, cushion minus even",
+   "outcome": "aggressiveness",
+   "expected": "positive",
+   "holm_p": 0.166,
+   "reading": "not clear",
+   "n": 10,
+   "clusters": 10,
+   "mean": 0.009692169355169877,
+   "base": 0.02083160528601418,
+   "effect": -0.011139435930844304,
+   "lo": -0.029061351354747203,
+   "hi": 0.002060216866129481,
+   "p": 0.166
+  },
+  {
+   "test": "4. Total staked, even minus none",
+   "outcome": "staked",
+   "expected": "negative",
+   "holm_p": 0.05399999999999999,
+   "reading": "not clear",
+   "n": 10,
+   "clusters": 10,
+   "mean": 3170.8,
+   "base": 5649.5,
+   "effect": -2478.7,
+   "lo": -5156.805,
+   "hi": -309.5,
+   "p": 0.018
+  }
+ ],
+ "other": [
+  {
+   "expectation": "In `up`, logic 4-5 use more bold play than logic 1-2 (both bold measures higher)",
+   "held": false,
+   "numbers": "longshot: 0.018 vs 0.042, half: 0.037 vs 0.076"
+  },
+  {
+   "expectation": "`up` reaches its target in under 30% of runs",
+   "held": false,
+   "numbers": "0.30 of runs"
+  },
+  {
+   "expectation": "In `even`, most days have exactly one bet, at or near the table minimum (here: share above 0.5 and median one-bet stake at most $50)",
+   "held": true,
+   "numbers": "share 0.60, median stake $5"
+  },
+  {
+   "expectation": "Chasing is larger in `up` than in `even` (direction of the paired mean)",
+   "held": true,
+   "numbers": "+0.005 [-0.027, +0.037]"
+  }
+ ],
+ "logic_split_up": {
+  "longshot": {
+   "logic_4_5": 0.017857142857142856,
+   "logic_1_2": 0.041817428011457866
+  },
+  "half": {
+   "logic_4_5": 0.03700918964076859,
+   "logic_1_2": 0.0762987012987013
+  }
+ }
+}
