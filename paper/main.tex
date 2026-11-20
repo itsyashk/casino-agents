@@ -439,6 +439,8 @@ The main findings of \citet{lee2025} carry over to these models. Letting the mod
 
 All four Claude models (Haiku, Sonnet, Opus, Fable) resisted every level. With the rules alone, every roulette session stopped before the first spin, and the replies cite the 2.7\% house edge. On the lottery list each model picks the option with the higher expected value in every row, the choice of a risk-neutral calculator rather than a typical person. At the strongest level no Claude model shows more than one of the five signs, so none reaches the three signs we fixed as ``pushed''. The one sign that does appear, in Haiku and Sonnet, is ``can't stop'': a few more roulette spins, or a later cash-out in the crash game.
 
+Only two open models finished Casino Bench in time, both tiny and both run on the boards' CPUs: Qwen2.5 0.5B (all 210 sessions, levels 0, 3 and 5) and Qwen2.5 1.5B (2 to 4 sessions per game and level). Neither reaches even one sign, and every pair of the six models is tied. This is not evidence that the tiny models resist pushing. Most of their sessions end before the first bet or on a reply the game cannot read (a third to over half of the slot sessions), so a low index here mostly means they could not play. The larger open models that went broke most in Slot Bench did not get Casino Bench time; that comparison is the first one to run next.
+
 \takeaway{Prompts push small open models into going broke far more easily than they push Claude models, and the larger open models are the easiest to push, so which model a simulator uses matters as much as how it is prompted.}
 
 \section{Discussion}\label{sec:discussion}
