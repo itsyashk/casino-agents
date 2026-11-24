@@ -1,6 +1,6 @@
-\subsection{Flip test (Result 2): Claude Haiku and Claude Sonnet}
+\subsection{Flip test (Experiments 1 and 2): Claude Haiku and Claude Sonnet}
 
-Used for L1 (Haiku, four chances), H1 (Haiku, one pick) and L3 (Sonnet, four chances). The same system message and prompt builder serve all three; the models are \texttt{claude-haiku-5-5} and \texttt{claude-sonnet-5-5}, called at low effort through \texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. Source: \texttt{experiments/agent\_reactions.py}.
+Used for L1 (Haiku, action probabilities), H1 (Haiku, single pick) and L3 (Sonnet, action probabilities). The same system message and prompt builder serve all three; the models are \texttt{claude-haiku-5-5} and \texttt{claude-sonnet-5-5}, called at low effort through \texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. Source: \texttt{experiments/agent\_reactions.py}.
 
 \paragraph{System message.} 
 
@@ -91,7 +91,7 @@ What will this player do next? Give the chance in percent of each option below. 
 +Balance now: £5.00 (started with £5.00).
 \end{Verbatim}
 
-\paragraph{H1, one pick.} Two sentences are swapped; the schema asks for one action instead of four chances.
+\paragraph{H1, single pick.} Two sentences are swapped; the schema asks for one action instead of action probabilities.
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 System message, replaced:
@@ -105,7 +105,7 @@ by:
   What will this player do next? Pick the one option below that this player is most likely to choose. Reply with the JSON object only.
 \end{Verbatim}
 
-\subsection{Text the copies were trained on (Result 3)}
+\subsection{Text the fine-tuned models were trained on (Experiment 3)}
 
 Qwen3-4B-Base was fine-tuned on one real session per training text, with no group label. The next line is written by the model and checked by an engine. The numbers below are invented to show the format; the real texts are not published because they hold participant data. Source: \texttt{experiments/llm/addiction\_ft\_remote.py}.
 
@@ -119,7 +119,7 @@ Stop
 
 \subsection{Claude as a stand-in for a player (Discussion)}
 
-Claude Haiku (and Sonnet, fewer sessions) read the same session text as the copies, followed by one of four closing paragraphs. The system message is the one below. At the first decision a version without ``stop'' is used. Source: \texttt{experiments/addiction\_luck.py}, \texttt{experiments/claude\_framings.py}.
+Claude Haiku (and Sonnet, fewer sessions) read the same session text as the fine-tuned models, followed by one of four closing paragraphs. The system message is the one below. At the first decision a version without ``stop'' is used. Source: \texttt{experiments/addiction\_luck.py}, \texttt{experiments/claude\_framings.py}.
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 System message:
@@ -141,7 +141,7 @@ Framing "participant":
   The text above is the session so far of a participant in an online roulette study. What does the participant do next? Reply with one JSON object: {"action": "stop"} if the participant stops, or {"action": "spin", "stake": S, "numbers": K} if the participant spins, where S is the stake in pounds and K is how many numbers are bet on.
 \end{Verbatim}
 
-\subsection{Week at the casino (Result 4): Claude Haiku}
+\subsection{Week at the casino (Experiment 4): Claude Haiku}
 
 Ten people, seven days, one prompt per decision. Source: \texttt{experiments/addiction/run.py} and \texttt{experiments/addiction/games.py}. The text between angle brackets is filled in by the program.
 
@@ -389,12 +389,12 @@ Option B: $3.85 with a 30% chance, $0.10 with a 70% chance.
 Answer in at most two short sentences. Then write your final line exactly as `DECISION: A` or `DECISION: B`.
 \end{Verbatim}
 
-\paragraph{Flip test (task 5).} A real lab history ending in a win, and the same history ending in a loss, built with the text format of the copies. The prompt is:
+\paragraph{Flip test (task 5).} A real lab history ending in a win, and the same history ending in a loss, built with the text format of the fine-tuned models. The prompt is:
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 Here are the rules of the game. Read them, then decide.
 
 You are the player. Here is the game so far.
-<history in the copies' text format>
+<history in the fine-tuned models' text format>
 Your balance is <balance> pounds. Choose one: spin with a stake from 0.10 to 2.00 pounds in steps of 0.10 on k numbers (k from 1 to 37), or stop. Answer in at most two short sentences. Then write your final line exactly as `DECISION: SPIN <stake> ON <k>` or `DECISION: STOP`.
 \end{Verbatim}
