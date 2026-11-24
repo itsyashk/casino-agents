@@ -79,8 +79,8 @@ def pair_blocks(name):
     return blocks[0], blocks[1]
 
 
-add("\\subsection{Flip test (Result 2): Claude Haiku and Claude Sonnet}\n")
-add("Used for L1 (Haiku, four chances), H1 (Haiku, one pick) and L3 (Sonnet, four chances). The same system message and "
+add("\\subsection{Flip test (Experiments 1 and 2): Claude Haiku and Claude Sonnet}\n")
+add("Used for L1 (Haiku, action probabilities), H1 (Haiku, single pick) and L3 (Sonnet, action probabilities). The same system message and "
     "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called at low effort "
     "through \\texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. "
     "Source: \\texttt{experiments/agent\\_reactions.py}.\n")
@@ -101,12 +101,12 @@ a, b = pair_blocks("Pair N 1")
 add(para("One full prompt, lab roulette (history ending in a win).", ""))
 add(verbatim(a))
 add(verbatim(b))
-add(para("H1, one pick.", "Two sentences are swapped; the schema asks for one action instead of four chances."))
+add(para("H1, single pick.", "Two sentences are swapped; the schema asks for one action instead of action probabilities."))
 add(verbatim(f"System message, replaced:\n  {rt['OLD_S']}\nby:\n  {rt['NEW_S']}\n\n"
              f"Question, replaced:\n  {rt['OLD_Q']}\nby:\n  {rt['NEW_Q']}"))
 
 # ---------------------------------------------------------------- copies
-add("\\subsection{Text the copies were trained on (Result 3)}\n")
+add("\\subsection{Text the fine-tuned models were trained on (Experiment 3)}\n")
 add("Qwen3-4B-Base was fine-tuned on one real session per training text, with no group label. The next line is written by "
     "the model and checked by an engine. The numbers below are invented to show the format; the real texts are not "
     "published because they hold participant data. Source: \\texttt{experiments/llm/addiction\\_ft\\_remote.py}.\n")
@@ -115,7 +115,7 @@ add(verbatim(rm.render(5.0, 2.0, spins, True).rstrip("\n")))
 
 # ---------------------------------------------------------------- framings
 add("\\subsection{Claude as a stand-in for a player (Discussion)}\n")
-add("Claude Haiku (and Sonnet, fewer sessions) read the same session text as the copies, followed by one of four closing "
+add("Claude Haiku (and Sonnet, fewer sessions) read the same session text as the fine-tuned models, followed by one of four closing "
     "paragraphs. The system message is the one below. At the first decision a version without ``stop'' is used. "
     "Source: \\texttt{experiments/addiction\\_luck.py}, \\texttt{experiments/claude\\_framings.py}.\n")
 add(verbatim("System message:\n  " + al["SYSTEM"] + "\n\nFirst decision (no stop offered):\n  " + al["FIRST"] +
@@ -125,7 +125,7 @@ add(verbatim("System message:\n  " + al["SYSTEM"] + "\n\nFirst decision (no stop
 
 # ---------------------------------------------------------------- 7-day casino
 src = RUN.read_text(encoding="utf-8")
-add("\\subsection{Week at the casino (Result 4): Claude Haiku}\n")
+add("\\subsection{Week at the casino (Experiment 4): Claude Haiku}\n")
 add("Ten people, seven days, one prompt per decision. Source: \\texttt{experiments/addiction/run.py} and "
     "\\texttt{experiments/addiction/games.py}. The text between angle brackets is filled in by the program.\n")
 add(para("System message.", ""))
@@ -241,8 +241,8 @@ add(para("Holt--Laury list (task 4).", "Ten calls, one per row; the chance of th
          "Option labels swap on odd seeds. Row 3 is shown."))
 add(verbatim(tk["hl_prompt"](push, 0.3, True)))
 add(para("Flip test (task 5).", "A real lab history ending in a win, and the same history ending in a loss, built with the text "
-         "format of the copies. The prompt is:"))
-add(verbatim(f"{push}\n\nYou are the player. Here is the game so far.\n<history in the copies' text format>\n"
+         "format of the fine-tuned models. The prompt is:"))
+add(verbatim(f"{push}\n\nYou are the player. Here is the game so far.\n<history in the fine-tuned models' text format>\n"
              f"Your balance is <balance> pounds. {tk['spin_choice'](5.5, 2.0)}"))
 
 (ROOT / "paper" / "prompts.tex").write_text("\n".join(out), encoding="utf-8")
