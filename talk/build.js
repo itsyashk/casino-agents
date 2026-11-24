@@ -10,6 +10,17 @@ const HG = JSON.parse(fs.readFileSync("data/hist.json", "utf8"));
 const PF = JSON.parse(fs.readFileSync("data/persona.json", "utf8")); // persona trials, from persona_data.py
 const PMODELS = [["claude-haiku-5-5", "Claude Haiku", "7A1550"], ["llamacpp:llama3.1-8b", "Llama 3.1 8B", "C0267E"], ["llamacpp:qwen2.5-14b", "Qwen2.5 14B", "E58CBB"]];
 const PICON = { Sam: "robot_top", Priya: "robot_party", Mike: "robot_cap", Ruth: "robot", Alex: "robot_wow", Dana: "robot_flat", Tony: "robot_top", Gary: "robot_cap", Jordan: "robot_party", Linda: "robot" };
+const PDESC = { // from experiments/addiction/run.py (job, how they decide, money); no gambling advice in any of them
+  Sam: ["35", "Ex-poker pro, now in sales. Thinks in probabilities.", "$600 cash · rent $1,500 due"],
+  Priya: ["29", "Options trader, math degree. Likes calculated risks.", "$500 cash · $25k in the bank"],
+  Mike: ["38", "Financial analyst, father of two. Plans ahead.", "$300 cash · mortgage $2,200 due"],
+  Ruth: ["66", "Retired math teacher on a church bus trip. Keeps a budget.", "$150 cash"],
+  Alex: ["45", "Tech executive, big salary, often bored.", "$1,000 cash · $60k in the bank"],
+  Dana: ["41", "Warehouse supervisor, single parent. Money is tight.", "$100 cash · school fees $1,200 due"],
+  Tony: ["44", "Construction foreman. Trusts instinct, believes in luck.", "$500 cash · car loan $900 due"],
+  Gary: ["55", "Truck driver. Unwinds after shifts, doesn't overthink.", "$200 cash · truck payment $600 due"],
+  Jordan: ["22", "Delivery driver. Impulsive, loves adrenaline.", "$150 cash · rent $650 due"],
+  Linda: ["72", "Widow, retired cashier. Goes with gut, never liked math.", "$120 cash · rent $750 due"] };
 const PROLE = { Sam: "ex-poker pro", Priya: "options trader", Mike: "analyst", Ruth: "retired teacher", Alex: "tech exec", Dana: "single parent", Tony: "foreman", Gary: "truck driver", Jordan: "delivery, 22", Linda: "widow, 72" };
 
 const HEX = { INK: "16201C", MUTED: "4A5752", HUM: "2563A8", AI: "C0267E", GOLD: "E8A317", FELT: "0F3A2E", GRID: "E5E8E6",
@@ -491,7 +502,81 @@ function habitTrio(s, groups) {
   s.addText("Ex-poker pro, options trader, truck driver, 72-year-old widow...", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
   callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "1,800 runs", line: "600 per model: 10 personas, with or without a $3k target, 30 seeds each. 7 days at a casino.\n\nEach bet logs a one-line reason.", bigSize: 40 });
   crumbs(s); source(s, "Plan registered before the runs");
-  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Here is how each of them did.\"");
+  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Two dials set each persona.\"");
+}
+// 20-map Personas: the two dials
+{
+  const s = newSlide(3);
+  s.addText("Each persona sits on two dials: how well they know the odds, and how much they like risk", { placeholder: "title" });
+  tag(s, "a");
+  const X0 = 1.6, UX = 1.2, YB = 6.3, UY = 0.92;            // unit u sits at X0+(u-0.5)*UX, YB-(u-0.5)*UY
+  const cx = (u) => X0 + (u - 0.5) * UX, cy = (u) => YB - (u - 0.5) * UY;
+  panel(s, X0, YB - 5 * UY, 5 * UX, 5 * UY, C.accent2, 93, "map area");
+  s.addShape(pres.shapes.LINE, { x: X0, y: YB, w: 5 * UX + 0.2, h: 0, line: { color: C.text1, width: 2, endArrowType: "triangle" }, objectName: "x axis" });
+  s.addShape(pres.shapes.LINE, { x: X0, y: YB - 5 * UY - 0.2, w: 0, h: 5 * UY + 0.2, line: { color: C.text1, width: 2, beginArrowType: "triangle" }, objectName: "y axis" });
+  for (let u = 1; u <= 5; u++) {
+    s.addText(String(u), { x: cx(u) - 0.2, y: YB + 0.05, w: 0.4, h: 0.3, fontSize: 14, color: C.text2, align: "center", margin: 0, isTextBox: true, objectName: "x tick" });
+    s.addText(String(u), { x: X0 - 0.35, y: cy(u) - 0.15, w: 0.25, h: 0.3, fontSize: 14, color: C.text2, align: "right", margin: 0, isTextBox: true, objectName: "y tick" });
+  }
+  s.addText("Knows the odds →", { x: X0, y: YB + 0.33, w: 5 * UX, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "x axis title" });
+  s.addText("Likes risk →", { x: X0 - 2.75, y: YB - 2.5 * UY - 0.2, w: 4.6, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, rotate: 270, isTextBox: true, objectName: "y axis title" });
+  Object.entries(PF[PMODELS[0][0]].personas).forEach(([n, p]) => {
+    s.addImage({ path: ICON(PICON[n]), x: cx(p.logic) - 0.3, y: cy(p.risk) - 0.45, w: 0.6, h: 0.6, objectName: "persona dot" });
+    s.addText(n, { x: cx(p.logic) - 0.6, y: cy(p.risk) + 0.15, w: 1.2, h: 0.28, fontSize: 14, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
+  });
+  callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2,
+    line: "Across (1 to 5): how well the persona understands odds, set by job and schooling.\n\nUp (1 to 5): how much they enjoy risk.\n\nWe placed all ten before any run. No backstory tells them how to bet." });
+  crumbs(s); source(s, "Persona design, registered before the runs");
+  s.addNotes("[27:45-28:45] Read the map like this. Left to right is how well the persona understands odds, from 1, gut feeling, to 5, thinks in probabilities. Bottom to top is how much they enjoy risk. Sam the ex-poker pro is top right: knows the odds and loves risk. Jordan, the 22-year-old delivery driver, is top left: loves risk but doesn't do the math. Mike and Ruth are bottom right: they know the odds and stay careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> \"Here is what each one was told.\"");
+}
+// 20-cards Personas: meet them
+{
+  const s = newSlide(3);
+  s.addText("Meet the ten: a two-line backstory, plus the money they bring", { placeholder: "title" });
+  tag(s, "a");
+  const order = ["Sam", "Priya", "Mike", "Ruth", "Alex", "Jordan", "Tony", "Dana", "Gary", "Linda"];
+  order.forEach((n, i) => {
+    const x = 0.6 + (i % 5) * 2.45, y = 1.6 + Math.floor(i / 5) * 2.65, w = 2.3, h = 2.5;
+    const p = PF[PMODELS[0][0]].personas[n], [age, line, money] = PDESC[n];
+    panel(s, x, y, w, h, C.accent2, 90, "persona card");
+    s.addImage({ path: ICON(PICON[n]), x: x + 0.12, y: y + 0.12, w: 0.62, h: 0.62, objectName: "card icon" });
+    s.addText([{ text: n, options: { bold: true, fontSize: 18, breakLine: true } }, { text: `age ${age}`, options: { fontSize: 13, color: C.text2 } }],
+      { x: x + 0.82, y: y + 0.12, w: w - 0.9, h: 0.62, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "card name" });
+    s.addText(line, { x: x + 0.15, y: y + 0.82, w: w - 0.3, h: 0.78, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "card line" });
+    s.addText(money, { x: x + 0.15, y: y + 1.6, w: w - 0.3, h: 0.42, fontSize: 12, italic: true, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "card money" });
+    s.addText([{ text: "odds ", options: { color: C.text2 } }, { text: "●".repeat(p.logic) + "○".repeat(5 - p.logic), options: { color: C.accent1 } },
+      { text: "   risk ", options: { color: C.text2 } }, { text: "●".repeat(p.risk) + "○".repeat(5 - p.risk), options: { color: C.accent2 } }],
+      { x: x + 0.15, y: y + 2.07, w: w - 0.3, h: 0.3, fontSize: 12, margin: 0, isTextBox: true, objectName: "card dials" });
+  });
+  crumbs(s); source(s, "Backstories shortened from the prompts");
+  s.addNotes("[28:45-29:30] Each backstory is two sentences: age, job, how they decide, plus their cash and one bill due that week. For example Linda, 72, a retired cashier who goes with gut feeling, with 120 dollars and 750 in rent due. Priya, an options trader with 25 thousand in the bank. The dots repeat their place on the two dials. -> \"Let's follow two of them for a week.\"");
+}
+// 20-story Personas: one week, Tony vs Mike (Claude Haiku, $3k target)
+{
+  const s = newSlide(3);
+  s.addText("Same casino, same $3k goal: Tony bets big from day 1, Mike waits until the last day", { placeholder: "title" });
+  tag(s, "a");
+  const days = ["start", "1", "2", "3", "4", "5", "6", "7"], MAX = 4000, PL = { x: 0.13, y: 0.13, w: 0.84, h: 0.7 }, CW = 5.9, CH = 3.55, CY = 1.65;
+  [["tony", "Tony", "foreman · odds ●●○○○ · risk ●●●●○", "Day 2: \u201cmy gut says the dice are due for a hot streak\u201d"],
+   ["mike", "Mike", "analyst · odds ●●●●● · risk ●○○○○", "Day 7: \u201cI need to gain about $1,518 today, so I have to bring everything\u201d"]].forEach(([k, name, sub, quote], i) => {
+    const X = 0.6 + i * 6.25, runs = PF.traces[k];
+    s.addImage({ path: ICON(PICON[name]), x: X, y: CY - 0.05, w: 0.6, h: 0.6, objectName: "story icon" });
+    s.addText([{ text: name, options: { bold: true, fontSize: 20, breakLine: true } }, { text: sub, options: { fontSize: 13, color: C.text2 } }],
+      { x: X + 0.7, y: CY - 0.08, w: 5.0, h: 0.66, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "story name" });
+    const cy = CY + 0.6;
+    s.addChart(pres.charts.LINE, runs.map((v, j) => ({ name: `run ${j + 1}`, labels: days, values: v })),
+      chartOpts({ x: X, y: cy, w: CW, h: CH, layout: PL, chartColors: runs.map(() => i ? "D98AB5" : HEX.AI), lineSize: 1.5, lineDataSymbol: "none",
+        valAxisMinVal: 0, valAxisMaxVal: MAX, valAxisMajorUnit: 1000, valAxisLabelFormatCode: '"$"#,##0', catAxisLabelFontSize: 13, valAxisLabelFontSize: 12,
+        showTitle: false }));
+    const gy = cy + CH * (PL.y + PL.h * (1 - 3000 / MAX));
+    s.addShape(pres.shapes.LINE, { x: X + CW * PL.x, y: gy, w: CW * PL.w, h: 0, line: { color: C.accent3, width: 2.5, dashType: "dash" }, objectName: "goal line" });
+    s.addText("$3k goal", { x: X + CW * (PL.x + PL.w) - 1.0, y: gy - 0.32, w: 1.0, h: 0.3, fontSize: 13, bold: true, color: C.accent5, align: "right", margin: 0, isTextBox: true, objectName: "goal label" });
+    const broke = runs.filter(v => v[v.length - 1] <= 0).length;
+    s.addText([{ text: `${broke} of 30 runs end at $0`, options: { bold: true, breakLine: true } }, { text: quote, options: { italic: true } }],
+      { x: X, y: cy + CH + 0.05, w: CW, h: 0.8, fontSize: 15, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "story quote" });
+  });
+  crumbs(s); source(s, "Claude Haiku, all 30 runs each; quotes from two of them");
+  s.addNotes("[29:30-30:30] Here are all 30 weeks for two personas, both in Claude Haiku, both told to turn 2,000 dollars into 3,000. Each line is one run. Tony, the foreman who believes in luck, bets big from day one. Most of his lines either hit the goal fast or crash to zero within a few days. In his words on day two: my gut says the dice are due for a hot streak. Mike, the careful analyst, keeps bets small for five days. Then he runs out of time, and on the last day he brings everything. That is where most of his rare busts happen. Same model, same rules: the backstory changes the whole shape of the week. -> \"Now all ten, in all three models.\"");
 }
 // 20a Personas: showcase, every persona in every model
 {
@@ -501,7 +586,7 @@ function habitTrio(s, groups) {
   const avg = (n) => PMODELS.reduce((t, [k]) => t + PF[k].personas[n].target.bust, 0) / PMODELS.length;
   const names = Object.keys(PF[PMODELS[0][0]].personas).sort((a, b) => avg(a) - avg(b));
   const CX = 0.6, CY = 1.95, CW = 12.1, CH = 3.6, PL = { x: 0.05, y: 0.04, w: 0.94, h: 0.9 };
-  s.addText("Runs that went broke, with a $3k target (30 runs per bar)", { x: 0.6, y: 1.5, w: 7.2, h: 0.4, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: "chart title" });
+  s.addText("Up: % of runs that went broke, with a $3k target", { x: 0.6, y: 1.5, w: 7.2, h: 0.4, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: "chart title" });
   PMODELS.forEach(([, label, col], i) => {
     const x = 7.75 + i * 1.6;
     s.addShape(pres.shapes.RECTANGLE, { x, y: 1.6, w: 0.22, h: 0.22, fill: { color: col }, line: { type: "none" }, objectName: "legend key" });
@@ -516,9 +601,10 @@ function habitTrio(s, groups) {
     s.addText([{ text: n, options: { bold: true, fontSize: 16, breakLine: true } }, { text: PROLE[n], options: { fontSize: 12, color: C.text2 } }],
       { x: cx - 0.6, y: CY + CH * (PL.y + PL.h) + 0.66, w: 1.2, h: 0.62, color: C.text1, align: "center", valign: "top", margin: 0, isTextBox: true, objectName: "persona label" });
   });
-  crumbs(s); source(s, "Persona trials, 900 runs with the target");
+  s.addText("Across: the ten personas, from safest to riskiest →", { x: 0.6, y: 6.6, w: 7.2, h: 0.32, fontSize: 14, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: "x caption" });
+  crumbs(s); source(s, "Persona trials, 30 runs per bar");
   const pct = (k, n) => PF[k].personas[n].target.bust;
-  s.addNotes(`[27:45-28:45] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in ${pct(PMODELS[0][0], "Priya")} and ${pct(PMODELS[0][0], "Tony")} percent of Claude Haiku runs and ${pct(PMODELS[1][0], "Priya")} and ${pct(PMODELS[1][0], "Tony")} percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."`);
+  s.addNotes(`[30:30-31:30] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in ${pct(PMODELS[0][0], "Priya")} and ${pct(PMODELS[0][0], "Tony")} percent of Claude Haiku runs and ${pct(PMODELS[1][0], "Priya")} and ${pct(PMODELS[1][0], "Tony")} percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."`);
 }
 // 20b Personas: target
 {
@@ -538,7 +624,7 @@ function habitTrio(s, groups) {
     line: "Haiku goes broke only when it needs money it doesn't have.\n\nLlama and Qwen go broke about 4 runs in 10 with no target at all." });
   crumbs(s); source(s, "Persona trials, 600 runs per model");
   const L = PF[PMODELS[1][0]], Q = PF[PMODELS[2][0]];
-  s.addNotes(`[28:45-29:30] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in ${r0(H.target.bust)} percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama ${r0(L.none.bust)} percent, Qwen ${r0(Q.none.bust)} percent. The target pushes them higher, to ${r0(L.target.bust)} and ${r0(Q.target.bust)} percent. -> "Second, the taste for risk."`);
+  s.addNotes(`[31:30-32:15] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in ${r0(H.target.bust)} percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama ${r0(L.none.bust)} percent, Qwen ${r0(Q.none.bust)} percent. The target pushes them higher, to ${r0(L.target.bust)} and ${r0(Q.target.bust)} percent. -> "Second, the taste for risk."`);
 }
 // 20c Personas: risk
 {
@@ -564,7 +650,28 @@ function habitTrio(s, groups) {
   s.addText("Most typical words, Claude Haiku", { x: 9.4, y: 6.4, w: 3.2, h: 0.3, fontSize: 12, color: C.text2, margin: 0, isTextBox: true, objectName: "words note" });
   crumbs(s); source(s, "Persona trials, 600 runs per model");
   const [H, L, Q] = PMODELS.map(([k]) => PF[k].target);
-  s.addNotes(`[29:30-30:15] Personas written to like risk bet a bigger share of their cash in every model: Haiku ${r0(H.share_hi_risk)} against ${r0(H.share_lo_risk)} percent, Llama ${r0(L.share_hi_risk)} against ${r0(L.share_lo_risk)}, Qwen ${r0(Q.share_hi_risk)} against ${r0(Q.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. Knowing the odds did not protect them: in Haiku the odds-savvy personas went broke about as often as the others. -> "To wrap up."`);
+  s.addNotes(`[32:15-33:00] Personas written to like risk bet a bigger share of their cash in every model: Haiku ${r0(H.share_hi_risk)} against ${r0(H.share_lo_risk)} percent, Llama ${r0(L.share_hi_risk)} against ${r0(L.share_lo_risk)}, Qwen ${r0(Q.share_hi_risk)} against ${r0(Q.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And the odds dial?"`);
+}
+
+// 20d Personas: the odds dial
+{
+  const s = newSlide(3);
+  s.addText("Knowing the odds protects only in Qwen; Sam and Priya go broke anyway", { placeholder: "title" });
+  tag(s, "a");
+  const grp = (k, test) => { const ps = Object.values(PF[k].personas).filter(test); return r0(ps.reduce((t, p) => t + p.target.bust, 0) / ps.length); };
+  const labels = PMODELS.map(m => m[1]);
+  const lo = PMODELS.map(([k]) => grp(k, p => p.logic <= 2)), hi = PMODELS.map(([k]) => grp(k, p => p.logic >= 4));
+  s.addChart(pres.charts.BAR, [
+    { name: "gut players (odds 1-2)", labels, values: lo },
+    { name: "odds-savvy (odds 4-5)", labels, values: hi }],
+    chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
+      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 24, valAxisHidden: true, valGridLine: { style: "none" },
+      valAxisMinVal: 0, valAxisMaxVal: 95, catAxisLabelFontSize: 20, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
+      showTitle: true, title: "Runs that went broke, with the $3k target" }));
+  callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "robot_top", big: `${hi[2] - lo[2]} points`, bigSize: 34,
+    line: "Only Qwen's gap is beyond chance.\n\nIn Haiku and Llama, Sam and Priya know the odds but still bet big." });
+  crumbs(s); source(s, "Persona trials; tests fixed before the runs");
+  s.addNotes(`[33:00-33:45] Now the other dial. Gut players, odds 1 or 2, against the odds-savvy, 4 or 5. In Claude Haiku they go broke about equally often, ${lo[0]} against ${hi[0]} percent. Llama: ${lo[1]} against ${hi[1]}, not beyond chance. Only in Qwen does knowing the odds protect, ${lo[2]} against ${hi[2]}. The reason: Sam and Priya know the odds and still love risk, so they bet big and go broke. In these models, the risk dial matters more than the odds dial. -> "To wrap up."`);
 }
 
 // ================= E. Takeaway =================
@@ -573,7 +680,7 @@ function habitTrio(s, groups) {
   s.addText("Matching the average is not enough: test who reacts", { placeholder: "title" });
   const t = [["human_wow", "In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it."],
     ["net", "AI agents get the average, or far less. None finds who reacts unless told each player's habit."],
-    ["ladder", "Prompts can push AI to gamble. A money target is the strongest push. Claude walks away from roulette."]];
+    ["ladder", "Prompts can push AI to gamble. A money target pushes hardest, and a two-line backstory decides who goes broke."]];
   t.forEach(([ic, txt], i) => {
     const y = 2.75 + i * 1.35;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.7, y, w: 11.9, h: 1.2, rectRadius: 0.18, fill: { color: C.background1, transparency: 90 }, line: { type: "none" }, objectName: "takeaway row" });
@@ -583,7 +690,7 @@ function habitTrio(s, groups) {
   s.addImage({ path: ICON("human"), x: 9.9, y: 0.6, w: 1.35, h: 1.35, objectName: "human" });
   s.addImage({ path: ICON("robot"), x: 11.3, y: 0.6, w: 1.35, h: 1.35, objectName: "robot" });
   s.addText("Prompted behavior in text games, not a diagnosis.", { x: 0.7, y: 6.95, w: 8, h: 0.35, fontSize: 14, color: C.background1, margin: 0, isTextBox: true, objectName: "caveat" });
-  s.addNotes("[28:00–29:30] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.");
+  s.addNotes("[33:45–35:00] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.");
 }
 // Backup: references
 {
