@@ -1,6 +1,6 @@
 # Talk script: Can AI gamble like us?
 
-30 minutes, 24 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
+About 31 minutes, 25 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
 
 ## 1. Can AI gamble like us?
 
@@ -84,21 +84,25 @@
 
 ## 21. We gave ten AI gamblers different personalities
 
-[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino starting with 2,000 dollars, with or without a target of 3,000. 30 runs per persona and condition, and every bet logs a one-line reason. The runs are still going, so the next two slides are interim. -> "First, the target."
+[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Here is how each of them did."
 
-## 22. Interim: a $3k target sends Claude Haiku broke; Llama goes broke anyway
+## 22. Same ten people, three models: Priya and Tony go broke, Mike and Ruth don't
 
-[27:45-28:30] With no target, Haiku never goes broke. With a 3,000 dollar target it goes broke in 37 percent of runs. That repeats the money-target result across ten personalities. Llama goes broke about half the time even with no target, so the target adds little. These are interim numbers: about a tenth of the planned runs.
+[27:45-28:45] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in 60 and 53 percent of Claude Haiku runs and 97 and 90 percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."
 
-## 23. Interim: risk-loving personas bet 2–3× more, in both models
+## 23. A $3k target sends Claude Haiku broke; open models go broke even without one
 
-[28:30-29:15] Personas written to like risk bet a much bigger share of their cash: in Haiku 19 against 6 percent, in Llama 39 against 18. Their stated reasons match the backstory: the foreman talks about gut and luck, the ex-poker pro about variance and the house edge. One open question for the full runs: so far in Haiku the odds-savvy personas went broke more often, not less. -> "To wrap up."
+[28:45-29:30] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in 37 percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama 42 percent, Qwen 38 percent. The target pushes them higher, to 56 and 59 percent. -> "Second, the taste for risk."
 
-## 24. Matching the average is not enough: test who reacts
+## 24. Risk-loving personas bet bigger in all three models
+
+[29:30-30:15] Personas written to like risk bet a bigger share of their cash in every model: Haiku 18 against 5 percent, Llama 45 against 16, Qwen 30 against 18. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. Knowing the odds did not protect them: in Haiku the odds-savvy personas went broke about as often as the others. -> "To wrap up."
+
+## 25. Matching the average is not enough: test who reacts
 
 [28:00–29:30] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.
 
-## 25. Backup: sources and where to find the prompts
+## 26. Backup: sources and where to find the prompts
 
 Backup only. Use for questions about sources or the exact prompts.
 

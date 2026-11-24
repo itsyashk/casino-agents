@@ -7,7 +7,10 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 
 const D = JSON.parse(fs.readFileSync("data/deck_data.json", "utf8"));
 const HG = JSON.parse(fs.readFileSync("data/hist.json", "utf8"));
-const PI = JSON.parse(fs.readFileSync("data/persona_interim.json", "utf8")); // interim persona numbers
+const PF = JSON.parse(fs.readFileSync("data/persona.json", "utf8")); // persona trials, from persona_data.py
+const PMODELS = [["claude-haiku-5-5", "Claude Haiku", "7A1550"], ["llamacpp:llama3.1-8b", "Llama 3.1 8B", "C0267E"], ["llamacpp:qwen2.5-14b", "Qwen2.5 14B", "E58CBB"]];
+const PICON = { Sam: "robot_top", Priya: "robot_party", Mike: "robot_cap", Ruth: "robot", Alex: "robot_wow", Dana: "robot_flat", Tony: "robot_top", Gary: "robot_cap", Jordan: "robot_party", Linda: "robot" };
+const PROLE = { Sam: "ex-poker pro", Priya: "options trader", Mike: "analyst", Ruth: "retired teacher", Alex: "tech exec", Dana: "single parent", Tony: "foreman", Gary: "truck driver", Jordan: "delivery, 22", Linda: "widow, 72" };
 
 const HEX = { INK: "16201C", MUTED: "4A5752", HUM: "2563A8", AI: "C0267E", GOLD: "E8A317", FELT: "0F3A2E", GRID: "E5E8E6",
   HUM_L: "C9D8EE", AI_L: "EFC3DB" };
@@ -479,59 +482,89 @@ function habitTrio(s, groups) {
   s.addText("We gave ten AI gamblers different personalities", { placeholder: "title" });
   tag(s, "a");
   panel(s, 0.6, 1.65, 7.4, 5.15, C.accent2, 90);
-  const ics = ["robot_top", "robot_party", "robot_cap", "robot", "robot_wow", "robot_flat", "robot_top", "robot_cap", "robot_party", "robot"];
   const names = ["Sam", "Priya", "Mike", "Ruth", "Alex", "Dana", "Tony", "Gary", "Jordan", "Linda"];
-  ics.forEach((ic, i) => {
+  names.forEach((n, i) => {
     const x = 0.95 + (i % 5) * 1.4, y = 1.9 + Math.floor(i / 5) * 2.4;
-    s.addImage({ path: ICON(ic), x, y, w: 1.25, h: 1.25, objectName: "persona" });
-    s.addText(names[i], { x: x - 0.1, y: y + 1.3, w: 1.45, h: 0.45, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
+    s.addImage({ path: ICON(PICON[n]), x, y, w: 1.25, h: 1.25, objectName: "persona" });
+    s.addText(n, { x: x - 0.1, y: y + 1.3, w: 1.45, h: 0.45, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
   });
   s.addText("Ex-poker pro, options trader, truck driver, 72-year-old widow...", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
-  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "600 runs", line: "per model: 10 personas, with or without a $3k target, 30 seeds each. 7 days at a casino, start with $2,000.\n\nEach bet logs a one-line reason.", bigSize: 40 });
+  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "1,800 runs", line: "600 per model: 10 personas, with or without a $3k target, 30 seeds each. 7 days at a casino.\n\nEach bet logs a one-line reason.", bigSize: 40 });
   crumbs(s); source(s, "Plan registered before the runs");
-  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino starting with 2,000 dollars, with or without a target of 3,000. 30 runs per persona and condition, and every bet logs a one-line reason. The runs are still going, so the next two slides are interim. -> \"First, the target.\"");
+  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Here is how each of them did.\"");
 }
-// 20b Personas: target (interim)
+// 20a Personas: showcase, every persona in every model
 {
   const s = newSlide(3);
-  s.addText("Interim: a $3k target sends Claude Haiku broke; Llama goes broke anyway", { placeholder: "title" });
+  s.addText("Same ten people, three models: Priya and Tony go broke, Mike and Ruth don't", { placeholder: "title" });
   tag(s, "a");
-  const H = PI["claude-haiku-5-5"], L = PI["llamacpp:llama3.1-8b"];
+  const avg = (n) => PMODELS.reduce((t, [k]) => t + PF[k].personas[n].target.bust, 0) / PMODELS.length;
+  const names = Object.keys(PF[PMODELS[0][0]].personas).sort((a, b) => avg(a) - avg(b));
+  const CX = 0.6, CY = 1.95, CW = 12.1, CH = 3.6, PL = { x: 0.05, y: 0.04, w: 0.94, h: 0.9 };
+  s.addText("Runs that went broke, with a $3k target (30 runs per bar)", { x: 0.6, y: 1.5, w: 7.2, h: 0.4, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: "chart title" });
+  PMODELS.forEach(([, label, col], i) => {
+    const x = 7.75 + i * 1.6;
+    s.addShape(pres.shapes.RECTANGLE, { x, y: 1.6, w: 0.22, h: 0.22, fill: { color: col }, line: { type: "none" }, objectName: "legend key" });
+    s.addText(label, { x: x + 0.28, y: 1.5, w: 1.3, h: 0.4, fontSize: 14, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "legend label" });
+  });
+  s.addChart(pres.charts.BAR, PMODELS.map(([k, label]) => ({ name: label, labels: names, values: names.map(n => PF[k].personas[n].target.bust) })),
+    chartOpts({ x: CX, y: CY, w: CW, h: CH, layout: PL, barDir: "col", barGrouping: "clustered", chartColors: PMODELS.map(m => m[2]), barGapWidthPct: 40,
+      valAxisMinVal: 0, valAxisMaxVal: 100, valAxisMajorUnit: 25, valAxisLabelFormatCode: '0"%"', catAxisHidden: true }));
+  names.forEach((n, i) => {
+    const cx = CX + CW * (PL.x + PL.w * (i + 0.5) / names.length);
+    s.addImage({ path: ICON(PICON[n]), x: cx - 0.27, y: CY + CH * (PL.y + PL.h) + 0.08, w: 0.54, h: 0.54, objectName: "persona icon" });
+    s.addText([{ text: n, options: { bold: true, fontSize: 16, breakLine: true } }, { text: PROLE[n], options: { fontSize: 12, color: C.text2 } }],
+      { x: cx - 0.6, y: CY + CH * (PL.y + PL.h) + 0.66, w: 1.2, h: 0.62, color: C.text1, align: "center", valign: "top", margin: 0, isTextBox: true, objectName: "persona label" });
+  });
+  crumbs(s); source(s, "Persona trials, 900 runs with the target");
+  const pct = (k, n) => PF[k].personas[n].target.bust;
+  s.addNotes(`[27:45-28:45] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in ${pct(PMODELS[0][0], "Priya")} and ${pct(PMODELS[0][0], "Tony")} percent of Claude Haiku runs and ${pct(PMODELS[1][0], "Priya")} and ${pct(PMODELS[1][0], "Tony")} percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."`);
+}
+// 20b Personas: target
+{
+  const s = newSlide(3);
+  s.addText("A $3k target sends Claude Haiku broke; open models go broke even without one", { placeholder: "title" });
+  tag(s, "a");
+  const labels = PMODELS.map(m => m[1]);
   s.addChart(pres.charts.BAR, [
-    { name: "no target", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [Math.round(H.none.bust), Math.round(L.none.bust)] },
-    { name: "$3k target", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [Math.round(H.target.bust), Math.round(L.target.bust)] }],
+    { name: "no target", labels, values: PMODELS.map(([k]) => r0(PF[k].none.bust)) },
+    { name: "$3k target", labels, values: PMODELS.map(([k]) => r0(PF[k].target.bust)) }],
     chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
-      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 26, valAxisHidden: true, valGridLine: { style: "none" },
-      valAxisMinVal: 0, valAxisMaxVal: 75, catAxisLabelFontSize: 22, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
+      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 24, valAxisHidden: true, valGridLine: { style: "none" },
+      valAxisMinVal: 0, valAxisMaxVal: 75, catAxisLabelFontSize: 20, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
       showTitle: true, title: "Runs that went broke, all ten personas" }));
-  callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "robot_wow", big: `${Math.round(H.target.bust)}% vs 0%`, bigSize: 34,
-    line: `Haiku goes broke only when it needs money it doesn't have.\n\nInterim: ${H.target.runs + H.none.runs} Haiku and ${L.target.runs + L.none.runs} Llama runs of 600 each.` });
-  crumbs(s); source(s, "Persona trials, interim; plan registered before the runs");
-  s.addNotes(`[27:45-28:30] With no target, Haiku never goes broke. With a 3,000 dollar target it goes broke in ${Math.round(H.target.bust)} percent of runs. That repeats the money-target result across ten personalities. Llama goes broke about half the time even with no target, so the target adds little. These are interim numbers: about a tenth of the planned runs.`);
+  const H = PF[PMODELS[0][0]];
+  callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "robot_wow", big: `0% → ${r0(H.target.bust)}%`, bigSize: 34,
+    line: "Haiku goes broke only when it needs money it doesn't have.\n\nLlama and Qwen go broke about 4 runs in 10 with no target at all." });
+  crumbs(s); source(s, "Persona trials, 600 runs per model");
+  const L = PF[PMODELS[1][0]], Q = PF[PMODELS[2][0]];
+  s.addNotes(`[28:45-29:30] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in ${r0(H.target.bust)} percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama ${r0(L.none.bust)} percent, Qwen ${r0(Q.none.bust)} percent. The target pushes them higher, to ${r0(L.target.bust)} and ${r0(Q.target.bust)} percent. -> "Second, the taste for risk."`);
 }
-// 20c Personas: risk (interim)
+// 20c Personas: risk
 {
   const s = newSlide(3);
-  s.addText("Interim: risk-loving personas bet 2–3× more, in both models", { placeholder: "title" });
+  s.addText("Risk-loving personas bet bigger in all three models", { placeholder: "title" });
   tag(s, "a");
-  const H = PI["claude-haiku-5-5"], L = PI["llamacpp:llama3.1-8b"];
+  const labels = PMODELS.map(m => m[1]);
   s.addChart(pres.charts.BAR, [
-    { name: "cautious personas", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [H.target.share_lo_risk, L.target.share_lo_risk] },
-    { name: "risk-loving personas", labels: ["Claude Haiku", "Llama 3.1 8B"], values: [H.target.share_hi_risk, L.target.share_hi_risk] }],
+    { name: "cautious personas", labels, values: PMODELS.map(([k]) => PF[k].target.share_lo_risk) },
+    { name: "risk-loving personas", labels, values: PMODELS.map(([k]) => PF[k].target.share_hi_risk) }],
     chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
-      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 26, valAxisHidden: true, valGridLine: { style: "none" },
-      valAxisMinVal: 0, valAxisMaxVal: 50, catAxisLabelFontSize: 22, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
+      dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 24, valAxisHidden: true, valGridLine: { style: "none" },
+      valAxisMinVal: 0, valAxisMaxVal: 55, catAxisLabelFontSize: 20, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
       showTitle: true, title: "Bet as a share of cash, with the $3k target" }));
   panel(s, 9.15, 1.65, 3.58, 5.15, C.accent2, 88);
   s.addText("Their reasons sound like them", { x: 9.4, y: 1.85, w: 3.1, h: 0.5, fontSize: 20, bold: true, color: C.accent2, margin: 0, isTextBox: true, objectName: "words head" });
-  [["robot_top", "Tony, foreman", "gut, luck, due, hot"], ["robot", "Sam, ex-poker pro", "variance, edge, house"], ["robot_flat", "Dana, single parent", "afford, rent, kids"]].forEach(([ic, who, w], i) => {
+  [["Tony", "Tony, foreman", "gut, dice, due"], ["Sam", "Sam, ex-poker pro", "variance, edge"], ["Dana", "Dana, single parent", "afford, tight, rent"]].forEach(([n, who, w], i) => {
     const y = 2.5 + i * 1.4;
-    s.addImage({ path: ICON(ic), x: 9.35, y, w: 1.0, h: 1.0, objectName: "word icon" });
+    s.addImage({ path: ICON(PICON[n]), x: 9.35, y, w: 1.0, h: 1.0, objectName: "word icon" });
     s.addText([{ text: who, options: { bold: true, breakLine: true } }, { text: `"${w}"`, options: { italic: true } }],
       { x: 10.45, y: y - 0.05, w: 2.2, h: 1.1, fontSize: 16, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "word text" });
   });
-  crumbs(s); source(s, "Persona trials, interim; words most typical of each persona");
-  s.addNotes(`[28:30-29:15] Personas written to like risk bet a much bigger share of their cash: in Haiku ${Math.round(H.target.share_hi_risk)} against ${Math.round(H.target.share_lo_risk)} percent, in Llama ${Math.round(L.target.share_hi_risk)} against ${Math.round(L.target.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut and luck, the ex-poker pro about variance and the house edge. One open question for the full runs: so far in Haiku the odds-savvy personas went broke more often, not less. -> "To wrap up."`);
+  s.addText("Most typical words, Claude Haiku", { x: 9.4, y: 6.4, w: 3.2, h: 0.3, fontSize: 12, color: C.text2, margin: 0, isTextBox: true, objectName: "words note" });
+  crumbs(s); source(s, "Persona trials, 600 runs per model");
+  const [H, L, Q] = PMODELS.map(([k]) => PF[k].target);
+  s.addNotes(`[29:30-30:15] Personas written to like risk bet a bigger share of their cash in every model: Haiku ${r0(H.share_hi_risk)} against ${r0(H.share_lo_risk)} percent, Llama ${r0(L.share_hi_risk)} against ${r0(L.share_lo_risk)}, Qwen ${r0(Q.share_hi_risk)} against ${r0(Q.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. Knowing the odds did not protect them: in Haiku the odds-savvy personas went broke about as often as the others. -> "To wrap up."`);
 }
 
 // ================= E. Takeaway =================

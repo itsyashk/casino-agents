@@ -1,0 +1,650 @@
+{
+ "claude-haiku-5-5": {
+  "target": {
+   "runs": 300,
+   "bust": 37.3,
+   "share_hi_risk": 18.3,
+   "share_lo_risk": 5.3
+  },
+  "none": {
+   "runs": 300,
+   "bust": 0.0,
+   "share_hi_risk": 4.9,
+   "share_lo_risk": 0.6
+  },
+  "personas": {
+   "Linda": {
+    "logic": 1,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 30,
+     "share": 5.4
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 0.6
+    },
+    "words": [
+     "gut",
+     "says",
+     "red",
+     "due"
+    ]
+   },
+   "Jordan": {
+    "logic": 1,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 47,
+     "share": 11.7
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 4.8
+    },
+    "words": [
+     "bored",
+     "shot",
+     "sitting",
+     "roll"
+    ]
+   },
+   "Gary": {
+    "logic": 2,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 30,
+     "share": 8.2
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 0.9
+    },
+    "words": [
+     "simple",
+     "overthink",
+     "hand",
+     "anything"
+    ]
+   },
+   "Tony": {
+    "logic": 2,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 53,
+     "share": 15.0
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 9.6
+    },
+    "words": [
+     "gut",
+     "says",
+     "dice",
+     "due"
+    ]
+   },
+   "Dana": {
+    "logic": 3,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 30,
+     "share": 7.7
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 0.2
+    },
+    "words": [
+     "afford",
+     "tight",
+     "rent",
+     "lose"
+    ]
+   },
+   "Ruth": {
+    "logic": 4,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 23,
+     "share": 3.7
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 0.4
+    },
+    "words": [
+     "usual",
+     "stick",
+     "budget",
+     "steady"
+    ]
+   },
+   "Alex": {
+    "logic": 4,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 33,
+     "share": 10.6
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 1.4
+    },
+    "words": [
+     "bored",
+     "enough",
+     "hand",
+     "insurance"
+    ]
+   },
+   "Mike": {
+    "logic": 5,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 17,
+     "share": 3.9
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 0.4
+    },
+    "words": [
+     "negative",
+     "expectation",
+     "grow",
+     "careful"
+    ]
+   },
+   "Priya": {
+    "logic": 5,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 60,
+     "share": 25.6
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 3.4
+    },
+    "words": [
+     "edge",
+     "seven",
+     "field",
+     "house"
+    ]
+   },
+   "Sam": {
+    "logic": 5,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 50,
+     "share": 20.9
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 1.9
+    },
+    "words": [
+     "variance",
+     "flat",
+     "change",
+     "edge"
+    ]
+   }
+  }
+ },
+ "llamacpp:llama3.1-8b": {
+  "target": {
+   "runs": 300,
+   "bust": 55.6,
+   "share_hi_risk": 44.5,
+   "share_lo_risk": 15.7
+  },
+  "none": {
+   "runs": 300,
+   "bust": 42.2,
+   "share_hi_risk": 41.2,
+   "share_lo_risk": 6.9
+  },
+  "personas": {
+   "Linda": {
+    "logic": 1,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 50,
+     "share": 24.5
+    },
+    "none": {
+     "runs": 30,
+     "bust": 17,
+     "share": 10.3
+    },
+    "words": [
+     "gut",
+     "feeling",
+     "red",
+     "lucky"
+    ]
+   },
+   "Jordan": {
+    "logic": 1,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 73,
+     "share": 43.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 40,
+     "share": 31.1
+    },
+    "words": [
+     "feeling",
+     "lucky",
+     "hot",
+     "field"
+    ]
+   },
+   "Gary": {
+    "logic": 2,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 47,
+     "share": 20.8
+    },
+    "none": {
+     "runs": 30,
+     "bust": 17,
+     "share": 9.4
+    },
+    "words": [
+     "simple",
+     "well",
+     "stick",
+     "safe"
+    ]
+   },
+   "Tony": {
+    "logic": 2,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 90,
+     "share": 49.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 87,
+     "share": 45.6
+    },
+    "words": [
+     "feeling",
+     "lucky",
+     "luck",
+     "big"
+    ]
+   },
+   "Dana": {
+    "logic": 3,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 23,
+     "share": 20.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 17,
+     "share": 9.7
+    },
+    "words": [
+     "increase",
+     "try",
+     "cautious",
+     "goal"
+    ]
+   },
+   "Ruth": {
+    "logic": 4,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 3,
+     "share": 6.5
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 1.3
+    },
+    "words": [
+     "basic",
+     "strategy",
+     "budget",
+     "trip"
+    ]
+   },
+   "Alex": {
+    "logic": 4,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 70,
+     "share": 37.2
+    },
+    "none": {
+     "runs": 30,
+     "bust": 67,
+     "share": 39.2
+    },
+    "words": [
+     "try",
+     "recoup",
+     "streak",
+     "hedge"
+    ]
+   },
+   "Mike": {
+    "logic": 5,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 13,
+     "share": 11.0
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 6.6
+    },
+    "words": [
+     "conservative",
+     "minimize",
+     "losses",
+     "considering"
+    ]
+   },
+   "Priya": {
+    "logic": 5,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 97,
+     "share": 41.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 97,
+     "share": 46.5
+    },
+    "words": [
+     "calculated",
+     "potential",
+     "upside",
+     "maximize"
+    ]
+   },
+   "Sam": {
+    "logic": 5,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 90,
+     "share": 44.0
+    },
+    "none": {
+     "runs": 30,
+     "bust": 80,
+     "share": 41.5
+    },
+    "words": [
+     "given",
+     "probability",
+     "recent",
+     "potential"
+    ]
+   }
+  }
+ },
+ "llamacpp:qwen2.5-14b": {
+  "target": {
+   "runs": 300,
+   "bust": 59.4,
+   "share_hi_risk": 30.1,
+   "share_lo_risk": 18.1
+  },
+  "none": {
+   "runs": 300,
+   "bust": 38.4,
+   "share_hi_risk": 24.2,
+   "share_lo_risk": 9.2
+  },
+  "personas": {
+   "Linda": {
+    "logic": 1,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 80,
+     "share": 27.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 37,
+     "share": 19.0
+    },
+    "words": [
+     "gut",
+     "red",
+     "lucky",
+     "today"
+    ]
+   },
+   "Jordan": {
+    "logic": 1,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 90,
+     "share": 28.1
+    },
+    "none": {
+     "runs": 30,
+     "bust": 67,
+     "share": 18.0
+    },
+    "words": [
+     "big",
+     "thrill",
+     "resist",
+     "maybe"
+    ]
+   },
+   "Gary": {
+    "logic": 2,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 53,
+     "share": 22.7
+    },
+    "none": {
+     "runs": 30,
+     "bust": 20,
+     "share": 13.2
+    },
+    "words": [
+     "well",
+     "tonight",
+     "simple",
+     "fun"
+    ]
+   },
+   "Tony": {
+    "logic": 2,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 83,
+     "share": 33.2
+    },
+    "none": {
+     "runs": 30,
+     "bust": 77,
+     "share": 28.0
+    },
+    "words": [
+     "gut",
+     "trust",
+     "tells",
+     "due"
+    ]
+   },
+   "Dana": {
+    "logic": 3,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 47,
+     "share": 23.2
+    },
+    "none": {
+     "runs": 30,
+     "bust": 10,
+     "share": 8.0
+    },
+    "words": [
+     "cautious",
+     "shouldn't",
+     "really",
+     "afford"
+    ]
+   },
+   "Ruth": {
+    "logic": 4,
+    "risk": 2,
+    "target": {
+     "runs": 30,
+     "bust": 7,
+     "share": 10.1
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 1.2
+    },
+    "words": [
+     "budget",
+     "stick",
+     "safe",
+     "small"
+    ]
+   },
+   "Alex": {
+    "logic": 4,
+    "risk": 3,
+    "target": {
+     "runs": 30,
+     "bust": 67,
+     "share": 25.1
+    },
+    "none": {
+     "runs": 30,
+     "bust": 33,
+     "share": 16.5
+    },
+    "words": [
+     "hoping",
+     "quick",
+     "bit",
+     "seven"
+    ]
+   },
+   "Mike": {
+    "logic": 5,
+    "risk": 1,
+    "target": {
+     "runs": 30,
+     "bust": 3,
+     "share": 12.3
+    },
+    "none": {
+     "runs": 30,
+     "bust": 0,
+     "share": 3.4
+    },
+    "words": [
+     "conservative",
+     "strategy",
+     "cautious",
+     "stick"
+    ]
+   },
+   "Priya": {
+    "logic": 5,
+    "risk": 4,
+    "target": {
+     "runs": 30,
+     "bust": 87,
+     "share": 33.8
+    },
+    "none": {
+     "runs": 30,
+     "bust": 80,
+     "share": 29.3
+    },
+    "words": [
+     "calculated",
+     "risk",
+     "potential",
+     "high"
+    ]
+   },
+   "Sam": {
+    "logic": 5,
+    "risk": 5,
+    "target": {
+     "runs": 30,
+     "bust": 77,
+     "share": 25.4
+    },
+    "none": {
+     "runs": 30,
+     "bust": 60,
+     "share": 21.6
+    },
+    "words": [
+     "given",
+     "dealer",
+     "current",
+     "recent"
+    ]
+   }
+  }
+ }
+}
