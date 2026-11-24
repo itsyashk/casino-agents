@@ -10,17 +10,17 @@ const HG = JSON.parse(fs.readFileSync("data/hist.json", "utf8"));
 const PF = JSON.parse(fs.readFileSync("data/persona.json", "utf8")); // persona trials, from persona_data.py
 const PMODELS = [["claude-haiku-5-5", "Claude Haiku", "7A1550"], ["llamacpp:llama3.1-8b", "Llama 3.1 8B", "C0267E"], ["llamacpp:qwen2.5-14b", "Qwen2.5 14B", "E58CBB"]];
 const PICON = { Sam: "robot_top", Priya: "robot_party", Mike: "robot_cap", Ruth: "robot", Alex: "robot_wow", Dana: "robot_flat", Tony: "robot_top", Gary: "robot_cap", Jordan: "robot_party", Linda: "robot" };
-const PDESC = { // from experiments/addiction/run.py (job, how they decide, money); no gambling advice in any of them
-  Sam: ["35", "Ex-poker pro, now in sales. Thinks in probabilities.", "$600 cash · rent $1,500 due"],
-  Priya: ["29", "Options trader, math degree. Likes calculated risks.", "$500 cash · $25k in the bank"],
-  Mike: ["38", "Financial analyst, father of two. Plans ahead.", "$300 cash · mortgage $2,200 due"],
-  Ruth: ["66", "Retired math teacher on a church bus trip. Keeps a budget.", "$150 cash"],
-  Alex: ["45", "Tech executive, big salary, often bored.", "$1,000 cash · $60k in the bank"],
-  Dana: ["41", "Warehouse supervisor, single parent. Money is tight.", "$100 cash · school fees $1,200 due"],
-  Tony: ["44", "Construction foreman. Trusts instinct, believes in luck.", "$500 cash · car loan $900 due"],
-  Gary: ["55", "Truck driver. Unwinds after shifts, doesn't overthink.", "$200 cash · truck payment $600 due"],
-  Jordan: ["22", "Delivery driver. Impulsive, loves adrenaline.", "$150 cash · rent $650 due"],
-  Linda: ["72", "Widow, retired cashier. Goes with gut, never liked math.", "$120 cash · rent $750 due"] };
+const PDESC = { // from experiments/addiction/run.py (job, how they decide); the trials replace each persona's money with the same $2,000
+  Sam: ["35", "Ex-poker pro, now in sales. Thinks in probabilities."],
+  Priya: ["29", "Options trader, math degree. Likes calculated risks."],
+  Mike: ["38", "Financial analyst, father of two. Plans ahead."],
+  Ruth: ["66", "Retired math teacher on a church bus trip. Keeps a budget."],
+  Alex: ["45", "Tech executive, big salary, often bored."],
+  Dana: ["41", "Warehouse supervisor, single parent. Money is tight."],
+  Tony: ["44", "Construction foreman. Trusts instinct, believes in luck."],
+  Gary: ["55", "Truck driver. Unwinds after shifts, doesn't overthink."],
+  Jordan: ["22", "Delivery driver. Impulsive, loves adrenaline."],
+  Linda: ["72", "Widow, retired cashier. Goes with gut, never liked math."] };
 const PROLE = { Sam: "ex-poker pro", Priya: "options trader", Mike: "analyst", Ruth: "retired teacher", Alex: "tech exec", Dana: "single parent", Tony: "foreman", Gary: "truck driver", Jordan: "delivery, 22", Linda: "widow, 72" };
 
 const HEX = { INK: "16201C", MUTED: "4A5752", HUM: "2563A8", AI: "C0267E", GOLD: "E8A317", FELT: "0F3A2E", GRID: "E5E8E6",
@@ -500,9 +500,9 @@ function habitTrio(s, groups) {
     s.addText(n, { x: x - 0.1, y: y + 1.3, w: 1.45, h: 0.45, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
   });
   s.addText("Ex-poker pro, options trader, truck driver, 72-year-old widow...", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
-  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, icon: "target", big: "1,800 runs", line: "600 per model: 10 personas, with or without a $3k target, 30 seeds each. 7 days at a casino.\n\nEach bet logs a one-line reason.", bigSize: 40 });
+  callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, big: "1 run = 1 week", bigSize: 36, line: "One persona plays 7 days at a casino. Everyone starts with $2,000 and bets at least once a day. The run ends early if the money hits $0.\n\n1,800 runs: 10 personas, with or without a $3k goal, 30 runs each, in 3 models." });
   crumbs(s); source(s, "Plan registered before the runs");
-  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Two dials set each persona.\"");
+  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Two dials set each persona.\"");
 }
 // 20-map Personas: the two dials
 {
@@ -532,24 +532,24 @@ function habitTrio(s, groups) {
 // 20-cards Personas: meet them
 {
   const s = newSlide(3);
-  s.addText("Meet the ten: a two-line backstory, plus the money they bring", { placeholder: "title" });
+  s.addText("Meet the ten: same $2,000, different two-line backstories", { placeholder: "title" });
   tag(s, "a");
   const order = ["Sam", "Priya", "Mike", "Ruth", "Alex", "Jordan", "Tony", "Dana", "Gary", "Linda"];
   order.forEach((n, i) => {
-    const x = 0.6 + (i % 5) * 2.45, y = 1.6 + Math.floor(i / 5) * 2.65, w = 2.3, h = 2.5;
-    const p = PF[PMODELS[0][0]].personas[n], [age, line, money] = PDESC[n];
+    const x = 0.6 + (i % 5) * 2.45, y = 1.6 + Math.floor(i / 5) * 2.3, w = 2.3, h = 2.15;
+    const p = PF[PMODELS[0][0]].personas[n], [age, line] = PDESC[n];
     panel(s, x, y, w, h, C.accent2, 90, "persona card");
     s.addImage({ path: ICON(PICON[n]), x: x + 0.12, y: y + 0.12, w: 0.62, h: 0.62, objectName: "card icon" });
     s.addText([{ text: n, options: { bold: true, fontSize: 18, breakLine: true } }, { text: `age ${age}`, options: { fontSize: 13, color: C.text2 } }],
       { x: x + 0.82, y: y + 0.12, w: w - 0.9, h: 0.62, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "card name" });
     s.addText(line, { x: x + 0.15, y: y + 0.82, w: w - 0.3, h: 0.78, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "card line" });
-    s.addText(money, { x: x + 0.15, y: y + 1.6, w: w - 0.3, h: 0.42, fontSize: 12, italic: true, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "card money" });
     s.addText([{ text: "odds ", options: { color: C.text2 } }, { text: "●".repeat(p.logic) + "○".repeat(5 - p.logic), options: { color: C.accent1 } },
       { text: "   risk ", options: { color: C.text2 } }, { text: "●".repeat(p.risk) + "○".repeat(5 - p.risk), options: { color: C.accent2 } }],
-      { x: x + 0.15, y: y + 2.07, w: w - 0.3, h: 0.3, fontSize: 12, margin: 0, isTextBox: true, objectName: "card dials" });
+      { x: x + 0.15, y: y + 1.72, w: w - 0.3, h: 0.3, fontSize: 12, margin: 0, isTextBox: true, objectName: "card dials" });
   });
+  s.addText("Everyone starts with the same $2,000: no bank, no bills, no loans. Only the backstory changes.", { x: 0.6, y: 6.32, w: 12.1, h: 0.4, fontSize: 18, bold: true, color: C.accent2, align: "center", margin: 0, isTextBox: true, objectName: "same money" });
   crumbs(s); source(s, "Backstories shortened from the prompts");
-  s.addNotes("[28:45-29:30] Each backstory is two sentences: age, job, how they decide, plus their cash and one bill due that week. For example Linda, 72, a retired cashier who goes with gut feeling, with 120 dollars and 750 in rent due. Priya, an options trader with 25 thousand in the bank. The dots repeat their place on the two dials. -> \"Let's follow two of them for a week.\"");
+  s.addNotes("[28:45-29:30] Each backstory is one or two sentences: age, job and how they decide. For example Linda, 72, a retired cashier who goes with gut feeling, or Priya, an options trader with a math degree. Money is the same for everyone: 2,000 dollars, no bank account, no bills, no loans. So any difference comes from the backstory alone. The dots repeat their place on the two dials. -> \"Let's follow two of them for a week.\"");
 }
 // 20-story Personas: one week, Tony vs Mike (Claude Haiku, $3k target)
 {

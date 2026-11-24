@@ -84,15 +84,15 @@ About 35 minutes, 29 slides plus 1 backup. Each slide: time window, what to say,
 
 ## 21. We gave ten AI gamblers different personalities
 
-[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Two dials set each persona."
+[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Two dials set each persona."
 
 ## 22. Each persona sits on two dials: how well they know the odds, and how much they like risk
 
 [27:45-28:45] Read the map like this. Left to right is how well the persona understands odds, from 1, gut feeling, to 5, thinks in probabilities. Bottom to top is how much they enjoy risk. Sam the ex-poker pro is top right: knows the odds and loves risk. Jordan, the 22-year-old delivery driver, is top left: loves risk but doesn't do the math. Mike and Ruth are bottom right: they know the odds and stay careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> "Here is what each one was told."
 
-## 23. Meet the ten: a two-line backstory, plus the money they bring
+## 23. Meet the ten: same $2,000, different two-line backstories
 
-[28:45-29:30] Each backstory is two sentences: age, job, how they decide, plus their cash and one bill due that week. For example Linda, 72, a retired cashier who goes with gut feeling, with 120 dollars and 750 in rent due. Priya, an options trader with 25 thousand in the bank. The dots repeat their place on the two dials. -> "Let's follow two of them for a week."
+[28:45-29:30] Each backstory is one or two sentences: age, job and how they decide. For example Linda, 72, a retired cashier who goes with gut feeling, or Priya, an options trader with a math degree. Money is the same for everyone: 2,000 dollars, no bank account, no bills, no loans. So any difference comes from the backstory alone. The dots repeat their place on the two dials. -> "Let's follow two of them for a week."
 
 ## 24. Same casino, same $3k goal: Tony bets big from day 1, Mike waits until the last day
 
