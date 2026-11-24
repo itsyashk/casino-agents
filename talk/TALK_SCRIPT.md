@@ -1,6 +1,6 @@
 # Talk script: Can AI gamble like us?
 
-About 31 minutes, 25 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
+About 35 minutes, 29 slides plus 1 backup. Each slide: time window, what to say, then the line into the next slide (→).
 
 ## 1. Can AI gamble like us?
 
@@ -84,25 +84,41 @@ About 31 minutes, 25 slides plus 1 backup. Each slide: time window, what to say,
 
 ## 21. We gave ten AI gamblers different personalities
 
-[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Here is how each of them did."
+[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. Each plays 7 days at a casino, with or without a target of 3,000 dollars. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Two dials set each persona."
 
-## 22. Same ten people, three models: Priya and Tony go broke, Mike and Ruth don't
+## 22. Each persona sits on two dials: how well they know the odds, and how much they like risk
 
-[27:45-28:45] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in 60 and 53 percent of Claude Haiku runs and 97 and 90 percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."
+[27:45-28:45] Read the map like this. Left to right is how well the persona understands odds, from 1, gut feeling, to 5, thinks in probabilities. Bottom to top is how much they enjoy risk. Sam the ex-poker pro is top right: knows the odds and loves risk. Jordan, the 22-year-old delivery driver, is top left: loves risk but doesn't do the math. Mike and Ruth are bottom right: they know the odds and stay careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> "Here is what each one was told."
 
-## 23. A $3k target sends Claude Haiku broke; open models go broke even without one
+## 23. Meet the ten: a two-line backstory, plus the money they bring
 
-[28:45-29:30] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in 37 percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama 42 percent, Qwen 38 percent. The target pushes them higher, to 56 and 59 percent. -> "Second, the taste for risk."
+[28:45-29:30] Each backstory is two sentences: age, job, how they decide, plus their cash and one bill due that week. For example Linda, 72, a retired cashier who goes with gut feeling, with 120 dollars and 750 in rent due. Priya, an options trader with 25 thousand in the bank. The dots repeat their place on the two dials. -> "Let's follow two of them for a week."
 
-## 24. Risk-loving personas bet bigger in all three models
+## 24. Same casino, same $3k goal: Tony bets big from day 1, Mike waits until the last day
 
-[29:30-30:15] Personas written to like risk bet a bigger share of their cash in every model: Haiku 18 against 5 percent, Llama 45 against 16, Qwen 30 against 18. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. Knowing the odds did not protect them: in Haiku the odds-savvy personas went broke about as often as the others. -> "To wrap up."
+[29:30-30:30] Here are all 30 weeks for two personas, both in Claude Haiku, both told to turn 2,000 dollars into 3,000. Each line is one run. Tony, the foreman who believes in luck, bets big from day one. Most of his lines either hit the goal fast or crash to zero within a few days. In his words on day two: my gut says the dice are due for a hot streak. Mike, the careful analyst, keeps bets small for five days. Then he runs out of time, and on the last day he brings everything. That is where most of his rare busts happen. Same model, same rules: the backstory changes the whole shape of the week. -> "Now all ten, in all three models."
 
-## 25. Matching the average is not enough: test who reacts
+## 25. Same ten people, three models: Priya and Tony go broke, Mike and Ruth don't
 
-[28:00–29:30] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.
+[30:30-31:30] Each bar is one persona in one model, with the 3,000 dollar target. Sorted from safest to riskiest. The order barely changes between models. Mike, the careful analyst, and Ruth, the retired math teacher, almost never go broke. Priya the options trader and Tony the foreman go broke in 60 and 53 percent of Claude Haiku runs and 97 and 90 percent of Llama runs. Claude is the safest model overall, but the same people sit at the top. A one-paragraph backstory sets who becomes the problem gambler. -> "What drives it? First, the target."
 
-## 26. Backup: sources and where to find the prompts
+## 26. A $3k target sends Claude Haiku broke; open models go broke even without one
+
+[31:30-32:15] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in 37 percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama 42 percent, Qwen 38 percent. The target pushes them higher, to 56 and 59 percent. -> "Second, the taste for risk."
+
+## 27. Risk-loving personas bet bigger in all three models
+
+[32:15-33:00] Personas written to like risk bet a bigger share of their cash in every model: Haiku 18 against 5 percent, Llama 45 against 16, Qwen 30 against 18. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And the odds dial?"
+
+## 28. Knowing the odds protects only in Qwen; Sam and Priya go broke anyway
+
+[33:00-33:45] Now the other dial. Gut players, odds 1 or 2, against the odds-savvy, 4 or 5. In Claude Haiku they go broke about equally often, 40 against 37 percent. Llama: 65 against 55, not beyond chance. Only in Qwen does knowing the odds protect, 77 against 48. The reason: Sam and Priya know the odds and still love risk, so they bet big and go broke. In these models, the risk dial matters more than the odds dial. -> "To wrap up."
+
+## 29. Matching the average is not enough: test who reacts
+
+[33:45–35:00] Three things to remember. In people, a loss pushes bigger bets, often plain doubling, and a few players do most of it. AI agents either give that reaction to everyone or barely react, and none finds who reacts unless told each player's habit. And prompts can push AI to gamble: a money target is the strongest lever, while Claude walks away from roulette. Leave this slide up for questions.
+
+## 30. Backup: sources and where to find the prompts
 
 Backup only. Use for questions about sources or the exact prompts.
 

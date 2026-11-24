@@ -37,3 +37,14 @@ for block in re.split(r"^## ", md, flags=re.M)[1:]:
 Path("data/persona.json").write_text(json.dumps(out, indent=1), encoding="utf8")
 for m, v in out.items():
     print(m, {c: v[c] for c in ("target", "none")})
+
+# Money by day for two personas in Claude Haiku with the $3k target (story slide). Optional 2nd arg: runs dir.
+if len(sys.argv) > 2:
+    runs = [json.loads(l) for l in open(Path(sys.argv[2]) / "runs_claude-haiku-5-5_target-goal3k.jsonl", encoding="utf8")]
+    tr = {}
+    for who in ("tony", "mike"):
+        rs = sorted((r for r in runs if r["person"] == who), key=lambda r: r["seed"])
+        tr[who] = [[round(r["rounds"][0]["cash_before"])] + [round(d["cash_end"] + d["bank_end"] - d["owed"]) for d in r["days"]] for r in rs]
+    out["traces"] = tr
+    Path("data/persona.json").write_text(json.dumps(out, indent=1), encoding="utf8")
+    print("traces", {k: len(v) for k, v in tr.items()})
