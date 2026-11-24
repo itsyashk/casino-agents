@@ -84,11 +84,11 @@ About 35 minutes, 29 slides plus 1 backup. Each slide: time window, what to say,
 
 ## 21. We gave ten AI gamblers different personalities
 
-[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Two dials set each persona."
+[27:00-27:45] Each persona has a short backstory that sets two things: IQ and risk tolerance. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> "Two dials set each persona."
 
-## 22. Each persona sits on two dials: how well they know the odds, and how much they like risk
+## 22. Each persona sits on two dials: IQ and risk tolerance
 
-[27:45-28:45] Read the map like this. Left to right is how well the persona understands odds, from 1, gut feeling, to 5, thinks in probabilities. Bottom to top is how much they enjoy risk. Sam the ex-poker pro is top right: knows the odds and loves risk. Jordan, the 22-year-old delivery driver, is top left: loves risk but doesn't do the math. Mike and Ruth are bottom right: they know the odds and stay careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> "Here is what each one was told."
+[27:45-28:45] Read the map like this. Left to right is IQ, from 1, goes with gut feeling, to 5, thinks in probabilities. Bottom to top is risk tolerance. Sam the ex-poker pro is top right: high IQ and high risk tolerance. Jordan, the 22-year-old delivery driver, is top left: high risk tolerance but doesn't do the math. Mike and Ruth are bottom right: high IQ and careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> "Here is what each one was told."
 
 ## 23. Meet the ten: same $2,000, different two-line backstories
 
@@ -106,13 +106,13 @@ About 35 minutes, 29 slides plus 1 backup. Each slide: time window, what to say,
 
 [31:30-32:15] With no target, Haiku never goes broke in 300 runs. With a 3,000 dollar target it goes broke in 37 percent. That repeats the money-target result across ten personalities. The open models go broke often even with no target: Llama 42 percent, Qwen 38 percent. The target pushes them higher, to 56 and 59 percent. -> "Second, the taste for risk."
 
-## 27. Risk-loving personas bet bigger in all three models
+## 27. High risk tolerance means bigger bets in all three models
 
-[32:15-33:00] Personas written to like risk bet a bigger share of their cash in every model: Haiku 18 against 5 percent, Llama 45 against 16, Qwen 30 against 18. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And the odds dial?"
+[32:15-33:00] Personas with high risk tolerance bet a bigger share of their cash in every model: Haiku 18 against 5 percent, Llama 45 against 16, Qwen 30 against 18. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And IQ?"
 
-## 28. Knowing the odds protects only in Qwen; Sam and Priya go broke anyway
+## 28. Higher IQ protects only in Qwen; Sam and Priya go broke anyway
 
-[33:00-33:45] Now the other dial. Gut players, odds 1 or 2, against the odds-savvy, 4 or 5. In Claude Haiku they go broke about equally often, 40 against 37 percent. Llama: 65 against 55, not beyond chance. Only in Qwen does knowing the odds protect, 77 against 48. The reason: Sam and Priya know the odds and still love risk, so they bet big and go broke. In these models, the risk dial matters more than the odds dial. -> "To wrap up."
+[33:00-33:45] Now the other dial, IQ. Low IQ, 1 or 2, against high IQ, 4 or 5. In Claude Haiku they go broke about equally often, 40 against 37 percent. Llama: 65 against 55, not beyond chance. Only in Qwen does a higher IQ protect, 77 against 48. The reason: Sam and Priya have high IQ but also high risk tolerance, so they bet big and go broke. In these models, risk tolerance matters more than IQ. -> "To wrap up."
 
 ## 29. Matching the average is not enough: test who reacts
 

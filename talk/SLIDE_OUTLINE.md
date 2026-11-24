@@ -35,13 +35,13 @@ Where your rules override the skills:
 | 18 | On a slot machine, small open models go broke; Claude never does | Slot chart | 1:30 |
 | 19 | Open models play roulette unprompted; Claude never does | Casino Bench signs per model | 1:30 |
 | 20 | We gave ten AI gamblers different personalities | Ten persona icons; 1,800 runs | 0:45 |
-| 20m | Each persona sits on two dials: how well they know the odds, and how much they like risk | Map: odds across, risk up, ten icons | 1:00 |
+| 20m | Each persona sits on two dials: IQ and risk tolerance | Map: IQ across, risk tolerance up, ten icons | 1:00 |
 | 20k | Meet the ten: a two-line backstory, plus the money they bring | Ten persona cards with their dials | 0:45 |
 | 20s | Same casino, same $3k goal: Tony bets big from day 1, Mike waits until the last day | All 30 weeks of money for each, plus one quote each | 1:00 |
 | 20a | Same ten people, three models: Priya and Tony go broke, Mike and Ruth don't | Bust rate per persona, Claude Haiku, Llama 3.1 8B, Qwen2.5 14B | 1:00 |
 | 20b | A $3k target sends Claude Haiku broke; open models go broke even without one | Bust with and without the target, three models | 0:45 |
-| 20c | Risk-loving personas bet bigger in all three models | Bet share by risk group; typical words | 0:45 |
-| 20d | Knowing the odds protects only in Qwen; Sam and Priya go broke anyway | Bust rate, gut players vs odds-savvy, three models | 0:45 |
+| 20c | High risk tolerance means bigger bets in all three models | Bet share by risk tolerance; typical words | 0:45 |
+| 20d | Higher IQ protects only in Qwen; Sam and Priya go broke anyway | Bust rate, low vs high IQ, three models | 0:45 |
 | **E. Close** | | | **1:30** |
 | 21 | Matching the average is not enough: test who reacts | 3 takeaways with icons; stays up during Q&A | 1:30 |
 | B1 | Backup: the prompts, the Casino Bench rules, references | — | — |

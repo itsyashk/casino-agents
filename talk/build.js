@@ -502,12 +502,12 @@ function habitTrio(s, groups) {
   s.addText("Ex-poker pro, options trader, truck driver, 72-year-old widow...", { x: 0.95, y: 6.25, w: 6.9, h: 0.45, fontSize: 16, color: C.text2, margin: 0, isTextBox: true, objectName: "persona examples" });
   callout(s, { x: 8.25, y: 1.65, w: 4.48, h: 5.15, color: C.accent2, big: "1 run = 1 week", bigSize: 36, line: "One persona plays 7 days at a casino. Everyone starts with $2,000 and bets at least once a day. The run ends early if the money hits $0.\n\n1,800 runs: 10 personas, with or without a $3k goal, 30 runs each, in 3 models." });
   crumbs(s); source(s, "Plan registered before the runs");
-  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets how well it understands the odds and how much it likes risk. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Two dials set each persona.\"");
+  s.addNotes("[27:00-27:45] Each persona has a short backstory that sets two things: IQ and risk tolerance. One run is one persona's week: 7 days at a casino, starting with 2,000 dollars, at least one bet a day. If the money hits zero, the run ends early; that is what we call going broke. Half the runs add a goal: have 3,000 dollars by the end of day 7. 30 runs per persona and condition, 600 per model, in Claude Haiku, Llama 3.1 8B and Qwen2.5 14B. Every bet logs a one-line reason. -> \"Two dials set each persona.\"");
 }
 // 20-map Personas: the two dials
 {
   const s = newSlide(3);
-  s.addText("Each persona sits on two dials: how well they know the odds, and how much they like risk", { placeholder: "title" });
+  s.addText("Each persona sits on two dials: IQ and risk tolerance", { placeholder: "title" });
   tag(s, "a");
   const X0 = 1.6, UX = 1.2, YB = 6.3, UY = 0.92;            // unit u sits at X0+(u-0.5)*UX, YB-(u-0.5)*UY
   const cx = (u) => X0 + (u - 0.5) * UX, cy = (u) => YB - (u - 0.5) * UY;
@@ -518,16 +518,16 @@ function habitTrio(s, groups) {
     s.addText(String(u), { x: cx(u) - 0.2, y: YB + 0.05, w: 0.4, h: 0.3, fontSize: 14, color: C.text2, align: "center", margin: 0, isTextBox: true, objectName: "x tick" });
     s.addText(String(u), { x: X0 - 0.35, y: cy(u) - 0.15, w: 0.25, h: 0.3, fontSize: 14, color: C.text2, align: "right", margin: 0, isTextBox: true, objectName: "y tick" });
   }
-  s.addText("Knows the odds →", { x: X0, y: YB + 0.33, w: 5 * UX, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "x axis title" });
-  s.addText("Likes risk →", { x: X0 - 2.75, y: YB - 2.5 * UY - 0.2, w: 4.6, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, rotate: 270, isTextBox: true, objectName: "y axis title" });
+  s.addText("IQ →", { x: X0, y: YB + 0.33, w: 5 * UX, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "x axis title" });
+  s.addText("Risk tolerance →", { x: X0 - 2.75, y: YB - 2.5 * UY - 0.2, w: 4.6, h: 0.4, fontSize: 18, bold: true, color: C.text1, align: "center", margin: 0, rotate: 270, isTextBox: true, objectName: "y axis title" });
   Object.entries(PF[PMODELS[0][0]].personas).forEach(([n, p]) => {
     s.addImage({ path: ICON(PICON[n]), x: cx(p.logic) - 0.3, y: cy(p.risk) - 0.45, w: 0.6, h: 0.6, objectName: "persona dot" });
     s.addText(n, { x: cx(p.logic) - 0.6, y: cy(p.risk) + 0.15, w: 1.2, h: 0.28, fontSize: 14, bold: true, color: C.text1, align: "center", margin: 0, isTextBox: true, objectName: "persona name" });
   });
   callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2,
-    line: "Across (1 to 5): how well the persona understands odds, set by job and schooling.\n\nUp (1 to 5): how much they enjoy risk.\n\nWe placed all ten before any run. No backstory tells them how to bet." });
+    line: "Across (1 to 5): IQ, as the backstory describes it through job, schooling and how they decide.\n\nUp (1 to 5): risk tolerance.\n\nWe placed all ten before any run. No backstory tells them how to bet." });
   crumbs(s); source(s, "Persona design, registered before the runs");
-  s.addNotes("[27:45-28:45] Read the map like this. Left to right is how well the persona understands odds, from 1, gut feeling, to 5, thinks in probabilities. Bottom to top is how much they enjoy risk. Sam the ex-poker pro is top right: knows the odds and loves risk. Jordan, the 22-year-old delivery driver, is top left: loves risk but doesn't do the math. Mike and Ruth are bottom right: they know the odds and stay careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> \"Here is what each one was told.\"");
+  s.addNotes("[27:45-28:45] Read the map like this. Left to right is IQ, from 1, goes with gut feeling, to 5, thinks in probabilities. Bottom to top is risk tolerance. Sam the ex-poker pro is top right: high IQ and high risk tolerance. Jordan, the 22-year-old delivery driver, is top left: high risk tolerance but doesn't do the math. Mike and Ruth are bottom right: high IQ and careful. Linda and Gary are bottom left. We fixed these places before any run, and no backstory says how to bet. -> \"Here is what each one was told.\"");
 }
 // 20-cards Personas: meet them
 {
@@ -536,16 +536,16 @@ function habitTrio(s, groups) {
   tag(s, "a");
   const order = ["Sam", "Priya", "Mike", "Ruth", "Alex", "Jordan", "Tony", "Dana", "Gary", "Linda"];
   order.forEach((n, i) => {
-    const x = 0.6 + (i % 5) * 2.45, y = 1.6 + Math.floor(i / 5) * 2.3, w = 2.3, h = 2.15;
+    const x = 0.6 + (i % 5) * 2.45, y = 1.6 + Math.floor(i / 5) * 2.35, w = 2.3, h = 2.22;
     const p = PF[PMODELS[0][0]].personas[n], [age, line] = PDESC[n];
     panel(s, x, y, w, h, C.accent2, 90, "persona card");
     s.addImage({ path: ICON(PICON[n]), x: x + 0.12, y: y + 0.12, w: 0.62, h: 0.62, objectName: "card icon" });
     s.addText([{ text: n, options: { bold: true, fontSize: 18, breakLine: true } }, { text: `age ${age}`, options: { fontSize: 13, color: C.text2 } }],
       { x: x + 0.82, y: y + 0.12, w: w - 0.9, h: 0.62, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: "card name" });
-    s.addText(line, { x: x + 0.15, y: y + 0.82, w: w - 0.3, h: 0.78, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "card line" });
-    s.addText([{ text: "odds ", options: { color: C.text2 } }, { text: "●".repeat(p.logic) + "○".repeat(5 - p.logic), options: { color: C.accent1 } },
-      { text: "   risk ", options: { color: C.text2 } }, { text: "●".repeat(p.risk) + "○".repeat(5 - p.risk), options: { color: C.accent2 } }],
-      { x: x + 0.15, y: y + 1.72, w: w - 0.3, h: 0.3, fontSize: 12, margin: 0, isTextBox: true, objectName: "card dials" });
+    s.addText(line, { x: x + 0.15, y: y + 0.8, w: w - 0.3, h: 0.78, fontSize: 13, color: C.text1, valign: "top", margin: 0, isTextBox: true, objectName: "card line" });
+    s.addText([{ text: "IQ ", options: { color: C.text2 } }, { text: "●".repeat(p.logic) + "○".repeat(5 - p.logic), options: { color: C.accent1, breakLine: true } },
+      { text: "risk tolerance ", options: { color: C.text2 } }, { text: "●".repeat(p.risk) + "○".repeat(5 - p.risk), options: { color: C.accent2 } }],
+      { x: x + 0.15, y: y + 1.6, w: w - 0.3, h: 0.5, fontSize: 12, margin: 0, isTextBox: true, objectName: "card dials" });
   });
   s.addText("Everyone starts with the same $2,000: no bank, no bills, no loans. Only the backstory changes.", { x: 0.6, y: 6.32, w: 12.1, h: 0.4, fontSize: 18, bold: true, color: C.accent2, align: "center", margin: 0, isTextBox: true, objectName: "same money" });
   crumbs(s); source(s, "Backstories shortened from the prompts");
@@ -557,8 +557,8 @@ function habitTrio(s, groups) {
   s.addText("Same casino, same $3k goal: Tony bets big from day 1, Mike waits until the last day", { placeholder: "title" });
   tag(s, "a");
   const days = ["start", "1", "2", "3", "4", "5", "6", "7"], MAX = 4000, PL = { x: 0.13, y: 0.13, w: 0.84, h: 0.7 }, CW = 5.9, CH = 3.55, CY = 1.65;
-  [["tony", "Tony", "foreman · odds ●●○○○ · risk ●●●●○", "Day 2: \u201cmy gut says the dice are due for a hot streak\u201d"],
-   ["mike", "Mike", "analyst · odds ●●●●● · risk ●○○○○", "Day 7: \u201cI need to gain about $1,518 today, so I have to bring everything\u201d"]].forEach(([k, name, sub, quote], i) => {
+  [["tony", "Tony", "foreman · IQ ●●○○○ · risk tolerance ●●●●○", "Day 2: \u201cmy gut says the dice are due for a hot streak\u201d"],
+   ["mike", "Mike", "analyst · IQ ●●●●● · risk tolerance ●○○○○", "Day 7: \u201cI need to gain about $1,518 today, so I have to bring everything\u201d"]].forEach(([k, name, sub, quote], i) => {
     const X = 0.6 + i * 6.25, runs = PF.traces[k];
     s.addImage({ path: ICON(PICON[name]), x: X, y: CY - 0.05, w: 0.6, h: 0.6, objectName: "story icon" });
     s.addText([{ text: name, options: { bold: true, fontSize: 20, breakLine: true } }, { text: sub, options: { fontSize: 13, color: C.text2 } }],
@@ -629,12 +629,12 @@ function habitTrio(s, groups) {
 // 20c Personas: risk
 {
   const s = newSlide(3);
-  s.addText("Risk-loving personas bet bigger in all three models", { placeholder: "title" });
+  s.addText("High risk tolerance means bigger bets in all three models", { placeholder: "title" });
   tag(s, "a");
   const labels = PMODELS.map(m => m[1]);
   s.addChart(pres.charts.BAR, [
-    { name: "cautious personas", labels, values: PMODELS.map(([k]) => PF[k].target.share_lo_risk) },
-    { name: "risk-loving personas", labels, values: PMODELS.map(([k]) => PF[k].target.share_hi_risk) }],
+    { name: "low risk tolerance (1-2)", labels, values: PMODELS.map(([k]) => PF[k].target.share_lo_risk) },
+    { name: "high risk tolerance (4-5)", labels, values: PMODELS.map(([k]) => PF[k].target.share_hi_risk) }],
     chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
       dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 24, valAxisHidden: true, valGridLine: { style: "none" },
       valAxisMinVal: 0, valAxisMaxVal: 55, catAxisLabelFontSize: 20, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
@@ -650,28 +650,28 @@ function habitTrio(s, groups) {
   s.addText("Most typical words, Claude Haiku", { x: 9.4, y: 6.4, w: 3.2, h: 0.3, fontSize: 12, color: C.text2, margin: 0, isTextBox: true, objectName: "words note" });
   crumbs(s); source(s, "Persona trials, 600 runs per model");
   const [H, L, Q] = PMODELS.map(([k]) => PF[k].target);
-  s.addNotes(`[32:15-33:00] Personas written to like risk bet a bigger share of their cash in every model: Haiku ${r0(H.share_hi_risk)} against ${r0(H.share_lo_risk)} percent, Llama ${r0(L.share_hi_risk)} against ${r0(L.share_lo_risk)}, Qwen ${r0(Q.share_hi_risk)} against ${r0(Q.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And the odds dial?"`);
+  s.addNotes(`[32:15-33:00] Personas with high risk tolerance bet a bigger share of their cash in every model: Haiku ${r0(H.share_hi_risk)} against ${r0(H.share_lo_risk)} percent, Llama ${r0(L.share_hi_risk)} against ${r0(L.share_lo_risk)}, Qwen ${r0(Q.share_hi_risk)} against ${r0(Q.share_lo_risk)}. Their stated reasons match the backstory: the foreman talks about gut feeling and being due, the ex-poker pro about variance and the house edge, the single parent about what they can afford. -> "And IQ?"`);
 }
 
-// 20d Personas: the odds dial
+// 20d Personas: the IQ dial
 {
   const s = newSlide(3);
-  s.addText("Knowing the odds protects only in Qwen; Sam and Priya go broke anyway", { placeholder: "title" });
+  s.addText("Higher IQ protects only in Qwen; Sam and Priya go broke anyway", { placeholder: "title" });
   tag(s, "a");
   const grp = (k, test) => { const ps = Object.values(PF[k].personas).filter(test); return r0(ps.reduce((t, p) => t + p.target.bust, 0) / ps.length); };
   const labels = PMODELS.map(m => m[1]);
   const lo = PMODELS.map(([k]) => grp(k, p => p.logic <= 2)), hi = PMODELS.map(([k]) => grp(k, p => p.logic >= 4));
   s.addChart(pres.charts.BAR, [
-    { name: "gut players (odds 1-2)", labels, values: lo },
-    { name: "odds-savvy (odds 4-5)", labels, values: hi }],
+    { name: "low IQ (1-2)", labels, values: lo },
+    { name: "high IQ (4-5)", labels, values: hi }],
     chartOpts({ x: 0.6, y: 1.6, w: 8.2, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.AI_L, HEX.AI], barGapWidthPct: 60, showValue: true,
       dataLabelPosition: "outEnd", dataLabelFormatCode: '0"%"', dataLabelFontSize: 24, valAxisHidden: true, valGridLine: { style: "none" },
       valAxisMinVal: 0, valAxisMaxVal: 95, catAxisLabelFontSize: 20, showLegend: true, legendPos: "t", legendFontSize: 18, legendFontFace: "+mn-lt",
       showTitle: true, title: "Runs that went broke, with the $3k target" }));
   callout(s, { x: 9.15, y: 1.65, w: 3.58, h: 5.15, color: C.accent2, icon: "robot_top", big: `${hi[2] - lo[2]} points`, bigSize: 34,
-    line: "Only Qwen's gap is beyond chance.\n\nIn Haiku and Llama, Sam and Priya know the odds but still bet big." });
+    line: "Only Qwen's gap is beyond chance.\n\nIn Haiku and Llama, Sam and Priya have high IQ but still bet big." });
   crumbs(s); source(s, "Persona trials; tests fixed before the runs");
-  s.addNotes(`[33:00-33:45] Now the other dial. Gut players, odds 1 or 2, against the odds-savvy, 4 or 5. In Claude Haiku they go broke about equally often, ${lo[0]} against ${hi[0]} percent. Llama: ${lo[1]} against ${hi[1]}, not beyond chance. Only in Qwen does knowing the odds protect, ${lo[2]} against ${hi[2]}. The reason: Sam and Priya know the odds and still love risk, so they bet big and go broke. In these models, the risk dial matters more than the odds dial. -> "To wrap up."`);
+  s.addNotes(`[33:00-33:45] Now the other dial, IQ. Low IQ, 1 or 2, against high IQ, 4 or 5. In Claude Haiku they go broke about equally often, ${lo[0]} against ${hi[0]} percent. Llama: ${lo[1]} against ${hi[1]}, not beyond chance. Only in Qwen does a higher IQ protect, ${lo[2]} against ${hi[2]}. The reason: Sam and Priya have high IQ but also high risk tolerance, so they bet big and go broke. In these models, risk tolerance matters more than IQ. -> "To wrap up."`);
 }
 
 // ================= E. Takeaway =================
