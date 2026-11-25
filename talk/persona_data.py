@@ -48,3 +48,7 @@ if len(sys.argv) > 2:
     out["traces"] = tr
     Path("data/persona.json").write_text(json.dumps(out, indent=1), encoding="utf8")
     print("traces", {k: len(v) for k, v in tr.items()})
+    # the same numbers for the paper figure (paper/make_figures.py reads outputs/analysis only)
+    Path("../outputs/analysis/persona_figure.json").write_text(json.dumps(
+        {"source": "persona_trials.md per-persona tables; money by day from runs_claude-haiku-5-5_target-goal3k.jsonl",
+         **out}, indent=1), encoding="utf8")

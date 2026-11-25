@@ -311,6 +311,72 @@ def fig_copies():
     plt.close(fig)
 
 
+# ---------- Figure 5: persona trials (Experiment 4, exploratory) ----------
+# persona_figure.json is written by talk/persona_data.py from persona_trials.md and the Haiku target runs.
+PMODELS = [("claude-haiku-5-5", "Claude Haiku", BLUE), ("llamacpp:llama3.1-8b", "Llama 3.1 8B", ORANGE),
+           ("llamacpp:qwen2.5-14b", "Qwen2.5 14B", GRAY_L)]
+
+
+def fig_personas():
+    pf = load("persona_figure")
+    P = pf[PMODELS[0][0]]["personas"]
+    fig = plt.figure(figsize=(W, 5.0))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.0], hspace=0.55, wspace=0.35,
+                          left=0.09, right=0.985, top=0.95, bottom=0.09)
+    # A: where each persona sits on the two dials
+    a = fig.add_subplot(gs[0, 0])
+    for n, p in P.items():
+        a.plot(p["logic"], p["risk"], "o", color=GRAY, ms=4)
+        a.text(p["logic"], p["risk"] + 0.28, n, ha="center", va="bottom", fontsize=7)
+    a.set_xlim(0.4, 5.6)
+    a.set_ylim(0.4, 5.9)
+    a.set_xticks(range(1, 6))
+    a.set_yticks(range(1, 6))
+    a.set_xlabel("IQ (as described)")
+    a.set_ylabel("risk tolerance")
+    a.grid(True, color="0.92", lw=0.5)
+    a.set_axisbelow(True)
+    letter(a, "A")
+    # B: share of runs that went broke with the $3,000 target, by persona and model
+    b = fig.add_subplot(gs[0, 1:])
+    names = sorted(P, key=lambda n: sum(pf[k]["personas"][n]["target"]["bust"] for k, _, _ in PMODELS))
+    wd = 0.27
+    for j, (k, lab, c) in enumerate(PMODELS):
+        b.bar([i + (j - 1) * wd for i in range(len(names))], [pf[k]["personas"][n]["target"]["bust"] for n in names],
+              width=wd, color=c, label=lab, lw=0)
+    b.set_xticks(range(len(names)))
+    b.set_xticklabels(names, fontsize=7.5)
+    b.set_ylim(0, 100)
+    b.set_ylabel("runs that went broke (%)")
+    b.yaxis.grid(True, color="0.92", lw=0.5)
+    b.set_axisbelow(True)
+    b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, ncol=3, handlelength=1.0, borderaxespad=0.2)
+    letter(b, "B")
+    # C, D: money at the end of each day, all 30 runs, Claude Haiku with the target
+    days = ["start"] + [str(d) for d in range(1, 8)]
+    low = gs[1, :].subgridspec(1, 2, wspace=0.12)
+    for col, (who, name) in enumerate([("tony", "Tony"), ("mike", "Mike")]):
+        ax = fig.add_subplot(low[0, col])
+        for v in pf["traces"][who]:
+            ax.plot(range(len(v)), [x / 1000 for x in v], color=BLUE, lw=0.6, alpha=0.55)
+        ax.axhline(3, color=ORANGE, lw=0.9, ls="--", zorder=0)
+        ax.set_xticks(range(len(days)))
+        ax.set_xticklabels(days, fontsize=7.5)
+        if col:
+            plt.setp(ax.get_yticklabels(), visible=False)
+        ax.set_ylim(-0.1, 4.0)
+        ax.set_xlabel("day")
+        p = P[name]
+        broke = sum(v[-1] < 1 for v in pf["traces"][who])
+        ax.set_title(f"{name} (IQ {p['logic']}, risk tolerance {p['risk']}): {broke} of 30 broke", fontsize=8, loc="left")
+        if col == 0:
+            ax.set_ylabel("money ($1,000s)")
+            ax.text(0, 3.08, "\$3,000 target", ha="left", va="bottom", fontsize=7, color=ORANGE)
+        letter(ax, "CD"[col])
+    fig.savefig(OUT / "fig5_personas.pdf")
+    plt.close(fig)
+
+
 # ---------- figure_numbers.md ----------
 def pm(t):
     return "%+.1f [%+.1f, %+.1f]" % est(t)
@@ -395,4 +461,5 @@ if __name__ == "__main__":
     fig_who()
     fig_odds()
     fig_copies()
+    fig_personas()
     write_numbers()
