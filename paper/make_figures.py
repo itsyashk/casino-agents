@@ -156,12 +156,12 @@ other = {k: est(sc["habit"][S1][k]["E"]["other"]) for k in ["human"] + AG}
 
 SER = {  # name: (color, marker, filled, label)
     "human": (GRAY, "o", True, "people"),
-    "A1": (BLUE, "s", True, "A1 logistic"),
-    "A2": (BLUE, "^", True, "A2 recurrent net"),
-    "A3": (BLUE, "P", True, "A3 logistic + habit"),
-    "L1": (ORANGE, "v", True, "L1 Haiku, 4 chances"),
-    "H1": (ORANGE, "D", True, "H1 Haiku, 1 pick"),
-    "L3": (ORANGE, "o", True, "L3 Sonnet"),
+    "A1": (BLUE, "s", True, "logistic"),
+    "A2": (BLUE, "^", True, "recurrent net"),
+    "A3": (BLUE, "P", True, "logistic + habit"),
+    "L1": (ORANGE, "v", True, "Haiku, 4 chances"),
+    "H1": (ORANGE, "D", True, "Haiku, 1 pick"),
+    "L3": (ORANGE, "o", True, "Sonnet, 4 chances"),
 }
 
 
@@ -225,8 +225,8 @@ f3 = {
 def fig_odds():
     fig, ax = plt.subplots(figsize=(4.3, 2.5))
     style = {"people": (GRAY, "o", "-", -0.07, "people (held-out)"),
-             "A1": (BLUE, "s", "-", 0.0, "A1 logistic"),
-             "A2": (BLUE, "^", "--", 0.07, "A2 recurrent net")}
+             "A1": (BLUE, "s", "-", 0.0, "logistic model"),
+             "A2": (BLUE, "^", "--", 0.07, "recurrent net")}
     for k, (c, m, ls, dx, lab) in style.items():
         xs = [i + dx for i in range(3)]
         ax.plot(xs, [t[0] for t in f3[k]], ls=ls, color=c, lw=0.8, zorder=1)
@@ -251,12 +251,15 @@ mk = ft["markers"]
 ref8 = red["C"]["mean_score"]["heldout_8"]
 ref0 = red["C"]["mean_score"]["heldout_0"]
 GROUP = {"H": 8, "H2": 8, "H3": 8, "P1": 0, "P2": 0, "L": 0, "M": 0}
+# Names shown in the paper (the keys are the names in the analysis files).
+FT_NAME = {"H": "8+ main", "H2": "8+ repeat 1", "H3": "8+ repeat 2", "L": "0 main",
+           "P1": "0 half A", "P2": "0 half B", "M": "0 study-matched"}
 
 
 def fig_copies():
     fig = plt.figure(figsize=(W, 4.5))
     gs = fig.add_gridspec(2, 3, height_ratios=[1.45, 1.0], hspace=0.62, wspace=0.22,
-                          left=0.115, right=0.985, top=0.93, bottom=0.13)
+                          left=0.15, right=0.985, top=0.93, bottom=0.13)
     a = fig.add_subplot(gs[0, :])
     names = sorted(own, key=lambda k: -own[k]["score"])
     n = len(names)
@@ -265,7 +268,7 @@ def fig_copies():
         m = "o" if GROUP[k] == 8 else "s"
         a.plot(own[k]["score"], y, m, color=ORANGE, ms=6, mew=1)
     a.set_yticks(range(n))
-    a.set_yticklabels(names[::-1])
+    a.set_yticklabels([FT_NAME[k] for k in names[::-1]])
     for v, lab, ls in [(ref8, "people PGSI 8+\n(%+.2f)" % ref8, "-"), (ref0, "people PGSI 0\n(%+.2f)" % ref0, ":")]:
         a.axvline(v, color=GRAY, lw=0.9, ls=ls, zorder=0)
         a.text(v + (0.008 if v > 0 else -0.008), n - 0.15, lab, ha="left" if v > 0 else "right",
@@ -301,7 +304,7 @@ def fig_copies():
         if j == 0:
             lab_order = ["H", "H2", "H3", "L", "human 8+", "human 0"]
             b.set_yticks([ypos[r] for r in lab_order])
-            b.set_yticklabels(["H", "H2", "H3", "L", "people 8+", "people 0"])
+            b.set_yticklabels([FT_NAME["H"], FT_NAME["H2"], FT_NAME["H3"], FT_NAME["L"], "people 8+", "people 0"])
             for t, r in zip(b.get_yticklabels(), lab_order):
                 if r in ("H2", "H3"):
                     t.set_fontsize(7)

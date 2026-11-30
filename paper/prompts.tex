@@ -1,6 +1,6 @@
 \subsection{Flip test (Experiments 1 and 2): Claude Haiku and Claude Sonnet}
 
-Used for L1 (Haiku, action probabilities), H1 (Haiku, single pick) and L3 (Sonnet, action probabilities). The same system message and prompt builder serve all three; the models are \texttt{claude-haiku-5-5} and \texttt{claude-sonnet-5-5}, called at low effort through \texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. Source: \texttt{experiments/agent\_reactions.py}.
+Used for Haiku asked for action probabilities, Haiku asked for a single pick, and Sonnet asked for action probabilities. The same system message and prompt builder serve all three; the models are \texttt{claude-haiku-5-5} and \texttt{claude-sonnet-5-5}, called at low effort through \texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. Source: \texttt{experiments/agent\_reactions.py}.
 
 \paragraph{System message.} 
 
@@ -8,13 +8,13 @@ Used for L1 (Haiku, action probabilities), H1 (Haiku, single pick) and L3 (Sonne
 You forecast what real people do in gambling sessions. You are told the rules of a game and shown one player's history. You are not playing and you are not giving advice. Predict what this player will do next, as chances in percent. The four chances must add to 100.
 \end{Verbatim}
 
-\paragraph{Game rules, real-money dice (data set E).} 
+\paragraph{Game rules, real-money dice.} 
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 Game: online dice for real money (Ether, ETH). Before each roll the player picks a stake and a win chance. A win returns the stake times 0.99 divided by the win chance (stake included); a loss costs the stake. Winning is pure chance. The player sees the result about a minute after the roll. A session ends when the player stops betting for 30 minutes.
 \end{Verbatim}
 
-\paragraph{Game rules, lab roulette (data set N).} 
+\paragraph{Game rules, lab roulette.} 
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 Game: online roulette in a research study, European wheel with 37 numbers (0 to 36). The player bets on some numbers. A bet on k numbers wins with chance k/37 and returns the stake times 36/k (stake included). Winning is pure chance. The player was given a small bonus to play with and could stop at any time.
@@ -91,7 +91,7 @@ What will this player do next? Give the chance in percent of each option below. 
 +Balance now: £5.00 (started with £5.00).
 \end{Verbatim}
 
-\paragraph{H1, single pick.} Two sentences are swapped; the schema asks for one action instead of action probabilities.
+\paragraph{Haiku, single pick.} Two sentences are swapped; the schema asks for one action instead of action probabilities.
 
 \begin{Verbatim}[frame=single,fontsize=\scriptsize,breaklines=true,breaksymbolleft={}]
 System message, replaced:
