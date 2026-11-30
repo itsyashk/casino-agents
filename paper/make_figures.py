@@ -152,6 +152,7 @@ AG = ["A1", "A2", "A3", "L1", "H1", "L3"]
 perbet = {k: est(sc["per_bet"][S1][k]["E|raise"]) for k in ["human"] + AG}
 typical = {k: est(sc["per_player"][S1][k]["E|raise"]) for k in ["human"] + AG}
 habit = {k: est(sc["habit"][S1][k]["E"]["stronger"]) for k in ["human"] + AG}
+other = {k: est(sc["habit"][S1][k]["E"]["other"]) for k in ["human"] + AG}
 
 SER = {  # name: (color, marker, filled, label)
     "human": (GRAY, "o", True, "people"),
@@ -187,17 +188,19 @@ def fig_who():
 
     b = fig.add_subplot(gs[1])
     order = ["human", "A1", "A2", "A3", "L1", "H1", "L3"]
-    step = 0.118
+    step = 0.1
     off = {k: (i - 3) * step for i, k in enumerate(order)}
-    groups = [perbet, typical, habit]
+    groups = [perbet, typical, habit, other]
     for g, d in enumerate(groups):
         for k, t in d.items():
             c, m, f, _ = SER[k]
             whisk(b, g + off[k], t, c, m, ms=4.2, filled=f)
-    b.set_xticks([0, 1, 2])
-    b.set_xticklabels(["per bet", "per player", "stronger habit"])
+    b.set_xticks([0, 1, 2, 3])
+    b.set_xticklabels(["per\nbet", "per\nplayer", "stronger\nhalf", "other\nhalf"], fontsize=7.5)
+    b.text(2.5, -0.2, "habit in shown bets", transform=b.get_xaxis_transform(), ha="center", va="top",
+           fontsize=8, style="italic")
     zero_line(b)
-    b.set_xlim(-0.5, 2.5)
+    b.set_xlim(-0.5, 3.5)
     b.set_ylim(-5, 52)
     b.set_ylabel(LAB)
     letter(b, "B")
@@ -417,11 +420,12 @@ def write_numbers():
         ("each player equal", typ_h, "agent_reactions_redteam.json check4['E|raise'].human_equal_all"),
     ]:
         L.append(f"| {lab} | {pm(t)} | yes | {s} |")
-    L.append("\nPanel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set.\n")
+    L.append("\nPanel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set; other half = the rest.\n")
     L.append("| group | series | plotted [95% range] | flipped | source |\n|---|---|---|---|---|")
     for grp, d, key in [("per bet", perbet, "per_bet['1000'][WHO]['E|raise']"),
                         ("each player equal", typical, "per_player['1000'][WHO]['E|raise']"),
-                        ("strong habit", habit, "habit['1000'][WHO]['E']['stronger']")]:
+                        ("strong habit", habit, "habit['1000'][WHO]['E']['stronger']"),
+                        ("other half", other, "habit['1000'][WHO]['E']['other']")]:
         for k in ["human"] + AG:
             nm = "people" if k == "human" else k
             L.append(f"| {grp} | {nm} | {pm(d[k])} | no | agent_reactions_scaled.json {key.replace('WHO', k)} |")

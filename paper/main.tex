@@ -168,7 +168,7 @@ The pooled real-money number hides the typical player, because a few heavy playe
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/fig2_who_reacts.pdf}
-\caption{The reaction to a loss sits in a minority of bets, and most agents do not match that split. Loss effect on raising the stake, real-money data, with 95\% ranges. (A) People, split by the habit in the player's own last 30 bets (median split), by odds band, and by weighting. (B) The flip test, the same 1,000 bets for every agent: per-bet average, per-player average, and the half of bets whose shown history has the stronger habit. People in B are measured on that bet mix, so they differ from A.}
+\caption{The reaction to a loss sits in a minority of bets, and most agents do not match that split. Loss effect on raising the stake, real-money data, with 95\% ranges. (A) People, split by the habit in the player's own last 30 bets (median split), by odds band, and by weighting. (B) The flip test, the same 1,000 bets for every agent: per-bet average, per-player average, the half of bets whose shown history has the stronger habit, and the other half. People in B are measured on that bet mix, so they differ from A.}
 \label{fig:who}
 \end{figure}
 
@@ -244,7 +244,7 @@ Sonnet's per-bet and per-player values are close, so unlike people its reaction 
 
 \subsection*{Only a model handed the habit found who reacts}
 
-Only A3, the logistic model handed the player's habit as an input, finds who reacts in both data sets. It reacts where people react, a bit too strongly. This is the easy case, since the habit is handed over, and A3 still overstates the per-player average and long shots (Appendix~\ref{app:agents}). We did not test a language model handed the same summary. Among the agents we tested, then, one found who reacts only when someone summarized each player's habit for it.
+Only A3, the logistic model handed the player's habit as an input, finds who reacts in both data sets. It reacts where people react, a bit too strongly: in real money 46 points in the stronger-habit half and 5 in the other half, against 32 and 2 for people (Figure~\ref{fig:who}B). This is the easy case, since the habit is handed over, and A3 still overstates the per-player average and long shots (Appendix~\ref{app:agents}). We did not test a language model handed the same summary. Among the agents we tested, then, one found who reacts only when someone summarized each player's habit for it.
 
 So matching the average did not show that an agent captures the differences between people. The agents that matched the average best gave the reaction to everyone.
 
