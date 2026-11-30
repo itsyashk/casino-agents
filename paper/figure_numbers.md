@@ -35,7 +35,7 @@ Panel A, real-money raise effect, people only, all bets (not the 1000-bet set).
 | per bet | +23.0 [+18.3, +27.9] | yes | bet_trials.json targets.F3 |
 | each player equal | +6.0 [+4.1, +7.6] | yes | agent_reactions_redteam.json check4['E|raise'].human_equal_all |
 
-Panel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set.
+Panel B, real-money raise effect, flip test, 1000-bet set: every agent answered the same 1,000 held-out bets (equal thirds of long, middle and safe odds). People are measured on all players on the same odds mix. Source file agent_reactions_scaled.json, already after a loss minus after a win (NOT flipped). Stronger-habit half = bets whose shown history has the stronger habit, split at the median of the set; other half = the rest.
 
 | group | series | plotted [95% range] | flipped | source |
 |---|---|---|---|---|
@@ -60,6 +60,13 @@ Panel B, real-money raise effect, flip test, 1000-bet set: every agent answered 
 | strong habit | L1 | +0.9 [-1.1, +2.2] | no | agent_reactions_scaled.json habit['1000'][L1]['E']['stronger'] |
 | strong habit | H1 | +25.9 [+20.5, +33.4] | no | agent_reactions_scaled.json habit['1000'][H1]['E']['stronger'] |
 | strong habit | L3 | +8.7 [+6.0, +11.6] | no | agent_reactions_scaled.json habit['1000'][L3]['E']['stronger'] |
+| other half | people | +2.0 [-0.4, +4.2] | no | agent_reactions_scaled.json habit['1000'][human]['E']['other'] |
+| other half | A1 | +30.2 [+29.7, +30.4] | no | agent_reactions_scaled.json habit['1000'][A1]['E']['other'] |
+| other half | A2 | +18.9 [+15.8, +22.6] | no | agent_reactions_scaled.json habit['1000'][A2]['E']['other'] |
+| other half | A3 | +5.0 [+3.3, +7.2] | no | agent_reactions_scaled.json habit['1000'][A3]['E']['other'] |
+| other half | L1 | -1.6 [-2.2, -0.6] | no | agent_reactions_scaled.json habit['1000'][L1]['E']['other'] |
+| other half | H1 | +6.1 [+2.8, +10.2] | no | agent_reactions_scaled.json habit['1000'][H1]['E']['other'] |
+| other half | L3 | +0.2 [-0.6, +1.0] | no | agent_reactions_scaled.json habit['1000'][L3]['E']['other'] |
 
 Sample: 1,000 real-money bets from 210 players (334 long, 333 middle, 333 safe). The language-model ranges are wide because the bets are few.
 
