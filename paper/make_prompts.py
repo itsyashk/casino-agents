@@ -80,15 +80,15 @@ def pair_blocks(name):
 
 
 add("\\subsection{Flip test (Experiments 1 and 2): Claude Haiku and Claude Sonnet}\n")
-add("Used for L1 (Haiku, action probabilities), H1 (Haiku, single pick) and L3 (Sonnet, action probabilities). The same system message and "
+add("Used for Haiku asked for action probabilities, Haiku asked for a single pick, and Sonnet asked for action probabilities. The same system message and "
     "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called at low effort "
     "through \\texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. "
     "Source: \\texttt{experiments/agent\\_reactions.py}.\n")
 add(para("System message.", ""))
 add(verbatim(ar["SYSTEM"]))
-add(para("Game rules, real-money dice (data set E).", ""))
+add(para("Game rules, real-money dice.", ""))
 add(verbatim(ar["RULES"]["E"]))
-add(para("Game rules, lab roulette (data set N).", ""))
+add(para("Game rules, lab roulette.", ""))
 add(verbatim(ar["RULES"]["N"]))
 add(para("Options shown, dice.", "Roulette uses the same four lines with ``leave the game, no further spin'' and ``spin again''."))
 add(verbatim("\n".join("- " + v for v in ar["ACTIONS"]["E"].values())))
@@ -101,7 +101,7 @@ a, b = pair_blocks("Pair N 1")
 add(para("One full prompt, lab roulette (history ending in a win).", ""))
 add(verbatim(a))
 add(verbatim(b))
-add(para("H1, single pick.", "Two sentences are swapped; the schema asks for one action instead of action probabilities."))
+add(para("Haiku, single pick.", "Two sentences are swapped; the schema asks for one action instead of action probabilities."))
 add(verbatim(f"System message, replaced:\n  {rt['OLD_S']}\nby:\n  {rt['NEW_S']}\n\n"
              f"Question, replaced:\n  {rt['OLD_Q']}\nby:\n  {rt['NEW_Q']}"))
 
