@@ -79,7 +79,7 @@ def pair_blocks(name):
     return blocks[0], blocks[1]
 
 
-add("\\subsection{Flip test (Experiments 1 and 2): Claude Haiku and Claude Sonnet}\n")
+add("\\subsection{Flip test (the loss and who-reacts experiments): Claude Haiku and Claude Sonnet}\n")
 add("Used for Haiku asked for action probabilities, Haiku asked for a single pick, and Sonnet asked for action probabilities. The same system message and "
     "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called at low effort "
     "through \\texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. "
@@ -106,7 +106,7 @@ add(verbatim(f"System message, replaced:\n  {rt['OLD_S']}\nby:\n  {rt['NEW_S']}\
              f"Question, replaced:\n  {rt['OLD_Q']}\nby:\n  {rt['NEW_Q']}"))
 
 # ---------------------------------------------------------------- copies
-add("\\subsection{Text the fine-tuned models were trained on (Experiment 3)}\n")
+add("\\subsection{Text the fine-tuned models were trained on (the fine-tuning experiment)}\n")
 add("Qwen3-4B-Base was fine-tuned on one real session per training text, with no group label. The next line is written by "
     "the model and checked by an engine. The numbers below are invented to show the format; the real texts are not "
     "published because they hold participant data. Source: \\texttt{experiments/llm/addiction\\_ft\\_remote.py}.\n")
@@ -125,7 +125,7 @@ add(verbatim("System message:\n  " + al["SYSTEM"] + "\n\nFirst decision (no stop
 
 # ---------------------------------------------------------------- 7-day casino
 src = RUN.read_text(encoding="utf-8")
-add("\\subsection{Week at the casino (Experiment 4): Claude Haiku}\n")
+add("\\subsection{Week at the casino (the prompt experiment): Claude Haiku}\n")
 add("Ten people, seven days, one prompt per decision. Source: \\texttt{experiments/addiction/run.py} and "
     "\\texttt{experiments/addiction/games.py}. The text between angle brackets is filled in by the program.\n")
 add(para("System message.", ""))
