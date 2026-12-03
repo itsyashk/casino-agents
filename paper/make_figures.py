@@ -317,7 +317,7 @@ def fig_copies():
     plt.close(fig)
 
 
-# ---------- Figure 5: persona trials (Experiment 4, exploratory) ----------
+# ---------- Figure 5: persona trials (the prompt experiment, exploratory) ----------
 # persona_figure.json is written by talk/persona_data.py from persona_trials.md and the Haiku target runs.
 PMODELS = [("claude-haiku-5-5", "Claude Haiku", BLUE), ("llamacpp:llama3.1-8b", "Llama 3.1 8B", ORANGE),
            ("llamacpp:qwen2.5-14b", "Qwen2.5 14B", GRAY_L)]
