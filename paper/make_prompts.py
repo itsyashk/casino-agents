@@ -84,7 +84,8 @@ add("\\subsection{Flip test (the loss and who-reacts experiments): Claude Haiku 
 add("Used for Haiku asked for action probabilities, Haiku asked for a single pick, and Sonnet asked for action probabilities. The same system message and "
     "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called in November 2026 at low effort "
     "through \\texttt{claude -p}, the Claude Code command line, with its default system prompt replaced by the one below, "
-    "all tools off, no user settings or add-on servers loaded, and replies fixed to a JSON schema. The order of the four options is shuffled per bet. "
+    "all tools off, no user settings or add-on servers loaded, and replies fixed to a JSON schema. "
+    "In Messages API terms this is a request with our system prompt, no tools, effort set to low, thinking left at the model's default (adaptive), and temperature and top-p at their defaults, which these models do not let a caller change. The order of the four options is shuffled per bet. "
     "Source: \\texttt{experiments/agent\\_reactions.py}.\n")
 add(para("System message.", ""))
 add(verbatim(ar["SYSTEM"]))
