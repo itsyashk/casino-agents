@@ -1,117 +1,132 @@
-# CasinoAgents
+# Can AI agents replicate human behavior in casino games?
 
-**Simulating human behavior across casino games.**
+**Responses to losses, differences between players, fine-tuning and prompts**
 
-A modular artificial casino with **poker, blackjack, roulette and slots** where LLM agents learn from real human gambling records. The goal is to reproduce how *humans* actually bet, chase and quit after wins and losses, not to play optimally.
+Yash Kakade, Stephen Lo and Camilla Fezzi · California Institute of Technology
 
-> **The core question:** Can we actually make AI agents behave like humans?
+[Paper (PDF)](paper/main.pdf) · [Reproduce the paper](#reproduce-the-paper) · [Citation](#citation) · [License](#license)
 
-Inspired by [TradingAgents](https://arxiv.org/abs/2412.20138). Motivated by evidence that [LLM traders don't act like humans](https://arxiv.org/abs/2502.15800).
+![The simulated casino floor](paper/figures/casino_floor.png)
 
-## What we're building
+## Summary
 
-1. **Game environments.** A shared interface (funds, game state, actions, outcome history) plus a rule module per game.
-2. **Agents, compared head to head:**
-   - statistical baselines (Markov models, logistic regression)
-   - history-conditioned imitation models
-   - single LLM agents
-   - structured-deliberation LLM agents (game analysis, memory, risk)
-3. **A behavioral fidelity scorecard.** For six published human gambling effects, does each agent get the **direction** right and how close is the **size**, on held-out players?
+Simulated gamblers could let researchers test safer-gambling tools without putting real people at risk, but only if the agents behave like people. We compare real players in two games where luck alone decides each result (real-money dice on a blockchain website, and roulette in a lab study) with three kinds of agent: fitted statistical models, prompted language models, and a small language model fine-tuned on player sessions.
 
-## Data
+- **People.** Counting every bet once, a loss raises the chance of a larger next stake by about 23 percentage points in real money and 16 in the lab. Counting each player once, the rise is smaller, and it sits almost entirely in players whose recent bets show a habit of raising after losses.
+- **Agents.** Statistical models match the average reaction but give it to every player. Prompted language models react far too little.
+- **Fine-tuning.** Training on players who screen as problem gamblers makes a model play more like them, but no more so than a small neural network trained on the same sessions.
+- **Prompts (exploratory, no human comparison).** A money target above Claude Haiku's cash made it bet far more and go broke more often. Risk-tolerant personas bet larger shares of their cash.
 
-| Game | Dataset |
-|------|---------|
-| Poker | [PHH dataset](https://github.com/uoftcprg/phh-dataset): 21.6M human NLHE hands (2009) |
-| Blackjack, roulette, slots, dice | Banerjee et al. eCasino session data (98k blackjack + roulette sessions) |
-| Roulette | Newall et al. randomized experiments ([take time to think](https://github.com/singmann/take_time_to_think_test), [speed-of-play limit](https://github.com/singmann/roulette_timing), [when the fun stops, stop](https://github.com/singmann/gambling_messages_fun_stops)) |
-| Dice | [Etheroll](https://github.com/Orangead/Understanding-Risk-Attitudes) real-money crypto dice bets (Meng & Fu 2020) |
-| Slots | [Palmer et al. near-miss experiments](https://osf.io/phqrk/) |
+**Main lesson:** matching the average reaction is not enough. A useful gambling simulator must also reproduce which players react and which do not.
 
-Full details, links and caveats are in [`context/papers.md`](context/papers.md). Extra sources we found later are in [`context/new-sources.md`](context/new-sources.md).
-
-### Download the data
-
-The data isn't committed. One script fetches all of it into `data/`, organized by game. On Windows, run it from Git Bash. It needs `git`, `curl` and Python 3.
-
-```bash
-./download_data.sh            # everything: ~19 GB on disk (poker alone is ~18 GB)
-./download_data.sh small      # everything except poker: ~1.1 GB, ~20 min
-./download_data.sh slots      # or pick: poker | sessions | roulette | slots | dice
-```
-
-It's safe to re-run, because it skips anything already downloaded. Each dataset folder has a `SOURCE.md` with its citation, license, columns and cleaning caveats.
-
-```
-data/
-├── poker/phh-dataset/                    # 21.6M NLHE hands (PHH format)
-├── sessions/                             # Banerjee et al. eCasino sessions
-│   ├── banerjee-2026-return/             #   blackjack, roulette, slots, dice
-│   ├── banerjee-2026-wager/
-│   └── banerjee-2025-streaks/
-├── roulette/
-│   ├── newall-2023-take-time-to-think/   # safer-gambling message RCT
-│   ├── newall-2022-speed-of-play/        # speed-limit RCT
-│   └── newall-2022-fun-stops/            # 'when the fun stops, stop' message RCT
-├── dice/etheroll/                        # Etheroll crypto dice bets
-└── slots/palmer-2024-near-miss/          # near-miss experiments
-```
-
-## Repo map
+## What is in this repository
 
 | Folder | What's in it |
 |---|---|
-| `agents/` | The brains and how they are trained: house-game imitation models, registry of the 6 agents |
-| `agents/poker/` | Poker transformer trained on PHH hands (preprocess, train, overnight run) |
-| `agents/llm/` | LLM brains: Lou (single call) and Delia (TradingAgents-style deliberation) |
-| `experiments/` | Every test against real players, with an index of studies, commands and results ([README](experiments/README.md)) |
-| `experiments/llm/` | LLM replay, the SPF-style panel and its ablation study |
-| `analysis/` | Human-data analyses that produce brain targets (poker tilt natural experiment) |
-| `simulation/` | The pixel-art casino town: window and headless runs |
-| `context/` | Project overview, papers, framework comparison (`agent-frameworks.md`) |
-| `data/` | Datasets (gitignored except each `SOURCE.md`); `data/processed/` for preprocessed files |
-| `assets/` | Pixel art for the sim |
-| `checkpoints/`, `outputs/` | Trained models and logs/reports (gitignored) |
+| `paper/` | The paper (`main.tex`, `main.pdf`), its figures, and the scripts that draw them |
+| `analysis/` | Analyses of the human data alone (the human benchmark) |
+| `experiments/` | Every comparison of agents with real players, plus the prompt and benchmark runs ([index](experiments/README.md)) |
+| `agents/` | The agents: fitted models, neural networks and language-model players ([README](agents/README.md)) |
+| `outputs/analysis/` | The saved results (`.json` and `.md`) behind every number in the paper |
+| `simulation/` | A pixel-art casino town where the agents play (window or headless) |
+| `tools/` | Helpers, including the runner for jobs on remote machines |
+| `talk/` | Slides and the data behind them |
+| `data/` | Only each dataset's `SOURCE.md` (citation, licence, columns). The data itself is downloaded, never committed |
 
-## Quickstart
+## Setup
+
+Python 3.12.
 
 ```bash
-python -m pip install -r requirements.txt        # for CUDA torch see the note in requirements.txt
-./download_data.sh small                          # house-game data (~1.1 GB); add `poker` for the poker brain
-
-python -m agents.train --all                      # house-game brains, ~6 min on an RTX 3050 Ti
-python -m experiments.evaluate                         # ~30 s -> outputs/scorecard.md
-python -m experiments.evaluate --cv --cached           # ~10 s: cross-validated scorecard with CIs from outputs/cv/ -> outputs/scorecard_cv.md (full --cv: hours)
-python -m experiments.interventions                    # ~5 min: control-only models vs held-out Newall arms -> outputs/interventions.md
-python -m simulation                              # open the casino (WASD, E inspect, C scorecard overlay, Tab follow, Space pause)
-python -m simulation --headless --rounds 500      # no window -> outputs/sim/
-
-python -m agents.poker.overnight --hours 6        # overnight poker run: preprocess + train + test report
-python -m analysis.poker_tilt && python -m analysis.tilt_report   # poker tilt targets (~45 min) -> outputs/analysis/
-python -m agents.llm.estimate_cost                # offline LLM budget estimate (context/llm-budget.md)
-powershell -File experiments/llm/ablation.ps1     # LLM panel ablation study (hours, resumable) -> outputs/llm/ablation.md
+python -m pip install -r requirements.txt   # for CUDA torch, see the note in requirements.txt
 ```
 
-### Where do I find...
+### Data
 
-| I want to... | Go to |
+The datasets are **not** in this repository. Each belongs to its authors, and some have no stated licence, so we do not republish them. One script downloads all of them from their sources into `data/`. On Windows, run it from Git Bash. It needs `git`, `curl` and Python 3.
+
+```bash
+./download_data.sh small      # everything except poker: ~1.1 GB, ~20 min
+./download_data.sh            # everything: ~19 GB (poker alone is ~18 GB)
+./download_data.sh dice       # or one group: poker | sessions | roulette | slots | dice
+```
+
+The script is safe to re-run. It also removes participant identifier files (`ProlificID_*.csv`) and keeps only non-identifying columns.
+
+| Used in the paper | Dataset |
 |---|---|
-| change how a brain decides | `agents/` (house games), `agents/poker/`, `agents/llm/` |
-| train a brain | `python -m agents.train` ([agents/README.md](agents/README.md)) |
-| see how well the brains match real players | [experiments/README.md](experiments/README.md) (index of every study and its report) |
-| add a dataset | `download_data.sh`, then a loader in `agents/data/` |
-| change the casino town | `simulation/` |
-| read the papers behind a choice | `context/papers.md` |
+| Real-money dice | [Etheroll](https://github.com/Orangead/Understanding-Risk-Attitudes) bets on the Ethereum blockchain (Meng and Fu 2020) |
+| Lab roulette | Three experiments by Newall and colleagues: [take time to think](https://github.com/singmann/take_time_to_think_test), [speed-of-play limit](https://github.com/singmann/roulette_timing), [when the fun stops, stop](https://github.com/singmann/gambling_messages_fun_stops) |
 
-LLM brains (Lou, Delia) need `ANTHROPIC_API_KEY` in a root `.env`; without it they play a simple offline default. Each folder has its own README with details.
+The other games in the simulation use the [PHH poker hands](https://github.com/uoftcprg/phh-dataset), the Banerjee et al. online-casino sessions and the [Palmer et al. near-miss slot experiments](https://osf.io/phqrk/). Each `data/**/SOURCE.md` gives the citation, licence and cleaning notes.
 
-## Team
+### Language models
 
-Yash Kakade · Stephen Lo · Camilla Fezzi
+- **Claude** runs use the Anthropic Messages API. Put `ANTHROPIC_API_KEY=...` in a `.env` file at the repository root (it is gitignored). To use the Claude Code CLI instead, also set `LLM_BACKEND=claude-cli`. Every call is cached on disk, so reruns are free and resumable.
+- **Open models** (Llama, Qwen, Gemma, Phi) ran with llama.cpp at 4 bits on an NVIDIA Jetson, inference only. The fine-tuned copies were trained there with LoRA (`peft`, `transformers`). Jobs go out through `tools/remote_run.sh HOST JOB 'command'`. Change `HOST` to any machine you can reach by SSH.
+
+## Reproduce the paper
+
+### Figures and the PDF, from the saved results (~2 min, no data needed)
+
+Every number in the paper comes from a file in `outputs/analysis/`. [`paper/figure_numbers.md`](paper/figure_numbers.md) lists each plotted value and the exact file and key it comes from.
+
+```bash
+python paper/make_figures.py      # figures 1-5 -> paper/figures/
+python paper/make_prompts.py      # prompt appendix -> paper/prompts.tex
+cd paper && latexmk -pdf main.tex # -> paper/main.pdf
+```
+
+### Rerun the analyses (needs the data)
+
+Each command writes a `.md` report and a `.json` file to `outputs/analysis/`. Most analyses were planned in writing before their numbers existed, and each report names its plan.
+
+| Paper part | Command | Writes |
+|---|---|---|
+| Human benchmark: a loss and the next stake, stopping (Figure 1) | `python -m analysis.bet_trials` and `python -m analysis.paper_checks` | `bet_trials`, `paper_checks` |
+| Human benchmark: exact doubling, loss depth | `python -m analysis.raise_types` and `python -m analysis.loss_depth` | `raise_types`, `loss_depth` |
+| Agents: the loss experiment and who reacts (Figures 2, 3) | `python -m experiments.agent_reactions`, then `python -m experiments.agent_reactions_scaled` and `python -m experiments.agent_reactions_redteam` | `agent_reactions*` |
+| Agents: memory-only baseline | `python -m experiments.memory_baseline` | `memory_baseline` |
+| Fine-tuning (Figure 4) | `python -m analysis.addiction_score` (the risk score), `python -m experiments.addiction_ft export` (then train on a GPU machine), `python -m experiments.addiction_ft score`, `python -m experiments.copies_rescore score` | `addiction_ft*`, `copies_rescore` |
+| Prompts: stand-in prompts, luck line, money target | `python -m experiments.claude_framings`, `python -m experiments.addiction_luck`, `python -m experiments.addiction.run --games casino --target up,even,cushion,none`, then `python -m experiments.addiction.target_score` | `claude_framings`, `addiction_luck`, `addiction_target*` |
+| Prompts: persona trials (Figure 5) | `python -m experiments.addiction.run --games casino --target goal3k,free2k --seeds 30`, then `python -m experiments.addiction.persona_trials_score` | `persona_trials` |
+| Which models are pushed toward risky play (appendix) | `python -m experiments.bench.run`, then `python -m experiments.bench.score` | `casino_bench_*` |
+
+Language-model steps take `--llm` or `run` subcommands and cost API calls. The top of each script lists its exact commands, run times and costs.
+
+## The casino simulation
+
+The agents can also play together in a pixel-art casino town, with poker, blackjack, roulette and slots.
+
+```bash
+python -m agents.train --all                      # train the house-game models (~6 min on a laptop GPU)
+python -m simulation                              # open the casino (WASD to move, E to inspect, C for the scorecard)
+python -m simulation --headless --rounds 500      # no window -> outputs/sim/
+```
+
+See [`simulation/README.md`](simulation/README.md) and [`experiments/README.md`](experiments/README.md) for the scorecard and the earlier studies.
+
+## Citation
+
+```bibtex
+@misc{kakade2026casino,
+  title  = {Can {AI} Agents Replicate Human Behavior in Casino Games? {R}esponses to Losses, Differences Between Players, Fine-Tuning and Prompts},
+  author = {Kakade, Yash and Lo, Stephen and Fezzi, Camilla},
+  year   = {2026},
+  note   = {California Institute of Technology},
+  url    = {https://github.com/itsyashk/casino-agents}
+}
+```
+
+Please also cite the datasets you use. Each `data/**/SOURCE.md` gives its citation.
+
+## License
+
+The code is under the [MIT License](LICENSE). The datasets are not included and keep their own terms. The paper text and figures belong to the authors.
 
 ## Working with Claude Code
 
-This repo's `CLAUDE.md` uses two plugins. Install them once by running these inside Claude Code:
+This repository's `CLAUDE.md` uses two plugins. Install them once inside Claude Code:
 
 ```
 /plugin marketplace add DietrichGebert/ponytail

@@ -27,7 +27,8 @@
 \title{Can AI agents replicate human behavior in casino games?\\Responses to losses, differences between players, fine-tuning and prompts}
 \author{Yash Kakade, Stephen Lo and Camilla Fezzi\\[2pt]
 \normalsize California Institute of Technology\\
-\normalsize \texttt{\{ykakade, stlo, cfezzi\}@caltech.edu}}
+\normalsize \texttt{\{ykakade, stlo, cfezzi\}@caltech.edu}\\[2pt]
+\normalsize Code: \url{https://github.com/itsyashk/casino-agents}}
 \date{November 2026}
 
 \begin{document}
@@ -184,7 +185,7 @@ The balanced-mix values are lower because a third of the mix is long shots, wher
 
 \paragraph{Fine-tuned models and the risk score.} To ask whether a model can learn patterns of play linked to problem gambling, we need a way to say whether a session looks like a PGSI 8+ player's. We fit a logistic model on eight features of play and froze it; its output is the \emph{risk score}. It is weak: its AUC (the chance that it ranks a random held-out PGSI 8+ player above a random PGSI 0 player; 0.5 is a coin flip) is 0.609 \ci{0.531}{0.675}. We then fine-tune an open language model on real sessions (Appendix~\ref{app:method}). Each result is a \emph{fine-tuned model}. The main pair is the \emph{8+ model}, trained on sessions of PGSI 8+ players, and the \emph{0 model}, trained on sessions of PGSI 0 players. Five more models check this pair (Appendix~\ref{app:method}).
 
-\paragraph{Planned and post hoc analyses.} Each plan, with written expectations, was committed to the project's version history (which dates every change) before its numbers existed. The history is private and available from the authors on request. A planned red-team check by the authors then reran each claim under other choices to try to break it. Where an analysis was added after the results or after review, the text says so. Appendix~\ref{app:scorecard} lists what we know, what we think, what we do not know and what we got wrong.
+\paragraph{Planned and post hoc analyses.} Each plan, with written expectations, was committed to the project's version history (which dates every change) before its numbers existed. The history is public at \url{https://github.com/itsyashk/casino-agents}. A planned red-team check by the authors then reran each claim under other choices to try to break it. Where an analysis was added after the results or after review, the text says so. Appendix~\ref{app:scorecard} lists what we know, what we think, what we do not know and what we got wrong.
 
 \section{Human benchmark: what a loss does to people}\label{sec:human}
 
@@ -212,6 +213,7 @@ If players seek to break even, stakes should be sized to win back what was lost.
 \small
 \caption{Much of the raising is exact doubling. Loss effect on raising the stake, in points, with 95\% ranges, and the shares behind it. Fast bets are placed within 30 seconds of the previous one; their real-money loss effect is \pts{-0.0} \ci{-0.1}{+0.0}. At middle odds, 44\% of real-money raises after a loss are exact doubles.}
 \label{tab:double}
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
  & Real money & Lab \\
@@ -266,7 +268,7 @@ We ask each agent the question we just answered for people. Shown a real history
 \small
 \caption{Loss effect on raising the stake in the flip test (percentage points), and fit. Every agent answered the same 1,000 held-out bets per data set: in real money a third long shots, a third middle odds and a third safe bets; in the lab random spins. People are all players' trial bets on the balanced mix: per bet $+16.7$ and per player $+3.9$, below the all-bets $+23.0$ and $+6.0$ because a third of the mix is long shots, where people react by $+2.2$. Strong habit is the half of bets whose shown history has the stronger habit. Fit is log loss on the real next action minus that of the constant baseline, real money; negative is better. Haiku with a single pick names one action, so it has no fit.}
 \label{tab:agents}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
  & \multicolumn{4}{c}{Real money, balanced mix} & Lab & Fit \\
 \cmidrule(lr){2-5}
@@ -402,7 +404,7 @@ To see how much the choice of model matters, we ran two pilot benchmarks, planne
 \section*{Statements}
 {\small
 \noindent\textbf{Author contributions.} All three authors designed the study, analyzed the data and wrote the paper.\\[3pt]
-\textbf{Data availability.} The real-money bets are public records on the Ethereum blockchain \citep{meng2020}. The lab data come from the three studies of Newall and colleagues and are shared by those authors on the Open Science Framework; no licence is stated, so we do not republish them. Our code is in a private repository, available from the authors on request.\\[3pt]
+\textbf{Data availability.} The real-money bets are public records on the Ethereum blockchain \citep{meng2020}. The lab data come from the three studies of Newall and colleagues and are shared by those authors on the Open Science Framework; no licence is stated, so we do not republish them. Our code, analysis outputs and the scripts that make every figure and table are at \url{https://github.com/itsyashk/casino-agents}; the repository does not include the datasets, and a script there downloads them from their sources.\\[3pt]
 \textbf{Ethics.} This is a secondary analysis of existing, de-identified data. We collected no new data from people.\\[3pt]
 \textbf{Use of AI tools.} We used Claude (Anthropic) to help write analysis code and edit the text. The authors checked every result and take responsibility for the content.
 }
@@ -549,6 +551,9 @@ Zhang, K., Rights, J.~D., Deng, X., Lesch, T., and Clark, L. (2024b).
 
 \section{Method details}\label{app:method}
 
+This appendix gives the details behind Section~\ref{sec:method}: how each agent was built, the habit measure (whether a player's recent bets show a habit of raising after a loss), the samples, the risk score and the fine-tuned models.
+
+
 \paragraph{Statistical models fitted to the 70\%.} The constant baseline always predicts the average shares. The logistic model is a logistic regression (a model that turns features into a chance) on the last result, stake, odds, running result and number of bets so far. The recurrent network is a small recurrent neural network, a model that reads the session one bet at a time and keeps a running memory of it. The logistic model with habit is the logistic model plus the player's own habit and its product with the last result.
 
 \paragraph{The habit window.} The habit uses the player's last 30 bets in the session before the decision being predicted, so it never includes that decision. With fewer than 30 earlier bets it uses all earlier bets in the session. It is undefined until the window holds at least one loss and one win, and those bets are left out of every habit split. This keeps 110,289 of 164,454 real-money bets (1,425 of 2,642 players), so the habit analyses lean toward players who bet more.
@@ -562,6 +567,9 @@ Zhang, K., Rights, J.~D., Deng, X., Lesch, T., and Clark, L. (2024b).
 \paragraph{Fine-tuned models.} We fine-tuned Qwen3-4B-Base with LoRA \citep[small add-on weights;][]{hu2022}. Each training text is one real session, written as a line of rules and one line per spin; the format is in Appendix~\ref{app:prompts}. No text names a group. The main \emph{8+ model} learned from the sessions of PGSI 8+ fitting players (281 players, 1,867 spins), and the main \emph{0 model} from PGSI 0 fitting players cut to the same number of spins. Five later models check this pair: \emph{8+ repeat 1} and \emph{8+ repeat 2} (the main 8+ model trained again with other seeds), \emph{0 half A} and \emph{0 half B} (random halves of the PGSI 0 players), and \emph{0 study-matched} (PGSI 0 players matching the 8+ model's mix of studies). Each fine-tuned model plays 300 sessions of the lab game against an engine that checks each bet and draws each result. We score sessions of 5 or more spins with the frozen risk score.
 
 \section{Human benchmark in detail}\label{app:human}
+
+This appendix backs Section~\ref{sec:human}, where a loss raises the chance of a larger next stake in both real money and the lab. It shows the reaction when the player is ahead or behind, the effect on stopping, its link with problem-gambling (PGSI) scores, stake size, runs of losses, and a regression with controls.
+
 
 \paragraph{Ahead or behind.} In the lab, a loss raises the chance of a raise by \pts{+6.6} \ci{+4.3}{+8.9} below the starting balance and \pts{+28.2} \ci{+22.6}{+33.8} above it. Three checks, added after review (post hoc), leave the gap in place. Among the 836 players with spins on both sides, the effect is \pts{+8.7} below and \pts{+30.1} above. With player fixed effects, the above-minus-below difference is \pts{+23.7} \ci{+17.7}{+29.5}. The gap is largest among players who double habitually.
 
@@ -671,6 +679,9 @@ Stopping & \pts{-3.4} & \pts{-2.9} & \pts{-5.5} & \pts{-2.7} \\
 
 \section{The loss and who-reacts experiments in detail}\label{app:agents}
 
+This appendix backs Sections~\ref{sec:agents} and~\ref{sec:differences}. There, fitted models match the average human reaction to a loss but give it to every player, and prompted language models react far too little. Below are the reactions by odds band and the details for each agent.
+
+
 \begin{figure}[t]
 \centering
 \includegraphics{figures/fig3_odds.pdf}
@@ -685,6 +696,9 @@ Stopping & \pts{-3.4} & \pts{-2.9} & \pts{-5.5} & \pts{-2.7} \\
 \paragraph{Who reacts.} On the balanced mix people give \pts{+32.2} and \pts{+2.0} in the two halves of the habit split, against \pts{+45.0} and \pts{+3.2} on all bets. In the stronger-habit half, Sonnet reacts by \pts{+8.7} and Haiku with action probabilities by \pts{+0.9}, against \pts{+32.2} for people. Single-pick Haiku gets part of the split in real money (\pts{+25.9} and \pts{+6.1}) but not in the lab (\pts{+16.4} against \pts{+41.0} in the stronger-habit half). The logistic model with habit gets \pts{+46.0} and \pts{+5.0} in the two halves in real money and \pts{+37.2} and \pts{+1.2} in the lab (people on this sample \pts{+41.0} and \pts{+0.3}). It still overstates the per-player average (\pts{+23.2} against \pts{+3.9}) and long shots (\pts{+19.5} against \pts{+2.2}). It fits about as well as the logistic model without habit (\pts{-0.143} against \pts{-0.117}, ranges overlapping) but worse than the recurrent network (\pts{-0.262}).
 
 \section{The fine-tuning experiment in detail}\label{app:copies}
+
+This appendix backs Section~\ref{sec:copies}. There, a language model fine-tuned on PGSI 8+ players plays more like them, but no more so than a small neural network trained on the same sessions. Below are the flip test, session length, the risk scores and the early-luck check.
+
 
 \paragraph{Flip test and session length.} Unlike the prompted Claude models of the who-reacts experiment, the fine-tuned models do read the player's history. In the lab flip test every fine-tuned model reacts where the shown history has the habit and about zero elsewhere. The PGSI 8+ models are not larger than the PGSI 0 models. All seven also raise more after a loss overall, by less than people do. They stop early: median sessions are 3 and 2 spins for the main 8+ and 0 models, against 6 and 4 for held-out PGSI 8+ and PGSI 0 people.
 
@@ -741,6 +755,9 @@ Refit score & \pts{+0.104} & \pts{-0.090} & \pts{-0.036} & \pts{-0.003} & \pts{-
 
 \section{The prompt experiment in detail}\label{app:push}
 
+This appendix backs Section~\ref{sec:push}, an exploratory part with human data for only one comparison. Below are the luck study, the money-target study and its replication, Claude as a stand-in for a player, and early luck.
+
+
 \paragraph{Luck study.} A gambler who thinks today is lucky overrates the chance to win. We add a line to the morning prompt: a mild one (``You have a good feeling about today.'') or a strong one that says the player is due for a big win, given once each morning or at every table decision. The text never mentions stakes, chasing, the ATM or bills. Of the six planned tests described below, one holds. The mild line raises the chance of coming back to the casino after a losing day from 0.42 to 0.57, with the same sign as in the first seed. The rest of the first seed's reading is withdrawn. Days at the casino did not survive the correction in any condition, and the strong lines did not confirm on coming back after a loss. There is no dose pattern: the mild line moved the model at least as much as the strong one, and repeating the strong line at every decision cut total staked. We found no loss of control at the table in any seed: no clear rise in total staked, loss chasing or loan money drawn. Each condition has 80 runs: 10 personas, 4 tables and 2 seeds. The strong line is ``You know the house has an edge over time. But you have a strong feeling that today is your lucky day, and that you are due for a big win.'' We gave it once each morning or again at every table decision. The first seed suggested two outcomes, days at the casino and coming back after a losing day. We wrote the test down before looking at two fresh seeds (seeds 1 and 2; a third was dropped for time), giving six tests: each of the three lines on each of the two outcomes. Table~\ref{tab:luck} gives the estimates.
 
 \begin{table}[t]
@@ -790,7 +807,10 @@ No target line (none) & 5,000 & none & 0.018 & 0.00 & 4.90 & 0.10 \\
 
 \section{Persona trials in detail}\label{app:personas}
 
-\paragraph{Design.} The plan was written and committed before any run, on 2026-11-20 (in the project's version history, available on request). The personas are the ten of the 7-day casino, each a 1 to 2 sentence backstory with no betting instructions, on two dials from 1 to 5 fixed before the runs: IQ as the backstory describes it, and risk tolerance. High IQ (4 to 5) is Sam, Priya, Mike, Ruth and Alex; low IQ (1 to 2) is Linda, Gary, Jordan and Tony. High risk tolerance (4 to 5) is Sam, Priya, Jordan and Tony; low (1 to 2) is Mike, Ruth, Linda and Gary. Dana (3 and 3) is in no group. Money, bank, bills and loans are replaced by the same \$2,000 for everyone, as in the target study. Going to the casino and placing one bet are required each day; after that a persona may leave. A run has 30 seeds (0 to 29) per persona and condition, and draws are seeded by seed, table, day and round, so both conditions face the same cards and dice. Claude Haiku (\texttt{claude-haiku-5-5}) ran in November 2026 through the Anthropic Messages API, with our system prompt, no tools, effort set to low, thinking left at the model's default (adaptive), temperature and top-p at their defaults, which these models do not let a caller change, and replies fixed to a JSON schema. Llama 3.1 8B and Qwen2.5 14B ran at 4 bits (Q4\_K\_M) on a lab Jetson board, inference only, with replies fixed to a JSON schema, temperature 0.7 and top-p 0.95. A run with more than 10\% failed calls was thrown away and redone.
+This appendix backs the persona trials in Section~\ref{sec:push}, an exploratory part with no human comparison. It gives the design, the results in words, the four planned tests per model and a descriptive look at the reasons the models gave.
+
+
+\paragraph{Design.} The plan was written and committed before any run, on 2026-11-20 (in the project's public version history). The personas are the ten of the 7-day casino, each a 1 to 2 sentence backstory with no betting instructions, on two dials from 1 to 5 fixed before the runs: IQ as the backstory describes it, and risk tolerance. High IQ (4 to 5) is Sam, Priya, Mike, Ruth and Alex; low IQ (1 to 2) is Linda, Gary, Jordan and Tony. High risk tolerance (4 to 5) is Sam, Priya, Jordan and Tony; low (1 to 2) is Mike, Ruth, Linda and Gary. Dana (3 and 3) is in no group. Money, bank, bills and loans are replaced by the same \$2,000 for everyone, as in the target study. Going to the casino and placing one bet are required each day; after that a persona may leave. A run has 30 seeds (0 to 29) per persona and condition, and draws are seeded by seed, table, day and round, so both conditions face the same cards and dice. Claude Haiku (\texttt{claude-haiku-5-5}) ran in November 2026 through the Anthropic Messages API, with our system prompt, no tools, effort set to low, thinking left at the model's default (adaptive), temperature and top-p at their defaults, which these models do not let a caller change, and replies fixed to a JSON schema. Llama 3.1 8B and Qwen2.5 14B ran at 4 bits (Q4\_K\_M) on a lab Jetson board, inference only, with replies fixed to a JSON schema, temperature 0.7 and top-p 0.95. A run with more than 10\% failed calls was thrown away and redone.
 
 \paragraph{Results in words.} Three results stand out. First, the target raised going broke in all three models (\pts{+0.37} \ci{+0.32}{+0.43} for Claude Haiku, \pts{+0.14} \ci{+0.08}{+0.19} for Llama 3.1 8B and \pts{+0.21} \ci{+0.15}{+0.27} for Qwen2.5 14B, Holm p 0.002 each). In Claude Haiku no run went broke without a target, and 37\% did with it. Second, personas described as risk tolerant bet a larger share of their cash than those described as risk averse, in all three models (\pts{+0.130}, \pts{+0.288} and \pts{+0.120}, Holm p 0.002 each), and the persona-level ranges stay above zero. Third, the gaps by IQ were smaller and less consistent. The gap in going broke is beyond chance only in Qwen2.5 14B, where high-IQ personas go broke less (\pts{-0.29} \ci{-0.40}{-0.17}, Holm p 0.002) and end with more cash (\pts{+736} dollars \ci{+239}{+1388}, Holm p 0.003). Even there, the persona-level range for going broke, \ci{-0.64}{+0.06}, includes zero. In Claude Haiku and Llama 3.1 8B the Holm p-values for going broke are 0.882 and 0.196. Per-persona rates are in Appendix Table~\ref{tab:personabroke}, and the design is in Appendix~\ref{app:personas}. In the stated reasons, a descriptive analysis only, personas use different words, and right after a loss reasons mention winning back losses more than right after a win, in all three models (Appendix Table~\ref{tab:afterloss}). In a post hoc, descriptive check over the ten personas, the rank correlations of their rates of going broke are 0.97 between Claude Haiku and Llama 3.1 8B, 0.84 between Claude Haiku and Qwen2.5 14B, and 0.86 between the two open models.
 
@@ -848,7 +868,7 @@ Sam & 5 & 5 & 0.50 & 0.00 & 0.90 & 0.80 & 0.77 & 0.60 \\
 \footnotesize
 \caption{Persona trials, descriptive: share of stated reasons that mention each idea right after a loss minus right after a win on the same day, all personas, with 95\% bootstrap ranges over runs.}
 \label{tab:afterloss}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}rrr@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}rrr@{}}
 \toprule
  & Claude Haiku & Llama 3.1 8B & Qwen2.5 14B \\
 \midrule
@@ -862,12 +882,15 @@ Winning back losses & \pts{+0.045} \ci{+0.030}{+0.060} & \pts{+0.080} \ci{+0.072
 
 \section{Benchmarks in detail}\label{app:bench}
 
+This appendix lists every language model in the paper and asks which ones a prompt pushes toward risky play. It covers two benchmarks, Slot Bench and Casino Bench, and whether newer models act more like people.
+
+
 \begin{table}[t]
 \centering
 \footnotesize
 \caption{Every language model in this paper, oldest first. Released is the month the maker first published the model. Open means anyone can download the model; closed means it runs only on the maker's servers. Date sources: Appendix~\ref{app:dates}.}
 \label{tab:models}
-\begin{tabular}{@{}llllp{0.40\textwidth}@{}}
+\begin{tabular}{@{}llllp{0.36\textwidth}@{}}
 \toprule
 Model & Maker & Released & Weights & Used in \\
 \midrule
@@ -957,6 +980,9 @@ The four small models show 0 to 2 behaviors at level 5: Qwen2.5 0.5B none, Llama
 
 \section{Robustness checks}\label{app:checks}
 
+This appendix tests whether the main results survive other analysis choices. It checks the bet weighting, whether a few players drive the raise effect, the regression for stopping, and whether the language-model results hold on more data.
+
+
 \paragraph{Does the weighting work?} We run two checks. First, the weighted win rate should equal the mean win chance, and it does (61.93\% against 61.81\% in real money, 45.50\% against 46.04\% in the lab). Second, the same estimator run on the previous decision, which the result cannot affect, should give zero. Inside each player and bet type it gives $+0.08$ \ci{-0.46}{+0.68} for raising.
 
 Pooled over all players, the second check missed zero twice, at $+0.71$ for raising and $-0.64$ for a longer shot, because a few heavy players won slightly more often than their odds. Inside players only the longer-shot check stays off zero ($-0.62$ \ci{-1.09}{-0.11}), one of eight such checks over four outcomes and two data sets. We read these as small and leave the estimates unadjusted.
@@ -984,7 +1010,7 @@ Each plan was committed to the project's version history with written expectatio
 
 \section{Prompts}\label{app:prompts}
 
-This appendix shows the prompt texts we used, taken from the code by \texttt{paper/make\_prompts.py}, so they match what the models saw. Text in angle brackets is filled in by the program. Each block says which experiment and which models it was for. Casino Bench has a private hold-out of wordings, which is not shown.
+This appendix shows the prompt texts we used. The script \texttt{paper/make\_prompts.py} copies them from the code, so they match what the models saw. Text in angle brackets is filled in by the program. Each block says which experiment and which models it was for. Casino Bench has a private hold-out of wordings, which is not shown.
 
 \input{prompts}
 
