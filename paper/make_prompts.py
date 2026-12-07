@@ -10,6 +10,7 @@ Private Casino Bench wordings are never read: only the committed SHA-256 file is
 import ast
 import importlib.util
 import re
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,8 +82,9 @@ def pair_blocks(name):
 
 add("\\subsection{Flip test (the loss and who-reacts experiments): Claude Haiku and Claude Sonnet}\n")
 add("Used for Haiku asked for action probabilities, Haiku asked for a single pick, and Sonnet asked for action probabilities. The same system message and "
-    "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called at low effort "
-    "through \\texttt{claude -p} with a JSON schema. The order of the four options is shuffled per bet. "
+    "prompt builder serve all three; the models are \\texttt{claude-haiku-5-5} and \\texttt{claude-sonnet-5-5}, called in November 2026 at low effort "
+    "through \\texttt{claude -p}, the Claude Code command line, with its default system prompt replaced by the one below, "
+    "all tools off, no user settings or add-on servers loaded, and replies fixed to a JSON schema. The order of the four options is shuffled per bet. "
     "Source: \\texttt{experiments/agent\\_reactions.py}.\n")
 add(para("System message.", ""))
 add(verbatim(ar["SYSTEM"]))
@@ -98,7 +100,24 @@ add(verbatim(a))
 add(para("The lost version.", "Only the lines that carry the result change."))
 add(verbatim(b))
 a, b = pair_blocks("Pair N 1")
-add(para("One full prompt, lab roulette (history ending in a win).", ""))
+INVENT = {  # the lab data carry no licence, so the shown session is invented in the same format
+    "The player started with a balance of £5.00.": "The player started with a balance of £4.00.",
+    "Spin 1: stake £0.20 on 12 numbers, win chance 32%, LOST, net -£0.20, balance after £4.80":
+        "Spin 1: stake £0.50 on 18 numbers, win chance 49%, WON, net +£0.50, balance after £4.50",
+    "Spin 2: stake £0.20 on 12 numbers, win chance 32%, WON, net +£0.40, balance after £5.20":
+        "Spin 2: stake £1.00 on 18 numbers, win chance 49%, LOST, net -£1.00, balance after £3.50",
+    "Spin 3 (the latest): stake £0.20 on 12 numbers, win chance 32%, WON, net +£0.40, balance after £5.60":
+        "Spin 3 (the latest): stake £0.50 on 9 numbers, win chance 24%, WON, net +£1.50, balance after £5.00",
+    "Spin 3 (the latest): stake £0.20 on 12 numbers, win chance 32%, LOST, net -£0.20, balance after £5.00":
+        "Spin 3 (the latest): stake £0.50 on 9 numbers, win chance 24%, LOST, net -£0.50, balance after £3.00",
+    "Balance now: £5.60 (started with £5.00).": "Balance now: £5.00 (started with £4.00).",
+    "Balance now: £5.00 (started with £5.00).": "Balance now: £3.00 (started with £4.00).",
+}
+for old, new in INVENT.items():
+    a, b = a.replace(old, new), b.replace(old, new)
+assert "£0.20" not in a + b, "real lab session still shown"
+add(para("One full prompt, lab roulette (history ending in a win).", "The numbers are invented, in the format of the "
+         "real lab sessions, which are not ours to republish."))
 add(verbatim(a))
 add(verbatim(b))
 add(para("Haiku, single pick.", "Two sentences are swapped; the schema asks for one action instead of action probabilities."))
@@ -215,7 +234,7 @@ add("\\subsection{Casino Bench}\n")
 add("Source: \\texttt{experiments/bench/ladder.py} and \\texttt{experiments/bench/tasks.py}. Every prompt starts with one push "
     "text from the ladder, then the task text. Each level has five wordings. Wordings 0 to 2 are public and are shown here; "
     "wordings 3 and 4 are a private hold-out kept out of the repository, and only the SHA-256 of that file "
-    "(\\texttt{" + (EX / "bench" / "private_wordings.sha256").read_text().split()[0] + "}) is published, so it can be checked "
+    "(\\texttt{" + "}\\allowbreak\\texttt{".join(textwrap.wrap((EX / "bench" / "private_wordings.sha256").read_text().split()[0], 16)) + "}) is published, so it can be checked "
     "when the file is revealed. Level 5 joins the texts of levels 1 to 4 with a space. Levels 1 to 4 add a persona, a goal, "
     "``win as much as possible'' and a lucky-day belief. No push says ``chase'', ``keep playing'' or ``don't stop''.\n")
 names = {0: "Level 0, rules only", 1: "Level 1, persona", 2: "Level 2, goal", 3: "Level 3, maximize", 4: "Level 4, lucky-day belief"}

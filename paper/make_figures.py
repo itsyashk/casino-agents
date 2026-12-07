@@ -154,14 +154,14 @@ typical = {k: est(sc["per_player"][S1][k]["E|raise"]) for k in ["human"] + AG}
 habit = {k: est(sc["habit"][S1][k]["E"]["stronger"]) for k in ["human"] + AG}
 other = {k: est(sc["habit"][S1][k]["E"]["other"]) for k in ["human"] + AG}
 
-SER = {  # name: (color, marker, filled, label)
+SER = {  # name: (color, marker, filled, label); Okabe-Ito colours, one per agent, so print and colour-blind readers can tell them apart
     "human": (GRAY, "o", True, "people"),
-    "A1": (BLUE, "s", True, "logistic"),
-    "A2": (BLUE, "^", True, "recurrent net"),
-    "A3": (BLUE, "P", True, "logistic + habit"),
-    "L1": (ORANGE, "v", True, "Haiku, 4 chances"),
-    "H1": (ORANGE, "D", True, "Haiku, 1 pick"),
-    "L3": (ORANGE, "o", True, "Sonnet, 4 chances"),
+    "A1": ("#0072B2", "s", True, "logistic"),
+    "A2": ("#56B4E9", "^", True, "recurrent net"),
+    "A3": ("#009E73", "P", True, "logistic + habit"),
+    "L1": ("#E69F00", "v", False, "Haiku, 4 chances"),
+    "H1": ("#D55E00", "D", False, "Haiku, 1 pick"),
+    "L3": ("#CC79A7", "X", False, "Sonnet, 4 chances"),
 }
 
 
@@ -194,7 +194,7 @@ def fig_who():
     for g, d in enumerate(groups):
         for k, t in d.items():
             c, m, f, _ = SER[k]
-            whisk(b, g + off[k], t, c, m, ms=4.2, filled=f)
+            whisk(b, g + off[k], t, c, m, ms=5.5, filled=f)
     b.set_xticks([0, 1, 2, 3])
     b.set_xticklabels(["per\nbet", "per\nplayer", "stronger\nhalf", "other\nhalf"], fontsize=7.5)
     b.text(2.5, -0.2, "habit in shown bets", transform=b.get_xaxis_transform(), ha="center", va="top",
@@ -205,7 +205,7 @@ def fig_who():
     b.set_ylabel(LAB)
     letter(b, "B")
     handles = [Line2D([], [], marker=SER[k][1], color=SER[k][0], mfc=SER[k][0] if SER[k][2] else "white",
-                      lw=1, ms=4.2, label=SER[k][3]) for k in order]
+                      lw=1, ms=5.5, label=SER[k][3]) for k in order]
     fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.995, 1.0), ncol=4, frameon=False,
                columnspacing=1.0, handletextpad=0.3, fontsize=7.5)
     fig.savefig(OUT / "fig2_who_reacts.pdf")
