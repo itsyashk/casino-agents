@@ -6,3 +6,5 @@ torch>=2.5,<3
 pygame-ce>=2.5,<3
 pokerkit>=0.7,<0.8
 anthropic>=0.86,<1
+matplotlib>=3.8,<4         # paper figures
+scipy>=1.11,<2             # analysis statistics

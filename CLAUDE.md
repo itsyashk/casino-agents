@@ -26,12 +26,11 @@ The laptop is for editing, reviewing and monitoring. **Send sustained CPU- or GP
 
 | Host | Machine | Role |
 |---|---|---|
-| `babak-jetson` | Jetson AGX Orin 64 GB, 12 cores, JetPack R36.4, CUDA | Primary: heaviest jobs, GPU work, RL training, big simulations, memory-heavy processing |
 | `anima-jetson` | Orin Nano 8 GB, 6 cores, JetPack R35 | Worker: lighter or independent jobs |
 | `dabiri-jetson` | Orin Nano 8 GB, 6 cores, JetPack R35 | Worker: lighter or independent jobs |
 | `gunter-jetson` | Orin Nano 8 GB, 6 cores, JetPack R36.4 | Worker: lighter or independent jobs |
 
-Tailscale IPs and SSH users live in each person's local `~/.ssh/config` (Host = the names above), not in this repo.
+Tailscale IPs and SSH users live in each person's local `~/.ssh/config` (Host = the names above), not in this repo. The primary GPU host and its sharing rules are in the uncommitted `CLAUDE.local.md`.
 
 - **Before dispatching**, check that:
   - the host is reachable and has enough free RAM and disk;
@@ -44,12 +43,9 @@ Tailscale IPs and SSH users live in each person's local `~/.ssh/config` (Host = 
   - logs to `job.log` there.
 
   Check a job with `--status`. Pull results with `--fetch PATH` (into `outputs/remote/JOB/`). Keep checkpoints on the remote host.
-- **One GPU job per Jetson at a time.** CPU and GPU share memory on a Jetson, so cap each GPU process (`torch.cuda.set_per_process_memory_fraction`, default 0.25) and keep batches small. On 2026-11-04, two uncapped 4B jobs rebooted Babak, and an 8 GB Nano went down under a 1.7B model. The runner refuses to start when available RAM is under 16 GB (`REMOTE_MIN_GB`).
+- **One GPU job per Jetson at a time.** CPU and GPU share memory on a Jetson, so cap each GPU process (`torch.cuda.set_per_process_memory_fraction`, default 0.25) and keep batches small. On 2026-11-04, two uncapped 4B jobs rebooted the primary host, and an 8 GB Nano went down under a 1.7B model. The runner refuses to start when available RAM is under 16 GB (`REMOTE_MIN_GB`).
 - **Report** the host, the tmux session and the commands for status and recovery whenever you start a job.
-- **Babak is shared with the drone project:**
-  - Don't start heavy work while `~/drone_rl/BUSY` exists, or while drone training, export or benchmark processes run.
-  - Don't touch the drone files or Babak's other virtual environments.
-  - Never use the Claude account logged in there. LLM calls run on the laptop through `claude -p` only.
+- **Never use a Claude account logged in on a lab machine.** LLM calls run on the laptop through `claude -p` only.
 - **Large inputs:** the raw poker data (18 GB) exists only on the laptop. Tailscale may route through a relay, so check `tailscale status` and estimate copy time before shipping big inputs.
 - **If no suitable Jetson is free or compatible,** report the blocker before starting a heavy run on the laptop.
 
